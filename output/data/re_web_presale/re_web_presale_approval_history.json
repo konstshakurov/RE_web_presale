@@ -5424,6 +5424,672 @@
         "FR-038": true,
         "FR-035": true
       }
+    },
+    "APKG-BF13-REQ": {
+      "package_id": "APKG-BF13-REQ",
+      "package_title": "BF-13 «Внешний бэнч»: утверждение требований FR-042…FR-047, UC-007, DD-002 (внешний бэнч — добавление кандидатов и сопоставление)",
+      "approach": "agile",
+      "approach_source": "указан в этом вызове",
+      "audience": "all",
+      "sprint_number": "",
+      "req_ids": [
+        "FR-042",
+        "FR-043",
+        "FR-044",
+        "FR-045",
+        "FR-046",
+        "FR-047",
+        "UC-007",
+        "DD-002"
+      ],
+      "created_date": "2026-11-30",
+      "stakeholder_decisions": {},
+      "baseline_version": null,
+      "status": "open",
+      "verification_snapshot": {
+        "FR-042": false,
+        "FR-043": false,
+        "FR-044": false,
+        "FR-045": false,
+        "FR-046": false,
+        "FR-047": false,
+        "UC-007": false,
+        "DD-002": false
+      }
+    },
+    "APKG-BF13-REQ-FINAL": {
+      "package_id": "APKG-BF13-REQ-FINAL",
+      "package_title": "BF-13 «Внешний бэнч»: финальное утверждение требований (FR-042 v1.1 «Загрузить CV», FR-043 v1.1 справочник 13 ролей с PM, FR-044…047, UC-007 v1.1, DD-002 v1.1). Заменяет APKG-BF13-REQ",
+      "approach": "agile",
+      "approach_source": "указан в этом вызове",
+      "audience": "all",
+      "sprint_number": "",
+      "req_ids": [
+        "FR-042",
+        "FR-043",
+        "FR-044",
+        "FR-045",
+        "FR-046",
+        "FR-047",
+        "UC-007",
+        "DD-002"
+      ],
+      "created_date": "2026-11-30",
+      "stakeholder_decisions": {
+        "Константин Шакуров (владелец продукта)": {
+          "stakeholder_name": "Константин Шакуров (владелец продукта)",
+          "raci": "accountable",
+          "overall_decision": "approved",
+          "req_decisions": [
+            {
+              "req_id": "FR-042",
+              "decision": "approved",
+              "version": "1.1",
+              "comment": "Окно добавления с «Загрузить CV» (файл из ОС, doc/docx, лимит FR-022, необязательно)"
+            },
+            {
+              "req_id": "FR-043",
+              "decision": "approved",
+              "version": "1.1",
+              "comment": "Справочник 13 ролей: СА/БА, СА, БА, Data, Product, PM, DWH, 1C, Bitrix, RPA, Тех пис, Bi, Другая"
+            },
+            {
+              "req_id": "FR-044",
+              "decision": "approved",
+              "version": "1.0",
+              "comment": "Чипс-фильтр «Внешн. бэнч» в «Сотрудниках»"
+            },
+            {
+              "req_id": "FR-045",
+              "decision": "approved",
+              "version": "1.0",
+              "comment": "Кебаб: удаление только «Внешн. бэнч», физическое, с подтверждением Да/Нет (решение владельца 30.11)"
+            },
+            {
+              "req_id": "FR-046",
+              "decision": "approved",
+              "version": "1.0",
+              "comment": "Кебаб: редактирование ролей; Имя/РО из Jira — только чтение"
+            },
+            {
+              "req_id": "FR-047",
+              "decision": "approved",
+              "version": "1.0",
+              "comment": "LLM-сопоставление включает бэнч; назначение (FR-008) исключено — решение владельца 30.11"
+            },
+            {
+              "req_id": "UC-007",
+              "decision": "approved",
+              "version": "1.1",
+              "comment": "Актор Админ; шаг загрузки CV"
+            },
+            {
+              "req_id": "DD-002",
+              "decision": "approved",
+              "version": "1.1",
+              "comment": "Роли 13 значений + признак бэнча"
+            }
+          ],
+          "rejection_reason": "",
+          "comment": "Решения владельца 30.11.2026: (1) добавление/удаление кандидатов — Админ, редактирование ролей — все допущенные; (2) удаление физическое; (3) в окно добавления добавлено поле «Загрузить CV»; (4) кандидат бэнча только участвует в сопоставлении (без «Назначить»); (5) справочник ролей дополнен «PM». UI-пакет KON-167 — в ожидании апрува UI (параллельные правки UI всей системы); бейзлайн и карточка BF-13 → planned следом.",
+          "recorded_date": "2026-11-30"
+        }
+      },
+      "baseline_version": "v2.11",
+      "status": "baselined",
+      "verification_snapshot": {
+        "FR-042": false,
+        "FR-043": false,
+        "FR-044": false,
+        "FR-045": false,
+        "FR-046": false,
+        "FR-047": false,
+        "UC-007": false,
+        "DD-002": false
+      }
+    },
+    "APKG-CR022-KON166": {
+      "package_id": "APKG-CR022-KON166",
+      "package_title": "CR-022 — финальный визуал KON-166 (раунды 7–9, утверждён 30.11.2026): FR-011 v1.6, FR-015 v1.3, FR-034 v1.4, FR-035 v1.4, FR-036 v1.4, FR-038 v1.7",
+      "approach": "predictive",
+      "approach_source": "указан в этом вызове",
+      "audience": "all",
+      "sprint_number": "",
+      "req_ids": [
+        "FR-011",
+        "FR-034",
+        "FR-015",
+        "FR-036",
+        "FR-038",
+        "FR-035"
+      ],
+      "created_date": "2026-11-30",
+      "stakeholder_decisions": {
+        "Константин Шакуров": {
+          "stakeholder_name": "Константин Шакуров",
+          "raci": "accountable",
+          "overall_decision": "approved",
+          "req_decisions": [
+            {
+              "req_id": "FR-011",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-034",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-015",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-036",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-038",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-035",
+              "decision": "approved"
+            }
+          ],
+          "rejection_reason": "",
+          "comment": "Решение владельца 30.11.2026: раунды 7–9 по прототипу KON-166 утверждены («Отлично, сохраняем»), включая Figma-правки. Спецификации сверены с финальным прототипом: FR-011 v1.6 (шеврон в чипе статуса, клик по чипу — меню переходов, без «Изменить»), FR-034 v1.4 (кебаб строки с ROS/«Правила», иконка-кнопки, штамп «<дата, время>», единое поле дат гггг-мм-дд, «Прямой»/«Суб», клиент — гиперссылка), FR-015 v1.3 (блок правил: открытие по клиенту и кебабу, крестик, «Jira <дата, время>»), FR-036 v1.4 (блок кандидатов: подсказка сокращена, «Результат устарел!» у заголовка, кнопки-тексты, «Назначить» синий жирный с закрашенным чекбоксом), FR-038 v1.7 (выделенный чип #D8E6FB/#1A66D9, кнопки-иконки 71×34, кебаб-столбец, единое поле дат), FR-035 v1.4 (выделенный чип #D8E6FB/#1A66D9). Без условий. decision.md — design/KON-166/decision.md (approved 30.11.2026).",
+          "recorded_date": "2026-11-30"
+        }
+      },
+      "baseline_version": "v2.11",
+      "status": "baselined",
+      "verification_snapshot": {
+        "FR-011": true,
+        "FR-034": true,
+        "FR-015": true,
+        "FR-036": true,
+        "FR-038": true,
+        "FR-035": true
+      }
+    },
+    "APKG-CR024-CLOSE": {
+      "package_id": "APKG-CR024-CLOSE",
+      "package_title": "CR-024 — UI «Резюме» (KON-167, утверждён 30.11.2026): FR-002 v1.2, FR-004 v1.1, FR-033 v1.1",
+      "approach": "predictive",
+      "approach_source": "указан в этом вызове",
+      "audience": "all",
+      "sprint_number": "",
+      "req_ids": [
+        "FR-002",
+        "FR-004",
+        "FR-033"
+      ],
+      "created_date": "2026-11-30",
+      "stakeholder_decisions": {
+        "Константин Шакуров": {
+          "stakeholder_name": "Константин Шакуров",
+          "raci": "accountable",
+          "overall_decision": "approved",
+          "req_decisions": [
+            {
+              "req_id": "FR-002",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-004",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-033",
+              "decision": "approved"
+            }
+          ],
+          "rejection_reason": "",
+          "comment": "Решение владельца 30.11.2026: визуал design/KON-167 утверждён («Отлично, сохраняй»). Спецификации сверены: FR-002 v1.2 (кебаб-меню строки: «Редактировать» активен; место под «Удалить» — BF-13; единый стиль строк), FR-004 v1.1 (карточки CV: время в скобках на верхней строке, заливка #F7F9FE, «Скачать/Просмотр» синими, «Удалить» красный у доп. CV, «+ Добавить» и «Архив основного CV»), FR-033 v1.1 («Изменить» заметки синим, при наличии заметки — на строке ниже). Роли под именем и «+ Добавить CV» — BF-13 «Внешний бэнч» (требования отдельным CR). Без условий. decision.md — design/KON-167/decision.md (approved 30.11.2026).",
+          "recorded_date": "2026-11-30"
+        }
+      },
+      "baseline_version": "v2.12",
+      "status": "baselined",
+      "verification_snapshot": {
+        "FR-002": true,
+        "FR-004": true,
+        "FR-033": true
+      }
+    },
+    "APKG-CR024-RESTORE": {
+      "package_id": "APKG-CR024-RESTORE",
+      "package_title": "Восстановление прежних статусов после широкого BFS CR-024",
+      "approach": "predictive",
+      "approach_source": "указан в этом вызове",
+      "audience": "all",
+      "sprint_number": "",
+      "req_ids": [
+        "UC-003",
+        "BR-008",
+        "NFR-007",
+        "FR-003",
+        "FR-022",
+        "FR-027",
+        "FR-032",
+        "FR-039",
+        "FR-040",
+        "BP-001",
+        "FR-020",
+        "FR-035",
+        "COMP-DB-ReWebPresale",
+        "BR-007",
+        "UC-001",
+        "UC-002",
+        "UC-004",
+        "UC-005",
+        "UC-006",
+        "BR-010",
+        "ERD-001",
+        "DD-001",
+        "FR-017",
+        "FR-001",
+        "FR-005",
+        "FR-006",
+        "FR-007",
+        "FR-008",
+        "FR-009",
+        "FR-010",
+        "FR-014",
+        "FR-015",
+        "FR-016",
+        "FR-018",
+        "FR-019",
+        "FR-034",
+        "FR-036",
+        "FR-037",
+        "FR-023",
+        "FR-028",
+        "FR-029",
+        "FR-031",
+        "COMP-SEQ-JiraAssignCandidate",
+        "FR-047",
+        "FR-011",
+        "FR-013",
+        "FR-026",
+        "COMP-SEQ-JiraChangeStatus",
+        "FR-012",
+        "FR-024",
+        "FR-025",
+        "COMP-SEQ-JiraLoginSession",
+        "COMP-SEQ-JiraSessionExpired",
+        "FR-021",
+        "FR-030",
+        "BR-003",
+        "BR-005",
+        "NFR-010",
+        "NFR-009",
+        "BR-006",
+        "COMP-SEQ-JiraEpicRules",
+        "BR-002",
+        "BR-009",
+        "NFR-008",
+        "COMP-SEQ-JiraIncrementalSync",
+        "FR-038",
+        "BR-001",
+        "NFR-006"
+      ],
+      "created_date": "2026-11-30",
+      "stakeholder_decisions": {
+        "Константин Шакуров": {
+          "stakeholder_name": "Константин Шакуров",
+          "raci": "accountable",
+          "overall_decision": "approved",
+          "req_decisions": [
+            {
+              "req_id": "UC-003",
+              "decision": "approved"
+            },
+            {
+              "req_id": "BR-008",
+              "decision": "approved"
+            },
+            {
+              "req_id": "NFR-007",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-003",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-022",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-027",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-032",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-039",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-040",
+              "decision": "approved"
+            },
+            {
+              "req_id": "BP-001",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-020",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-035",
+              "decision": "approved"
+            },
+            {
+              "req_id": "COMP-DB-ReWebPresale",
+              "decision": "approved"
+            },
+            {
+              "req_id": "BR-007",
+              "decision": "approved"
+            },
+            {
+              "req_id": "UC-001",
+              "decision": "approved"
+            },
+            {
+              "req_id": "UC-002",
+              "decision": "approved"
+            },
+            {
+              "req_id": "UC-004",
+              "decision": "approved"
+            },
+            {
+              "req_id": "UC-005",
+              "decision": "approved"
+            },
+            {
+              "req_id": "UC-006",
+              "decision": "approved"
+            },
+            {
+              "req_id": "BR-010",
+              "decision": "approved"
+            },
+            {
+              "req_id": "ERD-001",
+              "decision": "approved"
+            },
+            {
+              "req_id": "DD-001",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-017",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-001",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-005",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-006",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-007",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-008",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-009",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-010",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-014",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-015",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-016",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-018",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-019",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-034",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-036",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-037",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-023",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-028",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-029",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-031",
+              "decision": "approved"
+            },
+            {
+              "req_id": "COMP-SEQ-JiraAssignCandidate",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-047",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-011",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-013",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-026",
+              "decision": "approved"
+            },
+            {
+              "req_id": "COMP-SEQ-JiraChangeStatus",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-012",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-024",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-025",
+              "decision": "approved"
+            },
+            {
+              "req_id": "COMP-SEQ-JiraLoginSession",
+              "decision": "approved"
+            },
+            {
+              "req_id": "COMP-SEQ-JiraSessionExpired",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-021",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-030",
+              "decision": "approved"
+            },
+            {
+              "req_id": "BR-003",
+              "decision": "approved"
+            },
+            {
+              "req_id": "BR-005",
+              "decision": "approved"
+            },
+            {
+              "req_id": "NFR-010",
+              "decision": "approved"
+            },
+            {
+              "req_id": "NFR-009",
+              "decision": "approved"
+            },
+            {
+              "req_id": "BR-006",
+              "decision": "approved"
+            },
+            {
+              "req_id": "COMP-SEQ-JiraEpicRules",
+              "decision": "approved"
+            },
+            {
+              "req_id": "BR-002",
+              "decision": "approved"
+            },
+            {
+              "req_id": "BR-009",
+              "decision": "approved"
+            },
+            {
+              "req_id": "NFR-008",
+              "decision": "approved"
+            },
+            {
+              "req_id": "COMP-SEQ-JiraIncrementalSync",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-038",
+              "decision": "approved"
+            },
+            {
+              "req_id": "BR-001",
+              "decision": "approved"
+            },
+            {
+              "req_id": "NFR-006",
+              "decision": "approved"
+            }
+          ],
+          "rejection_reason": "",
+          "comment": "Только восстановление состояний после ошибочно широкого BFS CR-024: ранее эти требования были approved (baseline v2.10); это не новая оценка их содержания. Целевые требования CR-024 (FR-002, FR-004, FR-033) утверждены в APKG-CR024-CLOSE (baseline v2.12). Требования FR-011/015/034/035/036/038 в списке восстановления уже утверждены по CR-022 в APKG-CR022-KON166 (baseline v2.11) — их содержание менялось CR-022, а не CR-024.",
+          "recorded_date": "2026-11-30"
+        }
+      },
+      "baseline_version": "v2.13",
+      "status": "baselined",
+      "verification_snapshot": {
+        "UC-003": true,
+        "BR-008": true,
+        "NFR-007": true,
+        "FR-003": true,
+        "FR-022": true,
+        "FR-027": true,
+        "FR-032": true,
+        "FR-039": true,
+        "FR-040": true,
+        "BP-001": true,
+        "FR-020": true,
+        "FR-035": true,
+        "COMP-DB-ReWebPresale": false,
+        "BR-007": true,
+        "UC-001": true,
+        "UC-002": true,
+        "UC-004": true,
+        "UC-005": true,
+        "UC-006": true,
+        "BR-010": true,
+        "ERD-001": true,
+        "DD-001": true,
+        "FR-017": true,
+        "FR-001": true,
+        "FR-005": true,
+        "FR-006": true,
+        "FR-007": true,
+        "FR-008": true,
+        "FR-009": true,
+        "FR-010": true,
+        "FR-014": true,
+        "FR-015": true,
+        "FR-016": true,
+        "FR-018": true,
+        "FR-019": true,
+        "FR-034": true,
+        "FR-036": true,
+        "FR-037": true,
+        "FR-023": true,
+        "FR-028": true,
+        "FR-029": true,
+        "FR-031": true,
+        "COMP-SEQ-JiraAssignCandidate": false,
+        "FR-047": false,
+        "FR-011": true,
+        "FR-013": true,
+        "FR-026": true,
+        "COMP-SEQ-JiraChangeStatus": false,
+        "FR-012": true,
+        "FR-024": true,
+        "FR-025": true,
+        "COMP-SEQ-JiraLoginSession": false,
+        "COMP-SEQ-JiraSessionExpired": false,
+        "FR-021": true,
+        "FR-030": true,
+        "BR-003": true,
+        "BR-005": true,
+        "NFR-010": true,
+        "NFR-009": true,
+        "BR-006": true,
+        "COMP-SEQ-JiraEpicRules": false,
+        "BR-002": true,
+        "BR-009": true,
+        "NFR-008": true,
+        "COMP-SEQ-JiraIncrementalSync": false,
+        "FR-038": true,
+        "BR-001": true,
+        "NFR-006": true
+      }
     }
   },
   "baselines": [
@@ -6039,7 +6705,172 @@
           "recorded_date": "2026-11-25"
         }
       }
+    },
+    {
+      "baseline_version": "v2.11",
+      "package_id": "APKG-BF13-REQ-FINAL",
+      "package_title": "BF-13 «Внешний бэнч»: финальное утверждение требований (FR-042 v1.1 «Загрузить CV», FR-043 v1.1 справочник 13 ролей с PM, FR-044…047, UC-007 v1.1, DD-002 v1.1). Заменяет APKG-BF13-REQ",
+      "approach": "agile",
+      "created_date": "2026-11-30",
+      "decided_by": "Константин Шакуров (владелец продукта)",
+      "approved_req_ids": [
+        "FR-042",
+        "FR-043",
+        "FR-044",
+        "FR-045",
+        "FR-046",
+        "FR-047",
+        "UC-007",
+        "DD-002"
+      ],
+      "open_conditions": [],
+      "force_created": false,
+      "forced_gates": [],
+      "stakeholder_summary": {
+        "Константин Шакуров (владелец продукта)": {
+          "raci": "accountable",
+          "overall_decision": "approved",
+          "recorded_date": "2026-11-30"
+        }
+      }
+    },
+    {
+      "baseline_version": "v2.11",
+      "package_id": "APKG-CR022-KON166",
+      "package_title": "CR-022 — финальный визуал KON-166 (раунды 7–9, утверждён 30.11.2026): FR-011 v1.6, FR-015 v1.3, FR-034 v1.4, FR-035 v1.4, FR-036 v1.4, FR-038 v1.7",
+      "approach": "predictive",
+      "created_date": "2026-11-30",
+      "decided_by": "Константин Шакуров",
+      "approved_req_ids": [
+        "FR-011",
+        "FR-034",
+        "FR-015",
+        "FR-036",
+        "FR-038",
+        "FR-035"
+      ],
+      "open_conditions": [],
+      "force_created": false,
+      "forced_gates": [],
+      "stakeholder_summary": {
+        "Константин Шакуров": {
+          "raci": "accountable",
+          "overall_decision": "approved",
+          "recorded_date": "2026-11-30"
+        }
+      }
+    },
+    {
+      "baseline_version": "v2.12",
+      "package_id": "APKG-CR024-CLOSE",
+      "package_title": "CR-024 — UI «Резюме» (KON-167, утверждён 30.11.2026): FR-002 v1.2, FR-004 v1.1, FR-033 v1.1",
+      "approach": "predictive",
+      "created_date": "2026-11-30",
+      "decided_by": "Константин Шакуров",
+      "approved_req_ids": [
+        "FR-002",
+        "FR-004",
+        "FR-033"
+      ],
+      "open_conditions": [],
+      "force_created": false,
+      "forced_gates": [],
+      "stakeholder_summary": {
+        "Константин Шакуров": {
+          "raci": "accountable",
+          "overall_decision": "approved",
+          "recorded_date": "2026-11-30"
+        }
+      }
+    },
+    {
+      "baseline_version": "v2.13",
+      "package_id": "APKG-CR024-RESTORE",
+      "package_title": "Восстановление прежних статусов после широкого BFS CR-024",
+      "approach": "predictive",
+      "created_date": "2026-11-30",
+      "decided_by": "Константин Шакуров",
+      "approved_req_ids": [
+        "UC-003",
+        "BR-008",
+        "NFR-007",
+        "FR-003",
+        "FR-022",
+        "FR-027",
+        "FR-032",
+        "FR-039",
+        "FR-040",
+        "BP-001",
+        "FR-020",
+        "FR-035",
+        "COMP-DB-ReWebPresale",
+        "BR-007",
+        "UC-001",
+        "UC-002",
+        "UC-004",
+        "UC-005",
+        "UC-006",
+        "BR-010",
+        "ERD-001",
+        "DD-001",
+        "FR-017",
+        "FR-001",
+        "FR-005",
+        "FR-006",
+        "FR-007",
+        "FR-008",
+        "FR-009",
+        "FR-010",
+        "FR-014",
+        "FR-015",
+        "FR-016",
+        "FR-018",
+        "FR-019",
+        "FR-034",
+        "FR-036",
+        "FR-037",
+        "FR-023",
+        "FR-028",
+        "FR-029",
+        "FR-031",
+        "COMP-SEQ-JiraAssignCandidate",
+        "FR-047",
+        "FR-011",
+        "FR-013",
+        "FR-026",
+        "COMP-SEQ-JiraChangeStatus",
+        "FR-012",
+        "FR-024",
+        "FR-025",
+        "COMP-SEQ-JiraLoginSession",
+        "COMP-SEQ-JiraSessionExpired",
+        "FR-021",
+        "FR-030",
+        "BR-003",
+        "BR-005",
+        "NFR-010",
+        "NFR-009",
+        "BR-006",
+        "COMP-SEQ-JiraEpicRules",
+        "BR-002",
+        "BR-009",
+        "NFR-008",
+        "COMP-SEQ-JiraIncrementalSync",
+        "FR-038",
+        "BR-001",
+        "NFR-006"
+      ],
+      "open_conditions": [],
+      "force_created": false,
+      "forced_gates": [],
+      "stakeholder_summary": {
+        "Константин Шакуров": {
+          "raci": "accountable",
+          "overall_decision": "approved",
+          "recorded_date": "2026-11-30"
+        }
+      }
     }
   ],
-  "updated": "2026-11-25"
+  "updated": "2026-11-30"
 }

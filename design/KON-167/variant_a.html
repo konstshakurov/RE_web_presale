@@ -1,0 +1,628 @@
+<!doctype html>
+<!--
+  KON-167 (Pre.UX-17) · Раздел «Резюме» — корректировки владельца (REW-47 / BF-02).
+  Единый стиль системы по KON-166 (вес 450, 13px, line-height 1.16, чипы #f7f9fe/--border,
+  выделенные #d8e6fb + 1px #1a66d9, pill-облачка statusTone, меню в 4px от триггера,
+  затемнение контуров). Раунд-корректировки: кебаб ⋮ в строке (Удалить — только для
+  «Внешн. бэнч», Редактировать — всегда); карточки CV по скрину владельца (время загрузки
+  в скобках на верхней строке); роли под именем — ОБА варианта на разных карточках:
+  (A) серый текст через «·», (B) серые нейтральные пилюли.
+  Данные вымышленные. Ширина/тема: ?w=1280|1024&theme=light|dark или селекторы служебной панели.
+-->
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KON-167 · Раздел «Резюме» — корректировки владельца</title>
+<style>
+  /* ===== Токены: тёмная = «как сейчас» (тёмная тема не меняется) ===== */
+  :root {
+    --bg:#12171d; --panel:#1b222b; --panel-2:#232c37; --text:#e4e7eb; --muted:#9aa5b1;
+    --border:#323f4b; --accent:#3e8ef7; --primary:#2870d4; --nav:#0f1b33;
+    --row-hover:#232c37; --row-sel:#232c37; --err:#ff8a80; --warn:#f5b041;
+    --n-blue:#3e8ef7; --n-blue-hover:#5ea4f8; --n-tint:transparent; --n-tint-strong:#232c37;
+    --chip-bg:transparent; --chip-fg:var(--accent); --chip-border:var(--border);
+    --contour:none; --head-bg:var(--panel-2); --field-bg:var(--panel-2);
+  }
+  [data-theme="light"] {
+    --bg:#f7f8fa; --panel:#ffffff; --panel-2:#eef1f5; --text:#1e293b; --muted:#5a6a7f;
+    --border:#dde3ea; --accent:#2368b8; --primary:#2470c8; --primary-hover:#1e5fad; --nav:#202b36;
+    --row-hover:#f1f4f9; --row-sel:#e9eefc; --err:#b42318; --warn:#8f5c10;
+    --n-blue:#1a66d9; --n-blue-hover:#1554b8; --n-tint:#e8f0fd; --n-tint-strong:#d8e6fb;
+    --chip-bg:#f7f9fe; --chip-fg:var(--n-blue); --chip-border:var(--border);
+    --contour:0 1px 3px rgba(16,24,40,.08); --head-bg:var(--panel-2); --field-bg:#ffffff;
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; padding:0; }
+  body {
+    background:var(--bg); color:var(--text);
+    font:14px/1.16 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-weight:450;
+  }
+  button { font:inherit; }
+  a { color:var(--n-blue); }
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+  /* ===== Служебная панель прототипа (не часть интерфейса) ===== */
+  .proto { display:flex; gap:18px; align-items:center; padding:6px 14px; background:#10161c; color:#c9d3dd; font-size:12px; border-bottom:1px solid #2a3540; }
+  .proto b { color:#fff; font-weight:600; }
+  .proto .dim { opacity:.65; }
+  .proto select { font-size:12px; background:#1b222b; color:#e4e7eb; border:1px solid #323f4b; border-radius:4px; padding:2px 6px; }
+  .proto label { display:flex; gap:6px; align-items:center; }
+
+  /* ===== Каркас (шапка — единая с KON-166) ===== */
+  .page { width:1280px; margin:0 auto; }
+  .topbar { display:flex; align-items:stretch; height:56px; padding:0 24px; background:var(--nav); gap:28px; }
+  .brand { display:flex; align-items:center; gap:8px; }
+  .brand__head { display:block; height:34px; width:auto; }
+  .brand__word { display:block; height:15px; width:auto; }
+  .topnav { display:flex; align-items:stretch; gap:4px; }
+  .topnav a { display:flex; align-items:center; padding:0 16px; text-decoration:none; color:#fff; font-size:14px; font-weight:450; }
+  .topnav a.active { background:var(--bg); color:var(--text); border-radius:8px 8px 0 0; font-weight:500; }
+  [data-theme="light"] .topnav a.active { background:#f7f8fa; color:#1e293b; }
+  .topbar .spacer { flex:1; }
+  .topuser { display:flex; align-items:center; gap:10px; color:#fff; font-size:14px; font-weight:450; }
+  .badge-admin { background:#3d94ff; color:#fff; font-size:11.5px; font-weight:600; border-radius:999px; padding:3px 10px; }
+  .iconbtn { background:none; border:0; color:#fff; cursor:pointer; display:flex; }
+  main { padding:0 24px 32px; }
+
+  .page-head { display:flex; align-items:center; justify-content:space-between; margin:22px 0 14px; }
+  h1 { margin:0; font-size:30px; font-weight:700; letter-spacing:-.01em; line-height:1.16; }
+  .sync { display:flex; align-items:center; gap:12px; color:var(--muted); font-size:14px; }
+  .btn-icon {
+    display:inline-flex; align-items:center; justify-content:center;
+    width:71px; height:34px; flex:none;
+    background:var(--panel); color:var(--n-blue);
+    border:1px solid var(--border); border-radius:8px; cursor:pointer;
+  }
+  .btn-icon:hover { background:var(--n-tint); border-color:var(--n-blue); }
+  .btn-icon svg { display:block; }
+  /* Раунд 4: «+ Добавить CV» на строке итогов — текстовая ссылка-кнопка без контура/фона */
+  .btn-addcv {
+    display:inline-flex; align-items:center; gap:5px;
+    background:none; border:0; padding:0;
+    color:var(--n-blue); font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap;
+  }
+  .btn-addcv:hover { text-decoration:underline; text-underline-offset:2px; }
+  .btn-addcv svg { display:block; }
+
+  /* ===== Чипы статусов (KON-134, мультивыбор; единый стиль раундов 5/7 KON-166) ===== */
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; }
+  .chip {
+    display:inline-flex; align-items:center;
+    background:var(--chip-bg); color:var(--chip-fg);
+    border:1px solid var(--chip-border); border-radius:999px;
+    padding:6px 14px; font-size:13px; font-weight:450; cursor:pointer;
+  }
+  .chip .cnt { opacity:.6; font-weight:400; margin-left:6px; }
+  .chip:hover { border-color:var(--n-blue); }
+  .chip.on { background:var(--n-tint-strong); border-color:var(--n-blue); }
+  .chip.on .cnt { opacity:.85; }
+  .chip:focus-visible { outline:2px solid var(--n-blue); outline-offset:2px; }
+
+  /* ===== Панель фильтров и семантический поиск: контур + затемнение ===== */
+  .panel {
+    background:var(--panel); border:1px solid var(--border); border-radius:12px;
+    box-shadow:var(--contour); padding:14px; margin-bottom:10px;
+  }
+  .filters { display:flex; flex-wrap:wrap; gap:16px; align-items:end; }
+  /* Раунд 2: «Технологии» растягивается, группа «Условия/Уволенные/Сбросить» прижата вправо
+     и на узкой ширине переносится как единый блок (без наложения) */
+  .field--tech { flex:1 1 320px; min-width:280px; }
+  .fgroup { display:flex; gap:16px; align-items:end; margin-left:auto; flex-wrap:wrap; }
+  .field label, .field .flabel { display:flex; gap:5px; align-items:center; font-size:12.5px; color:var(--muted); margin-bottom:5px; }
+  .field input[type="search"], .field select {
+    height:36px; border:1px solid var(--border); border-radius:8px;
+    background:var(--field-bg); color:var(--text); font:inherit; font-size:13px; padding:0 10px;
+  }
+  .field input[type="search"] { width:240px; }
+  .hint-i { color:var(--muted); display:inline-flex; }
+  .switchrow { display:flex; align-items:center; gap:8px; height:36px; font-size:13px; }
+  .sw { width:34px; height:20px; border-radius:999px; background:var(--panel-2); border:1px solid var(--border); position:relative; display:inline-block; }
+  .sw::after { content:""; position:absolute; top:1px; left:1px; width:16px; height:16px; border-radius:50%; background:var(--muted); }
+  .btn-reset {
+    height:36px; padding:0 14px; background:var(--panel-2); color:var(--text);
+    border:1px solid var(--border); border-radius:8px; font-size:13px; cursor:pointer;
+  }
+  .btn-reset:hover { border-color:var(--n-blue); color:var(--n-blue); }
+  .techbox {
+    display:flex; align-items:center; gap:6px; height:36px; padding:0 8px;
+    border:1px solid var(--border); border-radius:8px; background:var(--field-bg);
+    width:100%;
+  }
+  .tag { display:inline-flex; align-items:center; gap:4px; background:var(--n-tint); color:var(--n-blue); border-radius:6px; padding:2px 8px; font-size:12.5px; }
+  .tag .x { cursor:pointer; border:0; background:none; color:inherit; padding:0; display:flex; }
+  .techbox .ph { color:var(--muted); font-size:12.5px; }
+  .matchsel { height:36px; border:1px solid var(--border); border-radius:8px; background:var(--field-bg); color:var(--text); font-size:12.5px; padding:0 8px; }
+
+  /* Семантический поиск */
+  .semantic-row { display:flex; gap:10px; align-items:center; margin-top:12px; }
+  .semantic-row .lab { font-size:12.5px; color:var(--muted); display:flex; gap:5px; align-items:center; }
+  .semantic-row input { flex:1; height:36px; border:1px solid var(--border); border-radius:8px; background:var(--field-bg); color:var(--text); font:inherit; font-size:13px; padding:0 10px; }
+  .semantic-row .matchsel { flex:none; }
+  .btn-find {
+    height:34px; padding:0 18px; background:var(--primary); color:#fff;
+    border:0; border-radius:8px; font-size:13px; font-weight:500; cursor:pointer; flex:none;
+  }
+  .btn-find:hover { background:var(--primary-hover); }
+  .semantic-hint { display:flex; justify-content:space-between; gap:12px; margin-top:6px; font-size:12px; color:var(--muted); }
+
+  .count-line { display:flex; align-items:center; gap:12px; margin:2px 2px 10px; font-size:13px; color:var(--muted); }
+  .count-line b { font-weight:600; color:var(--text); }
+  /* Раунд 3: «+ CV» — на строке итогов, справа над правым краем таблицы */
+  .count-line .btn-addcv { margin-left:auto; }
+
+  /* ===== Таблица резюме ===== */
+  .tablewrap {
+    background:var(--panel); border:1px solid var(--border); border-radius:12px;
+    box-shadow:var(--contour);
+  }
+  table { width:100%; border-collapse:separate; border-spacing:0; }
+  thead th {
+    background:var(--head-bg); color:var(--muted); font-size:13px; font-weight:600; text-align:left;
+    padding:10px 12px; border-bottom:1px solid var(--border); white-space:nowrap;
+  }
+  thead th:first-child { border-top-left-radius:12px; }
+  thead th:last-child { border-top-right-radius:12px; }
+  tbody td { padding:10px 12px; border-top:1px solid var(--border); vertical-align:top; font-size:13px; }
+  tbody tr:first-child td { border-top:0; }
+  tbody tr:hover td { background:var(--row-hover); }
+  th.c-acts { width:44px; }
+  .emp-name { color:var(--n-blue); text-decoration:underline; text-underline-offset:2px; }
+  .skills { color:var(--text); }
+  .note { color:var(--text); }
+  .muted { color:var(--muted); }
+
+  /* Роли под именем (раунд-развилка): (A) текст через «·», (B) нейтральные пилюли */
+  .emp-line { display:block; }
+  .roles { font-size:12px; color:var(--muted); white-space:nowrap; margin-top:4px; }
+  .emp-status { margin-top:5px; }
+
+  /* Статус-облачко сотрудника: круглое pill, пастельные прежние цвета, вес 450 */
+  .status {
+    display:inline-block; border-radius:999px; padding:3px 10px;
+    font-size:12px; font-weight:450; white-space:nowrap;
+    background:#eaedf2; color:#44546a;
+  }
+  [data-theme="dark"] .status { background:var(--panel-2); color:#34c38f; }
+  [data-theme="light"] .status--ok { background:#dcf4e7; color:#12633f; }
+  [data-theme="light"] .status--info { background:#e0ebfb; color:#1c4f9e; }
+  [data-theme="light"] .status--err { background:#fce3e8; color:#9d1f38; }
+  [data-theme="light"] .status--warn { background:#fdefcf; color:#764a00; }
+  [data-theme="light"] .status--bench { background:#ece9fb; color:#4f3d8f; } /* «Внешн. бэнч» — предложение archive_BF-13 */
+  [data-theme="dark"] .status--bench { background:var(--panel-2); color:#c7bdf2; }
+
+  /* ===== Карточки CV (по скрину владельца) ===== */
+  .files { max-width:420px; }
+  .cv-card {
+    background:var(--panel); border:1px solid var(--border); border-radius:8px;
+    box-shadow:var(--contour); padding:8px 12px; margin-bottom:8px;
+  }
+  [data-theme="light"] .cv-card { background:#f7f9fe; } /* раунд 2: заливка карточек CV голубым */
+  .cv-kind { font-size:12px; color:var(--muted); } /* «Основное CV (22.10.2026, 15:39)» */
+  .cv-name { font-weight:600; font-size:13px; margin-top:2px; overflow-wrap:anywhere; }
+  .cv-links { display:flex; gap:12px; margin-top:5px; align-items:center; }
+  .cv-links a { font-size:12.5px; text-decoration:none; }
+  .cv-links a:hover { text-decoration:underline; text-underline-offset:2px; }
+  .cv-links .danger { color:var(--err); }
+  .files__none { color:var(--muted); font-size:12.5px; margin:0 0 8px; }
+  .files-addrow { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  /* Раунд 4: «+ Добавить» возвращена под карточками CV (синяя ссылка с плюсом) */
+  .files-add {
+    display:inline-flex; align-items:center; gap:5px;
+    background:none; border:0; padding:0; color:var(--n-blue);
+    font-size:13px; font-weight:450; cursor:pointer;
+  }
+  .files-add:hover { text-decoration:underline; text-underline-offset:2px; }
+  .files-add svg { display:block; }
+  .archive-link { background:none; border:0; padding:0; color:var(--muted); font-size:12.5px; cursor:pointer; }
+  .archive-link:hover { text-decoration:underline; text-underline-offset:2px; }
+
+  /* Заметка */
+  /* Заметка (раунд 4): «Изменить» — синяя; при наличии заметки — на строке под ней */
+  .act {
+    display:inline-flex; align-items:center; gap:6px;
+    background:transparent; border:0; padding:0;
+    color:var(--n-blue); font-size:12.5px; cursor:pointer;
+  }
+  .act:hover { text-decoration:underline; text-underline-offset:2px; }
+  .act--block { display:flex; margin-top:4px; }
+  .act svg { display:block; }
+
+  /* ===== Кебаб-меню действий (как в «Потребностях», KON-166 раунд 7) ===== */
+  .cell-acts { position:relative; }
+  .menuwrap { position:relative; display:inline-block; }
+  .kebab {
+    display:inline-flex; align-items:center; justify-content:center;
+    width:28px; height:28px; padding:0;
+    background:none; border:0; border-radius:6px;
+    color:var(--muted); cursor:pointer;
+  }
+  .kebab:hover { background:var(--panel-2); color:var(--text); }
+  .kebab:focus-visible { outline:2px solid var(--n-blue); outline-offset:2px; }
+  .menu {
+    position:absolute; top:calc(100% + 4px); right:0; z-index:50;
+    min-width:200px; padding:5px;
+    background:var(--panel); border:1px solid var(--border); border-radius:10px;
+    box-shadow:0 10px 30px rgba(16,24,40,.16);
+  }
+  [data-theme="dark"] .menu { box-shadow:0 10px 30px rgba(0,0,0,.5); }
+  .menu[hidden] { display:none; }
+  .menu button {
+    display:flex; align-items:center; gap:10px; width:100%;
+    padding:8px 10px; border:0; border-radius:6px; background:none;
+    color:var(--text); font-size:13px; text-align:left; cursor:pointer;
+  }
+  .menu button:hover:not(:disabled) { background:var(--row-hover); }
+  .menu button:focus-visible { outline:2px solid var(--n-blue); outline-offset:-2px; }
+  .menu .mi { color:var(--muted); display:flex; }
+  /* Раунд 2: активный деструктивный пункт — красный (иконка + текст) */
+  .menu .danger-item { color:var(--err); }
+  .menu .danger-item .mi { color:var(--err); }
+  .menu button:disabled { color:var(--muted); opacity:.55; cursor:default; }
+  .menu button:disabled .mi { opacity:.55; }
+
+  /* Пагинация */
+  .pager { display:flex; align-items:center; gap:12px; margin-top:12px; font-size:13px; color:var(--muted); }
+  .pager .pg-btns { margin-left:auto; display:flex; gap:8px; }
+  .pager button { background:var(--panel); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:6px 12px; font-size:13px; cursor:pointer; }
+  .pager button:disabled { opacity:.5; cursor:default; }
+  .pager label { display:flex; gap:8px; align-items:center; }
+  .pager select { border:1px solid var(--border); border-radius:8px; background:var(--field-bg); color:var(--text); font-size:13px; padding:5px 8px; }
+
+  .chev { display:inline-flex; }
+</style>
+</head>
+<body>
+<!-- Служебная панель прототипа — не часть интерфейса -->
+<div class="proto">
+  <b>KON-167 · Прототип · Раздел «Резюме»</b>
+  <span class="dim">корректировки владельца: кебаб, карточки CV, роли (A/B), единый стиль KON-166</span>
+  <span style="flex:1"></span>
+  <label>Тема <select id="themeSel"><option value="light">светлая (А2)</option><option value="dark">тёмная</option></select></label>
+  <label>Ширина <select id="wSel"><option value="1280">1280</option><option value="1024">1024</option></select></label>
+  <span class="dim">данные вымышленные</span>
+</div>
+
+<div class="page" id="page">
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand__head" src="logo_head.svg" alt="">
+      <img class="brand__word" src="logo_wordmark.svg" alt="regoose">
+    </div>
+    <nav class="topnav">
+      <a href="#">Потребности</a>
+      <a href="#">Сотрудники</a>
+      <a class="active" href="#">Резюме</a>
+      <a href="#">Настройки</a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="topuser">
+      Анна Смирнова
+      <span class="badge-admin">Админ</span>
+      <button class="iconbtn" title="Выйти" aria-label="Выйти">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H4.5A1.5 1.5 0 0 0 3 4.5v7A1.5 1.5 0 0 0 4.5 13H9"/><path d="m10.5 5.5 3 2.5-3 2.5M13.5 8H7"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <h1>Резюме</h1>
+      <div class="sync">
+        <span class="stamp">24.11.2026, 17:27</span>
+        <button class="btn-icon" title="Обновить" aria-label="Обновить">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.6 8A5.6 5.6 0 1 1 11.9 4"/><path d="M13.6 2.6v3h-3"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Чипы статусов (KON-134, мультивыбор с ✓): «Свободен» выбран — единый стиль выделения -->
+    <nav class="chips" aria-label="Статусы сотрудников (можно выбрать несколько)">
+      <button class="chip">Все <span class="cnt">71</span></button>
+      <button class="chip">Выход новичка <span class="cnt">0</span></button>
+      <button class="chip">Программа обучения <span class="cnt">0</span></button>
+      <button class="chip">Внутренний проект <span class="cnt">1</span></button>
+      <button class="chip on" aria-pressed="true">✓ Свободен <span class="cnt">12</span></button>
+      <button class="chip">Коммерческий проект <span class="cnt">46</span></button>
+      <button class="chip">Ожидает подключения <span class="cnt">2</span></button>
+      <button class="chip">Скоро освобождается <span class="cnt">4</span></button>
+      <button class="chip">Недоступен для подключения <span class="cnt">6</span></button>
+      <button class="chip">Декрет <span class="cnt">0</span></button>
+      <button class="chip">Внешн. бэнч <span class="cnt">2</span></button>
+    </nav>
+
+    <!-- Панель фильтров -->
+    <section class="panel" aria-label="Фильтры">
+      <div class="filters">
+        <div class="field">
+          <span class="flabel">Поиск
+            <span class="hint-i" title="Поиск по ФИО, ключу и имени файла. Поиск по тексту внутри CV в этом разделе пока недоступен: технологии выделяются из основного CV автоматически."><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 7.2v4" stroke-linecap="round"/><circle cx="8" cy="4.8" r=".9" fill="currentColor" stroke="none"/></svg></span>
+          </span>
+          <input type="search" placeholder="ФИО, ключ или имя файла" aria-label="Поиск по ФИО, ключу или имени файла">
+        </div>
+        <div class="field">
+          <span class="flabel">РО</span>
+          <select aria-label="Руководитель отдела" style="width:230px"><option>Все</option><option>Ветлугина А.</option><option>Зуев Д.</option><option>Мартова Е.</option><option>Без РО</option></select>
+        </div>
+        <div class="field field--tech">
+          <span class="flabel">Технологии</span>
+          <div class="techbox">
+            <span class="tag">sql <button class="x" aria-label="Убрать технологию sql"><svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button></span>
+            <span class="tag">postgres <button class="x" aria-label="Убрать технологию postgres"><svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button></span>
+            <span class="ph">Введите или выберите…</span>
+          </div>
+        </div>
+        <div class="fgroup">
+          <div class="field">
+            <span class="flabel">Условие</span>
+            <select class="matchsel" aria-label="Условие совпадения технологий"><option>Все слова</option><option>Любое слово</option></select>
+          </div>
+          <div class="field">
+            <span class="flabel">Уволенные</span>
+            <span class="switchrow"><span class="sw" aria-hidden="true"></span>показать</span>
+          </div>
+          <div class="field">
+            <span class="flabel" aria-hidden="true">&nbsp;</span>
+            <button class="btn-reset">Сбросить</button>
+          </div>
+        </div>
+      </div>
+      <div class="semantic-row">
+        <span class="lab">Поиск по смыслу (LLM)
+          <span class="hint-i" title="Область поиска — все фильтры выше. Меняется сразу; поиск запускается кнопкой «Найти». Во внешнюю LLM уходит только обезличенный текст."><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 7.2v4" stroke-linecap="round"/><circle cx="8" cy="4.8" r=".9" fill="currentColor" stroke="none"/></svg></span>
+        </span>
+        <input type="text" placeholder="Например: аналитик с опытом интеграций 1С и REST, работал в банковской сфере" aria-label="Семантический поиск по смыслу">
+        <select class="matchsel" aria-label="Модель LLM"><option>LLM по умолчанию</option></select>
+        <button class="btn-find">Найти</button>
+      </div>
+      <div class="semantic-hint">
+        <span>Область поиска — все фильтры выше. Меняется сразу; поиск запускается кнопкой «Найти». Во внешнюю LLM уходит только обезличенный текст</span>
+        <span>0 / 500</span>
+      </div>
+    </section>
+
+    <p class="count-line">Сотрудников: <b>256</b>, с основным CV: <b>32</b>, показано: <b>4</b>
+      <button class="btn-addcv" aria-label="Добавить CV"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11"/></svg>Добавить CV</button>
+    </p>
+<!-- Таблица резюме -->
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:21%">Сотрудник</th>
+            <th style="width:23%">Файлы</th>
+            <th style="width:30%">Описание</th>
+            <th style="width:21%">Заметка</th>
+            <th class="c-acts"><span class="sr-only">Действия</span></th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <!-- Карточка 1: роли — ВАРИАНТ A (серый текст через «·»); статус на следующей строке -->
+          <tr>
+            <td>
+              <a class="emp-name" href="#">Ирина Волкова</a>
+              <span class="emp-line roles">СА · БА · Data</span>
+              <span class="emp-line emp-status"><span class="status status--info">Коммерческий проект</span></span>
+            </td>
+            <td>
+              <div class="files">
+                <div class="cv-card">
+                  <div class="cv-kind">Основное CV (22.10.2026, 15:39)</div>
+                  <div class="cv-name">Волкова_И_Основное_CV.docx</div>
+                  <div class="cv-links">
+                    <a href="#">Скачать</a>
+                    <a href="#">Просмотр</a>
+                  </div>
+                </div>
+                <div class="cv-card">
+                  <div class="cv-kind">Доп. CV (10.11.2026, 09:12)</div>
+                  <div class="cv-name">Волкова_И_резюме_English.pdf</div>
+                  <div class="cv-links">
+                    <a href="#">Скачать</a>
+                    <a href="#">Просмотр</a>
+                    <a href="#" class="danger">Удалить</a>
+                  </div>
+                </div>
+                <div class="files-addrow">
+                  <button class="files-add"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11"/></svg>Добавить</button>
+                  <button class="archive-link" aria-expanded="false">Архив основного CV</button>
+                </div>
+              </div>
+            </td>
+            <td><span class="skills">sql, postgres, python, airflow, dbt, confluence, bpmn</span></td>
+            <td>
+              <div class="note">Доступна 4 часа в первой половине дня до выхода на проект</div>
+              <button class="act act--block" aria-label="Изменить заметку: Ирина Волкова"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5 13.5 6 6.5 13H3v-3.5Z"/><path d="m8.5 4 3.5 3.5"/></svg>Изменить</button>
+            </td>
+            <td class="cell-acts">
+              <button class="kebab" data-toggle="#acts-volkova" aria-expanded="false" aria-haspopup="menu" aria-label="Действия: Ирина Волкова">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="8" cy="3.2" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="8" cy="12.8" r="1.4"/></svg>
+              </button>
+              <span class="menu" id="acts-volkova" role="menu" aria-label="Действия" hidden>
+                <button role="menuitem" tabindex="-1" disabled title="Доступно для статуса Внешн. бэнч" aria-disabled="true"><span class="mi"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4h11"/><path d="M6.5 4V2.5h3V4"/><path d="m4 4 .7 9.3A1.5 1.5 0 0 0 6.2 14.5h3.6a1.5 1.5 0 0 0 1.5-1.2L12 4"/><path d="M6.5 6.5v5M9.5 6.5v5"/></svg></span>Удалить</button>
+                <button role="menuitem" tabindex="-1"><span class="mi"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5 13.5 6 6.5 13H3v-3.5Z"/><path d="m8.5 4 3.5 3.5"/></svg></span>Редактировать</button>
+              </span>
+            </td>
+          </tr>
+
+          <!-- Карточка 2: статус «Внешн. бэнч», роли — ВАРИАНТ B (пилюли); кебаб ОТКРЫТ, «Удалить» активен -->
+          <tr>
+            <td>
+              <a class="emp-name" href="#">Демид Зуев</a>
+              <span class="emp-line roles">СА · Bitrix</span>
+              <span class="emp-line emp-status"><span class="status status--bench">Внешн. бэнч</span></span>
+            </td>
+            <td>
+              <div class="files">
+                <div class="cv-card">
+                  <div class="cv-kind">Основное CV (18.11.2026, 11:03)</div>
+                  <div class="cv-name">Зуев_Д_Основное_CV.docx</div>
+                  <div class="cv-links">
+                    <a href="#">Скачать</a>
+                    <a href="#">Просмотр</a>
+                  </div>
+                </div>
+                <div class="files-addrow">
+                  <button class="files-add"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11"/></svg>Добавить</button>
+                  <button class="archive-link" aria-expanded="false">Архив основного CV</button>
+                </div>
+              </div>
+            </td>
+            <td><span class="skills">1с, bitrix, php, rest api</span></td>
+            <td>
+              <span class="note">нет заметки</span>
+              <button class="act" aria-label="Изменить заметку: Демид Зуев"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5 13.5 6 6.5 13H3v-3.5Z"/><path d="m8.5 4 3.5 3.5"/></svg>Изменить</button>
+            </td>
+            <td class="cell-acts">
+              <button class="kebab" data-toggle="#acts-zuev" aria-expanded="true" aria-haspopup="menu" aria-label="Действия: Демид Зуев">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="8" cy="3.2" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="8" cy="12.8" r="1.4"/></svg>
+              </button>
+              <span class="menu" id="acts-zuev" role="menu" aria-label="Действия">
+                <button role="menuitem" class="danger-item"><span class="mi"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4h11"/><path d="M6.5 4V2.5h3V4"/><path d="m4 4 .7 9.3A1.5 1.5 0 0 0 6.2 14.5h3.6a1.5 1.5 0 0 0 1.5-1.2L12 4"/><path d="M6.5 6.5v5M9.5 6.5v5"/></svg></span>Удалить</button>
+                <button role="menuitem"><span class="mi"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5 13.5 6 6.5 13H3v-3.5Z"/><path d="m8.5 4 3.5 3.5"/></svg></span>Редактировать</button>
+              </span>
+            </td>
+          </tr>
+
+          <!-- Карточка 3: роли — ВАРИАНТ B (пилюли); статус «Свободен»; кебаб закрыт (Удалить disabled) -->
+          <tr>
+            <td>
+              <a class="emp-name" href="#">Елена Мартова</a>
+              <span class="emp-line roles">Data · Bi</span>
+              <span class="emp-line emp-status"><span class="status status--ok">Свободен</span></span>
+            </td>
+            <td>
+              <div class="files">
+                <div class="cv-card">
+                  <div class="cv-kind">Основное CV (02.11.2026, 16:45)</div>
+                  <div class="cv-name">Мартова_Е_Основное_CV.docx</div>
+                  <div class="cv-links">
+                    <a href="#">Скачать</a>
+                    <a href="#">Просмотр</a>
+                  </div>
+                </div>
+                <div class="files-addrow">
+                  <button class="files-add"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11"/></svg>Добавить</button>
+                  <button class="archive-link" aria-expanded="false">Архив основного CV</button>
+                </div>
+              </div>
+            </td>
+            <td><span class="skills">a/b-тесты, ab-анализ, sql, дашборды, power bi</span></td>
+            <td>
+              <span class="note">Доступна с января</span>
+              <button class="act act--block" aria-label="Изменить заметку: Елена Мартова"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5 13.5 6 6.5 13H3v-3.5Z"/><path d="m8.5 4 3.5 3.5"/></svg>Изменить</button>
+            </td>
+            <td class="cell-acts">
+              <button class="kebab" data-toggle="#acts-martova" aria-expanded="false" aria-haspopup="menu" aria-label="Действия: Елена Мартова">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="8" cy="3.2" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="8" cy="12.8" r="1.4"/></svg>
+              </button>
+              <span class="menu" id="acts-martova" role="menu" aria-label="Действия" hidden>
+                <button role="menuitem" tabindex="-1" disabled title="Доступно для статуса Внешн. бэнч" aria-disabled="true"><span class="mi"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4h11"/><path d="M6.5 4V2.5h3V4"/><path d="m4 4 .7 9.3A1.5 1.5 0 0 0 6.2 14.5h3.6a1.5 1.5 0 0 0 1.5-1.2L12 4"/><path d="M6.5 6.5v5M9.5 6.5v5"/></svg></span>Удалить</button>
+                <button role="menuitem" tabindex="-1"><span class="mi"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5 13.5 6 6.5 13H3v-3.5Z"/><path d="m8.5 4 3.5 3.5"/></svg></span>Редактировать</button>
+              </span>
+            </td>
+          </tr>
+
+          <!-- Карточка 4: роли — ВАРИАНТ A (текст); без основного CV -->
+          <tr>
+            <td>
+              <a class="emp-name" href="#">Марк Гущин</a>
+              <span class="emp-line roles">Тех пис</span>
+              <span class="emp-line emp-status"><span class="status status--info">Программа обучения</span></span>
+            </td>
+            <td>
+              <div class="files">
+                <p class="files__none">нет основного CV</p>
+                <div class="files-addrow">
+                  <button class="files-add"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11"/></svg>Добавить</button>
+                  <button class="archive-link" aria-expanded="false">Архив основного CV</button>
+                </div>
+              </div>
+            </td>
+            <td><span class="skills">confluence, draw.io, ms office, грамотная письменная речь</span></td>
+            <td>
+              <span class="note">нет заметки</span>
+              <button class="act" aria-label="Изменить заметку: Марк Гущин"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5 13.5 6 6.5 13H3v-3.5Z"/><path d="m8.5 4 3.5 3.5"/></svg>Изменить</button>
+            </td>
+            <td class="cell-acts">
+              <button class="kebab" data-toggle="#acts-gushchin" aria-expanded="false" aria-haspopup="menu" aria-label="Действия: Марк Гущин">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="8" cy="3.2" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="8" cy="12.8" r="1.4"/></svg>
+              </button>
+              <span class="menu" id="acts-gushchin" role="menu" aria-label="Действия" hidden>
+                <button role="menuitem" tabindex="-1" disabled title="Доступно для статуса Внешн. бэнч" aria-disabled="true"><span class="mi"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4h11"/><path d="M6.5 4V2.5h3V4"/><path d="m4 4 .7 9.3A1.5 1.5 0 0 0 6.2 14.5h3.6a1.5 1.5 0 0 0 1.5-1.2L12 4"/><path d="M6.5 6.5v5M9.5 6.5v5"/></svg></span>Удалить</button>
+                <button role="menuitem" tabindex="-1"><span class="mi"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5 13.5 6 6.5 13H3v-3.5Z"/><path d="m8.5 4 3.5 3.5"/></svg></span>Редактировать</button>
+              </span>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Пагинация — как сейчас -->
+    <div class="pager">
+      <span>1–4 из 71</span>
+      <span class="pg-btns">
+        <button disabled>Назад</button>
+        <button>Вперёд</button>
+      </span>
+      <label>На странице
+        <select><option>50</option><option selected>100</option><option>200</option><option>500</option></select>
+      </label>
+    </div>
+  </main>
+</div>
+
+<script>
+  // Служебные параметры прототипа
+  var usp = new URLSearchParams(location.search);
+  var w = usp.get("w") || "1280";
+  var th = usp.get("theme") || "light";
+  document.documentElement.dataset.theme = th;
+  document.getElementById("page").style.width = w + "px";
+  document.getElementById("wSel").value = w;
+  document.getElementById("themeSel").value = th;
+  document.getElementById("wSel").onchange = function () { usp.set("w", this.value); location.search = usp.toString(); };
+  document.getElementById("themeSel").onchange = function () { usp.set("theme", this.value); location.search = usp.toString(); };
+
+  // Кебаб: триггер + меню в .menuwrap — меню в 4px от нижнего края кебаба (KON-166, раунд 8)
+  document.querySelectorAll("[data-toggle]").forEach(function (btn) {
+    var target = document.querySelector(btn.dataset.toggle);
+    if (!target) return;
+    if (target.classList.contains("menu")) {
+      var wrap = document.createElement("span");
+      wrap.className = "menuwrap";
+      btn.parentNode.insertBefore(wrap, btn);
+      wrap.appendChild(btn);
+      wrap.appendChild(target);
+    }
+  });
+  document.querySelectorAll("[data-toggle]").forEach(function (btn) {
+    var target = document.querySelector(btn.dataset.toggle);
+    if (!target) return;
+    if (btn.getAttribute("aria-expanded") === "true") target.hidden = false;
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!open));
+      target.hidden = open;
+      if (!open) {
+        var first = target.querySelector("button:not(:disabled)");
+        if (first) first.focus();
+      }
+    });
+  });
+  var openMenu = document.querySelector('.menu:not([hidden])');
+  if (openMenu) { var f = openMenu.querySelector("button:not(:disabled)"); if (f) f.focus(); }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      document.querySelectorAll('.menu:not([hidden])').forEach(function (m) { m.hidden = true; });
+      document.querySelectorAll('[data-toggle][aria-expanded="true"]').forEach(function (b) {
+        b.setAttribute("aria-expanded", "false"); b.focus();
+      });
+    }
+  });
+</script>
+</body>
+</html>

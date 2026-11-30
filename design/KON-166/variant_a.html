@@ -1,17 +1,24 @@
 <!doctype html>
 <!--
-  KON-166 (Pre.UX-16) · Вариант A — «Потребности» по референсу CR-022 (скрин 3 + скрин 4)
-  с поправками владельца 25.11.2026 (FR-038 v1.5): вес 500, строки −2pt, шапка прежняя,
-  «Обновить» без иконки, облачка статусов прежних цветов без шеврона, высота кнопок таблицы
-  = высоте облачка, затемнение по контуру, раскрытые блоки — белые на голубом с прежней раскладкой.
-  Столбцы — по скрину 2 (решение владельца). Кебаб-меню не реализуется (3.11).
+  KON-166 (Pre.UX-16) · Вариант A — «Потребности», раунд 7 (Figma-правки владельца 30.11.2026).
+  Шапка — из нашего прототипа (тёмная, логотип KON-135), НЕ из Figma-макета.
+  Раунд 7: «Обновить» — компактная иконка-кнопка 71×34; штамп «24.11.2026, 17:27» без иконки;
+  активный чип группы — заливка #d8e6fb + контур #1a66d9; «Изменить» под облачком убрано —
+  меню переходов открывается кликом по облачку (шеврон в облачке); «Правила» под клиентом
+  убраны — блок правил открывается гиперссылкой клиента (шеврон ⌄/⌃); «Прямой контракт» → «Прямой»;
+  ROS из строки убран (перенесён в кебаб-меню ⋮ справа); «Сопоставить»/«Пересчитать» —
+  иконка-кнопки 71×34; блок кандидатов: подсказка сокращена + «Результат устарел!», селект 34px,
+  ключи под ФИО убраны, «Назначить» — синяя с иконкой, «Резюме» — серая с иконкой;
+  блок правил: крестик справа, штамп «Jira …» рядом с заголовком.
+  Предыдущие раунды (вес 450, строки 13px, line-height 1.16, круглые пастельные облачка,
+  невыделенные фильтры #f7f9fe + --border, затемнение контуров) — без изменений.
   Данные вымышленные. Ширина/тема: ?w=1280|1024&theme=light|dark или селекторы служебной панели.
 -->
 <html lang="ru" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KON-166 · Вариант A — Потребности (по референсу CR-022)</title>
+<title>KON-166 · Вариант A — Потребности (раунд 7, Figma-правки)</title>
 <style>
   /* ===== Токены: тёмная = «как сейчас» (FR-038: тёмная тема не меняется) ===== */
   :root {
@@ -29,8 +36,7 @@
     --bg:#f7f8fa; --panel:#ffffff; --panel-2:#eef1f5; --text:#1e293b; --muted:#5a6a7f;
     --border:#dde3ea; --accent:#2368b8; --primary:#2470c8; --primary-hover:#1e5fad; --nav:#202b36;
     --row-hover:#f1f4f9; --row-sel:#e9eefc;
-    /* KON-166: синий чипов групп и кнопок (предложение UX, принято 25.11.2026);
-       невыделенные чипы/кнопки дат — заливка #f7f9fe, контур как у поля поиска (раунд 5) */
+    /* KON-166: синий чипов групп и кнопок; невыделенные чипы/кнопки дат — #f7f9fe + --border (раунд 5) */
     --n-blue:#1a66d9; --n-blue-hover:#1554b8; --n-tint:#e8f0fd; --n-tint-strong:#d8e6fb;
     --chip-bg:#f7f9fe; --chip-fg:var(--n-blue); --chip-border:var(--border);
     --qbtn-bg:#f7f9fe; --qbtn-border:var(--border);
@@ -40,11 +46,12 @@
   html,body { margin:0; padding:0; }
   body {
     background:var(--bg); color:var(--text);
-    font:14px/1.16 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; /* раунд 4: межстрочный −20% (1.45 → 1.16) */
-    font-weight:450; /* вес 450 (шапка системы — тоже 450) */
+    font:14px/1.16 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; /* межстрочный −20% (раунд 4) */
+    font-weight:450;
   }
   button { font:inherit; }
   a { color:var(--n-blue); }
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 
   /* ===== Служебная панель прототипа (не часть интерфейса) ===== */
   .proto {
@@ -60,7 +67,7 @@
   }
   .proto label { display:flex; gap:6px; align-items:center; }
 
-  /* ===== Каркас страницы ===== */
+  /* ===== Каркас страницы (шапка — из прототипа, не из Figma) ===== */
   .page { width:1280px; margin:0 auto; }
   .topbar {
     display:flex; align-items:stretch; height:56px; padding:0 24px;
@@ -72,12 +79,12 @@
   .topnav { display:flex; align-items:stretch; gap:4px; }
   .topnav a {
     display:flex; align-items:center; padding:0 16px; text-decoration:none;
-    color:#fff; font-size:14px; font-weight:450; /* шапка системы: вес 450, цвет белый */
+    color:#fff; font-size:14px; font-weight:450; /* вес 450, цвет белый */
   }
   .topnav a.active { background:var(--bg); color:var(--text); border-radius:8px 8px 0 0; font-weight:500; }
   [data-theme="light"] .topnav a.active { background:#f7f8fa; color:#1e293b; }
   .topbar .spacer { flex:1; }
-  .topuser { display:flex; align-items:center; gap:10px; color:#fff; font-size:14px; font-weight:450; /* шапка системы: вес 450, цвет белый */ }
+  .topuser { display:flex; align-items:center; gap:10px; color:#fff; font-size:14px; font-weight:450; }
   .badge-admin {
     background:#3d94ff; color:#fff; font-size:11.5px; font-weight:600;
     border-radius:999px; padding:3px 10px; display:inline-flex; align-items:center; gap:4px;
@@ -86,21 +93,23 @@
 
   main { padding:0 24px 32px; }
 
-  /* ===== Заголовок страницы и синхронизация ===== */
+  /* ===== Заголовок страницы и синхронизация (раунд 7) ===== */
   .page-head { display:flex; align-items:center; justify-content:space-between; margin:22px 0 14px; }
   h1 { margin:0; font-size:30px; font-weight:700; letter-spacing:-.01em; line-height:1.16; }
   .sync { display:flex; align-items:center; gap:12px; color:var(--muted); font-size:14px; }
-  .sync .stamp { display:flex; align-items:center; gap:6px; }
-  .btn-refresh {
-    display:inline-flex; align-items:center; gap:7px;
+  /* Компактная иконка-кнопка 71×34: синяя иконка, серый контур, белая заливка (раунд 7);
+     используется для «Обновить», «Сопоставить» и «Пересчитать» */
+  .btn-icon {
+    display:inline-flex; align-items:center; justify-content:center;
+    width:71px; height:34px; flex:none;
     background:var(--panel); color:var(--n-blue);
-    border:1.5px solid var(--n-blue); border-radius:8px;
-    padding:8px 16px; font-size:14px; font-weight:600; cursor:pointer;
+    border:1px solid var(--border); border-radius:8px; cursor:pointer;
   }
-  .btn-refresh:hover { background:var(--n-tint); }
-  .btn-refresh:focus-visible, .btn-refresh:focus { outline:2px solid var(--n-blue); outline-offset:2px; }
+  .btn-icon:hover { background:var(--n-tint); border-color:var(--n-blue); }
+  .btn-icon:focus-visible { outline:2px solid var(--n-blue); outline-offset:2px; }
+  .btn-icon svg { display:block; }
 
-  /* ===== Чипы групп статусов (FR-035, 3.1, 3.9) ===== */
+  /* ===== Чипы групп статусов (FR-035) ===== */
   .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; }
   .chip {
     display:inline-flex; align-items:center;
@@ -110,7 +119,8 @@
   }
   .chip .cnt { opacity:.6; font-weight:400; margin-left:7px; }
   .chip:hover { border-color:var(--n-blue); }
-  .chip.on { background:var(--n-blue); color:#fff; border-color:var(--n-blue); }
+  /* Выделенный чип = стиль выделенного фильтра дат (раунд 7): заливка #d8e6fb, контур синий */
+  .chip.on { background:var(--n-tint-strong); border-color:var(--n-blue); }
   .chip.on .cnt { opacity:.85; }
   .chip:focus-visible { outline:2px solid var(--n-blue); outline-offset:2px; }
 
@@ -134,15 +144,20 @@
     background:none; border:0; color:var(--muted); cursor:pointer; border-radius:6px;
   }
   .f-search .clr:hover { color:var(--text); background:var(--panel-2); }
+  /* Дата-диапазон (раунд 9): ОДНО компактное поле в одном контуре — иконка календаря
+     слева (как иконка в поле поиска), даты в формате гггг-мм-дд, тире-разделитель;
+     лишние иконки и индивидуальные контуры полей убраны; ширина — по содержимому */
   .f-dates {
-    display:flex; align-items:center; gap:8px; flex:none;
+    display:inline-flex; align-items:center; gap:8px; flex:none;
     height:40px; border:1px solid var(--border); border-radius:8px;
-    background:var(--field-bg); padding:0 10px; color:var(--muted);
+    background:var(--field-bg); padding:0 12px; color:var(--muted);
   }
-  .f-dates input[type="date"] {
+  .f-dates:focus-within { border-color:var(--n-blue); }
+  .f-dates .f-date {
     border:0; background:transparent; color:var(--text); font:inherit;
-    font-size:13.5px; width:118px; padding:0;
+    font-size:13.5px; padding:0; width:10ch; /* ровно под гггг-мм-дд */
   }
+  .f-dates .f-date:focus { outline:none; }
   .f-quick { display:flex; gap:8px; flex:none; }
   .qbtn {
     height:40px; padding:0 14px; border:1px solid var(--qbtn-border); border-radius:8px;
@@ -151,13 +166,13 @@
   }
   .qbtn:hover { border:1px solid var(--n-blue); }
   .qbtn.on { background:var(--n-tint-strong); border:1px solid var(--n-blue); font-weight:600; }
-  .qbtn:disabled { color:var(--muted); cursor:default; } /* невыделенное: та же заливка/контур, текст приглушён */
+  .qbtn:disabled { color:var(--muted); cursor:default; }
   .qbtn:disabled:hover { border-color:var(--qbtn-border); }
   .qbtn:focus-visible, .qbtn:focus { outline:2px solid var(--n-blue); outline-offset:2px; }
   .jql { margin:6px 4px 14px; font-size:12.5px; color:var(--muted); }
   .jql b { font-weight:600; color:var(--muted); }
 
-  /* ===== Таблица: контейнер по референсу (3.4), шапка −20% (3.12) ===== */
+  /* ===== Таблица ===== */
   .tablewrap {
     background:var(--panel); border:1px solid var(--border); border-radius:12px;
     box-shadow:var(--contour); /* затемнение по контуру — как у блока фильтров */
@@ -166,29 +181,28 @@
   thead th {
     background:var(--head-bg); color:var(--muted);
     font-size:13px; font-weight:600; text-align:left;
-    padding:10px 12px; /* высота шапки — прежняя (п. 3.12 отменён владельцем) */
+    padding:10px 12px; /* высота шапки — прежняя */
     border-bottom:1px solid var(--border);
     white-space:nowrap;
   }
   thead th:first-child { border-top-left-radius:12px; }
   thead th:last-child { border-top-right-radius:12px; }
   thead th .hint-i { color:var(--muted); display:inline-flex; vertical-align:-2px; margin-left:4px; }
-  tbody td { padding:10px 12px; border-top:1px solid var(--border); vertical-align:top; font-size:13px; /* строки: 13px (раунд 3) */ }
+  tbody td { padding:10px 12px; border-top:1px solid var(--border); vertical-align:top; font-size:13px; }
   tbody tr:first-child td { border-top:0; }
   tbody tr:hover td { background:var(--row-hover); }
   tbody tr.is-selected td { background:var(--row-sel); }
   tbody tr.is-selected td:first-child { box-shadow:inset 3px 0 0 var(--primary); }
   th.c-key{width:60px} th.c-author{width:110px} th.c-status{width:200px}
-  th.c-client{width:150px} th.c-contract{width:118px} th.c-rate{width:112px}
-  th.c-cand{width:150px} th.c-created{width:132px}
+  th.c-client{width:150px} th.c-contract{width:96px} th.c-rate{width:112px}
+  th.c-cand{width:110px} th.c-created{width:132px} th.c-acts{width:44px}
 
   td .key { color:var(--n-blue); text-decoration:underline; text-underline-offset:2px; }
   td .title { display:block; }
   .created { white-space:nowrap; }
 
-  /* Столбец «Статус»: пастельное облачко прежних цветов, полностью круглое (pill),
-     вес 450, без шеврона (FR-011 v1.5 + раунд 3) + «Изменить ⌄» (FR-026).
-     Вертикальный отступ подобран так, чтобы высота облачка = высоте кнопок (25px) */
+  /* Столбец «Статус» (раунд 7): облачко с шевроном — клик открывает меню переходов.
+     Пастельные прежние цвета, круглое (pill), вес 450, высота ≈25px */
   .status {
     display:inline-block; border-radius:999px; padding:5px 10px;
     font-size:13px; font-weight:450; white-space:nowrap;
@@ -199,22 +213,20 @@
   [data-theme="light"] .status--info { background:#e0ebfb; color:#1c4f9e; }
   [data-theme="light"] .status--err { background:#fce3e8; color:#9d1f38; }
   [data-theme="light"] .status--warn { background:#fdefcf; color:#764a00; }
-  /* «Изменить ⌄»: блочный flex — начинается ровно от левой границы столбца,
-     на одном левом крае с облачком (раунд 4; сдвиг к слову из 4а отменён владельцем) */
-  .edit {
-    display:flex; width:max-content; align-items:center; gap:3px;
-    margin-top:7px; padding:0; background:none; border:0;
-    color:var(--n-blue); font-size:inherit; cursor:pointer;
-  }
-  .edit:hover { text-decoration:underline; text-underline-offset:2px; }
-  .edit .chev svg { display:block; transition:transform .12s; }
-  .edit[aria-expanded="true"] .chev svg { transform:rotate(180deg); }
-  .edit:focus-visible { outline:2px solid var(--n-blue); outline-offset:2px; border-radius:4px; }
+  /* Интерактивное облачко: сброс кнопочных умолчаний */
+  .status-btn { border:0; cursor:pointer; }
+  .status-btn:hover { filter:brightness(.97); }
+  .status .chev { margin-left:4px; }
+  .status .chev svg { display:block; opacity:.9; transition:transform .12s; }
+  .status[aria-expanded="true"] .chev svg { transform:rotate(180deg); }
+  .status:focus-visible { outline:2px solid var(--n-blue); outline-offset:2px; }
 
-  /* Меню переходов — эталон скрин 4 (состав — только доступные переходы FR-026) */
+  /* Меню переходов (под облачком) и кебаб-меню — эталон скрин 4, состав FR-026.
+     Обёртка menuwrap (JS) делает меню «прижатым» к триггеру: 4px от его нижнего края (раунд 8) */
   .menuwrap { position:relative; display:inline-block; }
+  .statuscell, .cell-acts { position:relative; }
   .menu {
-    position:absolute; top:calc(100% + 4px); left:-6px; z-index:50;
+    position:absolute; top:calc(100% + 4px); left:0; z-index:50;
     min-width:225px; padding:5px;
     background:var(--panel); border:1px solid var(--border); border-radius:10px;
     box-shadow:0 10px 30px rgba(16,24,40,.16);
@@ -230,57 +242,59 @@
   .menu button:focus-visible { outline:2px solid var(--n-blue); outline-offset:-2px; }
   .menu .mi { color:var(--muted); display:flex; }
   .menu .mi--err { color:var(--err,#b42318); }
-
-  /* Клиент: ссылка + «Правила ⌄» (3.6, 3.8) */
-  .client-name { color:var(--n-blue); text-decoration:underline; text-underline-offset:2px; display:block; }
-  .linkish {
-    display:inline-flex; align-items:center; gap:3px;
-    background:none; border:0; padding:0; margin-top:3px;
-    color:var(--n-blue); font-size:inherit; cursor:pointer;
+  /* Кебаб-меню (раунд 7): пункты «ROS» и «Правила» — нейтральные, иконка + текст */
+  .kebab {
+    display:inline-flex; align-items:center; justify-content:center;
+    width:28px; height:28px; padding:0;
+    background:none; border:0; border-radius:6px;
+    color:var(--muted); cursor:pointer;
   }
-  .linkish:hover { text-decoration:underline; text-underline-offset:2px; }
-  .linkish .chev svg { display:block; transition:transform .12s; }
-  .linkish[aria-expanded="true"] .chev svg { transform:rotate(180deg); }
+  .kebab:hover { background:var(--panel-2); color:var(--text); }
+  .kebab:focus-visible { outline:2px solid var(--n-blue); outline-offset:2px; }
+  .acts-menu { min-width:160px; left:auto; right:0; }
 
-  /* Ставка (3.10): одна строка, шрифт строки (отдельное уменьшение отменено), «—» */
+  /* Клиент (раунд 7): гиперссылка с шевроном — открывает блок «Правила клиента» */
+  .client-link {
+    display:inline-flex; align-items:center; gap:4px;
+    background:none; border:0; padding:0;
+    color:var(--n-blue); font-size:inherit; font-weight:450; cursor:pointer;
+    text-decoration:underline; text-underline-offset:2px; text-align:left;
+  }
+  .client-link:hover { color:var(--n-blue-hover); }
+  .client-link .chev svg { display:block; transition:transform .12s; }
+  .client-link[aria-expanded="true"] .chev svg { transform:rotate(180deg); }
+  .client-link:focus-visible { outline:2px solid var(--n-blue); outline-offset:2px; border-radius:4px; }
+
+  /* Ставка (3.10): одна строка, шрифт строки, «—» */
   .rate-main { font-size:inherit; font-weight:700; white-space:nowrap; }
-  .rate-sub { font-size:13px; color:var(--muted); } /* раунд 4: как основной шрифт таблицы */
+  .rate-sub { font-size:13px; color:var(--muted); }
   .rate-none { color:var(--muted); }
 
-  /* Кандидаты (3.7): «Сопоставить ⌄», ROS как есть */
+  /* Кандидаты (раунд 7): иконка-кнопка 71×34 либо счётчик «N кандидатов ⌄» */
   .candcol { display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
-  .btn-cand {
-    display:inline-flex; align-items:center; gap:5px; height:25px;
-    background:var(--n-blue); color:#fff; border:0; border-radius:8px;
-    padding:0 11px; font-size:12.5px; font-weight:450; cursor:pointer;
-  }
-  .btn-cand:hover { background:var(--n-blue-hover); }
-  .btn-cand .chev svg { display:block; transition:transform .12s; }
-  .btn-cand[aria-expanded="true"] .chev svg { transform:rotate(180deg); }
   .cand-count {
-    display:inline-flex; align-items:center; gap:4px;
+    display:inline-flex; align-items:center; gap:4px; white-space:nowrap;
     background:none; border:0; padding:0;
     color:var(--n-blue); font-size:inherit; cursor:pointer;
   }
   .cand-count:hover { text-decoration:underline; text-underline-offset:2px; }
   .cand-count .chev svg { display:block; transition:transform .12s; }
   .cand-count[aria-expanded="true"] .chev svg { transform:rotate(180deg); }
-  .btn-ros {
-    display:inline-flex; align-items:center; height:25px;
-    background:none; border:1px solid var(--n-blue);
-    color:var(--n-blue); border-radius:8px; padding:0 11px;
-    font-size:12.5px; font-weight:450; cursor:pointer;
-  }
-  .btn-ros:hover { background:var(--n-tint); }
 
-  /* ===== Раскрытые блоки: inline под строкой (как сейчас) ===== */
-  /* ===== Раскрытые блоки: inline под строкой (как сейчас); белые карточки на голубом,
-         внутренняя раскладка — как в реализации (скрин «Сотрудники - сопоставление») ===== */
+  /* ===== Раскрытые блоки: inline под строкой; белые карточки на голубом ===== */
   tr.details td { background:var(--row-sel); border-top:1px solid var(--border); }
   .rules { padding:4px 6px 14px; font-size:13px; }
-  .rules h3 { margin:8px 0 6px; font-size:15px; line-height:1.16; }
-  .rules .cap { font-size:12.5px; color:var(--muted); margin:0 0 8px; }
+  .rules-head { display:flex; align-items:center; gap:12px; margin:8px 0 8px; }
+  .rules-head h3 { margin:0; font-size:15px; line-height:1.16; }
+  .rules-stamp { font-size:12px; color:var(--muted); }
+  .rules-x {
+    margin-left:auto; width:26px; height:26px; border:0; border-radius:6px;
+    background:none; color:var(--muted); cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .rules-x:hover { background:var(--panel); color:var(--text); }
   .rules-cols { display:grid; grid-template-columns:1fr 1.25fr; gap:20px; }
+  .rules .cap { font-size:12.5px; color:var(--muted); margin:0 0 8px; }
   .kv { display:grid; grid-template-columns:170px 1fr; row-gap:6px; column-gap:12px; font-size:13px; }
   .kv dt { font-weight:600; color:var(--text); }
   .kv dd { margin:0; color:var(--text); }
@@ -291,18 +305,17 @@
     padding:8px 12px; font-size:13px;
   }
   .rule-card .src { color:var(--muted); font-size:11.5px; white-space:nowrap; }
-  .rules-foot { margin-top:10px; font-size:11.5px; color:var(--muted); }
 
-  /* Блок кандидатов */
+  /* Блок кандидатов (раунд 7) */
   .cands { padding:2px 6px 16px; font-size:13px; }
   .cands-head { display:flex; align-items:center; gap:12px; margin:8px 0 2px; flex-wrap:wrap; }
   .cands-head h3 { margin:0; font-size:15px; display:flex; align-items:center; gap:6px; line-height:1.16; }
   .cands-head .calc { font-size:12.5px; color:var(--muted); }
+  .calc .stale { color:var(--warn,#8f5c10); font-weight:600; }
   .cands-head .ctl { margin-left:auto; display:flex; gap:8px; align-items:center; }
-  /* Селект «LLM по умолчанию»: высота 25px как у кнопок; шеврон сдвинут от края,
-     отступ как у шеврона в кнопке «Сопоставить ⌄» (раунд 4) */
+  /* Селект «LLM по умолчанию»: высота 34px как у иконка-кнопок (раунд 7); шеврон с отступом от края */
   .cands select {
-    appearance:none; height:25px; border:1px solid var(--border); border-radius:8px;
+    appearance:none; height:34px; border:1px solid var(--border); border-radius:8px;
     background:var(--field-bg); color:var(--text); font-size:12.5px; padding:0 26px 0 8px;
     background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12' fill='none' stroke='%235a6a7f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 4.5 2.5 3 2.5-3'/%3E%3C/svg%3E");
     background-repeat:no-repeat; background-position:right 8px center;
@@ -310,20 +323,13 @@
   [data-theme="dark"] .cands select {
     background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12' fill='none' stroke='%239aa5b1' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 4.5 2.5 3 2.5-3'/%3E%3C/svg%3E");
   }
-  .btn-recalc {
-    height:25px; padding:0 11px; background:var(--panel); color:var(--n-blue);
-    border:1px solid var(--n-blue); border-radius:8px; font-size:12.5px; font-weight:450; cursor:pointer;
-  }
-  /* Раскладка карточек кандидатов — как в реализации (заголовки колонок убраны, раунд 6) */
+  /* Раскладка карточек кандидатов — как в реализации (без заголовков колонок и ключей, раунды 6–7) */
   .cand-card {
     display:grid; grid-template-columns:180px 220px 1fr auto; gap:14px; align-items:start;
-  }
-  .cand-card {
     background:var(--panel); border:1px solid var(--border); border-radius:8px;
     padding:10px 14px; margin-top:8px; font-size:12.5px;
   }
   .cand-name { font-weight:600; }
-  .cand-key { color:var(--muted); font-size:12px; margin-top:2px; }
   .cand-chip { margin-top:4px; display:inline-block; }
   .pct {
     display:inline-flex; justify-content:center; border-radius:999px;
@@ -337,20 +343,26 @@
   .cand-why ul { margin:2px 0 0; padding-left:16px; }
   .cand-note { margin-top:5px; color:var(--muted); font-size:12px; display:flex; gap:5px; align-items:center; }
   .cand-acts { display:flex; flex-direction:column; gap:6px; justify-content:flex-start; }
+  /* «Резюме» — серая (neutral): серый контур/текст, иконка документа (раунд 7) */
+  /* «Резюме» — в точности как .act в разделе «Резюме» продукта (styles.css .act):
+     серый текст + контурная иконка документа, БЕЗ рамки и фона; hover — цвет темнеет (раунд 8) */
   .btn-sec {
-    display:inline-flex; align-items:center; justify-content:center; height:25px;
-    background:var(--panel); color:var(--n-blue); border:1px solid var(--n-blue);
-    border-radius:8px; padding:0 11px; font-size:12.5px; font-weight:450; cursor:pointer; white-space:nowrap;
+    display:inline-flex; align-items:center; gap:6px;
+    background:transparent; border:0; padding:0;
+    color:var(--muted); font-size:12.5px; font-weight:450; cursor:pointer; white-space:nowrap;
   }
-  .btn-sec:hover { background:var(--n-tint); }
-  .btn-pri {
-    display:inline-flex; align-items:center; justify-content:center; height:25px;
-    background:var(--n-blue); color:#fff; border:0; border-radius:8px;
-    padding:0 11px; font-size:12.5px; font-weight:450; cursor:pointer; white-space:nowrap;
+  .btn-sec:hover { color:var(--text); }
+  /* «Назначить» — «текст, не кнопка»: синий жирный текст + ЗАКРАШЕННАЯ чекбокс-иконка,
+     без рамки/фона; hover — подчёркивание (раунд 8) */
+  .btn-assign {
+    display:inline-flex; align-items:center; gap:6px;
+    background:transparent; border:0; padding:0;
+    color:var(--n-blue); font-size:12.5px; font-weight:700; cursor:pointer; white-space:nowrap;
   }
-  .btn-pri:hover { background:var(--n-blue-hover); }
+  .btn-assign:hover { text-decoration:underline; text-underline-offset:2px; }
+  .btn-sec svg, .btn-assign svg { display:block; }
 
-  /* ===== Пагинация — как сейчас (вне 3.1–3.12, открытый вопрос) ===== */
+  /* ===== Пагинация — как сейчас (вне скоупа CR-022) ===== */
   .pager { display:flex; align-items:center; gap:12px; margin-top:12px; font-size:13px; color:var(--muted); }
   .pager .pg-btns { margin-left:auto; display:flex; gap:8px; }
   .pager button {
@@ -372,7 +384,7 @@
 <!-- Служебная панель прототипа — не часть интерфейса -->
 <div class="proto">
   <b>KON-166 · Прототип · Вариант A</b>
-  <span class="dim">референс CR-022 + поправки владельца 25.11.2026 (FR-038 v1.5); раскрытие inline</span>
+  <span class="dim">раунд 7 — Figma-правки владельца 30.11.2026; шапка — из прототипа</span>
   <span style="flex:1"></span>
   <label>Тема <select id="themeSel"><option value="light">светлая (А2)</option><option value="dark">тёмная</option></select></label>
   <label>Ширина <select id="wSel"><option value="1280">1280</option><option value="1024">1024</option></select></label>
@@ -405,12 +417,9 @@
     <div class="page-head">
       <h1>Потребности</h1>
       <div class="sync">
-        <span class="stamp">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.6 8A5.6 5.6 0 1 1 11.9 4"/><path d="M13.6 2.6v3h-3"/></svg>
-          актуально на 24.11.2026, 17:27
-        </span>
-        <button class="btn-refresh" id="refreshBtn">
-          Обновить
+        <span class="stamp">24.11.2026, 17:27</span>
+        <button class="btn-icon" id="refreshBtn" title="Обновить" aria-label="Обновить">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.6 8A5.6 5.6 0 1 1 11.9 4"/><path d="M13.6 2.6v3h-3"/></svg>
         </button>
       </div>
     </div>
@@ -437,10 +446,9 @@
       </div>
       <div class="f-dates" role="group" aria-label="Создана, диапазон дат">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="2.2" y="3.6" width="11.6" height="10" rx="1.5"/><path d="M2.2 7h11.6M5.6 1.8v3.2M10.4 1.8v3.2"/></svg>
-        <input type="date" value="2026-11-01" aria-label="Создана с">
+        <input class="f-date" type="text" value="2026-11-01" size="10" maxlength="10" aria-label="Создана с">
         <span aria-hidden="true">—</span>
-        <input type="date" value="2026-11-30" aria-label="Создана по">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="2.2" y="3.6" width="11.6" height="10" rx="1.5"/><path d="M2.2 7h11.6M5.6 1.8v3.2M10.4 1.8v3.2"/></svg>
+        <input class="f-date" type="text" value="2026-11-30" size="10" maxlength="10" aria-label="Создана по">
       </div>
       <div class="f-quick" role="group" aria-label="Быстрый выбор периода">
         <button class="qbtn">Сегодня</button>
@@ -451,7 +459,7 @@
     </section>
     <p class="jql"><b>JQL:</b> project = ANALYTICS AND issuetype = "Потребность" ORDER BY created DESC <span aria-hidden="true">·</span> только чтение, редактируется в «Настройках»</p>
 
-    <!-- Таблица: контейнер 12px (3.4), шапка −20% (3.12), кебаб-меню нет (3.11) -->
+    <!-- Таблица: контейнер 12px + затемнение; кебаб-меню действий справа (раунд 7) -->
     <div class="tablewrap">
       <table>
         <thead>
@@ -469,51 +477,63 @@
               </span>
             </th>
             <th class="c-created">Создана <span aria-hidden="true">▼</span></th>
+            <th class="c-acts"><span class="sr-only">Действия</span></th>
           </tr>
         </thead>
         <tbody>
 
-          <!-- R1: «Правила ⌃» активно, блок правил раскрыт inline (как сейчас) -->
+          <!-- R1: клиент-гиперссылка с ⌃, блок правил раскрыт; кебаб закрыт -->
           <tr class="is-selected">
             <td><a class="key" href="#">6012</a></td>
             <td>a.orlova</td>
             <td><span class="title">Миграция биллинга ERP — системный аналитик, Middle+</span></td>
-            <td>
-              <span class="status status--ok">Кандидат назначен</span><br>
-              <button class="edit" data-toggle="#edit-6012" aria-expanded="false" aria-haspopup="menu">Изменить
+            <td class="statuscell">
+              <button class="status status--ok status-btn" data-toggle="#menu-6012" aria-expanded="false" aria-haspopup="menu">Кандидат назначен
                 <span class="chev"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 4.5 2.5 3 2.5-3"/></svg></span>
               </button>
-              <span class="menu" id="edit-6012" role="menu" hidden>
+              <span class="menu" id="menu-6012" role="menu" aria-label="Доступные переходы статуса" hidden>
                 <button role="menuitem" tabindex="-1"><span class="mi"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.6 10.6 3.9 3.9"/></svg></span>Поиск кандидата</button>
                 <button role="menuitem" tabindex="-1"><span class="mi"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.2" y="5" width="11.6" height="8" rx="1.5"/><path d="M6 5V3.8A1.8 1.8 0 0 1 7.8 2h.4A1.8 1.8 0 0 1 10 3.8V5"/></svg></span>Найм</button>
                 <button role="menuitem" tabindex="-1"><span class="mi mi--err"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/><path d="M4.2 11.8 11.8 4.2"/></svg></span>Кандидатов нет</button>
               </span>
             </td>
             <td>
-              <a class="client-name" href="#">SA-4107</a>
-              <button class="linkish" aria-expanded="true" aria-controls="rules-6012">Правила
+              <button class="client-link" aria-expanded="true" aria-haspopup="dialog" aria-controls="rules-6012">SA-4107
                 <span class="chev"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 4.5 2.5 3 2.5-3"/></svg></span>
               </button>
             </td>
-            <td>Прямой контракт</td>
+            <td>Прямой</td>
             <td><span class="rate-main">2 240 RUB</span><br><span class="rate-sub">с НДС</span></td>
             <td>
               <div class="candcol">
-                <button class="btn-cand" aria-expanded="false">Сопоставить
-                  <span class="chev"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 4.5 2.5 3 2.5-3"/></svg></span>
+                <button class="btn-icon" title="Сопоставить" aria-label="Сопоставить 6012">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.6 8A5.6 5.6 0 1 1 11.9 4"/><path d="M13.6 2.6v3h-3"/></svg>
                 </button>
-                <button class="btn-ros" title="ROS специалиста">ROS</button>
               </div>
             </td>
             <td class="created">20.11.2026, 10:41</td>
+            <td class="cell-acts">
+              <button class="kebab" data-toggle="#acts-6012" aria-expanded="false" aria-haspopup="menu" aria-label="Действия, 6012">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="8" cy="3.2" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="8" cy="12.8" r="1.4"/></svg>
+              </button>
+              <span class="menu acts-menu" id="acts-6012" role="menu" aria-label="Действия" hidden>
+                <button role="menuitem" tabindex="-1"><span class="mi"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 13.5V9.5M8 13.5V4.5M13 13.5V7"/></svg></span>ROS</button>
+                <button role="menuitem" tabindex="-1"><span class="mi"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3.5h7.5M3 6.5h10M3 9.5h10M3 12.5h6"/></svg></span>Правила</button>
+              </span>
+            </td>
           </tr>
           <tr class="details is-selected" id="rules-6012">
-            <td colspan="9">
+            <td colspan="10">
               <div class="rules">
-                <h3>Правила клиента: SA-4107</h3>
+                <div class="rules-head">
+                  <h3>Правила клиента: SA-4107</h3>
+                  <span class="rules-stamp">Jira 24.11.2026, 17:31</span>
+                  <button class="rules-x" data-close-rules="rules-6012" aria-label="Закрыть блок правил">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>
+                  </button>
+                </div>
                 <div class="rules-cols">
                   <div>
-                    <p class="cap">Правила из полей карточки эпика (FR-015)</p>
                     <dl class="kv">
                       <dt>Условия для производства</dt><dd>Есть</dd>
                       <dt>Штрафы</dt><dd>Общие</dd>
@@ -530,29 +550,26 @@
                     </div>
                   </div>
                 </div>
-                <div class="rules-foot">Получено из Jira 24.11.2026, 17:31</div>
               </div>
             </td>
           </tr>
 
-          <!-- R2: «8 кандидатов ⌃» активно, блок кандидатов раскрыт inline; ставка «—» -->
+          <!-- R2: «8 кандидатов ⌃» активно, блок кандидатов раскрыт; ставка «—» -->
           <tr class="is-selected">
             <td><a class="key" href="#">6009</a></td>
             <td>d.belova</td>
             <td><span class="title">Портал самообслуживания — бизнес-аналитик, Senior</span></td>
-            <td>
-              <span class="status status--info">Поиск кандидата</span><br>
-              <button class="edit" data-toggle="#edit-6009" aria-expanded="false" aria-haspopup="menu">Изменить
+            <td class="statuscell">
+              <button class="status status--info status-btn" data-toggle="#menu-6009" aria-expanded="false" aria-haspopup="menu">Поиск кандидата
                 <span class="chev"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 4.5 2.5 3 2.5-3"/></svg></span>
               </button>
-              <span class="menu" id="edit-6009" role="menu" hidden>
-                <button role="menuitem" tabindex="-1"><span class="mi"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="2.2" y="5" width="11.6" height="8" rx="1.5"/><path d="M6 5V3.8A1.8 1.8 0 0 1 7.8 2h.4A1.8 1.8 0 0 1 10 3.8V5"/></svg></span>Найм</button>
+              <span class="menu" id="menu-6009" role="menu" aria-label="Доступные переходы статуса" hidden>
+                <button role="menuitem" tabindex="-1"><span class="mi"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.2" y="5" width="11.6" height="8" rx="1.5"/><path d="M6 5V3.8A1.8 1.8 0 0 1 7.8 2h.4A1.8 1.8 0 0 1 10 3.8V5"/></svg></span>Найм</button>
                 <button role="menuitem" tabindex="-1"><span class="mi mi--err"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/><path d="M4.2 11.8 11.8 4.2"/></svg></span>Кандидатов нет</button>
               </span>
             </td>
             <td>
-              <a class="client-name" href="#">СеверЛайн</a>
-              <button class="linkish" aria-expanded="false">Правила
+              <button class="client-link" aria-expanded="false" aria-haspopup="dialog" aria-controls="rules-6009">СеверЛайн
                 <span class="chev"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 4.5 2.5 3 2.5-3"/></svg></span>
               </button>
             </td>
@@ -560,31 +577,40 @@
             <td><span class="rate-none">—</span></td>
             <td>
               <div class="candcol">
-                <button class="cand-count" aria-expanded="true" aria-controls="cands-6009">8 кандидатов
+                <button class="cand-count" aria-expanded="true" aria-controls="cands-6009">8 канд.
                   <span class="chev"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 4.5 2.5 3 2.5-3"/></svg></span>
                 </button>
-                <button class="btn-ros" title="ROS специалиста">ROS</button>
               </div>
             </td>
             <td class="created">18.11.2026, 09:15</td>
+            <td class="cell-acts">
+              <button class="kebab" data-toggle="#acts-6009" aria-expanded="false" aria-haspopup="menu" aria-label="Действия, 6009">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="8" cy="3.2" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="8" cy="12.8" r="1.4"/></svg>
+              </button>
+              <span class="menu acts-menu" id="acts-6009" role="menu" aria-label="Действия" hidden>
+                <button role="menuitem" tabindex="-1"><span class="mi"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 13.5V9.5M8 13.5V4.5M13 13.5V7"/></svg></span>ROS</button>
+                <button role="menuitem" tabindex="-1"><span class="mi"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3.5h7.5M3 6.5h10M3 9.5h10M3 12.5h6"/></svg></span>Правила</button>
+              </span>
+            </td>
           </tr>
           <tr class="details is-selected" id="cands-6009">
-            <td colspan="9">
+            <td colspan="10">
               <div class="cands">
                 <div class="cands-head">
                   <h3>Кандидаты на 6009
                     <span class="hint-i" title="Оценка сопоставления (FR-005)"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 7.2v4" stroke-linecap="round"/><circle cx="8" cy="4.8" r=".9" fill="currentColor" stroke="none"/></svg></span>
                   </h3>
-                  <span class="calc">Рассчитано: 24.11.2026, 12:44 · модель qwen (пример). Оценено кандидатов: 8 из 17.</span>
+                  <span class="calc">24.11.2026, 12:44, qwen/qwen3.6-35b-a3b. Оценено 8 из 17. <span class="stale">Результат устарел!</span></span>
                   <span class="ctl">
                     <select aria-label="Модель сопоставления"><option>LLM по умолчанию</option></select>
-                    <button class="btn-recalc">Пересчитать</button>
+                    <button class="btn-icon" title="Пересчитать" aria-label="Пересчитать">
+                      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.6 8A5.6 5.6 0 1 1 11.9 4"/><path d="M13.6 2.6v3h-3"/></svg>
+                    </button>
                   </span>
                 </div>
                 <div class="cand-card">
                   <div>
                     <div class="cand-name">Марк Левин</div>
-                    <div class="cand-key">5501</div>
                     <span class="status status--ok cand-chip">Свободен</span>
                   </div>
                   <div>
@@ -599,14 +625,13 @@
                     </div>
                   </div>
                   <div class="cand-acts">
-                    <button class="btn-sec">Резюме</button>
-                    <button class="btn-pri">Назначить</button>
+                    <button class="btn-assign"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2.5" fill="currentColor"/><path d="m5.5 8 2 2 3.5-4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Назначить</button>
+                    <button class="btn-sec"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2.5h5.5L13 6v7.5H4Z"/><path d="M9.5 2.5V6H13M6.5 9h3M6.5 11.5h3"/></svg>Резюме</button>
                   </div>
                 </div>
                 <div class="cand-card">
                   <div>
                     <div class="cand-name">Лидия Ветрова</div>
-                    <div class="cand-key">4920</div>
                     <span class="status status--ok cand-chip">Свободен</span>
                   </div>
                   <div>
@@ -622,101 +647,111 @@
                     </div>
                   </div>
                   <div class="cand-acts">
-                    <button class="btn-sec">Резюме</button>
-                    <button class="btn-pri">Назначить</button>
+                    <button class="btn-assign"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2.5" fill="currentColor"/><path d="m5.5 8 2 2 3.5-4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Назначить</button>
+                    <button class="btn-sec"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2.5h5.5L13 6v7.5H4Z"/><path d="M9.5 2.5V6H13M6.5 9h3M6.5 11.5h3"/></svg>Резюме</button>
                   </div>
                 </div>
               </div>
             </td>
           </tr>
 
-          <!-- R3: «Кандидатов нет», меню закрыто; ставка в одну строку -->
+          <!-- R3 -->
           <tr>
             <td><a class="key" href="#">6004</a></td>
             <td>m.grishin</td>
             <td><span class="title">Аналитика DWH — системный аналитик, Middle</span></td>
-            <td>
-              <span class="status status--err">Кандидатов нет</span><br>
-              <button class="edit" data-toggle="#edit-6004" aria-expanded="false" aria-haspopup="menu">Изменить
+            <td class="statuscell">
+              <button class="status status--err status-btn" data-toggle="#menu-6004" aria-expanded="false" aria-haspopup="menu">Кандидатов нет
                 <span class="chev"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 4.5 2.5 3 2.5-3"/></svg></span>
               </button>
-              <span class="menu" id="edit-6004" role="menu" hidden>
+              <span class="menu" id="menu-6004" role="menu" aria-label="Доступные переходы статуса" hidden>
                 <button role="menuitem" tabindex="-1"><span class="mi"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.6 10.6 3.9 3.9"/></svg></span>Поиск кандидата</button>
                 <button role="menuitem" tabindex="-1"><span class="mi"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.2" y="5" width="11.6" height="8" rx="1.5"/><path d="M6 5V3.8A1.8 1.8 0 0 1 7.8 2h.4A1.8 1.8 0 0 1 10 3.8V5"/></svg></span>Найм</button>
               </span>
             </td>
             <td>
-              <a class="client-name" href="#">Атлас Ритейл</a>
-              <button class="linkish" aria-expanded="false">Правила
+              <button class="client-link" aria-expanded="false" aria-haspopup="dialog" aria-controls="rules-6004">Атлас Ритейл
                 <span class="chev"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 4.5 2.5 3 2.5-3"/></svg></span>
               </button>
             </td>
-            <td>Прямой контракт</td>
+            <td>Прямой</td>
             <td><span class="rate-main">1 800 RUB</span><br><span class="rate-sub">с НДС</span></td>
             <td>
               <div class="candcol">
-                <button class="btn-cand" aria-expanded="false">Сопоставить
-                  <span class="chev"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 4.5 2.5 3 2.5-3"/></svg></span>
+                <button class="btn-icon" title="Сопоставить" aria-label="Сопоставить 6004">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.6 8A5.6 5.6 0 1 1 11.9 4"/><path d="M13.6 2.6v3h-3"/></svg>
                 </button>
-                <button class="btn-ros" title="ROS специалиста">ROS</button>
               </div>
             </td>
             <td class="created">15.11.2026, 14:02</td>
+            <td class="cell-acts">
+              <button class="kebab" data-toggle="#acts-6004" aria-expanded="false" aria-haspopup="menu" aria-label="Действия, 6004">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="8" cy="3.2" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="8" cy="12.8" r="1.4"/></svg>
+              </button>
+              <span class="menu acts-menu" id="acts-6004" role="menu" aria-label="Действия" hidden>
+                <button role="menuitem" tabindex="-1"><span class="mi"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 13.5V9.5M8 13.5V4.5M13 13.5V7"/></svg></span>ROS</button>
+                <button role="menuitem" tabindex="-1"><span class="mi"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3.5h7.5M3 6.5h10M3 9.5h10M3 12.5h6"/></svg></span>Правила</button>
+              </span>
+            </td>
           </tr>
 
-          <!-- R4: «Найм» -->
+          <!-- R4: кебаб-меню ОТКРЫТО (демо раунда 7) -->
           <tr>
             <td><a class="key" href="#">5998</a></td>
             <td>e.volkova</td>
             <td><span class="title">Автоматизация управленческой отчётности — аналитик</span></td>
-            <td>
-              <span class="status status--info">Найм</span><br>
-              <button class="edit" data-toggle="#edit-5998" aria-expanded="false" aria-haspopup="menu">Изменить
+            <td class="statuscell">
+              <button class="status status--info status-btn" data-toggle="#menu-5998" aria-expanded="false" aria-haspopup="menu">Найм
                 <span class="chev"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 4.5 2.5 3 2.5-3"/></svg></span>
               </button>
-              <span class="menu" id="edit-5998" role="menu" hidden>
+              <span class="menu" id="menu-5998" role="menu" aria-label="Доступные переходы статуса" hidden>
                 <button role="menuitem" tabindex="-1"><span class="mi"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.6 10.6 3.9 3.9"/></svg></span>Поиск кандидата</button>
                 <button role="menuitem" tabindex="-1"><span class="mi mi--err"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/><path d="M4.2 11.8 11.8 4.2"/></svg></span>Кандидатов нет</button>
               </span>
             </td>
             <td>
-              <a class="client-name" href="#">SA-3980</a>
-              <button class="linkish" aria-expanded="false">Правила
+              <button class="client-link" aria-expanded="false" aria-haspopup="dialog" aria-controls="rules-5998">SA-3980
                 <span class="chev"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 4.5 2.5 3 2.5-3"/></svg></span>
               </button>
             </td>
-            <td>Прямой контракт</td>
+            <td>Прямой</td>
             <td><span class="rate-main">47 USD</span><br><span class="rate-sub">от клиента</span></td>
             <td>
               <div class="candcol">
-                <button class="btn-cand" aria-expanded="false">Сопоставить
-                  <span class="chev"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 4.5 2.5 3 2.5-3"/></svg></span>
+                <button class="btn-icon" title="Сопоставить" aria-label="Сопоставить 5998">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.6 8A5.6 5.6 0 1 1 11.9 4"/><path d="M13.6 2.6v3h-3"/></svg>
                 </button>
-                <button class="btn-ros" title="ROS специалиста">ROS</button>
               </div>
             </td>
             <td class="created">12.11.2026, 11:30</td>
+            <td class="cell-acts">
+              <button class="kebab" data-toggle="#acts-5998" aria-expanded="true" aria-haspopup="menu" aria-label="Действия, 5998">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="8" cy="3.2" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="8" cy="12.8" r="1.4"/></svg>
+              </button>
+              <span class="menu acts-menu" id="acts-5998" role="menu" aria-label="Действия">
+                <button role="menuitem"><span class="mi"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 13.5V9.5M8 13.5V4.5M13 13.5V7"/></svg></span>ROS</button>
+                <button role="menuitem"><span class="mi"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3.5h7.5M3 6.5h10M3 9.5h10M3 12.5h6"/></svg></span>Правила</button>
+              </span>
+            </td>
           </tr>
 
-          <!-- R5: «Требуется кандидат», меню «Изменить ⌄» ОТКРЫТО (эталон скрин 4) -->
+          <!-- R5: «Требуется кандидат», меню статуса ОТКРЫТО по клику на облачко (эталон скрин 4) -->
           <tr>
             <td><a class="key" href="#">5990</a></td>
             <td>n.fedorova</td>
             <td><span class="title">Поддержка процесса найма — бизнес-аналитик, Junior</span></td>
             <td class="statuscell">
-              <span class="status status--warn">Требуется кандидат</span><br>
-              <button class="edit" data-toggle="#edit-5990" aria-expanded="true" aria-haspopup="menu">Изменить
+              <button class="status status--warn status-btn" data-toggle="#menu-5990" aria-expanded="true" aria-haspopup="menu">Требуется кандидат
                 <span class="chev"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 4.5 2.5 3 2.5-3"/></svg></span>
               </button>
-              <span class="menu" id="edit-5990" role="menu" aria-label="Доступные переходы статуса">
+              <span class="menu" id="menu-5990" role="menu" aria-label="Доступные переходы статуса">
                 <button role="menuitem"><span class="mi"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.6 10.6 3.9 3.9"/></svg></span>Поиск кандидата</button>
                 <button role="menuitem"><span class="mi"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.2" y="5" width="11.6" height="8" rx="1.5"/><path d="M6 5V3.8A1.8 1.8 0 0 1 7.8 2h.4A1.8 1.8 0 0 1 10 3.8V5"/></svg></span>Найм</button>
                 <button role="menuitem"><span class="mi mi--err"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/><path d="M4.2 11.8 11.8 4.2"/></svg></span>Кандидатов нет</button>
               </span>
             </td>
             <td>
-              <a class="client-name" href="#">Глобал Логистик</a>
-              <button class="linkish" aria-expanded="false">Правила
+              <button class="client-link" aria-expanded="false" aria-haspopup="dialog" aria-controls="rules-5990">Глобал Логистик
                 <span class="chev"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 4.5 2.5 3 2.5-3"/></svg></span>
               </button>
             </td>
@@ -724,16 +759,24 @@
             <td><span class="rate-main">950 RUB</span><br><span class="rate-sub">с НДС</span></td>
             <td>
               <div class="candcol">
-                <button class="cand-count" aria-expanded="false">5 кандидатов
+                <button class="cand-count" aria-expanded="false">5 канд.
                   <span class="chev"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 4.5 2.5 3 2.5-3"/></svg></span>
                 </button>
-                <button class="btn-ros" title="ROS специалиста">ROS</button>
               </div>
             </td>
             <td class="created">05.11.2026, 16:47</td>
+            <td class="cell-acts">
+              <button class="kebab" data-toggle="#acts-5990" aria-expanded="false" aria-haspopup="menu" aria-label="Действия, 5990">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="8" cy="3.2" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="8" cy="12.8" r="1.4"/></svg>
+              </button>
+              <span class="menu acts-menu" id="acts-5990" role="menu" aria-label="Действия" hidden>
+                <button role="menuitem" tabindex="-1"><span class="mi"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 13.5V9.5M8 13.5V4.5M13 13.5V7"/></svg></span>ROS</button>
+                <button role="menuitem" tabindex="-1"><span class="mi"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3.5h7.5M3 6.5h10M3 9.5h10M3 12.5h6"/></svg></span>Правила</button>
+              </span>
+            </td>
           </tr>
 
-          <!-- R6: «Отказ по кандидату» — кнопки «Изменить» нет (FR-011 AC1) -->
+          <!-- R6: «Отказ по кандидату» — переходов нет: облачко без шеврона и без меню (FR-011) -->
           <tr>
             <td><a class="key" href="#">5983</a></td>
             <td>i.sazhina</td>
@@ -742,29 +785,36 @@
               <span class="status status--err">Отказ по кандидату</span>
             </td>
             <td>
-              <a class="client-name" href="#">SA-3801</a>
-              <button class="linkish" aria-expanded="false">Правила
+              <button class="client-link" aria-expanded="false" aria-haspopup="dialog" aria-controls="rules-5983">SA-3801
                 <span class="chev"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 4.5 2.5 3 2.5-3"/></svg></span>
               </button>
             </td>
-            <td>Прямой контракт</td>
+            <td>Прямой</td>
             <td><span class="rate-main">3 100 RUB</span><br><span class="rate-sub">от произв.</span></td>
             <td>
               <div class="candcol">
-                <button class="btn-cand" aria-expanded="false">Сопоставить
-                  <span class="chev"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 4.5 2.5 3 2.5-3"/></svg></span>
+                <button class="btn-icon" title="Сопоставить" aria-label="Сопоставить 5983">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.6 8A5.6 5.6 0 1 1 11.9 4"/><path d="M13.6 2.6v3h-3"/></svg>
                 </button>
-                <button class="btn-ros" title="ROS специалиста">ROS</button>
               </div>
             </td>
             <td class="created">30.10.2026, 13:20</td>
+            <td class="cell-acts">
+              <button class="kebab" data-toggle="#acts-5983" aria-expanded="false" aria-haspopup="menu" aria-label="Действия, 5983">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="8" cy="3.2" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="8" cy="12.8" r="1.4"/></svg>
+              </button>
+              <span class="menu acts-menu" id="acts-5983" role="menu" aria-label="Действия" hidden>
+                <button role="menuitem" tabindex="-1"><span class="mi"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 13.5V9.5M8 13.5V4.5M13 13.5V7"/></svg></span>ROS</button>
+                <button role="menuitem" tabindex="-1"><span class="mi"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3.5h7.5M3 6.5h10M3 9.5h10M3 12.5h6"/></svg></span>Правила</button>
+              </span>
+            </td>
           </tr>
 
         </tbody>
       </table>
     </div>
 
-    <!-- Пагинация — как сейчас (вне 3.1–3.12; открытый вопрос о стиле нумерации из референса) -->
+    <!-- Пагинация — как сейчас (вне скоупа CR-022) -->
     <div class="pager">
       <span>1–6 из 1 991</span>
       <span class="pg-btns">
@@ -794,16 +844,19 @@
     usp.set("theme", this.value); location.search = usp.toString();
   };
 
-  // Демо-переключатели (меню, блоки). В продакшене поведение задаёт FR-011/FR-036.
-  // Меню позиционируется под кнопкой «Изменить»
-  document.querySelectorAll(".edit").forEach(function (btn) {
-    var menu = document.querySelector(btn.dataset.toggle);
-    if (!menu || !menu.classList.contains("menu")) return;
-    var wrap = document.createElement("span");
-    wrap.className = "menuwrap";
-    btn.parentNode.insertBefore(wrap, btn);
-    wrap.appendChild(btn);
-    wrap.appendChild(menu);
+  // Демо-переключатели: меню статусов (по облачку), кебаб-меню. Поведение в продакшене — FR-011.
+  // Раунд 8: триггер + меню оборачиваются в .menuwrap — меню встаёт в 4px от нижнего края
+  // облачка/кебаба (а не от границы ячейки таблицы).
+  document.querySelectorAll("[data-toggle]").forEach(function (btn) {
+    var target = document.querySelector(btn.dataset.toggle);
+    if (!target) return;
+    if (target.classList.contains("menu")) {
+      var wrap = document.createElement("span");
+      wrap.className = "menuwrap";
+      btn.parentNode.insertBefore(wrap, btn);
+      wrap.appendChild(btn);
+      wrap.appendChild(target);
+    }
   });
   document.querySelectorAll("[data-toggle]").forEach(function (btn) {
     var target = document.querySelector(btn.dataset.toggle);
@@ -819,8 +872,8 @@
       }
     });
   });
-  // Раскрытые блоки: «Правила ⌃» / «N кандидатов ⌃» — свернуть по повторному клику
-  document.querySelectorAll(".linkish[aria-controls], .cand-count[aria-controls]").forEach(function (btn) {
+  // Раскрытые блоки: гиперссылка клиента и «N кандидатов» — свернуть/развернуть полосу
+  document.querySelectorAll(".client-link[aria-controls], .cand-count[aria-controls]").forEach(function (btn) {
     var target = document.getElementById(btn.getAttribute("aria-controls"));
     if (!target) return;
     btn.addEventListener("click", function () {
@@ -830,13 +883,22 @@
       btn.setAttribute("aria-expanded", String(!open));
     });
   });
+  // Крестик блока правил: закрыть полосу и вернуть шеврон клиента в ⌄
+  document.querySelectorAll("[data-close-rules]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var tr = document.getElementById(btn.dataset.closeRules);
+      if (tr) tr.style.display = "none";
+      var trigger = document.querySelector('.client-link[aria-controls="' + btn.dataset.closeRules + '"]');
+      if (trigger) { trigger.setAttribute("aria-expanded", "false"); trigger.focus(); }
+    });
+  });
   // Фокус в открытом меню + Esc
   var openMenu = document.querySelector('.menu:not([hidden])');
   if (openMenu) { var f = openMenu.querySelector("button"); if (f) f.focus(); }
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       document.querySelectorAll('.menu:not([hidden])').forEach(function (m) { m.hidden = true; });
-      document.querySelectorAll('.edit[aria-expanded="true"]').forEach(function (b) {
+      document.querySelectorAll('[data-toggle][aria-expanded="true"]').forEach(function (b) {
         b.setAttribute("aria-expanded", "false"); b.focus();
       });
     }

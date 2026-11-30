@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KON-167 · Вариант B — «Меню у имени» (BF-13, внешний бэнч)</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --panel:#fff; --panel-2:#eef1f5; --text:#1e293b; --muted:#5a6a7f;
+    --border:#dde3ea; --accent:#2368b8; --err:#b42318; --ok:#17724f;
+    --primary:#2470c8; --primary-hover:#1e5fad;
+    --chip-neu-bg:#eaedf2; --chip-neu-fg:#44546a;
+    --row-hover:#f1f4f9; --row-sel:#e9eefc;
+    --qbtn-bg:#f7f9fe; --blue:#1a66d9; --blue-hover:#1554b8; --tint:#e8f0fd; --tint-strong:#d8e6fb;
+    --bench-bg:#ece9fb; --bench-fg:#4f3d8f;              /* новый токен --chip-bench-* */
+    --contour:0 1px 3px rgba(16,24,40,.08);
+    color-scheme:light;
+  }
+  html.dark{
+    --bg:#12171d; --panel:#1b222b; --panel-2:#232c37; --text:#e4e7eb; --muted:#9aa5b1;
+    --border:#323f4b; --accent:#3e8ef7; --err:#ff8a80; --ok:#34c38f;
+    --primary:#2870d4; --primary-hover:#235fc0;
+    --chip-neu-bg:#232c37; --chip-neu-fg:#9aa5b1;
+    --row-hover:#232c37; --row-sel:#232c37;
+    --qbtn-bg:#232c37; --blue:#3e8ef7; --blue-hover:#5ea1f9; --tint:#1c2a3d; --tint-strong:#24364f;
+    --bench-bg:#232c37; --bench-fg:#c7bdf2;
+    --contour:none;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:450 14px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+  .bar{position:sticky;top:0;display:flex;gap:12px;align-items:center;background:var(--nav,#202b36);color:#cbd2d9;padding:8px 16px;font-weight:450}
+  .bar b{color:#fff}
+  .bar .sp{flex:1}
+  .bar button{background:transparent;color:#fff;border:1px solid #52606d;border-radius:8px;padding:3px 10px;cursor:pointer;font-weight:450}
+  main{max-width:1280px;margin:0 auto;padding:16px 24px 48px}
+  h1{font-size:18px;margin:18px 0 4px}
+  h2{font-size:15px;margin:28px 0 8px}
+  .note{color:var(--muted);font-size:12.5px;margin:0 0 12px}
+
+  .sync{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--border);border-radius:12px;box-shadow:var(--contour);padding:8px 12px;margin:14px 0 10px}
+  .sync h1{margin:0;font-size:15px}
+  .sync .info{color:var(--muted);font-size:12.5px}
+  .sync .sp{flex:1}
+  .btn{border:1px solid var(--border);background:var(--qbtn-bg);color:var(--text);border-radius:8px;height:25px;padding:0 10px;font:450 13px system-ui;cursor:pointer}
+  .btn:hover{border-color:var(--blue)}
+  .btn-primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn-primary:hover{background:var(--blue-hover)}
+  .btn[disabled]{color:var(--muted);cursor:default}
+  .btn[disabled]:hover{border-color:var(--border)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  .chip{display:inline-flex;align-items:center;gap:6px;height:25px;padding:0 12px;border-radius:999px;border:1px solid var(--border);background:var(--qbtn-bg);font-size:13px;cursor:default}
+  .chip .n{color:var(--muted);font-weight:500}
+  .chip.sel{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:500}
+  .chip.sel .n{color:#dbe7fb}
+
+  .wrap{background:var(--panel);border:1px solid var(--border);border-radius:12px;box-shadow:var(--contour);overflow:visible}
+  table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.16}
+  th{padding:10px;text-align:left;border-bottom:1px solid var(--border);font-weight:500;color:var(--muted)}
+  td{padding:10px;vertical-align:top;border-bottom:1px solid var(--border)}
+  tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:var(--row-hover)}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .muted{color:var(--muted)}
+  .emp__chip{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+  .cloud{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:450}
+  .st-ok{background:#dcf4e7;color:#12633f}
+  .st-bench{background:var(--bench-bg);color:var(--bench-fg)}
+  .st-err{background:#fce3e8;color:#9d1f38}
+  .role{background:var(--chip-neu-bg);color:var(--chip-neu-fg)}
+  html.dark .st-ok{background:var(--panel-2)} html.dark .st-err{background:var(--panel-2)}
+
+  /* ---- вариант B: кебаб в ячейке сотрудника, у имени ---- */
+  .emprow{display:flex;align-items:flex-start;gap:6px}
+  .emprow .nm{flex:1;min-width:0;overflow-wrap:anywhere}
+  .kebab{width:25px;height:25px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .kebab:hover,.kebab[aria-expanded="true"]{background:var(--tint);border-color:var(--border);color:var(--text)}
+  .menu{position:absolute;z-index:5;min-width:190px;background:var(--panel);border:1px solid var(--border);border-radius:12px;box-shadow:0 4px 14px rgba(16,24,40,.14);padding:6px}
+  .menu .mi{display:flex;gap:8px;align-items:center;width:100%;padding:7px 10px;border:0;border-radius:8px;background:transparent;color:var(--text);font:450 13px system-ui;cursor:pointer;text-align:left}
+  .menu .mi:hover{background:var(--row-hover)}
+  .menu .mi.danger{color:var(--err)}
+  .menu .sep{height:1px;background:var(--border);margin:5px 4px}
+  .menu .cap{padding:2px 10px 6px;color:var(--muted);font-size:11.5px}
+  .ico{width:14px;height:14px;flex:none;display:inline-block;vertical-align:-2px}
+  .kebab-cell{position:relative}
+
+  .scard{background:var(--panel);border:1px solid var(--border);border-radius:12px;box-shadow:var(--contour);padding:18px;max-width:560px;margin:0 0 8px}
+  .overlay{background:var(--bg);border:1px dashed var(--border);border-radius:12px;padding:22px;margin:0 0 20px}
+  .ovl{position:relative}
+  .ovl .scard{box-shadow:0 8px 30px rgba(16,24,40,.18);margin:0 auto;position:relative}
+  .ovl .dim{position:absolute;inset:0;background:rgba(16,24,40,.32);border-radius:12px}
+  .fld{margin:0 0 12px}
+  .fld>span{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+  input[type=text],select{width:100%;height:32px;padding:0 10px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);font:450 13.5px system-ui}
+  input:focus,select:focus,.mi:focus,button:focus{outline:2px solid var(--blue);outline-offset:1px}
+  input[disabled]{background:var(--panel-2);color:var(--muted)}
+  .err-t{color:var(--err);font-size:12.5px;margin-top:4px}
+  input.bad{border-color:var(--err)}
+  .pick{display:flex;flex-wrap:wrap;gap:6px}
+  .pick .p{display:inline-flex;align-items:center;height:25px;padding:0 11px;border-radius:999px;border:1px solid var(--border);background:var(--qbtn-bg);font-size:12.5px;cursor:pointer}
+  .pick .p.sel{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:500}
+  .hint-ro{display:inline-flex;gap:5px;align-items:center;color:var(--muted);font-size:12px}
+  .row-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+  .btn-danger{background:#d92d20;border-color:#d92d20;color:#fff}
+  .btn-danger:hover{background:#b42318}
+  .empty{background:var(--panel);border:1px dashed var(--border);border-radius:12px;padding:28px;text-align:center}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;box-shadow:var(--contour);padding:14px;position:relative}
+  .card h3{margin:0 0 8px;font-size:14px;padding-right:30px}
+  .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .card .kebab{position:absolute;top:10px;right:10px}
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>KON-167</b><span>Вариант B — «Меню у имени» · BF-13 внешний бэнч</span>
+  <span class="sp"></span>
+  <button onclick="document.documentElement.classList.toggle('dark')">Тема</button>
+</div>
+<main>
+
+  <h1>Раздел «Резюме»</h1>
+  <p class="note">Таблица остаётся 4 колонки — плотность и ширины не меняются. Кебаб ⋮ живёт в ячейке «Сотрудник», на линии с именем; у кандидата бэнча меню открыто. 1280px.</p>
+
+  <div class="sync">
+    <h1>Резюме</h1>
+    <span class="info">синхронизировано с Jira: сегодня 09:41 · внешний бэнч — вручную</span>
+    <span class="sp"></span>
+    <button class="btn">Обновить</button>
+    <button class="btn btn-primary">Добавить кандидата</button>
+  </div>
+
+  <div class="chips">
+    <span class="chip sel">Все <span class="n">9</span></span>
+    <span class="chip">Поиск кандидата <span class="n">3</span></span>
+    <span class="chip">Найм <span class="n">2</span></span>
+    <span class="chip">Кандидатов нет <span class="n">1</span></span>
+    <span class="chip">Внешн. бэнч <span class="n">3</span></span>
+  </div>
+
+  <div class="wrap">
+    <table>
+      <colgroup><col style="width:25%"><col style="width:22%"><col style="width:34%"><col style="width:19%"></colgroup>
+      <thead><tr><th>Сотрудник</th><th>Файлы</th><th>Описание</th><th>Заметка</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="kebab-cell">
+            <div class="emprow">
+              <span class="nm"><a href="#">Иванова Марина Андреевна</a>
+                <div class="emp__chip">
+                  <span class="cloud st-ok">Найм</span>
+                  <span class="cloud role">СА/БА</span><span class="cloud role">БА</span>
+                </div>
+              </span>
+              <button class="kebab" aria-expanded="false" aria-haspopup="menu" aria-label="Действия: Иванова Марина Андреевна">
+                <svg class="ico" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="3" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="8" cy="13" r="1.5"/></svg>
+              </button>
+            </div>
+          </td>
+          <td><span class="muted">Основное CV.pdf</span><br><button class="btn" style="margin-top:4px">+ Добавить</button></td>
+          <td><span>SQL, Python, Jira, Process mining, BPMN, Требования, REST API</span></td>
+          <td><span class="muted">нет заметки</span><br><button class="btn" style="margin-top:4px">Изменить</button></td>
+        </tr>
+        <tr>
+          <td class="kebab-cell">
+            <div class="emprow">
+              <span class="nm">Петров Пётр Петрович Петров, очень длинное имя в одной строке
+                <div class="emp__chip">
+                  <span class="cloud st-bench">Внешн. бэнч</span>
+                  <span class="cloud role">Data</span><span class="cloud role">DWH</span>
+                </div>
+              </span>
+              <button class="kebab" aria-expanded="true" aria-haspopup="menu" aria-label="Действия: Петров Пётр">
+                <svg class="ico" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="3" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="8" cy="13" r="1.5"/></svg>
+              </button>
+              <div class="menu" role="menu" aria-label="Действия" style="right:10px;top:38px">
+                <div class="cap">Петров Пётр · Внешн. бэнч</div>
+                <button class="mi" role="menuitem">
+                  <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3h10M6 3V2h4v1M4.5 3l.7 10h5.6l.7-10"/></svg>
+                  Редактировать
+                </button>
+                <div class="sep"></div>
+                <button class="mi danger" role="menuitem">
+                  <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5h11M6.5 4.5V3h3v1.5M4 4.5l.8 9h6.4l.8-9M6.7 7v4.5M9.3 7v4.5"/></svg>
+                  Удалить
+                </button>
+              </div>
+            </div>
+          </td>
+          <td><button class="btn">+ Добавить</button></td>
+          <td><span class="muted">нет основного CV — навыки появятся после загрузки</span></td>
+          <td><span class="muted">нет заметки</span></td>
+        </tr>
+        <tr>
+          <td class="kebab-cell">
+            <div class="emprow">
+              <span class="nm"><a href="#">Сидоров Алексей Владимирович</a>
+                <div class="emp__chip"><span class="cloud st-err">Кандидатов нет</span></div>
+              </span>
+              <button class="kebab" aria-expanded="false" aria-haspopup="menu" aria-label="Действия: Сидоров Алексей">
+                <svg class="ico" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="3" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="8" cy="13" r="1.5"/></svg>
+              </button>
+            </div>
+          </td>
+          <td><button class="btn">+ Добавить</button></td>
+          <td><span>1C, ERP, обмен данными</span></td>
+          <td><span class="muted">нет заметки</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Сотрудников: 9, с основным CV: 6, показано: 3. У сотрудника из Jira в меню — только «Редактировать»; у кандидата бэнча — «Редактировать» и «Удалить».</p>
+
+  <h2>Состояния окон — общие для вариантов A и B</h2>
+  <p class="note">Модальные окна и подтверждение в варианте B те же, что в A: добавление (FR-042), валидация Имени, редактирование с «только чтение» для Jira-данных (FR-046), подтверждение удаления «Да/Нет» (ФТ-5). См. variant_a.html, раздел «Состояния окон».</p>
+
+  <h2>Раздел «Сотрудники» — карточка и чипс (FR-043, FR-044)</h2>
+  <div class="chips">
+    <span class="chip sel">Все <span class="n">9</span></span>
+    <span class="chip">Внешн. бэнч <span class="n">3</span></span>
+  </div>
+  <div class="grid2">
+    <div class="card" aria-label="Петров Пётр">
+      <button class="kebab" aria-expanded="false" aria-haspopup="menu" aria-label="Действия: Петров Пётр">
+        <svg class="ico" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="3" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="8" cy="13" r="1.5"/></svg>
+      </button>
+      <h3>Петров Пётр Петрович</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px">
+        <span class="cloud st-bench">Внешн. бэнч</span>
+        <span class="cloud role">Data</span><span class="cloud role">DWH</span>
+      </div>
+      <div class="note">Отпуска: <span class="muted">не указаны</span></div>
+      <div class="note" style="margin-top:8px">В варианте B кебаб есть и на карточке «Сотрудников» — действия доступны из обоих разделов.</div>
+    </div>
+    <div class="card" aria-label="Иванова Марина">
+      <button class="kebab" aria-expanded="false" aria-haspopup="menu" aria-label="Действия: Иванова Марина">
+        <svg class="ico" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="3" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="8" cy="13" r="1.5"/></svg>
+      </button>
+      <h3><a href="#">Иванова Марина Андреевна</a></h3>
+      <div style="display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px">
+        <span class="cloud st-ok">Найм</span>
+        <span class="cloud role">СА/БА</span><span class="cloud role">БА</span>
+      </div>
+      <div class="note">Отпуска: 12.07–25.07</div>
+    </div>
+  </div>
+
+  <h2>Примечания к варианту B</h2>
+  <ul class="note">
+    <li>Без новой колонки: состав столбцов «Резюме» не меняется, ширины прежние; кебаб — правая часть ячейки «Сотрудник» на линии с именем.</li>
+    <li>Кебаб появляется и в карточках «Сотрудников» — действия симметричны в двух разделах; в A «Сотрудники» остаются без меню.</li>
+    <li>Меню позиционируется от иконки; при длинном имени переносится («overflow-wrap:anywhere»), меню не перекрывает соседние строки (z-index).</li>
+    <li>Риск: иконка рядом с именем притягивает клик — нужен hover-фон и aria-label; при узких ширинах (1024) иконка может наезжать на длинные ФИО.</li>
+  </ul>
+</main>
+</body>
+</html>

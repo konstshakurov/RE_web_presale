@@ -132,8 +132,8 @@ describe("Сотрудники", () => {
     expect(within(card).getByText("Свободен")).toBeInTheDocument();
     expect(within(card).getByText(/10\.11-24\.11/)).toBeInTheDocument();
     expect(screen.getByRole("listitem", { name: "Другой Сотрудник" })).toBeInTheDocument();
-    // 10 статусов без «Уволен» (он - тумблер) + «Все»
-    expect(within(screen.getByRole("navigation", { name: /^Статусы сотрудников/ })).getAllByRole("button")).toHaveLength(10);
+    // 10 статусов без «Уволен» (он - тумблер) + «Внешн. бэнч» (BF-13) + «Все»
+    expect(within(screen.getByRole("navigation", { name: /^Статусы сотрудников/ })).getAllByRole("button")).toHaveLength(11);
 
     await userEvent.click(screen.getByRole("button", { name: /Декрет/ }));
     expect(screen.queryByRole("listitem", { name: "Тестов Тест" })).not.toBeInTheDocument();
@@ -327,10 +327,10 @@ describe("Резюме", () => {
     const row = (await screen.findByText("tester_cv.docx")).closest("tr")!;
     expect(within(row).getByText("extra.docx")).toBeInTheDocument();
     expect(within(row).getAllByRole("button", { name: "Просмотр" }).length).toBeGreaterThan(0);
-    // 4 столбца, без «Содержание»; ключ в «Сотрудник» не показывается
+    // 5 столбцов, без «Содержание»; ключ в «Сотрудник» не показывается; узкий столбец кебаба справа
     const heads = within(row.closest("table")!).getAllByRole("columnheader").map((h) => h.textContent);
-    expect(heads).toEqual(["Сотрудник", "Файлы", "Описание", "Заметка"]);
-    expect(row.closest("table")!.querySelectorAll("col")).toHaveLength(4);
+    expect(heads).toEqual(["Сотрудник", "Файлы", "Описание", "Заметка", "Действия"]);
+    expect(row.closest("table")!.querySelectorAll("col")).toHaveLength(5);
     expect(within(row).queryByText("EMP-1")).not.toBeInTheDocument();
     // «Файлы»: только дата-время, без размера и автора
     expect(row.querySelector(".file__meta")!.textContent).toMatch(/^\d{2}\.\d{2}\.\d{4}, \d{2}:\d{2}$/);

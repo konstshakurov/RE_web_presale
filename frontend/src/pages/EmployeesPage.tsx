@@ -145,6 +145,8 @@ export default function EmployeesPage() {
                     e.full_name
                   )}
                 </h2>
+                {/* Роли под именем (FR-043 v1.2, подтверждено для «Сотрудников»): серый текст через «·» */}
+                {e.roles && e.roles.length > 0 && <div className="emp-roles">{e.roles.join(" · ")}</div>}
                 <div>
                   <span className={statusClass(e.status)}>{e.status}</span>{" "}
                   {!e.assignable && <span className="muted">не назначается</span>}

@@ -33,6 +33,7 @@ export function toRow(i: MatchItem): CandidateRow {
     key: i.employee_key,
     name: i.full_name,
     status: i.status,
+    isExternalBench: i.is_external_bench,
     percent: i.percent,
     rationale: i.rationale,
     gaps: i.gaps ?? null,

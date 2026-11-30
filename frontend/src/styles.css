@@ -6,6 +6,7 @@
   --chip-ok-bg: var(--panel-2); --chip-ok-fg: var(--ok); --chip-info-bg: var(--panel-2); --chip-info-fg: var(--ok);
   --chip-err-bg: var(--panel-2); --chip-err-fg: var(--ok); --chip-warn-bg: var(--panel-2); --chip-warn-fg: var(--ok);
   --chip-neu-bg: var(--panel-2); --chip-neu-fg: var(--ok); --row-hover: var(--panel-2); --row-sel: var(--panel-2);
+  --n-blue: #3e8ef7; --n-blue-hover: #5ea4f8; --chip-bench-bg: var(--panel-2); --chip-bench-fg: #c7bdf2;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: light) {
@@ -16,11 +17,12 @@
     --chip-ok-bg: #dcf4e7; --chip-ok-fg: #12633f; --chip-info-bg: #e0ebfb; --chip-info-fg: #1c4f9e;
     --chip-err-bg: #fce3e8; --chip-err-fg: #9d1f38; --chip-warn-bg: #fdefcf; --chip-warn-fg: #764a00;
     --chip-neu-bg: #eaedf2; --chip-neu-fg: #44546a; --row-hover: #f1f4f9; --row-sel: #e9eefc;
+    --n-blue: #1a66d9; --n-blue-hover: #1554b8; --chip-bench-bg: #ece9fb; --chip-bench-fg: #4f3d8f;
     color-scheme: light;
   }
 }
 html { scroll-padding-top: 64px; }
-body { margin: 0; font-family: system-ui, sans-serif; color: var(--text); background: var(--bg); }
+body { margin: 0; font-family: system-ui, sans-serif; color: var(--text); background: var(--bg); font-weight: 450; }
 a { color: var(--accent); }
 .topbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 20px; padding: 0 24px; height: 64px; background: var(--nav); color: #fff; }
 .topbar, .topbar *, .topbar *::before, .topbar *::after { box-sizing: border-box; }
@@ -83,11 +85,12 @@ a { color: var(--accent); }
 .datefilter { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
 .needs td { padding: 10px 12px; border-top: 1px solid var(--border); vertical-align: top; }
 .needs__details td { background: var(--panel-2); }
-.status { color: var(--chip-neu-fg); background: var(--chip-neu-bg); border-radius: 4px; padding: 2px 8px; white-space: nowrap; }
+.status { color: var(--chip-neu-fg); background: var(--chip-neu-bg); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 450; white-space: nowrap; }
 .status--ok { background: var(--chip-ok-bg); color: var(--chip-ok-fg); }
 .status--info { background: var(--chip-info-bg); color: var(--chip-info-fg); }
 .status--err { background: var(--chip-err-bg); color: var(--chip-err-fg); }
 .status--warn { background: var(--chip-warn-bg); color: var(--chip-warn-fg); }
+.status--bench { background: var(--chip-bench-bg); color: var(--chip-bench-fg); }
 .needs tbody tr:hover { background: var(--row-hover); }
 .needs tbody tr.is-selected { background: var(--row-sel); box-shadow: inset 3px 0 0 var(--primary); }
 .needs tbody tr.is-selected > td:first-child { box-shadow: inset 3px 0 0 var(--primary); }
@@ -188,7 +191,7 @@ a { color: var(--accent); }
 .card__title { font-size: 16px; margin: 0; }
 .card__desc { color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; }
 .card__actions, .file__actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: auto; }
-.card__actions button:not(.act), .card__actions .button, .resumes button:not(.link):not(.act), .toolbar input[type="search"] { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 6px 12px; cursor: pointer; }
+.card__actions button:not(.act), .card__actions .button, .resumes button:not(.link):not(.act):not(.kebab):not(.menu__item), .toolbar input[type="search"] { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 6px 12px; cursor: pointer; }
 .toolbar input[type="search"] { cursor: text; }
 .resumes button:disabled { opacity: 0.5; cursor: default; }
 /* «Резюме»: панель фильтров 2а (UX-1 п. 6): сетка, фиксированные 36px у полей и кнопок */
@@ -402,10 +405,10 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 .btn-secondary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .btn-secondary:disabled { opacity: 0.5; cursor: default; }
 :is(.modal, .groups, .jira-banner, .toolbar, .pager, .datefilter, .candidates-block, .semantic, .llm-settings, .runstatus, .resumes, .resume-filters__actions, .search, .cv-search, .files, .card__actions, .sa__row, .ga, .sec__f, .group-card)
-  button:not(.primary):not(.link):not(.act):not(.pm__x):not(.modal__x):not(.note-dlg__danger):not(.note-dlg__clear):not(.hint-btn):not(.pct):not(.primary-small):not(.ros-small):not(.tabs__item):not(.filter__item):not(.sort):not(.btn-secondary):not(.chip button),
+  button:not(.primary):not(.link):not(.act):not(.pm__x):not(.modal__x):not(.note-dlg__danger):not(.note-dlg__clear):not(.hint-btn):not(.pct):not(.primary-small):not(.ros-small):not(.tabs__item):not(.filter__item):not(.sort):not(.btn-secondary):not(.chip button):not(.kebab):not(.menu__item),
 .button:not(.primary) { background: transparent; color: var(--secondary); border: 1px solid var(--secondary); border-radius: 4px; }
 :is(.modal, .groups, .jira-banner, .toolbar, .pager, .datefilter, .candidates-block, .semantic, .llm-settings, .runstatus, .resumes, .resume-filters__actions, .search, .cv-search, .files, .card__actions, .sa__row, .ga, .sec__f, .group-card)
-  button:not(.primary):not(.link):not(.act):not(.pm__x):not(.modal__x):not(.note-dlg__danger):not(.note-dlg__clear):not(.hint-btn):not(.pct):not(.primary-small):not(.ros-small):not(.tabs__item):not(.filter__item):not(.sort):not(.btn-secondary):not(.chip button):not(.reset-btn):hover:not(:disabled),
+  button:not(.primary):not(.link):not(.act):not(.pm__x):not(.modal__x):not(.note-dlg__danger):not(.note-dlg__clear):not(.hint-btn):not(.pct):not(.primary-small):not(.ros-small):not(.tabs__item):not(.filter__item):not(.sort):not(.btn-secondary):not(.chip button):not(.reset-btn):not(.kebab):not(.menu__item):hover:not(:disabled),
 .button:not(.primary):hover:not(:disabled) { background: var(--secondary-hover-bg); }
 :is(.modal, .groups, .toolbar, .pager, .datefilter, .candidates-block, .semantic, .llm-settings, .runstatus, .resumes, .resume-filters__actions, .search, .cv-search, .files, .card__actions, .sa__row, .ga, .sec__f, .group-card) button:disabled { opacity: 0.5; }
 
@@ -497,6 +500,7 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 .dup-pct { height: 22px; display: inline-flex; align-items: center; padding: 0 10px;
   border-radius: 999px; background: #fbeabc; color: #7a4f00; font-size: 12px; font-weight: 600; justify-self: start; }
 /* Светлая тема (механика тем проекта: prefers-color-scheme + data-theme, tokens.md) */
+:root[data-theme="light"] { --n-blue: #1a66d9; --n-blue-hover: #1554b8; --chip-bench-bg: #ece9fb; --chip-bench-fg: #4f3d8f; }
 :root { --dup-pill-bg: #f8e3a8; --dup-pill-text: #7a4f00; --dup-pill-ico: #e8a013; }
 @media (prefers-color-scheme: light) { :root { --dup-pill-bg: #fdefc4; --dup-pill-text: #7c4e00; --dup-pill-ico: #dd900e; } }
 :root[data-theme="light"] { --dup-pill-bg: #fdefc4; --dup-pill-text: #7c4e00; --dup-pill-ico: #dd900e; }
@@ -534,3 +538,50 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 .ros-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; max-width: 660px; margin-top: 14px; }
 .ros-actions { display: flex; justify-content: flex-start; margin-top: 16px; }
 .ros-actions .primary { height: 36px; padding: 0 16px; }
+
+/* BF-13 «Внешний бэнч» (Pre.Dev-63, design/KON-167 decision.md, approval 30.11.2026) */
+/* Кнопка «+ Добавить CV» на строке итогов (FR-042): текстовая, синяя, жирная, без контура/фона */
+.resume-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 2px 2px 10px; font-size: 13px; color: var(--muted); }
+.resume-sum b { color: var(--text); font-weight: 600; }
+.btn-addcv { display: inline-flex; align-items: center; gap: 5px; background: none; border: 0; padding: 0; color: var(--n-blue); font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.btn-addcv:hover { text-decoration: underline; text-underline-offset: 2px; }
+.btn-addcv:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn-addcv svg { display: block; }
+.resume-sum .btn-addcv { margin-left: auto; }
+
+/* Роли под именем (FR-043 v1.2): серый текст через «·», одна строка, nowrap */
+.emp-roles { color: var(--muted); font-size: 12px; white-space: nowrap; margin-top: 4px; }
+.cards .emp-roles { margin-top: 0; }
+.needs.resumes td { font-size: 13px; line-height: 1.16; }
+
+/* Кебаб-меню строки (FR-045/FR-046): меню в 4px от триггера, выровнено по правому краю (KON-166 раунд 8) */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cell-acts { width: 44px; }
+.menuwrap { position: relative; display: inline-block; }
+.kebab { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; background: none; border: 0; border-radius: 6px; color: var(--muted); cursor: pointer; }
+.kebab:hover { background: var(--panel-2); color: var(--text); }
+.kebab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.menu { position: absolute; top: calc(100% + 4px); right: 0; z-index: 30; min-width: 200px; padding: 5px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 10px 30px rgba(16, 24, 40, 0.16); }
+.menu__item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 6px; background: none; color: var(--text); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.menu__item:hover:not(:disabled) { background: var(--row-hover); }
+.menu__item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.menu__item .mi { color: var(--muted); display: flex; }
+.menu__item--danger, .menu__item--danger .mi { color: var(--err); }
+.menu__item:disabled { color: var(--muted); opacity: 0.55; cursor: default; }
+
+/* «Изменить» заметки - синим (KON-167 раунд 4); при заметке кнопка на следующей строке */
+.act--note, .act--note:hover, .act--note:focus-visible, .act--note:active { color: var(--n-blue); }
+.act--block { display: flex; margin-top: 4px; }
+
+/* Окно кандидата (FR-042/FR-046) и подтверждение удаления (FR-045) */
+.bench-dlg { display: flex; flex-direction: column; gap: 10px; }
+.bench-dlg label { font-weight: 600; }
+.bench-dlg input[type="text"], .bench-dlg select { height: 36px; background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 0 10px; font: inherit; }
+.bench-dlg input[readonly] { opacity: 0.7; }
+.bench-dlg .hint { font-size: 12px; }
+.bench-roles { border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px 10px; margin: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.bench-roles legend { font-weight: 600; padding: 0 4px; }
+.bench-roles__list { display: flex; flex-direction: column; gap: 2px; max-height: 220px; overflow-y: auto; }
+.bench-roles__item { flex-direction: row; align-items: center; gap: 8px; font-weight: 450; cursor: pointer; }
+.modal button.confirm-delete__yes { background: transparent; border: 0; color: var(--err); }
+.modal button.confirm-delete__yes:hover:not(:disabled), .modal button.confirm-delete__yes:focus-visible { text-decoration: underline; color: var(--err); }

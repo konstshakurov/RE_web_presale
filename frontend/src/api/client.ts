@@ -2,6 +2,7 @@ import type {
   NoteOut,
   AdminUser,
   AssignBody,
+  BenchEmployeeOut,
   CvLimits,
   CvText,
   CvTplContext,
@@ -36,6 +37,7 @@ import type {
   RefreshResult,
   RegenerateIn,
   RegenerateOut,
+  RoleOut,
   RosSettings,
   ResumeItem,
   RunOut,
@@ -100,9 +102,19 @@ export async function request<T>(
   opts: { redirectOn401?: boolean } = {},
 ): Promise<T> {
   const headers: Record<string, string> = {};
-  const raw = body instanceof Blob; // файл уходит как есть: тело запроса = байты (KON-36)
-  if (raw) headers["Content-Type"] = "application/octet-stream";
-  else if (body !== undefined) headers["Content-Type"] = "application/json";
+  let body_: BodyInit | undefined; // FormData - multipart (BF-13), Blob - файл как есть (KON-36)
+  if (body instanceof FormData) {
+    body_ = body; // boundary выставляет браузер, Content-Type не ставим
+  } else {
+    const raw = body instanceof Blob; // файл уходит как есть: тело запроса = байты (KON-36)
+    if (raw) {
+      headers["Content-Type"] = "application/octet-stream";
+      body_ = body;
+    } else if (body !== undefined) {
+      headers["Content-Type"] = "application/json";
+      body_ = JSON.stringify(body);
+    }
+  }
   if (!SAFE_METHODS.has(method.toUpperCase()) && csrfToken) headers["X-CSRF-Token"] = csrfToken;
 
   let res: Response;
@@ -111,7 +123,7 @@ export async function request<T>(
       method,
       headers,
       credentials: "same-origin",
-      body: body === undefined ? undefined : raw ? body : JSON.stringify(body),
+      body: body_,
     });
   } catch {
     throw new ApiError(0, "Нет связи с сервером, повторите позже");
@@ -161,6 +173,24 @@ function searchQuery(p: SearchParams, offset: number): string {
   u.set("limit", String(p.limit ?? 10));
   u.set("offset", String(offset));
   return u.toString();
+}
+
+// multipart-тело POST /cv/employees/bench и PUT /cv/employees/{key} (BF-13). Поля опускаются,
+// если не переданы: backend заменяет только переданное. Роли - повторяющиеся поля "roles";
+// пустой набор - одиночное "" (соглашение backend-тестов: data={"roles": ""}).
+function benchForm(p: { name?: string; deptHeadLogin?: string; roles?: string[]; file?: File | null }): FormData {
+  const f = new FormData();
+  if (p.name !== undefined) f.set("name", p.name);
+  if (p.deptHeadLogin !== undefined) f.set("dept_head_login", p.deptHeadLogin); // "" - «Без РО»
+  if (p.roles !== undefined) {
+    if (p.roles.length === 0) f.set("roles", "");
+    else p.roles.forEach((r) => f.append("roles", r));
+  }
+  if (p.file) {
+    f.set("file", p.file, p.file.name);
+    f.set("file_name", p.file.name);
+  }
+  return f;
 }
 
 export const api = {
@@ -319,6 +349,16 @@ export const api = {
   },
   employeeProfile: (key: string) =>
     request<EmployeeProfileData>("GET", `/resume/employees/${encodeURIComponent(key)}/profile`),
+  // BF-13 «Внешний бэнч» (FR-042…FR-046): справочник ролей, кандидат и его удаление.
+  roles: () => request<RoleOut[]>("GET", "/cv/roles"),
+  // multipart: name обязателен; РО/роли/файл - по желанию (файл фиксируется как Основное CV, FR-027)
+  createBench: (p: { name: string; deptHeadLogin?: string; roles?: string[]; file?: File | null }) =>
+    request<BenchEmployeeOut>("POST", "/cv/employees/bench", benchForm(p)),
+  // bench - Имя/РО/роли/замена Основного CV; прочие - только роли (roles=[] убирает все, roles:"" -> пустой набор)
+  updateEmployee: (key: string, p: { name?: string; deptHeadLogin?: string; roles?: string[]; file?: File | null }) =>
+    request<BenchEmployeeOut>("PUT", `/cv/employees/${encodeURIComponent(key)}`, benchForm(p)),
+  deleteEmployee: (key: string) =>
+    request<void>("DELETE", `/cv/employees/${encodeURIComponent(key)}`),
   // Настройки LLM и сопоставления (только админ, FR-030)
   adminProviders: () => request<ProviderOut[]>("GET", "/admin/llm/providers"),
   createProvider: (body: ProviderCreate) => request<ProviderOut>("POST", "/admin/llm/providers", body),

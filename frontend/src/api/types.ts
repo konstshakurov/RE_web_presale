@@ -243,8 +243,10 @@ export interface EmployeeOut {
   full_name: string;
   status: string;
   assignable: boolean;
+  is_external_bench?: boolean; // true - кандидат внешнего бэнча (ADR-012, BF-13)
   extra_experience?: string | null; // «Подробнее об опыте»
   vacation_plan?: string | null; // поле Jira «Отпуск» как есть
+  roles?: string[]; // роли (FR-043); пусто - строка ролей не отображается
   note?: string | null;
   note_author?: string | null;
   note_updated_at?: string | null;
@@ -316,6 +318,7 @@ export interface MatchItem {
   employee_key: string;
   full_name: string;
   status: string;
+  is_external_bench?: boolean; // true - кандидат внешнего бэнча (FR-047): без кнопки «Назначить»
   percent: number;
   rationale: string;
   gaps?: string[] | null; // чего не хватает до 100%; [] - полное совпадение; null - не рассчитано
@@ -374,6 +377,7 @@ export interface SearchItem {
   employee_key: string;
   full_name: string;
   status: string;
+  is_external_bench?: boolean; // true - кандидат внешнего бэнча (FR-047)
   source: SearchSource;
   percent?: number | null;
   screen_percent?: number | null;
@@ -575,8 +579,11 @@ export interface ResumeItem {
   employee_key: string;
   full_name: string;
   status: string;
+  assignable?: boolean;
+  is_external_bench?: boolean; // true - кандидат внешнего бэнча (ADR-012)
   main_cv_file_id: number | null;
   skills: string[];
+  roles?: string[]; // роли (FR-043); пусто - строка ролей не отображается
   skills_status: string | null; // pending | ok | failed; null - не извлекались
 }
 
@@ -674,4 +681,33 @@ export interface OpResult {
 export interface DeptHead {
   login: string;
   display_name: string;
+}
+
+// Типы BF-13 «Внешний бэнч» (FR-042…FR-046) по backend/openapi.json (Pre.Dev-62).
+export interface RoleOut {
+  id: number;
+  name: string;
+  is_active: boolean; // false - устаревшая роль, в мультивыбор не попадает
+}
+
+// Краткие данные файла в ответе создания/редактирования (FileBrief).
+export interface FileBrief {
+  id: number;
+  file_name: string;
+  extraction_status: "ok" | "error" | "none" | string;
+  extraction_message?: string | null;
+}
+
+// Ответ POST /cv/employees/bench и PUT /cv/employees/{key} (BenchEmployeeOut).
+export interface BenchEmployeeOut {
+  employee_key: string;
+  full_name: string;
+  status: string; // у кандидата всегда «Внешн. бэнч» (ADR-012)
+  is_external_bench: boolean;
+  assignable: boolean; // у кандидата всегда false (FR-008 вне скоупа)
+  dept_head_login: string | null; // null - «Без РО» (FR-002)
+  dept_head_display_name?: string | null;
+  roles: string[]; // названия ролей (FR-043); без ролей список пуст
+  main_cv?: FileBrief | null;
+  replaced_file_id?: number | null; // при замене: прежнее Основное CV, ушедшее в архив (FR-039)
 }

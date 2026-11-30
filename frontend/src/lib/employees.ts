@@ -17,6 +17,9 @@ export const EMPLOYEE_STATUSES = [
 // Статус «Уволен» в «Резюме» и «Сотрудниках» вынесен из списка статусов в тумблер (CR).
 export const FIRED_STATUS = "Уволен";
 
+// Статус кандидата внешнего бэнча (BF-13, ADR-012): не из Jira, константа отображения.
+export const BENCH_STATUS = "Внешн. бэнч";
+
 // Порядок типов в окне загрузки; названия и допустимые типы приходят из GET /cv/limits.
 const KIND_ORDER = ["main_cv", "extra_cv", "materials"];
 
@@ -26,11 +29,12 @@ export interface StatusOption {
 }
 
 // 10 статусов FR-002 в фиксированном порядке (с нулями); статус вне списка (Jira добавила) - в конце.
+// «Внешн. бэнч» (BF-13, FR-044) добавляется всегда последним - чип фильтра обязан быть в списке.
 export function statusOptions(counts: { status: string; count: number }[]): StatusOption[] {
   const byStatus = new Map(counts.map((c) => [c.status, c.count]));
   const known = EMPLOYEE_STATUSES.map((s) => ({ status: s, count: byStatus.get(s) ?? 0 }));
-  const extra = counts.filter((c) => !EMPLOYEE_STATUSES.includes(c.status));
-  return [...known, ...extra.map((c) => ({ status: c.status, count: c.count }))];
+  const extra = counts.filter((c) => !EMPLOYEE_STATUSES.includes(c.status) && c.status !== BENCH_STATUS);
+  return [...known, ...extra.map((c) => ({ status: c.status, count: c.count })), { status: BENCH_STATUS, count: byStatus.get(BENCH_STATUS) ?? 0 }];
 }
 
 // Варианты статусов в «Резюме» и «Сотрудниках»: без «Уволен» (он - отдельный тумблер).

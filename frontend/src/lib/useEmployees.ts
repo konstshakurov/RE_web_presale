@@ -57,5 +57,5 @@ export function useEmployees() {
     setItems((cur) => cur && cur.map((e) => (e.jira_key === key ? { ...e, ...p } : e)));
   }, []);
 
-  return { patch, items, counts, sync, error, refreshing, refreshError, info, refresh };
+  return { patch, reload: load, items, counts, sync, error, refreshing, refreshError, info, refresh };
 }

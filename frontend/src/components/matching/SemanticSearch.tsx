@@ -35,6 +35,7 @@ export function toSearchRow(i: SearchItem): CandidateRow {
     key: i.employee_key,
     name: i.full_name,
     status: i.status,
+    isExternalBench: i.is_external_bench,
     percent: p.value,
     preliminary: p.preliminary,
     sourceLabel: i.source === "fallback" ? SOURCE_LABELS.fallback : undefined,

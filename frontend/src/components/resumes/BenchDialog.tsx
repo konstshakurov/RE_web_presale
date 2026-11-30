@@ -1,0 +1,254 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+
+import { ApiError, api } from "../../api/client";
+import type { BenchEmployeeOut, CvLimits, DeptHead, EmployeeOut, RoleOut } from "../../api/types";
+import { sortDeptHeads } from "../../lib/employeeFilters";
+import { validateUpload } from "../../lib/employees";
+import type { DeptHeadsState } from "../../lib/useDeptHeads";
+import Modal from "../Modal";
+
+export interface BenchDialogProps {
+  mode: "create" | "edit";
+  emp?: EmployeeOut; // только для mode="edit"
+  hasMainCv: boolean; // замена Основного CV - по FR-039 (с архивом)
+  limits: CvLimits | null;
+  deptHeads: DeptHead[];
+  dhState: DeptHeadsState;
+  onClose: () => void;
+  onSaved: (r: BenchEmployeeOut) => void;
+}
+
+// Модальное окно кандидата внешнего бэнча (FR-042/FR-046): Имя (обязательное), РО («Без РО»
+// при пустом), Роли - мультивыбор из GET /cv/roles; «Добавить основное CV» (doc/docx) - только
+// здесь и в окне редактирования bench (решение владельца 30.11.2026). Замена существующего
+// Основного CV - по правилам FR-039 (с архивом). Ошибки валидации - по ответам backend
+// (422/413/415); недопустимый файл на сервер не уходит (проверка до отправки, FR-022 п. 3).
+export default function BenchDialog({ mode, emp, hasMainCv, limits, deptHeads, dhState, onClose, onSaved }: BenchDialogProps) {
+  const bench = mode === "create" || !!emp?.is_external_bench;
+  const [name, setName] = useState(emp?.full_name ?? "");
+  const [deptHead, setDeptHead] = useState(emp?.dept_head_login ?? "");
+  const [selected, setSelected] = useState<string[]>(emp?.roles ?? []);
+  const [roles, setRoles] = useState<RoleOut[] | null>(null);
+  const [rolesError, setRolesError] = useState("");
+  const [file, setFile] = useState<File | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const nameRef = useRef<HTMLInputElement>(null);
+
+  // Справочник ролей для мультивыбора (FR-043): активные; устаревшая роль сотрудника
+  // остаётся отмеченной, но недоступной для снятия
+  useEffect(() => {
+    let alive = true;
+    api
+      .roles()
+      .then((r) => alive && setRoles(r))
+      .catch((e) => alive && setRolesError(e instanceof ApiError ? e.message : "Не удалось загрузить роли"));
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    nameRef.current?.focus();
+  }, []);
+
+  const allowed = useMemo(() => limits?.extensions_by_kind.main_cv ?? ["doc", "docx"], [limits]);
+  const currentNotInList = useMemo(
+    () => (emp?.roles ?? []).filter((r) => !roles?.some((x) => x.name === r)),
+    [emp, roles],
+  );
+  const list = roles ?? [];
+
+  function toggle(role: string) {
+    setSelected((cur) => (cur.includes(role) ? cur.filter((r) => r !== role) : [...cur, role]));
+    setError("");
+  }
+
+  function pickFile(f: File | null) {
+    setFile(f);
+    setError("");
+  }
+
+  async function doSave() {
+    const trimmed = name.trim();
+    if (!trimmed) {
+      setError("Имя обязательно");
+      return;
+    }
+    if (file) {
+      const limits_ = limits ?? {
+        max_file_mb: 10,
+        max_file_bytes: 10 * 1024 * 1024,
+        upload_kinds: { main_cv: "Основное CV" },
+        extensions_by_kind: { main_cv: allowed },
+      };
+      const invalid = validateUpload(file, "main_cv", limits_);
+      if (invalid) {
+        setError(invalid);
+        return;
+      }
+    }
+    setBusy(true);
+    setError("");
+    try {
+      const out =
+        mode === "create"
+          ? await api.createBench({ name: trimmed, deptHeadLogin: deptHead, roles: selected, file })
+          : bench
+            ? await api.updateEmployee(emp!.jira_key, {
+                name: trimmed,
+                deptHeadLogin: deptHead,
+                roles: selected,
+                file: file ?? undefined,
+              })
+            : await api.updateEmployee(emp!.jira_key, { roles: selected }); // Имя/РО из Jira, только чтение (FR-046)
+      onSaved(out);
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "Не удалось сохранить");
+      setBusy(false);
+    }
+  }
+
+  const canSave = name.trim() !== "" && !busy;
+  const exts = allowed.map((x) => `.${x}`).join(", ");
+  const title = mode === "create" ? "Добавить кандидата внешнего бэнча" : `Редактировать: ${emp!.full_name}`;
+  const meta =
+    mode === "create"
+      ? "Кандидат получит статус «Внешн. бэнч» и участвует в сопоставлении (FR-047)"
+      : bench
+        ? "Кандидат внешнего бэнча"
+        : "Данные из Jira: Имя и РО доступны только для чтения (FR-046)";
+
+  const footer = (
+    <>
+      <span className="modal__acts">
+        {busy && (
+          <span className="note-dlg__st">
+            <span className="spinner" aria-hidden="true" /> Сохраняем…
+          </span>
+        )}
+        <button type="button" onClick={onClose} disabled={busy}>
+          Отмена
+        </button>
+        <button type="button" className="primary" disabled={!canSave} onClick={() => void doSave()}>
+          Сохранить
+        </button>
+      </span>
+    </>
+  );
+
+  return (
+    <Modal title={title} wide size="note" meta={meta} footer={footer} closeLabel="Закрыть" closeDisabled={busy} onClose={() => !busy && onClose()}>
+      <form className="bench-dlg" onSubmit={(e) => { e.preventDefault(); void doSave(); }}>
+        <label htmlFor="bench-name">Имя</label>
+        <input
+          id="bench-name"
+          ref={nameRef}
+          type="text"
+          value={name}
+          readOnly={busy || !bench}
+          maxLength={200}
+          required
+          aria-describedby={bench ? undefined : "bench-name-hint"}
+          placeholder="Фамилия Имя"
+          onChange={(e) => {
+            setName(e.target.value);
+            setError("");
+          }}
+        />
+        {!bench && <p id="bench-name-hint" className="hint">Имя берётся из Jira и не редактируется</p>}
+
+        <label htmlFor="bench-dept">РО</label>
+        {bench ? (
+          <select
+            id="bench-dept"
+            value={dhState === "ready" ? deptHead : ""}
+            disabled={busy || dhState !== "ready"}
+            aria-describedby="bench-dept-hint"
+            onChange={(e) => {
+              setDeptHead(e.target.value);
+              setError("");
+            }}
+          >
+            <option value="">Без РО</option>
+            {sortDeptHeads(deptHeads).map((d) => (
+              <option key={d.login} value={d.login}>
+                {d.display_name}
+              </option>
+            ))}
+          </select>
+        ) : (
+          <select id="bench-dept" value={emp?.dept_head_login ?? ""} disabled aria-describedby="bench-dept-hint">
+            <option value="">{emp?.dept_head_display_name || (emp?.dept_head_login ? emp.dept_head_login : "Без РО")}</option>
+          </select>
+        )}
+        <p id="bench-dept-hint" className="hint">
+          {dhState === "ready" || !bench
+            ? "Если РО не указан, у кандидата будет «Без РО» (FR-002)"
+            : dhState === "loading"
+              ? "Загружаем список РО…"
+              : "Список РО недоступен, повторите позже"}
+        </p>
+
+        <fieldset className="bench-roles" disabled={busy}>
+          <legend>Роли</legend>
+          {rolesError ? (
+            <p className="error" role="alert">
+              {rolesError}
+            </p>
+          ) : roles === null ? (
+            <p className="hint" role="status">
+              <span className="spinner" aria-hidden="true" /> Загрузка ролей…
+            </p>
+          ) : (
+            <div className="bench-roles__list">
+              {list.map((r) => (
+                <label key={r.id} className="bench-roles__item">
+                  <input
+                    type="checkbox"
+                    checked={selected.includes(r.name)}
+                    disabled={!r.is_active}
+                    onChange={() => toggle(r.name)}
+                  />
+                  {r.name}
+                  {!r.is_active && <span className="muted"> (устаревшая)</span>}
+                </label>
+              ))}
+              {currentNotInList.map((r) => (
+                <label key={r} className="bench-roles__item">
+                  <input type="checkbox" checked disabled />
+                  {r}
+                  <span className="muted"> (устаревшая)</span>
+                </label>
+              ))}
+            </div>
+          )}
+        </fieldset>
+
+        {bench && (
+          <>
+            <label htmlFor="bench-file">Добавить основное CV</label>
+            <input
+              id="bench-file"
+              type="file"
+              accept={exts}
+              disabled={busy}
+              onChange={(e) => pickFile(e.target.files?.[0] ?? null)}
+            />
+            <p className="hint">
+              {file ? `Выбран файл: ${file.name}. ` : ""}
+              {`Допустимые форматы: ${exts}. Не более ${limits?.max_file_mb ?? 10} МБ, один файл.`}
+              {mode === "edit" && hasMainCv && " Текущее основное CV будет заменено и сохранится в архиве (последние 3 версии)."}
+            </p>
+          </>
+        )}
+
+        {error && (
+          <p className="error" role="alert">
+            {error}
+          </p>
+        )}
+      </form>
+    </Modal>
+  );
+}

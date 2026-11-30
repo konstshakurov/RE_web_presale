@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 
 import { ApiError, api } from "../api/client";
 import type { CvLimits, EmployeeOut, FileOut, ResumeItem, Technology } from "../api/types";
+import { useAuth } from "../auth/AuthContext";
 import DeptHeadSelect, { DeptHeadHint } from "../components/DeptHeadSelect";
 import StatusChips from "../components/StatusChips";
 import CvViewer from "../components/CvViewer";
@@ -13,21 +14,25 @@ import SemanticSearch from "../components/matching/SemanticSearch";
 import Switch from "../components/Switch";
 import FilesCell from "../components/resumes/FilesCell";
 import TechnologyPicker from "../components/resumes/TechnologyPicker";
+import BenchDialog from "../components/resumes/BenchDialog";
+import ConfirmDelete from "../components/resumes/ConfirmDelete";
 import NoteDialog from "../components/resumes/NoteDialog";
+import RowMenu from "../components/resumes/RowMenu";
 import UploadDialog from "../components/resumes/UploadDialog";
 import { baseEmployees, deptHeadLabel, statusCountOptions } from "../lib/employeeFilters";
 import { groupFiles, matchesResume } from "../lib/employees";
+import { statusClass } from "../lib/statusTone";
 import { useDeptHeads } from "../lib/useDeptHeads";
 import { useEmployees } from "../lib/useEmployees";
 
-// Только текст заметки; автор и дата показываются в окне редактирования (KON-115)
+// «Изменить» заметки - синим (текст + иконка, KON-167 раунд 4); при наличии заметки кнопка на следующей строке
 function NoteCell({ emp, onEdit }: { emp: EmployeeOut; onEdit: () => void }) {
   return (
     <div>
-      {emp.note ? <div className="note">{emp.note}</div> : <span className="muted">нет заметки</span>}
+      {emp.note ? <div className="note">{emp.note}</div> : <span className="note muted">нет заметки</span>}
       <button
         type="button"
-        className="act"
+        className={emp.note ? "act act--note act--block" : "act act--note"}
         data-note-key={emp.jira_key}
         onClick={onEdit}
         aria-label={`Изменить заметку: ${emp.full_name}`}
@@ -73,6 +78,8 @@ function SkillsCell({ item }: { item?: ResumeItem }) {
 
 export default function ResumesPage() {
   const [params] = useSearchParams();
+  const { user } = useAuth();
+  const isAdmin = user?.role === "admin";
   const emps = useEmployees();
   const [files, setFiles] = useState<FileOut[] | null>(null);
   const [filesError, setFilesError] = useState("");
@@ -93,6 +100,11 @@ export default function ResumesPage() {
   const [noteFor, setNoteFor] = useState<EmployeeOut | null>(null);
   const [srStatus, setSrStatus] = useState(""); // скрытая озвучка успеха сохранения заметки
   const focusBack = useRef("");
+  // BF-13 (FR-042/FR-045/FR-046): окно кандидата, кебаб, подтверждение удаления
+  const [benchFor, setBenchFor] = useState<{ mode: "create" } | { mode: "edit"; emp: EmployeeOut } | null>(null);
+  const [deleteFor, setDeleteFor] = useState<EmployeeOut | null>(null);
+  const [deleting, setDeleting] = useState(false);
+  const [actionError, setActionError] = useState("");
 
   // После закрытия окна фокус возвращается на «Изменить» этой строки
   useEffect(() => {
@@ -179,6 +191,35 @@ export default function ResumesPage() {
 
   const error = emps.error || filesError;
 
+  // BF-13: после добавления/редактирования кандидата и удаления - перечитать список и файлы
+  const afterAction = useCallback(
+    (message: string) => {
+      setNotice(message);
+      setSrStatus(message);
+      setActionError("");
+      void emps.reload();
+      void loadFiles();
+    },
+    [emps.reload, loadFiles],
+  );
+
+  // Удаление кандидата (FR-045): после подтверждения «Да», 204 - список перечитывается
+  async function onDeleteConfirm() {
+    if (!deleteFor) return;
+    setDeleting(true);
+    setActionError("");
+    try {
+      const name = deleteFor.full_name;
+      await api.deleteEmployee(deleteFor.jira_key);
+      setDeleting(false);
+      setDeleteFor(null);
+      afterAction(`Кандидат «${name}» удалён`);
+    } catch (e) {
+      setDeleting(false);
+      setActionError(e instanceof ApiError ? e.message : "Не удалось удалить кандидата");
+    }
+  }
+
   return (
     <section>
       <EmployeeSyncBar
@@ -261,6 +302,11 @@ export default function ResumesPage() {
       )}
       {notice && <p className="muted">{notice}</p>}
       {resumeError && <p className="muted">{resumeError}</p>}
+      {actionError && (
+        <p className="error" role="alert">
+          {actionError}
+        </p>
+      )}
       {error && (
         <p className="error" role="alert">
           {error}
@@ -270,8 +316,17 @@ export default function ResumesPage() {
 
       {emps.items && (
         <>
-          <p className="muted">
-            Сотрудников: {emps.items.length}, с основным CV: {mainCount}, показано: {rows.length}
+          <p className="resume-sum">
+            <span aria-live="polite">
+              Сотрудников: <b>{emps.items.length}</b>, с основным CV: <b>{mainCount}</b>, показано: <b>{rows.length}</b>
+            </span>
+            {/* «+ Добавить CV» (FR-042, design/KON-167 раунд 4): добавление кандидата - право Админа */}
+            {isAdmin && (
+              <button type="button" className="btn-addcv" onClick={() => setBenchFor({ mode: "create" })}>
+                <ActIcon name="plus" size={13} />
+                Добавить CV
+              </button>
+            )}
           </p>
           {rows.length === 0 ? (
             anyFilter ? (
@@ -293,8 +348,9 @@ export default function ResumesPage() {
               <colgroup>
                 <col style={{ width: "21%" }} />
                 <col style={{ width: "22%" }} />
-                <col style={{ width: "33%" }} />
-                <col style={{ width: "24%" }} />
+                <col style={{ width: "30%" }} />
+                <col style={{ width: "21%" }} />
+                <col />
               </colgroup>
               <thead>
                 <tr>
@@ -302,6 +358,9 @@ export default function ResumesPage() {
                   <th>Файлы</th>
                   <th>Описание</th>
                   <th>Заметка</th>
+                  <th className="c-acts">
+                    <span className="sr-only">Действия</span>
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -317,8 +376,10 @@ export default function ResumesPage() {
                         ) : (
                           e.full_name
                         )}
+                        {/* Роли под именем (FR-043 v1.2): серый текст через «·», одна строка */}
+                        {e.roles && e.roles.length > 0 && <span className="emp-roles">{e.roles.join(" · ")}</span>}
                         <div className="emp__chip">
-                          <span className="status">{e.status}</span>
+                          <span className={statusClass(e.status)}>{e.status}</span>
                         </div>
                       </td>
                       <td>
@@ -337,6 +398,14 @@ export default function ResumesPage() {
                       </td>
                       <td>
                         <NoteCell emp={e} onEdit={() => setNoteFor(e)} />
+                      </td>
+                      <td className="cell-acts">
+                        <RowMenu
+                          emp={e}
+                          isAdmin={isAdmin}
+                          onEdit={() => setBenchFor({ mode: "edit", emp: e })}
+                          onDelete={() => setDeleteFor(e)}
+                        />
                       </td>
                     </tr>
                   );
@@ -380,6 +449,35 @@ export default function ResumesPage() {
             setNoteFor(null);
           }}
         />
+      )}
+      {benchFor && (
+        <BenchDialog
+          mode={benchFor.mode}
+          emp={benchFor.mode === "edit" ? benchFor.emp : undefined}
+          hasMainCv={
+            benchFor.mode === "edit"
+              ? (byEmployee.get(benchFor.emp.jira_key) ?? []).some((f) => f.kind === "main_cv")
+              : false
+          }
+          limits={limits}
+          deptHeads={dh.list}
+          dhState={dh.state}
+          onClose={() => setBenchFor(null)}
+          onSaved={(r) => {
+            setBenchFor(null);
+            const replaced = !!r.replaced_file_id;
+            afterAction(
+              benchFor.mode === "create"
+                ? `Кандидат «${r.full_name}» добавлен${r.main_cv ? `, Основное CV «${r.main_cv.file_name}» загружено` : ""}`
+                : replaced
+                  ? `Изменения сохранены, Основное CV заменено (прежняя версия ушла в архив)`
+                  : "Изменения сохранены",
+            );
+          }}
+        />
+      )}
+      {deleteFor && (
+        <ConfirmDelete name={deleteFor.full_name} busy={deleting} onClose={() => setDeleteFor(null)} onDelete={() => void onDeleteConfirm()} />
       )}
       <div className="sr-status" role="status">
         {srStatus}

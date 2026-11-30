@@ -8,6 +8,7 @@ export interface CandidateRow {
   name: string;
   status: string;
   percent: number | null; // нет процента (fallback) - показываем «без оценки»
+  isExternalBench?: boolean; // кандидат внешнего бэнча (FR-047): без кнопки «Назначить»
   preliminary?: boolean; // предварительная оценка скрининга
   sourceLabel?: string;
   rationale: string;
@@ -97,7 +98,7 @@ export default function CandidateList({ rows, onResume, assign = true, onAssign 
                 <button type="button" onClick={() => onResume(r.key, r.name)}>
                   Резюме
                 </button>
-                {assign && (
+                {assign && !r.isExternalBench && (
                   <button type="button" disabled={!onAssign} onClick={() => onAssign?.(r.key, r.name)}>
                     Назначить
                   </button>

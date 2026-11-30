@@ -6180,6 +6180,522 @@
         "FR-044": false,
         "FR-045": false
       }
+    },
+    "APKG-CR026-CLOSE": {
+      "package_id": "APKG-CR026-CLOSE",
+      "package_title": "CR-026 — BF-13 уточнения по Arch-ревью (решения владельца 30.11.2026): FR-045 v1.1, FR-047 v1.1",
+      "approach": "predictive",
+      "approach_source": "указан в этом вызове",
+      "audience": "all",
+      "sprint_number": "",
+      "req_ids": [
+        "FR-045",
+        "FR-047"
+      ],
+      "created_date": "2026-11-30",
+      "stakeholder_decisions": {
+        "Константин Шакуров": {
+          "stakeholder_name": "Константин Шакуров",
+          "raci": "accountable",
+          "overall_decision": "approved",
+          "req_decisions": [
+            {
+              "req_id": "FR-045",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-047",
+              "decision": "approved"
+            }
+          ],
+          "rejection_reason": "",
+          "comment": "Решения владельца 30.11.2026 по итогам Arch-ревью BF-13: п. 3 «ОК» — кандидат «Внешн. бэнч» без Основного CV не включается в отбор сопоставления (источник компетенций — CV по FR-027), включается после загрузки CV; п. 4 «ОК» — удалённый кандидат скрывается из сохранённых результатов сопоставления при чтении, без принудительного пересчёта кэшей. Также подтверждены: ADR-012 (признак is_external_bench вместо значения статуса) и тон статуса «Внешн. бэнч» (#ece9fb/#4f3d8f — принято в опытную эксплуатацию, «давай попробуем»). Без условий.",
+          "recorded_date": "2026-11-30"
+        }
+      },
+      "baseline_version": "v2.16",
+      "status": "baselined",
+      "verification_snapshot": {
+        "FR-045": false,
+        "FR-047": false
+      }
+    },
+    "APKG-CR026-RESTORE": {
+      "package_id": "APKG-CR026-RESTORE",
+      "package_title": "Восстановление прежних статусов после широкого BFS CR-026",
+      "approach": "predictive",
+      "approach_source": "указан в этом вызове",
+      "audience": "all",
+      "sprint_number": "",
+      "req_ids": [
+        "UC-007",
+        "UC-001",
+        "FR-036",
+        "FR-042",
+        "FR-043",
+        "FR-044",
+        "FR-046",
+        "FR-001",
+        "FR-005",
+        "FR-006",
+        "FR-007",
+        "FR-008",
+        "FR-009",
+        "FR-010",
+        "FR-014",
+        "FR-015",
+        "FR-016",
+        "FR-018",
+        "FR-019",
+        "FR-020",
+        "FR-034",
+        "FR-035",
+        "FR-037",
+        "FR-023",
+        "FR-028",
+        "FR-029",
+        "FR-031",
+        "BP-001",
+        "COMP-SEQ-JiraAssignCandidate",
+        "BR-003",
+        "BR-005",
+        "NFR-010",
+        "NFR-009",
+        "BR-010",
+        "BR-006",
+        "COMP-SEQ-JiraEpicRules",
+        "BR-002",
+        "BR-009",
+        "BR-008",
+        "NFR-008",
+        "COMP-SEQ-JiraIncrementalSync",
+        "FR-038",
+        "UC-002",
+        "UC-003",
+        "UC-004",
+        "UC-005",
+        "UC-006",
+        "FR-002",
+        "FR-011",
+        "FR-013",
+        "FR-026",
+        "COMP-SEQ-JiraChangeStatus",
+        "FR-003",
+        "FR-004",
+        "FR-022",
+        "FR-027",
+        "FR-032",
+        "FR-033",
+        "FR-039",
+        "FR-040",
+        "FR-012",
+        "FR-017",
+        "FR-024",
+        "FR-025",
+        "COMP-SEQ-JiraLoginSession",
+        "COMP-SEQ-JiraSessionExpired",
+        "FR-021",
+        "FR-030",
+        "BR-001",
+        "BR-007",
+        "NFR-007",
+        "NFR-006",
+        "COMP-DB-ReWebPresale",
+        "ERD-001",
+        "DD-001"
+      ],
+      "created_date": "2026-11-30",
+      "stakeholder_decisions": {
+        "Константин Шакуров": {
+          "stakeholder_name": "Константин Шакуров",
+          "raci": "accountable",
+          "overall_decision": "approved",
+          "req_decisions": [
+            {
+              "req_id": "UC-007",
+              "decision": "approved"
+            },
+            {
+              "req_id": "UC-001",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-036",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-042",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-043",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-044",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-046",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-001",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-005",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-006",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-007",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-008",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-009",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-010",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-014",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-015",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-016",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-018",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-019",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-020",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-034",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-035",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-037",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-023",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-028",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-029",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-031",
+              "decision": "approved"
+            },
+            {
+              "req_id": "BP-001",
+              "decision": "approved"
+            },
+            {
+              "req_id": "COMP-SEQ-JiraAssignCandidate",
+              "decision": "approved"
+            },
+            {
+              "req_id": "BR-003",
+              "decision": "approved"
+            },
+            {
+              "req_id": "BR-005",
+              "decision": "approved"
+            },
+            {
+              "req_id": "NFR-010",
+              "decision": "approved"
+            },
+            {
+              "req_id": "NFR-009",
+              "decision": "approved"
+            },
+            {
+              "req_id": "BR-010",
+              "decision": "approved"
+            },
+            {
+              "req_id": "BR-006",
+              "decision": "approved"
+            },
+            {
+              "req_id": "COMP-SEQ-JiraEpicRules",
+              "decision": "approved"
+            },
+            {
+              "req_id": "BR-002",
+              "decision": "approved"
+            },
+            {
+              "req_id": "BR-009",
+              "decision": "approved"
+            },
+            {
+              "req_id": "BR-008",
+              "decision": "approved"
+            },
+            {
+              "req_id": "NFR-008",
+              "decision": "approved"
+            },
+            {
+              "req_id": "COMP-SEQ-JiraIncrementalSync",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-038",
+              "decision": "approved"
+            },
+            {
+              "req_id": "UC-002",
+              "decision": "approved"
+            },
+            {
+              "req_id": "UC-003",
+              "decision": "approved"
+            },
+            {
+              "req_id": "UC-004",
+              "decision": "approved"
+            },
+            {
+              "req_id": "UC-005",
+              "decision": "approved"
+            },
+            {
+              "req_id": "UC-006",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-002",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-011",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-013",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-026",
+              "decision": "approved"
+            },
+            {
+              "req_id": "COMP-SEQ-JiraChangeStatus",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-003",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-004",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-022",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-027",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-032",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-033",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-039",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-040",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-012",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-017",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-024",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-025",
+              "decision": "approved"
+            },
+            {
+              "req_id": "COMP-SEQ-JiraLoginSession",
+              "decision": "approved"
+            },
+            {
+              "req_id": "COMP-SEQ-JiraSessionExpired",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-021",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-030",
+              "decision": "approved"
+            },
+            {
+              "req_id": "BR-001",
+              "decision": "approved"
+            },
+            {
+              "req_id": "BR-007",
+              "decision": "approved"
+            },
+            {
+              "req_id": "NFR-007",
+              "decision": "approved"
+            },
+            {
+              "req_id": "NFR-006",
+              "decision": "approved"
+            },
+            {
+              "req_id": "COMP-DB-ReWebPresale",
+              "decision": "approved"
+            },
+            {
+              "req_id": "ERD-001",
+              "decision": "approved"
+            },
+            {
+              "req_id": "DD-001",
+              "decision": "approved"
+            }
+          ],
+          "rejection_reason": "",
+          "comment": "Только восстановление состояний после ошибочно широкого BFS CR-026: ранее все эти требования были approved (baseline v2.15); это не новая оценка их содержания. Целевые требования CR-026 (FR-045, FR-047) утверждены в APKG-CR026-CLOSE (baseline v2.16). Требования BF-13 (FR-042/043/044/046, UC-007) в списке — утверждены ранее по APKG-BF13-REQ-FINAL (v2.11) и APKG-CR025-CLOSE (v2.14), их содержание CR-026 не меняло.",
+          "recorded_date": "2026-11-30"
+        }
+      },
+      "baseline_version": "v2.17",
+      "status": "baselined",
+      "verification_snapshot": {
+        "UC-007": false,
+        "UC-001": true,
+        "FR-036": true,
+        "FR-042": false,
+        "FR-043": false,
+        "FR-044": false,
+        "FR-046": false,
+        "FR-001": true,
+        "FR-005": true,
+        "FR-006": true,
+        "FR-007": true,
+        "FR-008": true,
+        "FR-009": true,
+        "FR-010": true,
+        "FR-014": true,
+        "FR-015": true,
+        "FR-016": true,
+        "FR-018": true,
+        "FR-019": true,
+        "FR-020": true,
+        "FR-034": true,
+        "FR-035": true,
+        "FR-037": true,
+        "FR-023": true,
+        "FR-028": true,
+        "FR-029": true,
+        "FR-031": true,
+        "BP-001": true,
+        "COMP-SEQ-JiraAssignCandidate": false,
+        "BR-003": true,
+        "BR-005": true,
+        "NFR-010": true,
+        "NFR-009": true,
+        "BR-010": true,
+        "BR-006": true,
+        "COMP-SEQ-JiraEpicRules": false,
+        "BR-002": true,
+        "BR-009": true,
+        "BR-008": true,
+        "NFR-008": true,
+        "COMP-SEQ-JiraIncrementalSync": false,
+        "FR-038": true,
+        "UC-002": true,
+        "UC-003": true,
+        "UC-004": true,
+        "UC-005": true,
+        "UC-006": true,
+        "FR-002": true,
+        "FR-011": true,
+        "FR-013": true,
+        "FR-026": true,
+        "COMP-SEQ-JiraChangeStatus": false,
+        "FR-003": true,
+        "FR-004": true,
+        "FR-022": true,
+        "FR-027": true,
+        "FR-032": true,
+        "FR-033": true,
+        "FR-039": true,
+        "FR-040": true,
+        "FR-012": true,
+        "FR-017": true,
+        "FR-024": true,
+        "FR-025": true,
+        "COMP-SEQ-JiraLoginSession": false,
+        "COMP-SEQ-JiraSessionExpired": false,
+        "FR-021": true,
+        "FR-030": true,
+        "BR-001": true,
+        "BR-007": true,
+        "NFR-007": true,
+        "NFR-006": true,
+        "COMP-DB-ReWebPresale": false,
+        "ERD-001": true,
+        "DD-001": true
+      }
     }
   },
   "baselines": [
@@ -6995,6 +7511,123 @@
       "approved_req_ids": [
         "FR-044",
         "FR-045"
+      ],
+      "open_conditions": [],
+      "force_created": false,
+      "forced_gates": [],
+      "stakeholder_summary": {
+        "Константин Шакуров": {
+          "raci": "accountable",
+          "overall_decision": "approved",
+          "recorded_date": "2026-11-30"
+        }
+      }
+    },
+    {
+      "baseline_version": "v2.16",
+      "package_id": "APKG-CR026-CLOSE",
+      "package_title": "CR-026 — BF-13 уточнения по Arch-ревью (решения владельца 30.11.2026): FR-045 v1.1, FR-047 v1.1",
+      "approach": "predictive",
+      "created_date": "2026-11-30",
+      "decided_by": "Константин Шакуров",
+      "approved_req_ids": [
+        "FR-045",
+        "FR-047"
+      ],
+      "open_conditions": [],
+      "force_created": false,
+      "forced_gates": [],
+      "stakeholder_summary": {
+        "Константин Шакуров": {
+          "raci": "accountable",
+          "overall_decision": "approved",
+          "recorded_date": "2026-11-30"
+        }
+      }
+    },
+    {
+      "baseline_version": "v2.17",
+      "package_id": "APKG-CR026-RESTORE",
+      "package_title": "Восстановление прежних статусов после широкого BFS CR-026",
+      "approach": "predictive",
+      "created_date": "2026-11-30",
+      "decided_by": "Константин Шакуров",
+      "approved_req_ids": [
+        "UC-007",
+        "UC-001",
+        "FR-036",
+        "FR-042",
+        "FR-043",
+        "FR-044",
+        "FR-046",
+        "FR-001",
+        "FR-005",
+        "FR-006",
+        "FR-007",
+        "FR-008",
+        "FR-009",
+        "FR-010",
+        "FR-014",
+        "FR-015",
+        "FR-016",
+        "FR-018",
+        "FR-019",
+        "FR-020",
+        "FR-034",
+        "FR-035",
+        "FR-037",
+        "FR-023",
+        "FR-028",
+        "FR-029",
+        "FR-031",
+        "BP-001",
+        "COMP-SEQ-JiraAssignCandidate",
+        "BR-003",
+        "BR-005",
+        "NFR-010",
+        "NFR-009",
+        "BR-010",
+        "BR-006",
+        "COMP-SEQ-JiraEpicRules",
+        "BR-002",
+        "BR-009",
+        "BR-008",
+        "NFR-008",
+        "COMP-SEQ-JiraIncrementalSync",
+        "FR-038",
+        "UC-002",
+        "UC-003",
+        "UC-004",
+        "UC-005",
+        "UC-006",
+        "FR-002",
+        "FR-011",
+        "FR-013",
+        "FR-026",
+        "COMP-SEQ-JiraChangeStatus",
+        "FR-003",
+        "FR-004",
+        "FR-022",
+        "FR-027",
+        "FR-032",
+        "FR-033",
+        "FR-039",
+        "FR-040",
+        "FR-012",
+        "FR-017",
+        "FR-024",
+        "FR-025",
+        "COMP-SEQ-JiraLoginSession",
+        "COMP-SEQ-JiraSessionExpired",
+        "FR-021",
+        "FR-030",
+        "BR-001",
+        "BR-007",
+        "NFR-007",
+        "NFR-006",
+        "COMP-DB-ReWebPresale",
+        "ERD-001",
+        "DD-001"
       ],
       "open_conditions": [],
       "force_created": false,

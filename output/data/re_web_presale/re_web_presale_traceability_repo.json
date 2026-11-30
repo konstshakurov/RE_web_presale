@@ -313,6 +313,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -631,6 +652,27 @@
           "action": "baselined",
           "baseline_version": "v2.12",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -933,6 +975,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -1227,6 +1290,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.12",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -1559,6 +1643,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -1861,6 +1966,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -2162,6 +2288,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -2487,6 +2634,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -2782,6 +2950,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -3076,6 +3265,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -3415,6 +3625,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -3717,6 +3948,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -4018,6 +4270,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -4325,6 +4598,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -4652,6 +4946,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -4946,6 +5261,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -5264,6 +5600,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -5565,6 +5922,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -5868,6 +6246,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -6170,6 +6569,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -6464,6 +6884,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -6767,6 +7208,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -7068,6 +7530,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -7372,6 +7855,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -7673,6 +8177,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -7976,6 +8501,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -8270,6 +8816,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -8582,6 +9149,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -8876,6 +9464,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -9178,6 +9787,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -9652,6 +10282,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -9946,6 +10597,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -10242,6 +10914,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -10537,6 +11230,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -10831,6 +11545,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -11134,6 +11869,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -11435,6 +12191,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -11738,6 +12515,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -12039,6 +12837,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -12342,6 +13161,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -12644,6 +13484,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -12938,6 +13799,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -13241,6 +14123,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -13542,6 +14445,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -13859,6 +14783,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -14185,6 +15130,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -14491,6 +15457,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -14808,6 +15795,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -15132,6 +16140,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -15434,6 +16463,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -15729,6 +16779,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -15857,6 +16928,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -15969,6 +17061,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -16280,6 +17393,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -16599,6 +17733,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -16900,6 +18055,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.12",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -17250,6 +18426,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -17599,6 +18796,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -17942,6 +19160,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -18243,6 +19482,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -18605,6 +19865,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -18906,6 +20187,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -19209,6 +20511,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -19307,6 +20630,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -20975,6 +22319,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -21166,6 +22531,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -21359,6 +22745,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -21550,6 +22957,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -21743,6 +23171,27 @@
           "action": "baselined",
           "baseline_version": "v2.13",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -21934,6 +23383,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -24444,6 +25914,27 @@
           "action": "baselined",
           "baseline_version": "v2.14",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -24493,6 +25984,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.14",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -24544,6 +26056,27 @@
           "action": "baselined",
           "baseline_version": "v2.15",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -24551,7 +26084,7 @@
       "id": "FR-045",
       "type": "functional",
       "title": "Кебаб-меню в разделе «Резюме»: удаление кандидата с подтверждением",
-      "version": "1.0",
+      "version": "1.1",
       "status": "approved",
       "priority": "High",
       "owner": "Владелец продукта (Руководитель направления Аналитики)",
@@ -24593,6 +26126,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.15",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.16",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -24644,6 +26198,27 @@
           "action": "baselined",
           "baseline_version": "v2.14",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -24651,7 +26226,7 @@
       "id": "FR-047",
       "type": "functional",
       "title": "Участие кандидатов внешнего бэнча в LLM-сопоставлении",
-      "version": "1.0",
+      "version": "1.1",
       "status": "approved",
       "priority": "High",
       "owner": "Владелец продукта (Руководитель направления Аналитики)",
@@ -24693,6 +26268,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.13",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.16",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -24743,6 +26339,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.14",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-026 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -25059,6 +26676,233 @@
         "verdict": "Approved",
         "decided_by": "Константин Шакуров",
         "rationale": "Решение владельца 30.11.2026 («Считай наш последний прототип исходником для BF-13… С учетом этого сверяй»): прототип design/KON-167 — источник для BF-13; поле «Добавить основное CV» с ограниченной доступностью; роли текстом «·»; точка входа «+ Добавить CV». Cost Low — правки формулировок до начала реализации; роль PM уже учтена (FR-043 v1.1).",
+        "modification_notes": "",
+        "decision_date": "2026-11-30"
+      }
+    },
+    {
+      "id": "CR-026",
+      "type": "change_request",
+      "title": "BF-13: уточнения по итогам архитектурного ревью — FR-045 (скрытие из результатов без пересчёта кэшей), FR-047 (кандидат без Основного CV не включается в сопоставление)",
+      "description": "По итогам Pre.Arch-N BF-13 (Arch, 30.11.2026) и подтверждений владельца 30.11.2026:\n1. FR-045: после удаления кандидата он СКРЫВАЕТСЯ из сохранённых результатов сопоставления при чтении (фильтрация по существующим сотрудникам) — без принудительного пересчёта кэшей; пользовательский эффект тот же, дешевле. Подтверждено владельцем (п. 4 «ОК»).\n2. FR-047: кандидат «Внешн. бэнч» БЕЗ Основного CV в отбор сопоставления НЕ включается (оценивать не по чем — FR-027: источник компетенций — CV); включается после загрузки CV (в окне добавления, через FR-022 или «Редактировать»). Подтверждено владельцем (п. 3 «ОК»); формулировка «состав CV может быть неполным» снята как двусмысленная.\nЦели: FR-045, FR-047.",
+      "initiator": "Arch (Pre.Arch-N) по подтверждениям владельца 30.11.2026",
+      "cr_type": "change_existing",
+      "formality": "standard",
+      "urgency": "Normal",
+      "project_phase": "development",
+      "regulatory": false,
+      "target_req_ids": [
+        "FR-045",
+        "FR-047"
+      ],
+      "related_cr_ids": [],
+      "status": "approved",
+      "opened_date": "2026-11-30",
+      "impact_analysis": {
+        "affected_count": 77,
+        "affected_ids": [
+          "UC-007",
+          "UC-001",
+          "FR-036",
+          "FR-042",
+          "FR-043",
+          "FR-044",
+          "FR-046",
+          "FR-001",
+          "FR-005",
+          "FR-006",
+          "FR-007",
+          "FR-008",
+          "FR-009",
+          "FR-010",
+          "FR-014",
+          "FR-015",
+          "FR-016",
+          "FR-018",
+          "FR-019",
+          "FR-020",
+          "FR-034",
+          "FR-035",
+          "FR-037",
+          "FR-023",
+          "FR-028",
+          "FR-029",
+          "FR-031",
+          "BP-001",
+          "COMP-SEQ-JiraAssignCandidate",
+          "BR-003",
+          "BR-005",
+          "NFR-010",
+          "NFR-009",
+          "BR-010",
+          "BR-006",
+          "COMP-SEQ-JiraEpicRules",
+          "BR-002",
+          "BR-009",
+          "BR-008",
+          "NFR-008",
+          "COMP-SEQ-JiraIncrementalSync",
+          "FR-038",
+          "UC-002",
+          "UC-003",
+          "UC-004",
+          "UC-005",
+          "UC-006",
+          "FR-002",
+          "FR-011",
+          "FR-013",
+          "FR-026",
+          "COMP-SEQ-JiraChangeStatus",
+          "FR-003",
+          "FR-004",
+          "FR-022",
+          "FR-027",
+          "FR-032",
+          "FR-033",
+          "FR-039",
+          "FR-040",
+          "FR-012",
+          "FR-017",
+          "FR-024",
+          "FR-025",
+          "COMP-SEQ-JiraLoginSession",
+          "COMP-SEQ-JiraSessionExpired",
+          "FR-021",
+          "FR-030",
+          "BR-001",
+          "BR-007",
+          "NFR-007",
+          "NFR-006",
+          "COMP-DB-ReWebPresale",
+          "ERD-001",
+          "DD-001",
+          "FR-045",
+          "FR-047"
+        ],
+        "impact_auto": "High",
+        "impact_score": 3,
+        "schedule_auto": "High",
+        "schedule_score": 3,
+        "by_relation": {
+          "derives": [
+            "UC-007",
+            "UC-001",
+            "FR-042",
+            "FR-043",
+            "FR-044",
+            "FR-046",
+            "FR-001",
+            "FR-005",
+            "FR-006",
+            "FR-007",
+            "FR-008",
+            "FR-009",
+            "FR-010",
+            "FR-014",
+            "FR-015",
+            "FR-016",
+            "FR-018",
+            "FR-019",
+            "FR-020",
+            "FR-034",
+            "FR-035",
+            "FR-037",
+            "FR-023",
+            "FR-028",
+            "FR-029",
+            "FR-031",
+            "BP-001",
+            "BR-003",
+            "BR-005",
+            "NFR-010",
+            "NFR-009",
+            "BR-010",
+            "BR-006",
+            "BR-002",
+            "BR-009",
+            "BR-008",
+            "NFR-008",
+            "FR-038",
+            "UC-002",
+            "UC-003",
+            "UC-004",
+            "UC-005",
+            "UC-006",
+            "FR-002",
+            "FR-011",
+            "FR-013",
+            "FR-026",
+            "FR-003",
+            "FR-004",
+            "FR-022",
+            "FR-027",
+            "FR-032",
+            "FR-033",
+            "FR-039",
+            "FR-040",
+            "FR-012",
+            "FR-017",
+            "FR-024",
+            "FR-025",
+            "FR-021",
+            "FR-030",
+            "BR-001",
+            "BR-007",
+            "NFR-007",
+            "NFR-006"
+          ],
+          "depends": [
+            "FR-036"
+          ],
+          "satisfies": [
+            "COMP-SEQ-JiraAssignCandidate",
+            "COMP-SEQ-JiraEpicRules",
+            "COMP-SEQ-JiraIncrementalSync",
+            "COMP-SEQ-JiraChangeStatus",
+            "COMP-SEQ-JiraLoginSession",
+            "COMP-SEQ-JiraSessionExpired",
+            "COMP-DB-ReWebPresale",
+            "ERD-001",
+            "DD-001"
+          ]
+        },
+        "volatile_req_ids": [
+          "FR-036",
+          "FR-008",
+          "FR-015",
+          "FR-034",
+          "FR-035",
+          "FR-038",
+          "FR-011",
+          "FR-026"
+        ],
+        "priority_conflicts": [],
+        "no_br_trace": [
+          "FR-045",
+          "FR-047"
+        ],
+        "analysis_date": "2026-11-30"
+      },
+      "score": {
+        "benefit": "Low",
+        "benefit_n": 1,
+        "cost": "Low",
+        "cost_n": 1,
+        "urgency": "Normal",
+        "urgency_n": 1,
+        "impact_auto": "High",
+        "impact_n": 3,
+        "schedule_auto": "High",
+        "schedule_n": 3,
+        "total_score": 2.0,
+        "formula_verdict": "⏳ Defer",
+        "ba_notes": "Уточнение трактовок двух требований BF-13 по итогам архитектурного ревью, до начала реализации; решения владельца получены. Влияние на соседние требования отсутствует (проверить BFS).",
+        "scored_date": "2026-11-30"
+      },
+      "decision": {
+        "verdict": "Approved",
+        "decided_by": "Константин Шакуров",
+        "rationale": "Решения владельца 30.11.2026 по итогам Arch-ревью: п. 3 «ОК» (кандидат без Основного CV не включается в сопоставление, включается после загрузки CV) и п. 4 «ОК» (удалённый кандидат скрывается из сохранённых результатов чтением, без пересчёта кэшей). Cost Low — уточнение трактовок до начала реализации.",
         "modification_notes": "",
         "decision_date": "2026-11-30"
       }
@@ -27506,6 +29350,20 @@
       "to": "UC-007",
       "relation": "modifies",
       "rationale": "CR CR-025 modifies UC-007",
+      "added_date": "2026-11-30"
+    },
+    {
+      "from": "CR-026",
+      "to": "FR-045",
+      "relation": "modifies",
+      "rationale": "CR CR-026 modifies FR-045",
+      "added_date": "2026-11-30"
+    },
+    {
+      "from": "CR-026",
+      "to": "FR-047",
+      "relation": "modifies",
+      "rationale": "CR CR-026 modifies FR-047",
       "added_date": "2026-11-30"
     }
   ],
@@ -34627,6 +36485,124 @@
         }
       },
       "reason": "CR-025: сверка требований BF-13 с утверждённым визуалом design/KON-167 (решение владельца 30.11.2026)",
+      "note": "",
+      "date": "2026-11-30"
+    },
+    {
+      "date": "2026-11-30",
+      "action": "cr_opened",
+      "cr_id": "CR-026",
+      "initiator": "Arch (Pre.Arch-N) по подтверждениям владельца 30.11.2026"
+    },
+    {
+      "date": "2026-11-30",
+      "action": "cr_resolved",
+      "cr_id": "CR-026",
+      "decision": "Approved",
+      "decided_by": "Константин Шакуров",
+      "updated_requirements": [
+        "FR-043",
+        "UC-001",
+        "COMP-DB-ReWebPresale",
+        "FR-001",
+        "BR-001",
+        "COMP-SEQ-JiraEpicRules",
+        "COMP-SEQ-JiraAssignCandidate",
+        "BR-006",
+        "FR-027",
+        "FR-036",
+        "FR-019",
+        "FR-016",
+        "FR-031",
+        "FR-017",
+        "UC-007",
+        "FR-035",
+        "FR-014",
+        "FR-003",
+        "FR-006",
+        "FR-020",
+        "UC-004",
+        "FR-015",
+        "FR-007",
+        "FR-039",
+        "FR-024",
+        "FR-021",
+        "UC-005",
+        "COMP-SEQ-JiraLoginSession",
+        "FR-009",
+        "FR-026",
+        "FR-013",
+        "COMP-SEQ-JiraIncrementalSync",
+        "FR-047",
+        "FR-044",
+        "FR-005",
+        "BR-010",
+        "FR-040",
+        "FR-011",
+        "FR-012",
+        "FR-042",
+        "ERD-001",
+        "NFR-008",
+        "FR-002",
+        "BR-008",
+        "BR-002",
+        "NFR-009",
+        "DD-001",
+        "FR-008",
+        "FR-018",
+        "FR-046",
+        "FR-029",
+        "FR-034",
+        "BR-005",
+        "FR-010",
+        "BR-009",
+        "COMP-SEQ-JiraChangeStatus",
+        "FR-032",
+        "BR-003",
+        "BP-001",
+        "FR-037",
+        "UC-006",
+        "UC-002",
+        "NFR-007",
+        "FR-025",
+        "FR-022",
+        "BR-007",
+        "FR-030",
+        "UC-003",
+        "FR-045",
+        "FR-038",
+        "NFR-006",
+        "NFR-010",
+        "FR-004",
+        "FR-023",
+        "FR-028",
+        "FR-033",
+        "COMP-SEQ-JiraSessionExpired"
+      ]
+    },
+    {
+      "action": "requirement_updated",
+      "req_id": "FR-045",
+      "changes": {
+        "version": {
+          "from": "1.0",
+          "to": "1.1"
+        }
+      },
+      "reason": "CR-026: уточнение трактовок по итогам Arch-ревью, подтверждено владельцем 30.11.2026",
+      "note": "",
+      "date": "2026-11-30"
+    },
+    {
+      "action": "requirement_updated",
+      "req_id": "FR-047",
+      "changes": {
+        "version": {
+          "from": "1.0",
+          "to": "1.1"
+        }
+      },
+      "reason": "CR-026: уточнение трактовок по итогам Arch-ревью, подтверждено владельцем 30.11.2026",
       "note": "",
       "date": "2026-11-30"
     }

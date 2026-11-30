@@ -10,8 +10,8 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import TYPE_CHECKING, Any
 
-from .mapping import EmployeeRow, NeedRow
 from .duplicates import canonical_pair, match_percent
+from .mapping import EmployeeRow, NeedRow
 
 if TYPE_CHECKING:
     from psycopg_pool import ConnectionPool
@@ -624,40 +624,50 @@ class SyncRepo:
     def list_employees(
         self, *, status: str | list[str] | None, assignable: bool | None, query: str | None,
         limit: int, offset: int, dept_head: str | None = None, include_dismissed: bool = True,
+        is_external_bench: bool | None = None,
     ) -> tuple[list[dict[str, Any]], int]:
         """Все фильтры по И. ``status`` - один или несколько статусов; ``dept_head`` - логин РО
-        либо ``NO_DEPT_HEAD`` («Без РО», IS NULL); ``include_dismissed=False`` скрывает «Уволен»."""
+        либо ``NO_DEPT_HEAD`` («Без РО», IS NULL); ``include_dismissed=False`` скрывает «Уволен»;
+        ``is_external_bench`` - фильтр «Внешн. бэнч» (FR-044), сочетается по И."""
         conds: list[str] = []
         params: list[Any] = []
         statuses = [status] if isinstance(status, str) else list(status or [])
         statuses = [s for s in statuses if s]
         if statuses:
-            conds.append("status = ANY(%s::text[])")
+            conds.append("e.status = ANY(%s::text[])")
             params.append(statuses)
         if not include_dismissed:
-            conds.append("status <> %s")
+            conds.append("e.status <> %s")
             params.append(DISMISSED_STATUS)
         if dept_head == NO_DEPT_HEAD:
-            conds.append("dept_head_login IS NULL")
+            conds.append("e.dept_head_login IS NULL")
         elif dept_head:
-            conds.append("dept_head_login = %s")
+            conds.append("e.dept_head_login = %s")
             params.append(dept_head.lower())
+        if is_external_bench is not None:
+            conds.append("e.is_external_bench = %s")
+            params.append(is_external_bench)
         if assignable is not None:
-            conds.append("assignable = %s")
+            conds.append("e.assignable = %s")
             params.append(assignable)
         if query:
-            conds.append("full_name ILIKE %s")
+            conds.append("e.full_name ILIKE %s")
             params.append("%" + query.replace("\\", "\\\\").replace("%", "\\%")
                           .replace("_", "\\_") + "%")
         where = (" WHERE " + " AND ".join(conds)) if conds else ""
         with self._pool_for(SCOPE_EMPLOYEES).connection() as conn:
-            total = conn.execute(f"SELECT count(*) FROM cv.employee{where}", params).fetchone()[0]
+            total = conn.execute(
+                f"SELECT count(*) FROM cv.employee e{where}", params).fetchone()[0]
             cur = conn.execute(
-                "SELECT jira_key, full_name, status, assignable, extra_experience, "
-                "vacation_plan, dept_head_login, dept_head_display_name, "
-                "note, note_author, note_updated_at, synced_at "
-                "FROM cv.employee"
-                f"{where} ORDER BY full_name, jira_key LIMIT %s OFFSET %s",
+                "SELECT e.jira_key, e.full_name, e.status, e.assignable, e.extra_experience, "
+                "e.vacation_plan, e.dept_head_login, e.dept_head_display_name, "
+                "e.is_external_bench, "
+                "COALESCE((SELECT array_agg(r.name ORDER BY r.name) FROM cv.employee_role er "
+                "JOIN cv.role r ON r.id = er.role_id WHERE er.employee_key = e.jira_key), '{}') "
+                "AS roles, "
+                "e.note, e.note_author, e.note_updated_at, e.synced_at "
+                "FROM cv.employee e"
+                f"{where} ORDER BY e.full_name, e.jira_key LIMIT %s OFFSET %s",
                 [*params, limit, offset],
             )
             cols = [d.name for d in cur.description]

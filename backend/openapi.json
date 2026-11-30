@@ -145,6 +145,239 @@
         "title": "AssignIn",
         "type": "object"
       },
+      "BenchEmployeeOut": {
+        "properties": {
+          "assignable": {
+            "description": "У кандидата всегда false (FR-008 вне скоупа)",
+            "title": "Assignable",
+            "type": "boolean"
+          },
+          "dept_head_display_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dept Head Display Name"
+          },
+          "dept_head_login": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "null - «Без РО» (FR-002)",
+            "title": "Dept Head Login"
+          },
+          "employee_key": {
+            "title": "Employee Key",
+            "type": "string"
+          },
+          "full_name": {
+            "title": "Full Name",
+            "type": "string"
+          },
+          "is_external_bench": {
+            "title": "Is External Bench",
+            "type": "boolean"
+          },
+          "main_cv": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FileBrief"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "replaced_file_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "При замене: прежнее Основное CV, ушедшее в архив (FR-039)",
+            "title": "Replaced File Id"
+          },
+          "roles": {
+            "description": "Названия ролей (FR-043); без ролей список пуст",
+            "items": {
+              "type": "string"
+            },
+            "title": "Roles",
+            "type": "array"
+          },
+          "status": {
+            "description": "У кандидата всегда «Внешн. бэнч» (константа, ADR-012)",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "employee_key",
+          "full_name",
+          "status",
+          "is_external_bench",
+          "assignable",
+          "dept_head_login",
+          "roles"
+        ],
+        "title": "BenchEmployeeOut",
+        "type": "object"
+      },
+      "Body_create_bench_cv_employees_bench_post": {
+        "properties": {
+          "dept_head_login": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Логин РО из списка; не указан - «Без РО»",
+            "title": "Dept Head Login"
+          },
+          "file": {
+            "anyOf": [
+              {
+                "contentMediaType": "application/octet-stream",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Файл CV doc/docx (необязательный)",
+            "title": "File"
+          },
+          "file_name": {
+            "anyOf": [
+              {
+                "maxLength": 1024,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Имя файла",
+            "title": "File Name"
+          },
+          "name": {
+            "description": "Имя кандидата (обязательное, FR-042)",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "roles": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Названия ролей из GET /cv/roles (мультивыбор)",
+            "title": "Roles"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "Body_create_bench_cv_employees_bench_post",
+        "type": "object"
+      },
+      "Body_update_employee_cv_employees__employee_key__put": {
+        "properties": {
+          "dept_head_login": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Логин РО; только bench",
+            "title": "Dept Head Login"
+          },
+          "file": {
+            "anyOf": [
+              {
+                "contentMediaType": "application/octet-stream",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Файл CV doc/docx; только bench",
+            "title": "File"
+          },
+          "file_name": {
+            "anyOf": [
+              {
+                "maxLength": 1024,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Имя файла",
+            "title": "File Name"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Имя; только bench",
+            "title": "Name"
+          },
+          "roles": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Замена набора ролей (все допущенные); не передано - не менять; пустой список - убрать все",
+            "title": "Roles"
+          }
+        },
+        "title": "Body_update_employee_cv_employees__employee_key__put",
+        "type": "object"
+      },
       "CreateGroupRequest": {
         "properties": {
           "name": {
@@ -389,6 +622,11 @@
             "title": "Full Name",
             "type": "string"
           },
+          "is_external_bench": {
+            "description": "true - кандидат внешнего бэнча (ADR-012); статус «Внешн. бэнч»",
+            "title": "Is External Bench",
+            "type": "boolean"
+          },
           "jira_key": {
             "title": "Jira Key",
             "type": "string"
@@ -438,6 +676,15 @@
             ],
             "title": "Note Updated At"
           },
+          "roles": {
+            "default": [],
+            "description": "Роли (FR-043); пусто - строка ролей не отображается",
+            "items": {
+              "type": "string"
+            },
+            "title": "Roles",
+            "type": "array"
+          },
           "status": {
             "title": "Status",
             "type": "string"
@@ -465,6 +712,7 @@
           "full_name",
           "status",
           "assignable",
+          "is_external_bench",
           "synced_at"
         ],
         "title": "EmployeeOut",
@@ -634,6 +882,40 @@
           "options"
         ],
         "title": "FieldOut",
+        "type": "object"
+      },
+      "FileBrief": {
+        "properties": {
+          "extraction_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extraction Message"
+          },
+          "extraction_status": {
+            "title": "Extraction Status",
+            "type": "string"
+          },
+          "file_name": {
+            "title": "File Name",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "file_name",
+          "extraction_status"
+        ],
+        "title": "FileBrief",
         "type": "object"
       },
       "FileLink": {
@@ -1165,6 +1447,11 @@
             "description": "Чего не хватает до 100% (до 5 пунктов); [] - полное совпадение; null - не рассчитано (оценка до расширения), нужен «Пересчитать»",
             "title": "Gaps"
           },
+          "is_external_bench": {
+            "description": "true - кандидат внешнего бэнча: кнопка «Назначить» не показывается (FR-047, UC-007), Jira-ссылки нет",
+            "title": "Is External Bench",
+            "type": "boolean"
+          },
           "note": {
             "anyOf": [
               {
@@ -1224,7 +1511,7 @@
             "type": "boolean"
           },
           "status": {
-            "description": "Статус сотрудника в Jira",
+            "description": "Статус сотрудника в Jira либо «Внешн. бэнч» (кандидат)",
             "title": "Status",
             "type": "string"
           }
@@ -1233,6 +1520,7 @@
           "employee_key",
           "full_name",
           "status",
+          "is_external_bench",
           "percent",
           "rationale",
           "note",
@@ -2781,6 +3069,11 @@
             "title": "Full Name",
             "type": "string"
           },
+          "is_external_bench": {
+            "description": "true - кандидат внешнего бэнча (ADR-012); доступно удаление (FR-045)",
+            "title": "Is External Bench",
+            "type": "boolean"
+          },
           "main_cv_file_id": {
             "anyOf": [
               {
@@ -2837,6 +3130,15 @@
             ],
             "title": "Note Updated At"
           },
+          "roles": {
+            "default": [],
+            "description": "Роли (FR-043); пусто - строка ролей не отображается",
+            "items": {
+              "type": "string"
+            },
+            "title": "Roles",
+            "type": "array"
+          },
           "skills": {
             "items": {
               "type": "string"
@@ -2877,6 +3179,7 @@
           "full_name",
           "status",
           "assignable",
+          "is_external_bench",
           "description",
           "vacation_plan",
           "note",
@@ -2937,6 +3240,30 @@
           "count"
         ],
         "title": "ResumeStatusCount",
+        "type": "object"
+      },
+      "RoleOut": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "is_active": {
+            "description": "false - устаревшая роль, в мультивыбор не попадает",
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "is_active"
+        ],
+        "title": "RoleOut",
         "type": "object"
       },
       "RosSettingsIn": {
@@ -3262,6 +3589,11 @@
             "description": "Чего не хватает до 100% (до 5 пунктов); [] - полное совпадение; null - не рассчитано (или оценка не LLM), нужен «Пересчитать»",
             "title": "Gaps"
           },
+          "is_external_bench": {
+            "description": "true - кандидат внешнего бэнча: кнопка «Назначить» не показывается (FR-047, UC-007), Jira-ссылки нет",
+            "title": "Is External Bench",
+            "type": "boolean"
+          },
           "matched_skills": {
             "items": {
               "type": "string"
@@ -3374,6 +3706,7 @@
           "employee_key",
           "full_name",
           "status",
+          "is_external_bench",
           "source",
           "rationale",
           "score",
@@ -5915,6 +6248,189 @@
         ]
       }
     },
+    "/cv/employees/bench": {
+      "post": {
+        "description": "Добавить кандидата внешнего бэнча (FR-042, UC-007). Файл отклоняется ДО создания\nкандидата (AC-5): недопустимый формат или сверх лимита - кандидат не создаётся.",
+        "operationId": "create_bench_cv_employees_bench_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_create_bench_cv_employees_bench_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BenchEmployeeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется вход"
+          },
+          "403": {
+            "description": "Добавление кандидата - только Админ (FR-042)"
+          },
+          "413": {
+            "description": "Файл больше лимита"
+          },
+          "415": {
+            "description": "Недопустимый формат файла"
+          },
+          "422": {
+            "description": "Пустое имя, роль или РО не из справочника, пустой файл"
+          }
+        },
+        "security": [
+          {
+            "SessionCookie": []
+          },
+          {
+            "CsrfToken": []
+          }
+        ],
+        "summary": "Create Bench",
+        "tags": [
+          "cv"
+        ]
+      }
+    },
+    "/cv/employees/{employee_key}": {
+      "delete": {
+        "description": "Удалить кандидата (FR-045): физически, в одной транзакции - файлы, роли, оценки и\nстрока cv.employee. Сотрудники из Jira удалению не подлежат. Сохранённые результаты\nсопоставления скрываются при чтении (FR-047), кэши не пересчитываются.",
+        "operationId": "delete_employee_cv_employees__employee_key__delete",
+        "parameters": [
+          {
+            "description": "Ключ карточки сотрудника (Jira) или кандидата бэнча (bench-<uuid>)",
+            "in": "path",
+            "name": "employee_key",
+            "required": true,
+            "schema": {
+              "description": "Ключ карточки сотрудника (Jira) или кандидата бэнча (bench-<uuid>)",
+              "pattern": "^[A-Z][A-Z0-9_]*-[0-9]+$|^bench-[0-9a-f-]{36}$",
+              "title": "Employee Key",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется вход"
+          },
+          "403": {
+            "description": "Удаление кандидата - только Админ (FR-045)"
+          },
+          "404": {
+            "description": "Сотрудник не найден"
+          },
+          "409": {
+            "description": "Удаление доступно только кандидату внешнего бэнча"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "SessionCookie": []
+          },
+          {
+            "CsrfToken": []
+          }
+        ],
+        "summary": "Delete Employee",
+        "tags": [
+          "cv"
+        ]
+      },
+      "put": {
+        "description": "Редактировать карточку (FR-046). У bench - Имя, РО, роли, «Добавить основное CV»\n(замена по FR-039, с архивом); у сотрудников из Jira - только роли (Имя/РО read-only).\nПоля заменяются только переданные: без ролей список ролей не меняется (roles=[] - убрать все).",
+        "operationId": "update_employee_cv_employees__employee_key__put",
+        "parameters": [
+          {
+            "description": "Ключ карточки сотрудника (Jira) или кандидата бэнча (bench-<uuid>)",
+            "in": "path",
+            "name": "employee_key",
+            "required": true,
+            "schema": {
+              "description": "Ключ карточки сотрудника (Jira) или кандидата бэнча (bench-<uuid>)",
+              "pattern": "^[A-Z][A-Z0-9_]*-[0-9]+$|^bench-[0-9a-f-]{36}$",
+              "title": "Employee Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_update_employee_cv_employees__employee_key__put"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BenchEmployeeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется вход"
+          },
+          "403": {
+            "description": "CSRF"
+          },
+          "404": {
+            "description": "Сотрудник не найден"
+          },
+          "413": {
+            "description": "Файл больше лимита"
+          },
+          "415": {
+            "description": "Недопустимый формат файла"
+          },
+          "422": {
+            "description": "Имя/РО не-bench, роль или РО не из справочника, пустое имя"
+          }
+        },
+        "security": [
+          {
+            "SessionCookie": []
+          },
+          {
+            "CsrfToken": []
+          }
+        ],
+        "summary": "Update Employee",
+        "tags": [
+          "cv"
+        ]
+      }
+    },
     "/cv/employees/{employee_key}/files": {
       "get": {
         "operationId": "employee_files_cv_employees__employee_key__files_get",
@@ -6511,6 +7027,43 @@
           }
         ],
         "summary": "Set Limits",
+        "tags": [
+          "cv"
+        ]
+      }
+    },
+    "/cv/roles": {
+      "get": {
+        "description": "Справочник ролей для мультивыбора и отображения (FR-043): только активные.",
+        "operationId": "list_roles_cv_roles_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RoleOut"
+                  },
+                  "title": "Response List Roles Cv Roles Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется вход"
+          },
+          "403": {
+            "description": "CSRF или права"
+          }
+        },
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "summary": "List Roles",
         "tags": [
           "cv"
         ]
@@ -8273,6 +8826,24 @@
             }
           },
           {
+            "description": "Фильтр «Внешн. бэнч» (FR-044): true - только кандидаты бэнча, false - без них; сочетается с остальными фильтрами по И",
+            "in": "query",
+            "name": "is_external_bench",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Фильтр «Внешн. бэнч» (FR-044): true - только кандидаты бэнча, false - без них; сочетается с остальными фильтрами по И",
+              "title": "Is External Bench"
+            }
+          },
+          {
             "description": "Технологии (повторяемый параметр)",
             "in": "query",
             "name": "technology",
@@ -8375,13 +8946,13 @@
         "operationId": "employee_profile_resume_employees__employee_key__profile_get",
         "parameters": [
           {
-            "description": "Ключ карточки сотрудника",
+            "description": "Ключ карточки сотрудника (Jira) или кандидата бэнча (bench-<uuid>, FR-042)",
             "in": "path",
             "name": "employee_key",
             "required": true,
             "schema": {
-              "description": "Ключ карточки сотрудника",
-              "pattern": "^[A-Z][A-Z0-9_]*-[0-9]+$",
+              "description": "Ключ карточки сотрудника (Jira) или кандидата бэнча (bench-<uuid>, FR-042)",
+              "pattern": "^[A-Z][A-Z0-9_]*-[0-9]+$|^bench-[0-9a-f-]{36}$",
               "title": "Employee Key",
               "type": "string"
             }
@@ -8435,13 +9006,13 @@
         "operationId": "extract_skills_resume_employees__employee_key__skills_post",
         "parameters": [
           {
-            "description": "Ключ карточки сотрудника",
+            "description": "Ключ карточки сотрудника (Jira) или кандидата бэнча (bench-<uuid>, FR-042)",
             "in": "path",
             "name": "employee_key",
             "required": true,
             "schema": {
-              "description": "Ключ карточки сотрудника",
-              "pattern": "^[A-Z][A-Z0-9_]*-[0-9]+$",
+              "description": "Ключ карточки сотрудника (Jira) или кандидата бэнча (bench-<uuid>, FR-042)",
+              "pattern": "^[A-Z][A-Z0-9_]*-[0-9]+$|^bench-[0-9a-f-]{36}$",
               "title": "Employee Key",
               "type": "string"
             }
@@ -8936,6 +9507,24 @@
               "description": "false - скрыть уволенных («Показывать уволенных» выключено)",
               "title": "Include Dismissed",
               "type": "boolean"
+            }
+          },
+          {
+            "description": "Фильтр «Внешн. бэнч» (FR-044): true - только кандидаты бэнча, false - без них; сочетается с остальными фильтрами по И",
+            "in": "query",
+            "name": "is_external_bench",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Фильтр «Внешн. бэнч» (FR-044): true - только кандидаты бэнча, false - без них; сочетается с остальными фильтрами по И",
+              "title": "Is External Bench"
             }
           },
           {

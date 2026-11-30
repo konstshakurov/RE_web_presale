@@ -45,6 +45,7 @@ class CandRow:
     full_name: str
     status: str
     assignable: bool
+    is_external_bench: bool
     note: str | None
     note_author: str | None
     note_updated_at: datetime | None
@@ -75,6 +76,7 @@ class ResumeRow:
     full_name: str
     status: str
     assignable: bool
+    is_external_bench: bool
     extra_experience: str | None
     vacation_plan: str | None
     note: str | None
@@ -85,6 +87,7 @@ class ResumeRow:
     extraction_status: str | None
     skills: tuple[str, ...]
     skills_status: str | None  # pending | ok | failed | None - не извлекались
+    roles: tuple[str, ...] = ()  # названия ролей (FR-043), порядок алфавитный
 
 
 @dataclass(frozen=True)
@@ -232,7 +235,7 @@ def _dept_head_cond(dept_head: str | None) -> tuple[str, list[str]]:
 
 
 _CAND = (
-    "e.jira_key, e.full_name, e.status, e.assignable, e.note, e.note_author, "
+    "e.jira_key, e.full_name, e.status, e.assignable, e.is_external_bench, e.note, e.note_author, "
     "e.note_updated_at, e.extra_experience, f.id, f.file_name, "
     "COALESCE((SELECT array_agg(s.tag ORDER BY s.tag) FROM cv.employee_file_skill s "
     "WHERE s.file_id = f.id), '{}')"
@@ -377,9 +380,12 @@ class MatchRepo:
     def list_candidates(
         self, *, only_assignable: bool = True, dept_head: str | None = None,
     ) -> list[CandRow]:
-        """Сотрудники с актуальным основным CV и извлечённым текстом (FR-005). Отбор идёт по
-        самому статусу: все, кроме NOT_ASSIGNABLE_STATUSES (FR-002); сохранённый флаг
-        cv.employee.assignable не используется - он мог разойтись со статусом.
+        """Сотрудники и кандидаты бэнча с актуальным основным CV и извлечённым текстом
+        (FR-005, FR-047). Отбор идёт по самому статусу: все, кроме NOT_ASSIGNABLE_STATUSES
+        (FR-002); сохранённый флаг cv.employee.assignable не используется - он мог разойтись
+        со статусом. «Внешн. бэнч» не входит в NOT_ASSIGNABLE_STATUSES (это не статус Jira,
+        ADR-012), поэтому кандидаты бэнча с основным CV участвуют в отборе наравне
+        (кандидат без основного CV не попадает - JOIN по актуальному main_cv).
         ``dept_head`` - фильтр РО (логин либо NO_DEPT_HEAD), только для поиска по смыслу."""
         dh_sql, dh_params = _dept_head_cond(dept_head)
         with self._pool.connection() as conn:
@@ -444,11 +450,11 @@ class MatchRepo:
     def list_resume(
         self, *, query: str | None, status: str | Sequence[str] | None, tags: Sequence[str],
         match_all: bool, limit: int, offset: int, dept_head: str | None = None,
-        include_dismissed: bool = True,
+        include_dismissed: bool = True, is_external_bench: bool | None = None,
     ) -> tuple[list[ResumeRow], int]:
         """Все фильтры по И. ``status`` - один статус или список (между собой ИЛИ);
         ``dept_head`` - логин РО либо NO_DEPT_HEAD («Без РО»); ``include_dismissed=False``
-        скрывает «Уволен»."""
+        скрывает «Уволен»; ``is_external_bench`` - фильтр «Внешн. бэнч» (FR-044)."""
         conds = ["TRUE"]
         params: list[Any] = []
         statuses = [status] if isinstance(status, str) else list(status or [])
@@ -459,6 +465,9 @@ class MatchRepo:
         if not include_dismissed:
             conds.append("e.status <> %s")
             params.append(DISMISSED_STATUS)
+        if is_external_bench is not None:
+            conds.append("e.is_external_bench = %s")
+            params.append(is_external_bench)
         dh_sql, dh_params = _dept_head_cond(dept_head)
         if dh_sql:
             conds.append(dh_sql.removeprefix(" AND "))
@@ -491,15 +500,17 @@ class MatchRepo:
         with self._pool.connection() as conn:
             total = conn.execute(f"SELECT count(*) {frm} WHERE {where}", params).fetchone()[0]
             rows = conn.execute(
-                "SELECT e.jira_key, e.full_name, e.status, e.assignable, e.extra_experience, "
-                "e.vacation_plan, e.note, e.note_author, e.note_updated_at, f.id, f.file_name, "
-                "f.extraction_status, "
+                "SELECT e.jira_key, e.full_name, e.status, e.assignable, e.is_external_bench, "
+                "e.extra_experience, e.vacation_plan, e.note, e.note_author, e.note_updated_at, "
+                "f.id, f.file_name, f.extraction_status, "
                 "COALESCE((SELECT array_agg(s.tag ORDER BY s.tag) FROM cv.employee_file_skill s "
-                "WHERE s.file_id = f.id), '{}'), st.status "
+                "WHERE s.file_id = f.id), '{}'), st.status, "
+                "COALESCE((SELECT array_agg(r.name ORDER BY r.name) FROM cv.employee_role er "
+                "JOIN cv.role r ON r.id = er.role_id WHERE er.employee_key = e.jira_key), '{}') "
                 f"{frm} WHERE {where} ORDER BY e.full_name, e.jira_key LIMIT %s OFFSET %s",
                 [*params, limit, offset],
             ).fetchall()
-        out = [ResumeRow(*r[:12], tuple(r[12]), r[13]) for r in rows]
+        out = [ResumeRow(*r[:14], tuple(r[14]), r[15], tuple(r[16])) for r in rows]
         return out, total
 
     def resume_status_counts(

@@ -127,6 +127,10 @@ class EmployeeOut(BaseModel):
     dept_head_login: str | None = Field(
         None, description="Руководитель отдела (customfield_14401), логин; пусто - «Без РО»")
     dept_head_display_name: str | None = Field(None, description="Отображаемое имя РО")
+    is_external_bench: bool = Field(
+        description="true - кандидат внешнего бэнча (ADR-012); статус «Внешн. бэнч»")
+    roles: list[str] = Field(
+        default=[], description="Роли (FR-043); пусто - строка ролей не отображается")
     note: str | None = None
     note_author: str | None = None
     note_updated_at: datetime | None = None
@@ -317,6 +321,9 @@ def list_employees(
         description=f"Логин РО; «{NO_DEPT_HEAD}» - сотрудники без РО")] = None,
     include_dismissed: Annotated[bool, Query(
         description="false - скрыть уволенных («Показывать уволенных» выключено)")] = True,
+    is_external_bench: Annotated[bool | None, Query(
+        description="Фильтр «Внешн. бэнч» (FR-044): true - только кандидаты бэнча, "
+                    "false - без них; сочетается с остальными фильтрами по И")] = None,
     limit: Annotated[int, Query(ge=1, le=LIMIT_MAX)] = 100,
     offset: Annotated[int, Query(ge=0)] = 0,
 ) -> EmployeesPage:
@@ -330,6 +337,7 @@ def list_employees(
     items, total = service.repo.list_employees(
         status=status, assignable=assignable, query=q, limit=limit, offset=offset,
         dept_head=dept_head, include_dismissed=include_dismissed,
+        is_external_bench=is_external_bench,
     )
     counts = service.repo.employee_status_counts()
     return EmployeesPage(

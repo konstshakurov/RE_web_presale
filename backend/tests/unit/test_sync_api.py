@@ -191,6 +191,29 @@ def test_employees_503_when_cv_pool_missing():
     assert c.get("/sync/employees").status_code == 503
 
 
+def test_employees_bench_fields_and_filter_passthrough(env):
+    """BF-13: is_external_bench и roles[] в списке «Сотрудники», фильтр FR-044 - по И."""
+    client, _, repo, *_ = env
+    repo.employee_result = [{
+        "jira_key": "bench-33333333-3333-4333-8333-333333333333", "full_name": "Кандидат Внешний",
+        "status": "Внешн. бэнч", "assignable": False, "extra_experience": None,
+        "vacation_plan": None, "dept_head_login": None, "dept_head_display_name": None,
+        "is_external_bench": True, "roles": ["БА", "СА"], "note": None, "note_author": None,
+        "note_updated_at": None, "synced_at": T0,
+    }]
+    r = client.get("/sync/employees", params={
+        "is_external_bench": "true", "dept_head": "__none__", "status": "Внешн. бэнч"})
+    assert r.status_code == 200
+    row = r.json()["items"][0]
+    assert row["is_external_bench"] is True and row["roles"] == ["БА", "СА"]
+    assert row["status"] == "Внешн. бэнч" and row["assignable"] is False
+    kw = repo.employee_calls[-1]
+    assert kw["is_external_bench"] is True and kw["dept_head"] == "__none__"
+    # без параметра фильтр не передаётся (None) - остальные фильтры как раньше
+    client.get("/sync/employees")
+    assert repo.employee_calls[-1]["is_external_bench"] is None
+
+
 def test_needs_default_sort_is_created_desc_without_date_filter(env):
     client, _, repo, *_ = env
     assert client.get("/sync/needs").status_code == 200

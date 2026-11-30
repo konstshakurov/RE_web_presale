@@ -72,11 +72,12 @@ class FakeMatchRepo:
 
     # --- данные сотрудников ---
     def add_employee(self, key, name, *, status="Свободен", assignable=True, text="Текст CV",
-                     note=None, note_updated_at=None, extra=None, dept_head=None) -> int:
+                     note=None, note_updated_at=None, extra=None, dept_head=None,
+                     bench=False, roles=()) -> int:
         self.employees[key] = dict(
             name=name, status=status, assignable=assignable, note=note,
             note_author="РО" if note else None, note_updated_at=note_updated_at, extra=extra,
-            dept_head=dept_head)
+            dept_head=dept_head, bench=bench, roles=tuple(sorted(roles)))
         return self.set_main_cv(key, text)
 
     def set_main_cv(self, key, text) -> int:
@@ -107,9 +108,9 @@ class FakeMatchRepo:
             if dept_head not in (None, "__none__") and e["dept_head"] != dept_head:
                 continue
             fid, f = cur
-            out.append(CandRow(key, e["name"], e["status"], e["assignable"], e["note"],
-                               e["note_author"], e["note_updated_at"], e["extra"], fid,
-                               f["name"], tuple(sorted(self.skills.get(fid, [])))))
+            out.append(CandRow(key, e["name"], e["status"], e["assignable"], e["bench"],
+                               e["note"], e["note_author"], e["note_updated_at"], e["extra"],
+                               fid, f["name"], tuple(sorted(self.skills.get(fid, [])))))
         return out
 
     def get_main_cv(self, key):
@@ -145,7 +146,7 @@ class FakeMatchRepo:
         return sorted(out.items())
 
     def list_resume(self, *, query, status, tags, match_all, limit, offset, dept_head=None,
-                    include_dismissed=True):
+                    include_dismissed=True, is_external_bench=None):
         rows = []
         for key, e in sorted(self.employees.items(), key=lambda kv: kv[1]["name"]):
             cur = self._current(key)
@@ -155,6 +156,8 @@ class FakeMatchRepo:
             if sts and e["status"] not in sts:
                 continue
             if not include_dismissed and e["status"] == "Уволен":
+                continue
+            if is_external_bench is not None and e["bench"] is not is_external_bench:
                 continue
             if dept_head == "__none__" and e["dept_head"] is not None:
                 continue
@@ -166,11 +169,12 @@ class FakeMatchRepo:
                                                ).lower():
                 continue
             st = self.states.get(fid)
-            rows.append(ResumeRow(key, e["name"], e["status"], e["assignable"], e["extra"], None,
+            rows.append(ResumeRow(key, e["name"], e["status"], e["assignable"], e["bench"],
+                                  e["extra"], None,
                                   e["note"], e["note_author"], e["note_updated_at"], fid,
                                   cur[1]["name"] if cur else None,
                                   cur[1]["status"] if cur else None, tuple(sorted(sk)),
-                                  st["status"] if st else None))
+                                  st["status"] if st else None, e["roles"]))
         return rows[offset:offset + limit], len(rows)
 
     def list_technologies(self, limit=500):

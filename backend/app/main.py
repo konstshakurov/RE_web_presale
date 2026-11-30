@@ -17,6 +17,7 @@ from .bootstrap import seed_admins
 from .client_rules.factory import build_client_rules
 from .client_rules.router import router as client_rules_router
 from .config import load_settings
+from .cv.employees import router as cv_employees_router
 from .cv.limits import CvLimits
 from .cv.repo import CvRepo
 from .cv.router import router as cv_router
@@ -125,6 +126,7 @@ app.include_router(sync_router)
 app.include_router(rate_benchmark_router)
 app.include_router(client_rules_router)
 app.include_router(cv_router)
+app.include_router(cv_employees_router)
 app.include_router(cvtpl_router)
 app.include_router(llm_router)
 app.include_router(matching_router)

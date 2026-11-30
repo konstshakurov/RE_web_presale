@@ -52,7 +52,9 @@ router = APIRouter(
 NO_STORE_MSG = "Хранилище CV не настроено (CV_DB_URL)"
 NEED_KEY = Path(pattern=r"^[A-Z][A-Z0-9_]*-[0-9]+$", description="Ключ потребности Jira")
 _NEED_KEY_RE = re.compile(r"^[A-Z][A-Z0-9_]*-[0-9]+$")
-EMPLOYEE_KEY = Path(pattern=r"^[A-Z][A-Z0-9_]*-[0-9]+$", description="Ключ карточки сотрудника")
+EMPLOYEE_KEY = Path(
+    pattern=r"^[A-Z][A-Z0-9_]*-[0-9]+$|^bench-[0-9a-f-]{36}$",
+    description="Ключ карточки сотрудника (Jira) или кандидата бэнча (bench-<uuid>, FR-042)")
 
 _GATEWAY_STATUS = {
     "provider_not_found": 404, "no_default_provider": 409, "empty_prompt": 422,
@@ -93,7 +95,10 @@ class TaskOut(BaseModel):
 class MatchItemOut(BaseModel):
     employee_key: str
     full_name: str
-    status: str = Field(description="Статус сотрудника в Jira")
+    status: str = Field(description="Статус сотрудника в Jira либо «Внешн. бэнч» (кандидат)")
+    is_external_bench: bool = Field(
+        description="true - кандидат внешнего бэнча: кнопка «Назначить» не показывается "
+                    "(FR-047, UC-007), Jira-ссылки нет")
     percent: int = Field(ge=0, le=100)
     rationale: str = Field(description="Обоснование по клику на %")
     note: str | None = Field(description="Заметка о сотруднике (значок, FR-033)")
@@ -170,6 +175,9 @@ class SearchItemOut(BaseModel):
     employee_key: str
     full_name: str
     status: str
+    is_external_bench: bool = Field(
+        description="true - кандидат внешнего бэнча: кнопка «Назначить» не показывается "
+                    "(FR-047, UC-007), Jira-ссылки нет")
     source: str = Field(
         description="llm - глубокая оценка LLM; screening - предварительная оценка по навыкам; "
                     "fallback - по технологиям и тексту")
@@ -291,6 +299,10 @@ class ResumeItem(BaseModel):
     full_name: str
     status: str
     assignable: bool
+    is_external_bench: bool = Field(
+        description="true - кандидат внешнего бэнча (ADR-012); доступно удаление (FR-045)")
+    roles: list[str] = Field(
+        default=[], description="Роли (FR-043); пусто - строка ролей не отображается")
     description: str | None = Field(description="«Подробнее об опыте» из Jira (FR-002)")
     vacation_plan: str | None
     note: str | None
@@ -396,6 +408,7 @@ def _state_out(s: MatchState) -> MatchStateOut:
         candidates_total=s.candidates_total, evaluated=s.evaluated, total=s.total,
         items=[MatchItemOut(
             employee_key=i.employee_key, full_name=i.full_name, status=i.status,
+            is_external_bench=i.is_external_bench,
             percent=i.percent, rationale=i.rationale, note=i.note, note_author=i.note_author,
             note_updated_at=i.note_updated_at, cv_file_id=i.cv_file_id,
             calculated_at=i.calculated_at, stale=i.stale, skills=list(i.skills),
@@ -416,7 +429,8 @@ def _search_out(s: SearchState) -> SearchStateOut:
         calculated_at=s.calculated_at, stale=s.stale, candidates_total=s.candidates_total,
         evaluated=s.evaluated, total=s.total,
         items=[SearchItemOut(
-            employee_key=i.employee_key, full_name=i.full_name, status=i.status, source=i.source,
+            employee_key=i.employee_key, full_name=i.full_name, status=i.status,
+            is_external_bench=i.is_external_bench, source=i.source,
             percent=i.percent, rationale=i.rationale, score=i.score,
             matched_skills=list(i.matched_skills), matched_terms=list(i.matched_terms),
             note=i.note, note_author=i.note_author, note_updated_at=i.note_updated_at,
@@ -759,6 +773,9 @@ def list_resume(
         None, max_length=128, description=f"Логин РО; «{NO_DEPT_HEAD}» - сотрудники без РО"),
     include_dismissed: bool = Query(
         True, description="false - скрыть «Уволен» («Показывать уволенных» выключено)"),
+    is_external_bench: bool | None = Query(
+        None, description="Фильтр «Внешн. бэнч» (FR-044): true - только кандидаты бэнча, "
+                          "false - без них; сочетается с остальными фильтрами по И"),
     technology: Annotated[
         list[str] | None, Query(description="Технологии (повторяемый параметр)")] = None,
     match: str = Query("all", pattern="^(all|any)$",
@@ -775,14 +792,16 @@ def list_resume(
     rows, total = svc.list_resume(
         query=(q or "").strip() or None, status=list(_statuses(status)), tags=tags,
         match_all=match == "all", limit=limit, offset=offset,
-        dept_head=(dept_head or "").strip() or None, include_dismissed=include_dismissed)
+        dept_head=(dept_head or "").strip() or None, include_dismissed=include_dismissed,
+        is_external_bench=is_external_bench)
     counts = svc.resume_status_counts(
         dept_head=(dept_head or "").strip() or None, include_dismissed=include_dismissed)
     statuses = [ResumeStatusCount(status=a, count=b) for a, b in counts]
     return ResumeList(total=total, statuses=statuses,
                       items=[ResumeItem(
         employee_key=r.employee_key, full_name=r.full_name, status=r.status,
-        assignable=r.assignable, description=r.extra_experience, vacation_plan=r.vacation_plan,
+        assignable=r.assignable, is_external_bench=r.is_external_bench, roles=list(r.roles),
+        description=r.extra_experience, vacation_plan=r.vacation_plan,
         note=r.note, note_author=r.note_author, note_updated_at=r.note_updated_at,
         main_cv_file_id=r.file_id, main_cv_file_name=r.file_name,
         extraction_status=r.extraction_status, skills=list(r.skills),

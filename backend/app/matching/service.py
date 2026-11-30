@@ -153,6 +153,7 @@ class MatchItem:
     employee_key: str
     full_name: str
     status: str
+    is_external_bench: bool  # кандидат бэнча: «Назначить» не показывается (FR-047)
     percent: int
     rationale: str
     note: str | None
@@ -205,6 +206,7 @@ class SearchItem:
     employee_key: str
     full_name: str
     status: str
+    is_external_bench: bool  # кандидат бэнча: «Назначить» не показывается (FR-047)
     source: str                # llm | screening | fallback
     percent: int | None        # только у source=llm
     rationale: str
@@ -824,8 +826,9 @@ class MatchingService:
                 or not _same(rec.note_snapshot_at, c.note_updated_at)
                 or (active_model is not None and rec.model != active_model))
             items.append(MatchItem(
-                c.employee_key, c.full_name, c.status, rec.match_percent, rec.rationale, c.note,
-                c.note_author, c.note_updated_at, c.file_id, rec.created_at, stale, c.skills,
+                c.employee_key, c.full_name, c.status, c.is_external_bench, rec.match_percent,
+                rec.rationale, c.note, c.note_author, c.note_updated_at, c.file_id,
+                rec.created_at, stale, c.skills,
                 None if rec.gaps is None else tuple(rec.gaps)))
         items.sort(key=lambda i: (-i.percent, i.full_name, i.employee_key))
         calc = max((i.calculated_at for i in items), default=None)
@@ -1187,19 +1190,21 @@ class MatchingService:
                 stale = (not _same(r.note_snapshot_at, c.note_updated_at)
                          or (active_model is not None and r.model != active_model))
                 rated.append(SearchItem(
-                    c.employee_key, c.full_name, c.status, "llm", r.match_percent, r.rationale,
+                    c.employee_key, c.full_name, c.status, c.is_external_bench, "llm",
+                    r.match_percent, r.rationale,
                     s.score, s.skills, s.terms, c.note, c.note_author, c.note_updated_at,
                     c.file_id, r.created_at, stale, c.skills, screened.get(p.key),
                     None if r.gaps is None else tuple(r.gaps)))
             elif p.source == "screen":
                 rest.append(SearchItem(
-                    c.employee_key, c.full_name, c.status, "screening", None,
+                    c.employee_key, c.full_name, c.status, c.is_external_bench, "screening",
+                    None,
                     f"Предварительная оценка по навыкам: {p.percent}%.", s.score, s.skills,
                     s.terms, c.note, c.note_author, c.note_updated_at, c.file_id, None, False,
                     c.skills, p.percent))
             else:
                 rest.append(SearchItem(
-                    c.employee_key, c.full_name, c.status, "fallback", None,
+                    c.employee_key, c.full_name, c.status, c.is_external_bench, "fallback", None,
                     fallback_rationale(s), s.score, s.skills, s.terms, c.note, c.note_author,
                     c.note_updated_at, c.file_id, None, False, c.skills))
         rated.sort(key=lambda i: (-(i.percent or 0), i.full_name, i.employee_key))

@@ -120,7 +120,8 @@ class FakeSyncRepo:
 
     def list_employees(self, **kw):
         self.employee_calls.append(kw)
-        return [], 0
+        rows = getattr(self, "employee_result", None) or []
+        return rows, len(rows)
 
     def employee_status_counts(self):
         return []

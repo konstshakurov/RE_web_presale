@@ -2,7 +2,7 @@
 
 Обновлён: 30.11.2026. Правила — `README.md`. Нарезка БФ — **предложение аналитика** (построена по 40 FR / 10 NFR / 9 BR / 6 UC); утверждает владелец.
 Ссылки на требования — по ID (текст в слое 1: `output/data/re_web_presale/specs/`, граф — `…_traceability_repo.json`).
-Действующий бейзлайн: **v2.13** (30.11.2026, пакет `APKG-CR024-RESTORE`; история — v1.0 от 02.10, v2.0 от 23.11, v2.1–v2.13 от 24–30.11. Последние: `APKG-CR022-KON166` v2.11 — финальный визуал KON-166 (раунды 7–9); `APKG-CR024-CLOSE` v2.12 — UI «Резюме» (KON-167)).
+Действующий бейзлайн: **v2.15** (30.11.2026, пакет `APKG-CR025-RESTORE`; история — v1.0 от 02.10, v2.0 от 23.11, v2.1–v2.15 от 24–30.11. Последние: `APKG-CR022-KON166` v2.11 — финальный визуал KON-166 (раунды 7–9); `APKG-CR024-CLOSE` v2.12 — UI «Резюме» (KON-167); `APKG-CR025-CLOSE` v2.14 — BF-13 сверка с визуалом KON-167).
 
 ## Бизнес-функции
 
@@ -12,6 +12,7 @@
 |---|---|---|---|---|---|---|
 | BF-01 | Потребности: список, статусы, синхронизация с Jira, правила клиента | FR-001, 015, 020, 028, 029, 034, 035; NFR-002, 008; BR-005, 006, 008, 010 | `jira_integration`, app_db, llm_gateway | KON-78 (каркас), KON-79 (статус), KON-160 (тезисы правил; QA Pass 23.11; baseline v2.0), FR-028 v1.2 approved, FR-011 v1.6 / FR-015 v1.3 / FR-034 v1.4 / FR-035 v1.4 approved (CR-022 финал 30.11; решение design/KON-166/decision.md) | MVP + Версия 2 (CR-020) | [BF-01_needs_and_sync](01_business_functions/BF-01_needs_and_sync/README.md) |
 | BF-02 | Сотрудники и резюме (CV, файлы, архив) | FR-002, 003, 004, 022, 027, 032, 033, 037, 039, 040; UC-003; NFR-007; ERD-001, DD-001 | cv_db | KON-78, KON-115 (заметка), KON-134 (РО, чипы статусов), KON-149 (статус-чипы), KON-167 (UI «Резюме», approved 30.11) | MVP | [BF-02_employees_and_cv](01_business_functions/BF-02_employees_and_cv/README.md) |
+| BF-13 | Внешний бэнч: добавление кандидатов и сопоставление | FR-042, 043, 044, 045, 046, 047; UC-007; DD-002 | cv_db, llm_gateway | KON-167 (approved 30.11, исходник BF-13) | Версия 2 (CR-025: сверка с KON-167 — «+ Добавить CV», «Добавить основное CV», роли текстом «·») | [BF-13_external_bench](01_business_functions/BF-13_external_bench/README.md) |
 | BF-03 | Подбор кандидата: сопоставление и рекомендация (LLM) | FR-005, 023, 030, 036; NFR-010; BR-007 | llm_gateway | KON-149 (статус-чип кандидата), FR-036 v1.4 approved (CR-022 финал 30.11; решение design/KON-166/decision.md) | MVP | [BF-03_candidate_matching](01_business_functions/BF-03_candidate_matching/README.md) |
 | BF-04 | Назначение кандидата на потребность | FR-008, 009, 010, 013, 018; UC-001; BR-001, 002, 003; BP-001 | `jira_integration` | KON-79 | MVP | [BF-04_assign_candidate](01_business_functions/BF-04_assign_candidate/README.md) |
 | BF-05 | Смена статуса потребности | FR-011, 026; UC-002; BR-001, 008, 010 | `jira_integration` | KON-79, FR-011 v1.6 approved (CR-022 финал 30.11; решение design/KON-166/decision.md) | MVP | [BF-05_change_status](01_business_functions/BF-05_change_status/README.md) |

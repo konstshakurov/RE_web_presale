@@ -24401,7 +24401,7 @@
       "id": "FR-042",
       "type": "functional",
       "title": "Добавление кандидата внешнего бэнча в разделе «Резюме»",
-      "version": "1.1",
+      "version": "1.2",
       "status": "approved",
       "priority": "High",
       "owner": "Владелец продукта (Руководитель направления Аналитики)",
@@ -24423,6 +24423,27 @@
           "action": "baselined",
           "baseline_version": "v2.11",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-025 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.14",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -24430,7 +24451,7 @@
       "id": "FR-043",
       "type": "functional",
       "title": "Справочник ролей и отображение ролей облачками",
-      "version": "1.1",
+      "version": "1.2",
       "status": "approved",
       "priority": "High",
       "owner": "Владелец продукта (Руководитель направления Аналитики)",
@@ -24452,6 +24473,27 @@
           "action": "baselined",
           "baseline_version": "v2.11",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-025 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.14",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -24481,6 +24523,27 @@
           "action": "baselined",
           "baseline_version": "v2.11",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-025 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.15",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -24510,6 +24573,27 @@
           "action": "baselined",
           "baseline_version": "v2.11",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-025 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.15",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -24517,7 +24601,7 @@
       "id": "FR-046",
       "type": "functional",
       "title": "Кебаб-меню в разделе «Резюме»: редактирование ролей сотрудника",
-      "version": "1.0",
+      "version": "1.1",
       "status": "approved",
       "priority": "High",
       "owner": "Владелец продукта (Руководитель направления Аналитики)",
@@ -24539,6 +24623,27 @@
           "action": "baselined",
           "baseline_version": "v2.11",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-025 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.14",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -24596,7 +24701,7 @@
       "id": "UC-007",
       "type": "use_case",
       "title": "Добавить кандидата из внешнего бэнча",
-      "version": "1.1",
+      "version": "1.2",
       "status": "approved",
       "priority": "High",
       "owner": "",
@@ -24618,6 +24723,27 @@
           "action": "baselined",
           "baseline_version": "v2.11",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-025 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "baselined",
+          "baseline_version": "v2.14",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -24859,6 +24985,80 @@
         "verdict": "Approved",
         "decided_by": "Константин Шакуров",
         "rationale": "Решение владельца 30.11.2026: визуал design/KON-167 утверждён («Отлично, сохраняй»). Cost Low — оформление и точечные взаимодействия в существующих требованиях BF-02; роли, «+ Добавить CV» и правило «Удалить» по статусу «Внешн. бэнч» — отдельная функция BF-13 «Внешний бэнч» (CR последует). Автоскор перекрыт при завышенном BFS-impact (широкие derives, прецедент CR-020/021/022).",
+        "modification_notes": "",
+        "decision_date": "2026-11-30"
+      }
+    },
+    {
+      "id": "CR-025",
+      "type": "change_request",
+      "title": "BF-13 «Внешний бэнч»: сверка требований с визуалом KON-167 — поле «Добавить основное CV», роли текстом, точка входа «+ Добавить CV»",
+      "description": "Решения владельца 30.11.2026 (второй раунд BF-13): прототип design/KON-167/variant_a.html — исходник для BF-13. Сверка даёт:\n1. Точка входа добавления кандидата — кнопка «+ Добавить CV» (текстовая, синяя, жирная) на строке итогов над таблицей «Резюме» (утверждённый визуал KON-167).\n2. Поле «Загрузить CV» в модальном окне переименовано в «Добавить основное CV»; доступно: (а) при клике на «+ Добавить CV» (окно добавления), (б) при «Редактировать» из кебаба для сотрудников в статусе «Внешн. бэнч»; ОТСУТСТВУЕТ во всех других случаях (в т.ч. в редактировании сотрудников из Jira).\n3. Роли отображаются НЕ облачками, а серым текстом через разделитель «·» (вариант A KON-167, принят владельцем): одна строка под именем, статус на другой строке. Справочник 13 ролей с «PM» — уже утверждён (FR-043 v1.1), подтверждается сверкой.\nЦели: FR-042, FR-043, FR-046, UC-007.",
+      "initiator": "Константин Шакуров (владелец; решения 30.11.2026 по BF-13)",
+      "cr_type": "change_existing",
+      "formality": "standard",
+      "urgency": "Normal",
+      "project_phase": "development",
+      "regulatory": false,
+      "target_req_ids": [
+        "FR-042",
+        "FR-043",
+        "FR-046",
+        "UC-007"
+      ],
+      "related_cr_ids": [],
+      "status": "approved",
+      "opened_date": "2026-11-30",
+      "impact_analysis": {
+        "affected_count": 6,
+        "affected_ids": [
+          "FR-044",
+          "FR-045",
+          "FR-042",
+          "FR-043",
+          "FR-046",
+          "UC-007"
+        ],
+        "impact_auto": "Medium",
+        "impact_score": 2,
+        "schedule_auto": "Medium",
+        "schedule_score": 2,
+        "by_relation": {
+          "derives": [
+            "FR-044",
+            "FR-045"
+          ]
+        },
+        "volatile_req_ids": [],
+        "priority_conflicts": [],
+        "no_br_trace": [
+          "FR-042",
+          "FR-043",
+          "FR-046",
+          "UC-007"
+        ],
+        "analysis_date": "2026-11-30"
+      },
+      "score": {
+        "benefit": "Medium",
+        "benefit_n": 2,
+        "cost": "Low",
+        "cost_n": 1,
+        "urgency": "Normal",
+        "urgency_n": 1,
+        "impact_auto": "Medium",
+        "impact_n": 2,
+        "schedule_auto": "Medium",
+        "schedule_n": 2,
+        "total_score": 4.0,
+        "formula_verdict": "🟡 Modify",
+        "ba_notes": "Сверка уже утверждённых требований BF-13 (baseline v2.11) с утверждённым визуалом KON-167: переименование поля и уточнение его доступности, смена отображения ролей с облачков на текст «·», фиксация точки входа «+ Добавить CV». Роль PM уже в справочнике (подтверждено). Изменения точечные, реализация не начата.",
+        "scored_date": "2026-11-30"
+      },
+      "decision": {
+        "verdict": "Approved",
+        "decided_by": "Константин Шакуров",
+        "rationale": "Решение владельца 30.11.2026 («Считай наш последний прототип исходником для BF-13… С учетом этого сверяй»): прототип design/KON-167 — источник для BF-13; поле «Добавить основное CV» с ограниченной доступностью; роли текстом «·»; точка входа «+ Добавить CV». Cost Low — правки формулировок до начала реализации; роль PM уже учтена (FR-043 v1.1).",
         "modification_notes": "",
         "decision_date": "2026-11-30"
       }
@@ -27278,6 +27478,34 @@
       "to": "FR-033",
       "relation": "modifies",
       "rationale": "CR CR-024 modifies FR-033",
+      "added_date": "2026-11-30"
+    },
+    {
+      "from": "CR-025",
+      "to": "FR-042",
+      "relation": "modifies",
+      "rationale": "CR CR-025 modifies FR-042",
+      "added_date": "2026-11-30"
+    },
+    {
+      "from": "CR-025",
+      "to": "FR-043",
+      "relation": "modifies",
+      "rationale": "CR CR-025 modifies FR-043",
+      "added_date": "2026-11-30"
+    },
+    {
+      "from": "CR-025",
+      "to": "FR-046",
+      "relation": "modifies",
+      "rationale": "CR CR-025 modifies FR-046",
+      "added_date": "2026-11-30"
+    },
+    {
+      "from": "CR-025",
+      "to": "UC-007",
+      "relation": "modifies",
+      "rationale": "CR CR-025 modifies UC-007",
       "added_date": "2026-11-30"
     }
   ],
@@ -34326,6 +34554,79 @@
         }
       },
       "reason": "Сверка спецификаций с утверждённым визуалом: KON-166 финал (раунды 7–9, 30.11.2026) — CR-022; KON-167 (30.11.2026) — CR-024",
+      "note": "",
+      "date": "2026-11-30"
+    },
+    {
+      "date": "2026-11-30",
+      "action": "cr_opened",
+      "cr_id": "CR-025",
+      "initiator": "Константин Шакуров (владелец; решения 30.11.2026 по BF-13)"
+    },
+    {
+      "date": "2026-11-30",
+      "action": "cr_resolved",
+      "cr_id": "CR-025",
+      "decision": "Approved",
+      "decided_by": "Константин Шакуров",
+      "updated_requirements": [
+        "FR-043",
+        "FR-046",
+        "UC-007",
+        "FR-044",
+        "FR-045",
+        "FR-042"
+      ]
+    },
+    {
+      "action": "requirement_updated",
+      "req_id": "FR-042",
+      "changes": {
+        "version": {
+          "from": "1.1",
+          "to": "1.2"
+        }
+      },
+      "reason": "CR-025: сверка требований BF-13 с утверждённым визуалом design/KON-167 (решение владельца 30.11.2026)",
+      "note": "",
+      "date": "2026-11-30"
+    },
+    {
+      "action": "requirement_updated",
+      "req_id": "FR-043",
+      "changes": {
+        "version": {
+          "from": "1.1",
+          "to": "1.2"
+        }
+      },
+      "reason": "CR-025: сверка требований BF-13 с утверждённым визуалом design/KON-167 (решение владельца 30.11.2026)",
+      "note": "",
+      "date": "2026-11-30"
+    },
+    {
+      "action": "requirement_updated",
+      "req_id": "FR-046",
+      "changes": {
+        "version": {
+          "from": "1.0",
+          "to": "1.1"
+        }
+      },
+      "reason": "CR-025: сверка требований BF-13 с утверждённым визуалом design/KON-167 (решение владельца 30.11.2026)",
+      "note": "",
+      "date": "2026-11-30"
+    },
+    {
+      "action": "requirement_updated",
+      "req_id": "UC-007",
+      "changes": {
+        "version": {
+          "from": "1.1",
+          "to": "1.2"
+        }
+      },
+      "reason": "CR-025: сверка требований BF-13 с утверждённым визуалом design/KON-167 (решение владельца 30.11.2026)",
       "note": "",
       "date": "2026-11-30"
     }

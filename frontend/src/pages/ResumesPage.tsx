@@ -239,8 +239,9 @@ export default function ResumesPage() {
       />
 
       <div className="resume-panel">
+        {/* Выравнивание раунда 2 (KON-167): «Условие/Уволенные/Сбросить» - правой группой (.fgroup), «Технологии» растянуто */}
         <div className="resume-filters ga" role="search">
-          <div className="field">
+          <div className="field field--search">
             <HintLabel>
               <label htmlFor="resume-q">Поиск</label>
               <HintButton label={SEARCH_HINT} />
@@ -255,26 +256,34 @@ export default function ResumesPage() {
               onChange={(e) => setQInput(e.target.value)}
             />
           </div>
-          <DeptHeadSelect id="resume-dept-head" field value={applied.deptHead} onChange={(deptHead) => patch({ deptHead })} list={dh.list} state={dh.state} />
-          <TechnologyPicker
-            value={applied.tech}
-            onChange={(tech) => patch({ tech })}
-            suggestions={techs}
-            match={applied.match}
-            onMatch={(match) => patch({ match })}
-          />
-          <div className="field">
-            <span className="sp" aria-hidden="true">&nbsp;</span>
-            <div className="ctl">
-              <Switch label="Уволенные" checked={applied.showFired} onChange={(e) => patch({ showFired: e.target.checked })} />
+          <DeptHeadSelect id="resume-dept-head" field fieldClass="field--ro" value={applied.deptHead} onChange={(deptHead) => patch({ deptHead })} list={dh.list} state={dh.state} />
+          <TechnologyPicker value={applied.tech} onChange={(tech) => patch({ tech })} suggestions={techs} />
+          <div className="fgroup">
+            <div className="field field--match">
+              <label htmlFor="resume-match">Условие</label>
+              <select
+                id="resume-match"
+                aria-label="Условие совпадения технологий"
+                value={applied.match}
+                onChange={(e) => patch({ match: e.target.value === "any" ? "any" : "all" })}
+              >
+                <option value="all">Все слова</option>
+                <option value="any">Любое слово</option>
+              </select>
             </div>
-          </div>
-          <div className="field">
-            <span className="sp" aria-hidden="true">&nbsp;</span>
-            <div className="ctl resume-filters__actions">
-              <button type="button" className="reset-btn" disabled={!resetActive} onClick={onReset}>
-                Сбросить
-              </button>
+            <div className="field">
+              <label htmlFor="resume-fired">Уволенные</label>
+              <div className="ctl">
+                <Switch label="показать" id="resume-fired" aria-label="Уволенные" checked={applied.showFired} onChange={(e) => patch({ showFired: e.target.checked })} />
+              </div>
+            </div>
+            <div className="field">
+              <span className="sp" aria-hidden="true">&nbsp;</span>
+              <div className="ctl resume-filters__actions">
+                <button type="button" className="reset-btn" disabled={!resetActive} onClick={onReset}>
+                  Сбросить
+                </button>
+              </div>
             </div>
           </div>
           {(dh.state !== "ready" || dh.list.length === 0) && (

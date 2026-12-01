@@ -225,10 +225,18 @@ describe("рамка карточки входа (KON-154)", () => {
     css = readFileSync("src/styles.css", "utf-8");
   });
 
-  it("у .login задана рамка 1px var(--border)", () => {
+  it("у .login задана рамка 1px var(--border), радиус 12 + контур; поля и кнопка 34px / радиус 8 (Pre.Dev-67)", () => {
     const rule = css.match(/^\.login \{([^}]*)\}/m);
     expect(rule).not.toBeNull();
     expect(rule![1]).toContain("border: 1px solid var(--border)");
+    expect(rule![1]).toContain("border-radius: 12px");
+    expect(rule![1]).toContain("box-shadow: var(--contour)");
+    const input = css.match(/^\.login input \{([^}]*)\}/m)!;
+    expect(input[1]).toContain("height: 34px");
+    expect(input[1]).toContain("border-radius: 8px");
+    const button = css.match(/^\.login button \{([^}]*)\}/m)!;
+    expect(button[1]).toContain("height: 34px");
+    expect(button[1]).toContain("border-radius: 8px");
   });
 });
 

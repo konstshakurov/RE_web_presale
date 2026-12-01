@@ -2,21 +2,17 @@ import { useId, useState } from "react";
 import type { KeyboardEvent } from "react";
 
 import type { Technology } from "../../api/types";
-import { HintButton } from "../HintButton";
-import Switch from "../Switch";
-
-const MATCH_HINT = "Включено — резюме содержит все выбранные технологии; выключено — любую из них";
 
 interface Props {
   value: string[];
   onChange: (v: string[]) => void;
   suggestions: Technology[];
-  match: "all" | "any";
-  onMatch: (m: "all" | "any") => void;
 }
 
-// Фильтр «Технологии» (FR-032, UX-1 п. 6: чипы и переключатель «Все выбранные» в одной строке): выбор нескольких, подсказки из технологий Основных CV (GET /resume/technologies).
-export default function TechnologyPicker({ value, onChange, suggestions, match, onMatch }: Props) {
+// Фильтр «Технологии» (FR-032, design/KON-167): чипы выбранных технологий под полем,
+// подсказки из технологий Основных CV (GET /resume/technologies).
+// Условие совпадения («Все слова»/«Любое слово») - отдельное поле в правой группе панели (раунд 2).
+export default function TechnologyPicker({ value, onChange, suggestions }: Props) {
   const [text, setText] = useState("");
   const listId = useId();
   const inputId = useId();
@@ -35,7 +31,7 @@ export default function TechnologyPicker({ value, onChange, suggestions, match, 
   }
 
   return (
-    <div className="field techpicker">
+    <div className="field field--tech techpicker">
       <label htmlFor={inputId}>Технологии</label>
       <input
           id={inputId}
@@ -68,16 +64,6 @@ export default function TechnologyPicker({ value, onChange, suggestions, match, 
               </li>
             ))}
           </ul>
-          {value.length > 1 && (
-            <span className="match">
-              <Switch
-                label="Все выбранные"
-                checked={match === "all"}
-                onChange={(e) => onMatch(e.target.checked ? "all" : "any")}
-              />
-              <HintButton label={MATCH_HINT} />
-            </span>
-          )}
         </div>
       )}
     </div>

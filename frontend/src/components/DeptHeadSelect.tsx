@@ -9,6 +9,7 @@ interface SelectProps {
   state: DeptHeadsState;
   id?: string;
   field?: boolean; // разметка панели «Резюме» (.field), иначе «Сотрудники» (.fld)
+  fieldClass?: string; // доп. класс обёртки .field (модификатор панели «Резюме»)
 }
 
 interface HintProps {
@@ -20,13 +21,13 @@ interface HintProps {
 
 // Поле «РО» (design/KON-134): «Все», имена по алфавиту, «Без РО» последним.
 // Подсказка под панелью (загрузка / ошибка / нет РО) - <DeptHeadHint> с тем же id.
-export default function DeptHeadSelect({ value, onChange, list, state, id = "dept-head", field = false }: SelectProps) {
+export default function DeptHeadSelect({ value, onChange, list, state, id = "dept-head", field = false, fieldClass }: SelectProps) {
   const none = state === "ready" && list.length === 0;
   const disabled = state !== "ready" || none;
   const stub = state === "loading" ? "Загрузка…" : state === "error" ? "Список недоступен" : "Нет данных";
   const Wrap = field ? "div" : "label";
   return (
-    <Wrap className={field ? "field" : "fld"}>
+    <Wrap className={field ? `field${fieldClass ? ` ${fieldClass}` : ""}` : "fld"}>
       {field ? <label htmlFor={id}>РО</label> : <span>РО</span>}
       <select
         id={id}

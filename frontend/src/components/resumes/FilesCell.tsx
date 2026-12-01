@@ -54,13 +54,13 @@ export default function FilesCell({ employeeKey, employeeName, files, canAdd, on
   function row(f: FileOut) {
     const viewable = f.extraction_status === "ok" && (f.kind === "main_cv" || f.kind === "extra_cv");
     return (
+      // Карточка CV (KON-167 раунд 2): строка 1 - «Тип (дд.мм.гггг, чч:мм)», строка 2 - имя, строка 3 - действия
       <li key={f.id} className="file">
-        <span className="file__kind">{f.kind_title}</span>{" "}
-        <span className="file__name">{f.file_name}</span>
-        <div className="muted file__meta">
-          {formatDateTime(f.uploaded_at)}
+        <span className="file__kind">
+          {f.kind_title} ({formatDateTime(f.uploaded_at)})
           {f.is_archived && f.archived_at ? `, в архиве с ${formatDateTime(f.archived_at)}` : ""}
-        </div>
+        </span>
+        <span className="file__name">{f.file_name}</span>
         {f.extraction_status === "error" && (
           <div className="error file__meta">ошибка извлечения: {f.extraction_message || "текст не извлечён"}</div>
         )}
@@ -94,18 +94,20 @@ export default function FilesCell({ employeeKey, employeeName, files, canAdd, on
     <div className="files">
       {files.length > 0 && <ul className="files__list">{files.map(row)}</ul>}
       {!files.some((f) => f.kind === "main_cv") && <p className="muted files__none">нет основного CV</p>}
-      <button type="button" className="act" disabled={!canAdd} onClick={onAdd} aria-label={`Добавить файл: ${employeeName}`}>
-        <ActIcon name="plus" size={16} />
-        <span>Добавить</span>
-      </button>
-      <button
-        type="button"
-        className="link"
-        aria-expanded={archiveOpen}
-        onClick={() => setArchiveOpen(!archiveOpen)}
-      >
-        {archiveOpen ? "Скрыть архив" : "Архив основного CV"}
-      </button>
+      <div className="files-addrow">
+        <button type="button" className="files-add" disabled={!canAdd} onClick={onAdd} aria-label={`Добавить файл: ${employeeName}`}>
+          <ActIcon name="plus" size={13} />
+          <span>Добавить</span>
+        </button>
+        <button
+          type="button"
+          className="archive-link"
+          aria-expanded={archiveOpen}
+          onClick={() => setArchiveOpen(!archiveOpen)}
+        >
+          {archiveOpen ? "Скрыть архив" : "Архив основного CV"}
+        </button>
+      </div>
       {archiveOpen && (
         <div className="files__archive">
           {archive === null ? (

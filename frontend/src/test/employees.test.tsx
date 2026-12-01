@@ -1,7 +1,7 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import App from "../App";
 import type { EmployeeOut, EmployeesPage, FileOut, SyncStamp } from "../api/types";
@@ -332,8 +332,8 @@ describe("Резюме", () => {
     expect(heads).toEqual(["Сотрудник", "Файлы", "Описание", "Заметка", "Действия"]);
     expect(row.closest("table")!.querySelectorAll("col")).toHaveLength(5);
     expect(within(row).queryByText("EMP-1")).not.toBeInTheDocument();
-    // «Файлы»: только дата-время, без размера и автора
-    expect(row.querySelector(".file__meta")!.textContent).toMatch(/^\d{2}\.\d{2}\.\d{4}, \d{2}:\d{2}$/);
+    // «Файлы»: тип и дата-время в скобках на верхней строке карточки, без размера и автора (KON-167)
+    expect(row.querySelector(".file__kind")!.textContent).toMatch(/^Основное CV \(\d{2}\.\d{2}\.\d{4}, \d{2}:\d{2}\)$/);
     // поиск по смыслу: однострочное поле, 500 знаков, поле и «Найти» в одном ряду
     const sem = screen.getByLabelText("Поиск по смыслу (LLM)") as HTMLInputElement;
     expect(sem.tagName).toBe("INPUT");
@@ -349,6 +349,28 @@ describe("Резюме", () => {
     // значок «i» с описанием логики подбора рядом с поиском по смыслу
     await userEvent.click(screen.getByRole("button", { name: "Как подбираются кандидаты" }));
     expect(screen.getByRole("dialog", { name: "Как подбираются кандидаты" })).toBeInTheDocument();
+  });
+
+  it("«Условие» - селект правой группы панели; чип «Внешн. бэнч» в общей группе статусов (KON-167)", async () => {
+    setup({ employees: [emp({ status: "Внешн. бэнч" })] }, "/resumes");
+    // метка «Условие» видима над полем, значения - «Все слова»/«Любое слово» (KON-167 раунд 2)
+    await screen.findByLabelText("Условие совпадения технологий");
+    expect(screen.getByText("Условие")).toBeInTheDocument();
+    const match = screen.getByLabelText("Условие совпадения технологий") as HTMLSelectElement;
+    expect([...match.options].map((o) => o.text)).toEqual(["Все слова", "Любое слово"]);
+    // чип «Внешн. бэнч» - в общей группе, единый вид чипа фильтра (не пилюля статуса)
+    const nav = screen.getByRole("navigation", { name: /^Статусы сотрудников/ });
+    const bench = within(nav).getByRole("button", { name: /Внешн. бэнч/ });
+    expect(bench).toHaveClass("filter__item");
+    expect(bench).toHaveAttribute("aria-pressed", "false");
+  });
+
+  it("под карточками CV: «+ Добавить» и «Архив основного CV» в одной строке (KON-167)", async () => {
+    setup({ files: [file()] }, "/resumes");
+    const td = (await screen.findByText("tester_cv.docx")).closest("td")!;
+    const addrow = td.querySelector(".files-addrow")!;
+    expect(within(addrow as HTMLElement).getByRole("button", { name: /^Добавить файл: / })).toHaveClass("files-add");
+    expect(within(addrow as HTMLElement).getByRole("button", { name: "Архив основного CV" })).toHaveClass("archive-link");
   });
 
   it("«Удалить» только у файлов с can_delete: актуальное основное CV не удаляется", async () => {
@@ -759,5 +781,50 @@ describe("Сотрудники: фильтры статусов и РО (CR-012)
     setup({ employees: [], deptHeads: HEADS }, "/employees");
     expect(await screen.findByText("Нет данных", { selector: "p" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Сбросить фильтры" })).not.toBeInTheDocument();
+  });
+});
+
+// Единый стиль «Резюме»/«Сотрудников» (Pre.Dev-67, KON-167): панель фильтров раунд 2, карточки CV, строки 13px
+describe("Единый стиль «Резюме» (KON-167, Pre.Dev-67)", () => {
+  let css = "";
+  beforeAll(async () => {
+    const fs = "node:fs";
+    const { readFileSync } = (await import(/* @vite-ignore */ fs)) as { readFileSync: (p: string, e: string) => string };
+    css = readFileSync("src/styles.css", "utf-8");
+  });
+  const rule = (prefix: string) => css.split(/\r?\n/).find((l) => l.startsWith(prefix)) ?? "";
+
+  it("панель фильтров: flex, «Технологии» растянуто, правая группа прижата к правой границе (раунд 2)", () => {
+    expect(rule(".resume-filters.ga {")).toContain("display: flex");
+    expect(rule(".resume-filters.ga > .field--tech {")).toContain("flex: 1 1 320px");
+    const fgroup = rule(".resume-filters.ga > .fgroup {");
+    expect(fgroup).toContain("margin-left: auto");
+  });
+
+  it("на 1024 правая группа «Условие/Уволенные/Сбросить» переносится единым блоком", () => {
+    const block = css.slice(css.indexOf("@container (max-width: 1100px)"), css.indexOf("} }", css.indexOf("@container (max-width: 1100px)")));
+    expect(block).toContain(".resume-filters.ga > .fgroup { flex-basis: 100%; justify-content: flex-end; }");
+  });
+
+  it("карточка CV: заливка #f7f9fe (светлая)/--panel (тёмная), радиус 8, контур + тень", () => {
+    const file = rule(".file {");
+    expect(file).toContain("background: var(--file-card-bg)");
+    expect(file).toContain("border-radius: 8px");
+    expect(file).toContain("box-shadow: var(--contour)");
+    expect(css).toContain("--file-card-bg: #f7f9fe");
+    expect(css).toContain("--file-card-bg: var(--panel)");
+  });
+
+  it("чипы фильтров статусов: невыделенные --chip-bg/--border, выделенные #d8e6fb/#1a66d9 с галочкой (KON-167 кр. 2)", () => {
+    expect(rule(".filter__item {")).toContain("background: var(--chip-bg)");
+    expect(rule(".filter--multi .filter__item[aria-pressed=\"true\"] {")).toContain("background: var(--n-tint-strong)");
+    expect(rule(".filter--multi .filter__item[aria-pressed=\"true\"] {")).toContain("border-color: var(--n-blue)");
+    expect(css).toContain("--n-tint-strong: #d8e6fb");
+    expect(css).toContain(".filter--multi .filter__item[aria-pressed=\"true\"]::before { content: \"\\2713\\00a0\"; }");
+  });
+
+  it("строки таблицы «Резюме» и строка итогов «Сотрудников» - 13px", () => {
+    expect(css).toContain(".needs.resumes td { font-size: 13px; line-height: 1.16; }");
+    expect(rule(".fsum {")).toContain("font-size: 13px");
   });
 });

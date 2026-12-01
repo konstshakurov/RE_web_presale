@@ -11,6 +11,7 @@
   --n-tint: transparent; --n-tint-strong: #232c37; --chip-bg: transparent; --chip-fg: var(--accent); --chip-border: var(--border);
   --qbtn-bg: transparent; --qbtn-border: var(--border); --contour: none; --field-bg: var(--panel-2);
   --modal-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --file-card-bg: var(--panel);
   --sel-chev: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12' fill='none' stroke='%239aa5b1' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 4.5 2.5 3 2.5-3'/%3E%3C/svg%3E");
   color-scheme: dark;
 }
@@ -27,6 +28,7 @@
     --n-tint: #e8f0fd; --n-tint-strong: #d8e6fb; --chip-bg: #f7f9fe; --chip-fg: var(--n-blue); --chip-border: var(--border);
     --qbtn-bg: #f7f9fe; --qbtn-border: var(--border); --contour: 0 1px 3px rgba(16, 24, 40, 0.08); --field-bg: #ffffff;
     --modal-shadow: 0 10px 30px rgba(16, 24, 40, 0.16);
+    --file-card-bg: #f7f9fe;
     --sel-chev: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12' fill='none' stroke='%235a6a7f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 4.5 2.5 3 2.5-3'/%3E%3C/svg%3E");
     color-scheme: light;
   }
@@ -297,10 +299,18 @@ a { color: var(--accent); }
 .card__actions button:not(.act):not(.btn-assign), .card__actions .button, .resumes button:not(.link):not(.act):not(.kebab):not(.menu__item) { height: 34px; box-sizing: border-box; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 14px; cursor: pointer; }
 .toolbar input[type="search"] { height: 34px; box-sizing: border-box; background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 10px; cursor: text; }
 .resumes button:disabled { opacity: 0.5; cursor: default; }
-/* «Резюме»: панель фильтров 2а (UX-1 п. 6): сетка, фиксированные 34px у полей и кнопок (единый стиль KON-168) */
+/* «Резюме»: панель фильтров 2а, выравнивание раунда 2 (KON-167): flex-строка, «Технологии»
+   растянуто (flex: 1 1 320px), «Условие/Уволенные/Сбросить» — правой группой (.fgroup,
+   margin-left:auto), прижатой к правой границе блока; на 1024 правая группа переносится единым блоком */
 .resume-panel { container-type: inline-size; margin-bottom: 8px; }
 .resume-filters { background: var(--panel); border: 1px solid var(--border); border-bottom: 0; border-radius: 12px 12px 0 0; padding: 10px 16px; }
-.resume-filters.ga { display: grid; grid-template-columns: minmax(170px, 1.3fr) minmax(150px, 1fr) minmax(240px, 1.8fr) auto auto; gap: 8px 16px; align-items: start; }
+.resume-filters.ga { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; }
+.resume-filters.ga > .field--search input { width: 240px; }
+.resume-filters.ga > .field--ro select { width: 230px; }
+.resume-filters.ga > .field--tech { flex: 1 1 320px; min-width: 280px; }
+.resume-filters.ga > .fgroup { display: flex; flex-wrap: nowrap; gap: 16px; align-items: flex-end; margin-left: auto; }
+/* Метки над полями — мелкий серый текст (KON-167, метки видимы) */
+.resume-filters.ga .field > label, .resume-filters.ga .field > .hint-label { font-size: 12.5px; color: var(--muted); }
 .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .field > label, .field .sp, .field > .hint-label { display: flex; flex-direction: row; align-items: center; line-height: 20px; min-height: 20px; }
 .field input:not([type="checkbox"]) { width: 100%; box-sizing: border-box; min-width: 0; height: 34px; background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 10px; font: inherit; }
@@ -316,20 +326,32 @@ a { color: var(--accent); }
 .match button.hint-btn { margin-left: 6px; }
 .resume-filters__actions button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
 .resume-filters__actions button.primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
-.files__list { list-style: none; margin: 0 0 8px; padding: 0; }
-.file { padding: 4px 0 8px; border-bottom: 1px solid var(--border); }
-.file__kind { color: var(--muted); font-size: 13px; }
-.file__name { font-weight: 600; word-break: break-word; }
-.file__meta { font-size: 13px; margin: 2px 0; }
+.files__list { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 8px; }
+/* Карточка CV (KON-167 раунд 2): заливка #f7f9fe (светлая) / --panel (тёмная), радиус 8, контур + тень */
+.file { background: var(--file-card-bg); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--contour); padding: 8px 12px; }
+/* Строка 1: «Основное CV (дд.мм.гггг, чч:мм)» - серым мелким, время в скобках на верхней строке */
+.file__kind { display: block; color: var(--muted); font-size: 12px; }
+.file__name { display: block; font-weight: 600; font-size: 13px; margin-top: 2px; word-break: break-word; }
+.file__meta { font-size: 12.5px; margin: 2px 0 0; }
 .files__archive { margin-top: 8px; padding: 8px; background: var(--panel-2); border-radius: 8px; }
 .link--danger { color: var(--err); display: inline; }
-.file__actions .link { display: inline; }
-/* Файловые действия: единый вид без иконок (UX-1 п. 7) */
-.file__actions { gap: 12px; }
-.file__actions a, .file__actions .link, .files > .link { font: inherit; font-size: 13px; text-decoration: none; }
+/* Строка 3: «Скачать/Просмотр» синими текст-ссылками, «Удалить» красным (KON-167) */
+.file__actions { gap: 12px; margin-top: 5px; }
+.file__actions a, .file__actions .link { font: inherit; font-size: 12.5px; text-decoration: none; }
+.file__actions a:hover, .file__actions .link:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 2px; }
 .file__actions .link--danger { color: var(--err); }
+/* Под карточками: «+ Добавить» слева (синяя ссылка с плюсом), «Архив основного CV» справа (серый текст) */
+.files-addrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.files-add { display: inline-flex; align-items: center; gap: 5px; background: none; border: 0; padding: 0; color: var(--n-blue); font-size: 13px; font-weight: 450; cursor: pointer; white-space: nowrap; }
+.files-add:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 2px; }
+.files-add:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.files-add:disabled { opacity: 0.5; cursor: default; }
+.files-add svg { display: block; }
+.archive-link { background: none; border: 0; padding: 0; color: var(--muted); font-size: 12.5px; cursor: pointer; white-space: nowrap; }
+.archive-link:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 2px; }
+.archive-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.archive-link:disabled { opacity: 0.5; cursor: default; }
 .needs.resumes button.act { font-size: 14px; white-space: nowrap; }
-.needs.resumes .files > button.act { margin-left: -8px; display: flex; }
 .note { white-space: pre-wrap; }
 .modal--wide { width: min(960px, 92%); max-width: none; min-width: 0; max-height: calc(100% - 32px); padding: 0; display: flex; flex-direction: column; overflow: hidden; }
 .modal--profile { width: min(720px, 92%); }
@@ -435,9 +457,8 @@ a { color: var(--accent); }
 .counter { font-size: 12px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .counter--bad { color: var(--err); }
 @container (max-width: 1100px) {
-  .resume-filters.ga { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .resume-filters.ga > .field:nth-child(4) { grid-column: 1; grid-row: 2; }
-  .resume-filters.ga > .field:nth-child(5) { grid-column: 3; grid-row: 2; justify-self: end; }
+  /* Правая группа «Условие/Уволенные/Сбросить» переносится единым блоком (KON-167 кр. 4) */
+  .resume-filters.ga > .fgroup { flex-basis: 100%; justify-content: flex-end; }
 }
 .techpicker { display: flex; flex-direction: column; gap: 4px; }
 .llm-settings .group-card button { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; height: 34px; box-sizing: border-box; padding: 0 14px; cursor: pointer; }
@@ -604,13 +625,13 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 .toolbar .linkbtn.link, .linkbtn.link { display: inline; background: none; border: 0; color: var(--accent); font: inherit; cursor: pointer; padding: 2px 4px; }
 .rohint { flex-basis: 100%; margin: 0; font-size: 13px; color: var(--muted); }
 .rohint.err { color: var(--err); }
-.fsum { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0 0 16px; font-size: 14px; color: var(--muted); min-height: 28px; }
+.fsum { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0 0 16px; font-size: 13px; color: var(--muted); min-height: 28px; }
 .fsum b { color: var(--text); font-weight: 600; }
 .card__title { overflow-wrap: anywhere; }
 .empty p { margin: 0 0 8px; }
 
-/* «Резюме» (design/KON-134 v5): «Сбросить» - единственная кнопка блока, РО-подсказка на всю ширину сетки */
-.resume-filters.ga > .rohint { grid-column: 1 / -1; }
+/* «Резюме» (design/KON-134 v5): «Сбросить» - единственная кнопка блока, РО-подсказка на всю ширину строки */
+.resume-filters.ga > .rohint { flex-basis: 100%; margin: 0; }
 .resume-filters__actions button.reset-btn:disabled { cursor: default; }
 .resume-filters__actions button.reset-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--panel); }
 .resume-filters__actions button.reset-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -645,6 +666,7 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
   --n-tint: #e8f0fd; --n-tint-strong: #d8e6fb; --chip-bg: #f7f9fe; --chip-fg: var(--n-blue); --chip-border: var(--border);
   --qbtn-bg: #f7f9fe; --qbtn-border: var(--border); --contour: 0 1px 3px rgba(16, 24, 40, 0.08); --field-bg: #ffffff;
   --modal-shadow: 0 10px 30px rgba(16, 24, 40, 0.16);
+  --file-card-bg: #f7f9fe;
   --sel-chev: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12' fill='none' stroke='%235a6a7f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 4.5 2.5 3 2.5-3'/%3E%3C/svg%3E"); }
 :root { --dup-pill-bg: #f8e3a8; --dup-pill-text: #7a4f00; --dup-pill-ico: #e8a013; }
 @media (prefers-color-scheme: light) { :root { --dup-pill-bg: #fdefc4; --dup-pill-text: #7c4e00; --dup-pill-ico: #dd900e; } }

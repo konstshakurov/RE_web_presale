@@ -627,8 +627,9 @@ describe("Резюме: поиск по смыслу и технологии", (
     await userEvent.type(input, "rest{Enter}");
     expect(screen.getByRole("button", { name: "Убрать 1c" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Убрать rest" })).toBeInTheDocument();
-    // при 2+ технологиях виден переключатель «Все выбранные» (по умолчанию включён)
-    expect(screen.getByRole("switch", { name: "Все выбранные" })).toBeChecked();
+    // «Условие» - селект правой группы панели (KON-167 раунд 2); по умолчанию «Все слова»
+    const match = screen.getByLabelText("Условие совпадения технологий") as HTMLSelectElement;
+    expect(match).toHaveValue("all");
     await waitFor(() => {
       const last = calls.filter((c) => c.url.includes("/resume/employees?")).pop()!;
       expect(last.url).toContain("technology=1c");
@@ -638,16 +639,15 @@ describe("Резюме: поиск по смыслу и технологии", (
     expect(await within(await screen.findByRole("table")).findByText("1c, rest")).toBeInTheDocument();
   });
 
-  it("«Все выбранные» выключен: match=any; поиск по смыслу: счётчик N / 500, «Найти» от 3 знаков", async () => {
+  it("«Условие» = «Любое слово»: match=any; поиск по смыслу: счётчик N / 500, «Найти» от 3 знаков", async () => {
     serve((url) => {
       if (url.includes("/resume/employees?")) return json({ items: [], total: 0 });
     });
     renderAt("/resumes");
     const input = await screen.findByLabelText("Технологии");
-    expect(screen.queryByRole("switch", { name: "Все выбранные" })).not.toBeInTheDocument();
     await userEvent.type(input, "1c{Enter}");
     await userEvent.type(input, "rest{Enter}");
-    await userEvent.click(screen.getByRole("switch", { name: "Все выбранные" }));
+    await userEvent.selectOptions(screen.getByLabelText("Условие совпадения технологий"), "any");
     await waitFor(() => {
       const last = calls.filter((c) => c.url.includes("/resume/employees?")).pop()!;
       expect(last.url).toContain("match=any");

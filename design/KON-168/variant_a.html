@@ -1,0 +1,790 @@
+<!doctype html>
+<!--
+  KON-168 (Pre.UX-18) · Экран «Настройки» в ЕДИНОМ стиле системы.
+  Источник стиля: KON-166 variant_a.html (раунды 1–9, approved) + KON-167 (чипы, меню, 4px).
+  Применение стиля, не выбор вариантов: состав вкладок и блоков — строго по факту
+  реализации (SettingsPage.tsx, AccessTab/LlmTab/StatusGroupsTab/RosTab):
+  Доступ · Группы статусов · LLM · JQL (заглушка) · НДС (заглушка) · Лимит файла (заглушка) · ROS.
+  Ничего не удалено и не придумано; модалки — демо в едином стиле (состав полей по коду).
+  Данные вымышленные. Ширина/тема: ?w=1280|1024&theme=light|dark или селекторы служебной панели.
+-->
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KON-168 · Настройки — единый стиль системы</title>
+<style>
+  /* ===== Токены: тёмная = «как сейчас» (FR-038: тёмная тема не меняется) ===== */
+  :root {
+    --bg:#12171d; --panel:#1b222b; --panel-2:#232c37; --text:#e4e7eb; --muted:#9aa5b1;
+    --border:#323f4b; --accent:#3e8ef7; --primary:#2870d4; --primary-hover:#235fc0; --nav:#0f1b33;
+    --err:#ff8a80; --warn:#f5b041;
+    --n-blue:#3e8ef7; --n-blue-hover:#5ea4f8; --n-tint:transparent; --n-tint-strong:#232c37;
+    --chip-bg:transparent; --chip-fg:var(--accent); --chip-border:var(--border);
+    --contour:none; --head-bg:var(--panel-2); --field-bg:var(--panel-2);
+  }
+  /* ===== Светлая тема: палитра А2 (KON-149) + синий акцент KON-166 ===== */
+  [data-theme="light"] {
+    --bg:#f7f8fa; --panel:#ffffff; --panel-2:#eef1f5; --text:#1e293b; --muted:#5a6a7f;
+    --border:#dde3ea; --accent:#2368b8; --primary:#2470c8; --primary-hover:#1e5fad; --nav:#202b36;
+    --err:#b42318; --warn:#8f5c10;
+    --n-blue:#1a66d9; --n-blue-hover:#1554b8; --n-tint:#e8f0fd; --n-tint-strong:#d8e6fb;
+    --chip-bg:#f7f9fe; --chip-fg:var(--n-blue); --chip-border:var(--border);
+    --contour:0 1px 3px rgba(16,24,40,.08); --head-bg:var(--panel-2); --field-bg:#ffffff;
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; padding:0; }
+  body {
+    background:var(--bg); color:var(--text);
+    font:14px/1.16 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-weight:450;
+  }
+  button { font:inherit; }
+  a { color:var(--n-blue); }
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .muted { color:var(--muted); }
+
+  /* ===== Служебная панель прототипа (не часть интерфейса) ===== */
+  .proto {
+    display:flex; gap:18px; align-items:center; padding:6px 14px;
+    background:#10161c; color:#c9d3dd; font-size:12px;
+    border-bottom:1px solid #2a3540;
+  }
+  .proto b { color:#fff; font-weight:600; }
+  .proto .dim { opacity:.65; }
+  .proto select {
+    font-size:12px; background:#1b222b; color:#e4e7eb;
+    border:1px solid #323f4b; border-radius:4px; padding:2px 6px;
+  }
+  .proto label { display:flex; gap:6px; align-items:center; }
+
+  /* ===== Каркас страницы (шапка — единая с KON-166/167) ===== */
+  .page { width:1280px; margin:0 auto; }
+  .topbar {
+    display:flex; align-items:stretch; height:56px; padding:0 24px;
+    background:var(--nav); gap:28px;
+  }
+  .brand { display:flex; align-items:center; gap:8px; }
+  .brand__head { display:block; height:34px; width:auto; }
+  .brand__word { display:block; height:15px; width:auto; }
+  .topnav { display:flex; align-items:stretch; gap:4px; }
+  .topnav a {
+    display:flex; align-items:center; padding:0 16px; text-decoration:none;
+    color:#fff; font-size:14px; font-weight:450;
+  }
+  .topnav a.active { background:var(--bg); color:var(--text); border-radius:8px 8px 0 0; font-weight:500; }
+  [data-theme="light"] .topnav a.active { background:#f7f8fa; color:#1e293b; }
+  .topbar .spacer { flex:1; }
+  .topuser { display:flex; align-items:center; gap:10px; color:#fff; font-size:14px; font-weight:450; }
+  .badge-admin {
+    background:#3d94ff; color:#fff; font-size:11.5px; font-weight:600;
+    border-radius:999px; padding:3px 10px; display:inline-flex; align-items:center; gap:4px;
+  }
+  .iconbtn { background:none; border:0; color:#fff; cursor:pointer; display:flex; }
+
+  main { padding:0 24px 32px; }
+
+  /* ===== Заголовок страницы ===== */
+  .page-head { display:flex; align-items:center; justify-content:space-between; margin:22px 0 14px; }
+  h1 { margin:0; font-size:30px; font-weight:700; letter-spacing:-.01em; line-height:1.16; }
+
+  /* ===== Вкладки (структура KON-78 сохранена; стиль единой системы) ===== */
+  .tabs { display:flex; flex-wrap:wrap; gap:4px; border-bottom:1px solid var(--border); margin:0 0 16px; }
+  .tab {
+    background:none; border:0; cursor:pointer;
+    padding:10px 14px; margin-bottom:-1px;
+    color:var(--muted); font-size:13.5px; font-weight:450;
+    border-bottom:2px solid transparent; border-radius:0;
+  }
+  .tab:hover { color:var(--text); }
+  .tab.on { color:var(--text); font-weight:500; border-bottom-color:var(--n-blue); }
+  .tab:focus-visible { outline:2px solid var(--n-blue); outline-offset:-2px; }
+
+  /* ===== Карточки-панели настроек: радиус 12 + затемнение по контуру (KON-166) ===== */
+  .panel {
+    background:var(--panel); border:1px solid var(--border); border-radius:12px;
+    box-shadow:var(--contour); padding:14px 16px; margin:0 0 10px;
+  }
+  .panel-head { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .panel-head h3 { margin:0; font-size:15px; line-height:1.16; }
+  .panel-head .spacer { flex:1; }
+  .panel > .note { margin:8px 0 0; font-size:13px; color:var(--muted); max-width:980px; }
+  .panel .note + .note { margin-top:4px; }
+
+  /* ===== Кнопки ===== */
+  /* Первичная: заливка --primary, радиус 8, высота 34 */
+  .btn {
+    height:34px; padding:0 16px; flex:none;
+    background:var(--primary); color:#fff;
+    border:1px solid var(--primary); border-radius:8px;
+    font-size:13px; font-weight:500; cursor:pointer; white-space:nowrap;
+  }
+  .btn:hover:not(:disabled) { background:var(--primary-hover); border-color:var(--primary-hover); }
+  .btn:disabled { opacity:.5; cursor:default; }
+  .btn:focus-visible { outline:2px solid var(--n-blue); outline-offset:2px; }
+  /* Вторичная контурная: белая заливка, контур --border, радиус 8; hover — синий контур */
+  .btn-sec {
+    height:34px; padding:0 14px; flex:none;
+    background:var(--panel); color:var(--text);
+    border:1px solid var(--border); border-radius:8px;
+    font-size:13px; font-weight:450; cursor:pointer; white-space:nowrap;
+  }
+  .btn-sec:hover:not(:disabled) { border-color:var(--n-blue); color:var(--n-blue); }
+  .btn-sec:disabled { color:var(--muted); cursor:default; }
+  .btn-sec:disabled:hover { border-color:var(--border); color:var(--muted); }
+  .btn-sec:focus-visible { outline:2px solid var(--n-blue); outline-offset:2px; }
+  /* Малые нейтральные кнопки в шапках карточек (Переименовать / Удалить / ↑ / ↓) */
+  .btn-sm {
+    height:28px; padding:0 10px; flex:none;
+    background:var(--panel); color:var(--text);
+    border:1px solid var(--border); border-radius:8px;
+    font-size:12.5px; font-weight:450; cursor:pointer; white-space:nowrap;
+  }
+  .btn-sm:hover:not(:disabled) { border-color:var(--n-blue); color:var(--n-blue); }
+  .btn-sm:disabled { color:var(--muted); cursor:default; }
+  .btn-sm:disabled:hover { border-color:var(--border); color:var(--muted); }
+  .btn-sm.icon { width:28px; padding:0; display:inline-flex; align-items:center; justify-content:center; }
+  .btn-sm--danger { color:var(--err); }
+  .btn-sm--danger:hover:not(:disabled) { border-color:var(--err); color:var(--err); }
+  .btn-sm:focus-visible { outline:2px solid var(--n-blue); outline-offset:2px; }
+  /* Текстовые действия в таблицах: синие, hover — подчёркивание; деструктив — красные */
+  .tlink {
+    display:inline; background:none; border:0; padding:0;
+    color:var(--n-blue); font-size:13px; cursor:pointer; white-space:nowrap;
+  }
+  .tlink:hover { text-decoration:underline; text-underline-offset:2px; }
+  .tlink--danger { color:var(--err); }
+  .tlink + .tlink { margin-left:12px; }
+  .tlink:focus-visible { outline:2px solid var(--n-blue); outline-offset:2px; border-radius:2px; }
+
+  /* ===== Таблицы (как в KON-166/167) ===== */
+  .tablewrap {
+    background:var(--panel); border:1px solid var(--border); border-radius:12px;
+    box-shadow:var(--contour); overflow-x:auto; margin:10px 0;
+  }
+  .panel .tablewrap { margin:10px 0 0; box-shadow:none; }
+  table { width:100%; border-collapse:separate; border-spacing:0; }
+  thead th {
+    background:var(--head-bg); color:var(--muted);
+    font-size:13px; font-weight:600; text-align:left;
+    padding:10px 12px; border-bottom:1px solid var(--border);
+    white-space:nowrap;
+  }
+  thead th:first-child { border-top-left-radius:12px; }
+  thead th:last-child { border-top-right-radius:12px; }
+  tbody td { padding:10px 12px; border-top:1px solid var(--border); vertical-align:top; font-size:13px; }
+  tbody tr:first-child td { border-top:0; }
+  tbody tr:hover td { background:var(--row-hover); }
+  tbody tr { --row-hover:var(--panel-2); }
+  [data-theme="light"] tbody tr { --row-hover:#f1f4f9; }
+  .t-min td { white-space:nowrap; }
+  td .sub { display:block; font-size:12px; color:var(--muted); margin-top:2px; }
+  th.c-url { min-width:230px; }
+
+  /* ===== Статус-облачка: круглые pill, пастель (statusTone), вес 450 ===== */
+  .status {
+    display:inline-block; border-radius:999px; padding:3px 10px;
+    font-size:12px; font-weight:450; white-space:nowrap;
+    background:#eaedf2; color:#44546a;
+  }
+  [data-theme="dark"] .status { background:var(--panel-2); color:#34c38f; }
+  [data-theme="light"] .status--ok { background:#dcf4e7; color:#12633f; }
+  [data-theme="light"] .status--info { background:#e0ebfb; color:#1c4f9e; }
+  [data-theme="light"] .status--err { background:#fce3e8; color:#9d1f38; }
+  /* Бейдж «по умолчанию» у провайдера */
+  .badge-def {
+    display:inline-block; border-radius:999px; padding:2px 9px; margin-left:6px;
+    background:var(--n-tint-strong); color:var(--n-blue);
+    font-size:11.5px; font-weight:600; white-space:nowrap;
+  }
+
+  /* ===== Чипы статусов с удалением (Группы статусов, Технологии) ===== */
+  .chips { display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:10px 0 0; padding:0; }
+  .schip {
+    display:inline-flex; align-items:center; gap:4px;
+    background:var(--chip-bg); color:var(--text);
+    border:1px solid var(--chip-border); border-radius:999px;
+    padding:4px 6px 4px 12px; font-size:13px; font-weight:450;
+  }
+  .schip .cnt { opacity:.6; font-weight:400; margin-left:2px; }
+  .schip .x {
+    width:20px; height:20px; padding:0; flex:none;
+    display:inline-flex; align-items:center; justify-content:center;
+    background:none; border:0; border-radius:50%;
+    color:var(--muted); cursor:pointer; font-size:14px; line-height:1;
+  }
+  .schip .x:hover { background:var(--panel-2); color:var(--text); }
+  .schip .x:focus-visible { outline:2px solid var(--n-blue); outline-offset:1px; }
+  .chips-empty { margin:10px 0 0; font-size:13px; color:var(--muted); }
+
+  /* ===== Поля ввода: контур --border, радиус 8, высота 34; фокус синий ===== */
+  .field { display:flex; flex-direction:column; gap:5px; min-width:0; }
+  .field > label, .field .flabel { font-size:12.5px; color:var(--muted); }
+  .inp, .sel, .tarea {
+    font:inherit; font-size:13px; color:var(--text);
+    background:var(--field-bg); border:1px solid var(--border); border-radius:8px;
+  }
+  .inp, .sel { height:34px; padding:0 10px; }
+  .tarea { padding:8px 10px; width:100%; resize:vertical; line-height:1.4; }
+  .inp:focus, .sel:focus, .tarea:focus { outline:none; border-color:var(--n-blue); }
+  .inp:focus-visible, .sel:focus-visible, .tarea:focus-visible { outline:2px solid var(--n-blue); outline-offset:1px; }
+  .inp::placeholder, .tarea::placeholder { color:var(--muted); }
+  .inp[aria-invalid="true"], .tarea[aria-invalid="true"] { border-color:var(--err); }
+  /* Селект 34px: кастомный шеврон с отступом 8px от края (KON-166/167) */
+  .sel {
+    appearance:none; -webkit-appearance:none; padding:0 26px 0 10px; cursor:pointer;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12' fill='none' stroke='%235a6a7f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 4.5 2.5 3 2.5-3'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 8px center;
+  }
+  [data-theme="dark"] .sel {
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12' fill='none' stroke='%239aa5b1' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 4.5 2.5 3 2.5-3'/%3E%3C/svg%3E");
+  }
+  /* Чекбоксы: акцент --primary (цвет не несёт смысл сам по себе — текст рядом) */
+  .check { display:flex; align-items:flex-start; gap:8px; font-size:13px; cursor:pointer; }
+  .check input { width:15px; height:15px; margin:1px 0 0; accent-color:var(--primary); flex:none; cursor:pointer; }
+  /* Панель-тулбар (Добавить / Новая группа) */
+  .toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:end; }
+  .toolbar .inp { width:280px; }
+  .actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:12px; }
+  .saved { font-size:13px; color:var(--muted); }
+  .err-line { margin:8px 0 0; font-size:13px; color:var(--err); }
+
+  /* ===== Сетки форм ===== */
+  .grid2 { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px 16px; margin-top:10px; }
+  .ros-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px 16px; max-width:660px; margin-top:12px; }
+  .addrow { display:flex; gap:8px; align-items:center; margin-top:10px; flex-wrap:wrap; }
+  .addrow .sel { min-width:220px; }
+
+  /* ===== Карточки групп статусов (FR-035) ===== */
+  .gcard .panel-head .flabel-inline { font-size:12.5px; color:var(--muted); display:inline-flex; gap:6px; align-items:center; }
+  .gcard + .gcard { margin-top:10px; }
+  .gcard .chips { margin-top:10px; }
+
+  /* ===== Заглушки вкладок ===== */
+  .stub { background:var(--panel); border:1px solid var(--border); border-radius:12px; box-shadow:var(--contour); padding:20px 16px; }
+  .stub p { margin:0; font-size:13px; color:var(--muted); }
+
+  /* ===== Модалки (демо): состав полей по коду, стиль единой системы ===== */
+  .backdrop {
+    position:fixed; inset:0; z-index:100;
+    background:rgba(0,0,0,.6);
+    display:flex; align-items:center; justify-content:center; padding:24px;
+  }
+  .backdrop[hidden] { display:none; }
+  .modal {
+    background:var(--panel); border:1px solid var(--border); border-radius:12px;
+    box-shadow:0 10px 30px rgba(16,24,40,.16); width:440px; max-width:100%;
+    padding:20px 24px; max-height:90vh; overflow:auto;
+  }
+  [data-theme="dark"] .modal { box-shadow:0 10px 30px rgba(0,0,0,.5); }
+  .modal h2 { margin:0 0 14px; font-size:16px; line-height:1.3; }
+  .modal .m-form { display:flex; flex-direction:column; gap:12px; }
+  .modal p.m-text { margin:0; font-size:13px; }
+  .m-actions { display:flex; gap:8px; justify-content:flex-end; margin-top:16px; }
+
+  /* Служебная ширина 1024: сетки форм — в одну колонку */
+  @media (max-width:1100px) {
+    .grid2, .ros-grid { grid-template-columns:1fr; }
+    .toolbar .inp { width:220px; }
+  }
+</style>
+</head>
+<body>
+<!-- Служебная панель прототипа — не часть интерфейса -->
+<div class="proto">
+  <b>KON-168 · Прототип · Настройки</b>
+  <span class="dim">единый стиль системы (KON-166/167); состав вкладок — по факту реализации</span>
+  <span style="flex:1"></span>
+  <label>Тема <select id="themeSel"><option value="light">светлая (А2)</option><option value="dark">тёмная</option></select></label>
+  <label>Ширина <select id="wSel"><option value="1280">1280</option><option value="1024">1024</option></select></label>
+  <span class="dim">данные вымышленные</span>
+</div>
+
+<div class="page" id="page">
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand__head" src="logo_head.svg" alt="">
+      <img class="brand__word" src="logo_wordmark.svg" alt="regoose">
+    </div>
+    <nav class="topnav">
+      <a href="#">Потребности</a>
+      <a href="#">Сотрудники</a>
+      <a href="#">Резюме</a>
+      <a class="active" href="#">Настройки</a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="topuser">
+      Анна Смирнова
+      <span class="badge-admin">Админ</span>
+      <button class="iconbtn" title="Выйти" aria-label="Выйти">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H4.5A1.5 1.5 0 0 0 3 4.5v7A1.5 1.5 0 0 0 4.5 13H9"/><path d="m10.5 5.5 3 2.5-3 2.5M13.5 8H7"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head"><h1>Настройки</h1></div>
+
+    <!-- Вкладки (FR-031): состав — по SettingsPage.tsx; JQL/НДС/Лимит файла — заглушки, как в коде -->
+    <div class="tabs" role="tablist" aria-label="Настройки">
+      <button class="tab on" role="tab" aria-selected="true" data-tab="access" id="tabbtn-access">Доступ</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="groups" id="tabbtn-groups">Группы статусов</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="llm" id="tabbtn-llm">LLM</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="jql" id="tabbtn-jql">JQL</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="vat" id="tabbtn-vat">НДС</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="files" id="tabbtn-files">Лимит файла</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="ros" id="tabbtn-ros">ROS</button>
+    </div>
+
+    <!-- ===== Вкладка «Доступ» (FR-021, UC-006): список, добавление, отзыв/возврат ===== -->
+    <section role="tabpanel" aria-labelledby="tabbtn-access" data-panel="access">
+      <!-- Раунд 1 (2.1): панель-тулбар убрана — только кнопка «Добавить» над таблицей, без контейнера -->
+      <div style="margin:0 0 10px;">
+        <button class="btn" data-open="#dlg-adduser">Добавить</button>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th>Логин</th><th>Роль</th><th>Статус</th><th>Добавлен</th><th>Изменён</th><th></th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>a.ivanova</td>
+              <td>Администратор</td>
+              <td><span class="status status--ok">Допущен</span></td>
+              <td>02.10.2026, 10:00</td>
+              <td>02.10.2026, 10:00</td>
+              <td><button class="tlink" data-open="#dlg-confirm">Отозвать</button></td>
+            </tr>
+            <tr>
+              <td>d.petrov</td>
+              <td>Пользователь</td>
+              <td><span class="status status--ok">Допущен</span></td>
+              <td>05.10.2026, 14:20</td>
+              <td>05.10.2026, 14:20</td>
+              <td><button class="tlink" data-open="#dlg-confirm">Отозвать</button></td>
+            </tr>
+            <tr>
+              <td>e.sidorova</td>
+              <td>Пользователь</td>
+              <td><span class="status">Отозван</span></td>
+              <td>05.10.2026, 14:25</td>
+              <td>09.10.2026, 09:00</td>
+              <td><button class="tlink">Вернуть доступ</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="font-size:12.5px; margin:4px 4px 0;">Последнего администратора отозвать нельзя — сервер откажет с пояснением.</p>
+    </section>
+    <!-- ===== Вкладка «Группы статусов» (FR-035): состав меняет админ без правки кода ===== -->
+    <section role="tabpanel" aria-labelledby="tabbtn-groups" data-panel="groups" hidden>
+      <div class="panel">
+        <p class="note" style="margin:0;">Статус может входить в несколько групп. Группы «Прочие» (статусы вне групп) и «Все статусы» — виртуальные, не редактируются.</p>
+      </div>
+      <div class="panel gcard">
+        <form class="toolbar" onsubmit="return false">
+          <div class="field">
+            <label for="ng-name">Новая группа</label>
+            <input class="inp" id="ng-name" maxlength="128" placeholder="Название группы" required>
+          </div>
+          <button class="btn" type="submit">Создать группу</button>
+        </form>
+      </div>
+
+      <!-- Карточка группы: название + счётчик, Переименовать, ↑↓, Удалить; чипы статусов с ×; добавление статуса -->
+      <div class="panel gcard">
+        <div class="panel-head">
+          <h3>Без кандидата <span class="badge-def" style="background:var(--panel-2); color:var(--muted);">4</span></h3>
+          <span class="spacer"></span>
+          <button class="btn-sm">Переименовать</button>
+          <button class="btn-sm icon" aria-label="Выше: Без кандидата" disabled>↑</button>
+          <button class="btn-sm icon" aria-label="Ниже: Без кандидата">↓</button>
+          <button class="btn-sm btn-sm--danger" data-open="#dlg-confirm">Удалить</button>
+        </div>
+        <ul class="chips">
+          <li class="schip">Поиск кандидата <button class="x" aria-label="Убрать статус «Поиск кандидата» из группы «Без кандидата»" data-rm>×</button></li>
+          <li class="schip">Кандидатов нет <button class="x" aria-label="Убрать статус «Кандидатов нет»" data-rm>×</button></li>
+          <li class="schip">Отказ по кандидату <button class="x" aria-label="Убрать статус «Отказ по кандидату»" data-rm>×</button></li>
+        </ul>
+        <div class="addrow">
+          <select class="sel" aria-label="Статус для группы «Без кандидата»">
+            <option value="">Выберите статус</option>
+            <option>Найм</option><option>Оффер</option><option>Интервью назначено</option>
+          </select>
+          <button class="btn-sec" disabled>Добавить статус</button>
+        </div>
+      </div>
+
+      <div class="panel gcard">
+        <div class="panel-head">
+          <h3>Кандидат назначен <span class="badge-def" style="background:var(--panel-2); color:var(--muted);">51</span></h3>
+          <span class="spacer"></span>
+          <button class="btn-sm">Переименовать</button>
+          <button class="btn-sm icon" aria-label="Выше: Кандидат назначен">↑</button>
+          <button class="btn-sm icon" aria-label="Ниже: Кандидат назначен">↓</button>
+          <button class="btn-sm btn-sm--danger" data-open="#dlg-confirm">Удалить</button>
+        </div>
+        <ul class="chips">
+          <li class="schip">Кандидат назначен <button class="x" aria-label="Убрать статус «Кандидат назначен»" data-rm>×</button></li>
+        </ul>
+        <div class="addrow">
+          <select class="sel" aria-label="Статус для группы «Кандидат назначен»">
+            <option value="">Выберите статус</option>
+            <option>Найм</option><option>Оффер</option><option>Интервью назначено</option>
+          </select>
+          <button class="btn-sec" disabled>Добавить статус</button>
+        </div>
+      </div>
+
+      <div class="panel gcard">
+        <div class="panel-head">
+          <h3>Интервью <span class="badge-def" style="background:var(--panel-2); color:var(--muted);">176</span></h3>
+          <span class="spacer"></span>
+          <button class="btn-sm">Переименовать</button>
+          <button class="btn-sm icon" aria-label="Выше: Интервью">↑</button>
+          <button class="btn-sm icon" aria-label="Ниже: Интервью">↓</button>
+          <button class="btn-sm btn-sm--danger" data-open="#dlg-confirm">Удалить</button>
+        </div>
+        <ul class="chips">
+          <li class="schip">Интервью назначено <button class="x" data-rm aria-label="Убрать статус «Интервью назначено»">×</button></li>
+          <li class="schip">Интервью пройдено <button class="x" data-rm aria-label="Убрать статус «Интервью пройдено»">×</button></li>
+          <li class="schip">Оффер <button class="x" data-rm aria-label="Убрать статус «Оффер»">×</button></li>
+        </ul>
+        <div class="addrow">
+          <select class="sel" aria-label="Статус для группы «Интервью»">
+            <option value="">Выберите статус</option>
+            <option>Найм</option><option>Субподряд</option>
+          </select>
+          <button class="btn-sec" disabled>Добавить статус</button>
+        </div>
+      </div>
+
+      <div class="panel gcard">
+        <div class="panel-head">
+          <h3>Закреплён <span class="badge-def" style="background:var(--panel-2); color:var(--muted);">3</span></h3>
+          <span class="spacer"></span>
+          <button class="btn-sm">Переименовать</button>
+          <button class="btn-sm icon" aria-label="Выше: Закреплён">↑</button>
+          <button class="btn-sm icon" aria-label="Ниже: Закреплён" disabled>↓</button>
+          <button class="btn-sm btn-sm--danger" data-open="#dlg-confirm">Удалить</button>
+        </div>
+        <ul class="chips">
+          <li class="schip">Закреплён <button class="x" data-rm aria-label="Убрать статус «Закреплён»">×</button></li>
+        </ul>
+        <div class="addrow">
+          <select class="sel" aria-label="Статус для группы «Закреплён»">
+            <option value="">Выберите статус</option>
+            <option>Найм</option><option>Оффер</option>
+          </select>
+          <button class="btn-sec" disabled>Добавить статус</button>
+        </div>
+      </div>
+
+      <!-- Виртуальная группа «Прочие»: только просмотр -->
+      <div class="panel gcard" aria-label="Прочие">
+        <div class="panel-head">
+          <h3>Прочие <span class="badge-def" style="background:var(--panel-2); color:var(--muted);">7</span></h3>
+          <span class="spacer"></span>
+        </div>
+        <ul class="chips">
+          <li class="schip">Открыта <span class="cnt">2</span></li>
+          <li class="schip">В работе <span class="cnt">4</span></li>
+          <li class="schip">Найм <span class="cnt">1</span></li>
+        </ul>
+      </div>
+    </section>
+    <!-- ===== Вкладка «LLM» (FR-030/FR-023/FR-005): провайдеры, словарь, технологии, сопоставление ===== -->
+    <section role="tabpanel" aria-labelledby="tabbtn-llm" data-panel="llm" hidden>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Провайдеры LLM</h3>
+          <span class="spacer"></span>
+          <button class="btn" data-open="#dlg-provider">Добавить провайдера</button>
+        </div>
+        <p class="note">По умолчанию используется корпоративная Qwen (без обезличивания). Во внешнюю модель уходит только обезличенный текст и только после подтверждения пользователя. Ключ API хранится зашифрованным и не показывается.</p>
+        <div class="tablewrap">
+          <table style="min-width:880px;">
+            <thead>
+              <tr><th>Название</th><th>Тип</th><th class="c-url">URL</th><th>Модель</th><th>Таймаут, с</th><th>Ключ</th><th></th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Корпоративная Qwen<span class="badge-def">по умолчанию</span></td>
+                <td>Внутренний</td>
+                <td>https://qwen.internal.local/v1</td>
+                <td>qwen/qwen3.6-35b-a3b</td>
+                <td>120</td>
+                <td>задан</td>
+                <td class="t-min"><button class="tlink">Изменить</button><button class="tlink tlink--danger" data-open="#dlg-confirm">Удалить</button></td>
+              </tr>
+              <tr>
+                <td>Облачная модель</td>
+                <td>Внешний</td>
+                <td>https://api.llm-cloud.example/v1</td>
+                <td><span class="muted">—</span></td>
+                <td>60</td>
+                <td>нет</td>
+                <td class="t-min"><button class="tlink">Изменить</button><button class="tlink tlink--danger" data-open="#dlg-confirm">Удалить</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin:0; font-size:15px;">Словарь обезличивания</h3>
+        <p class="note">Дополнительные слова и названия, которые заменяются перед отправкой во внешнюю LLM (помимо данных из Jira и CV). По одному в строке.</p>
+        <div class="grid2">
+          <div class="field">
+            <label for="d-persons">Персоны (ФИО)</label>
+            <textarea class="tarea" id="d-persons" rows="4">Иванов Иван
+Петрова Анна</textarea>
+          </div>
+          <div class="field">
+            <label for="d-companies">Компании и клиенты</label>
+            <textarea class="tarea" id="d-companies" rows="4">СеверЛайн
+Атлас Ритейл</textarea>
+          </div>
+          <div class="field">
+            <label for="d-projects">Проекты и продукты</label>
+            <textarea class="tarea" id="d-projects" rows="4">Биллинг ERP
+Портал самообслуживания</textarea>
+          </div>
+          <div class="field">
+            <label for="d-locations">Локации</label>
+            <textarea class="tarea" id="d-locations" rows="4">Ульяновск
+Нижний Новгород</textarea>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn">Сохранить словарь</button>
+          <span class="saved" role="status">Сохранено</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 style="margin:0; font-size:15px;">Технологии, которые не обезличиваются</h3>
+        <p class="note">Названия технологий и продуктов (Jira, Kafka, внутренний фреймворк), которые остаются в тексте для внешней LLM и не заменяются на [КОМПАНИЯ_n]. Список дополняет встроенный. Названия компаний и клиентов сюда добавлять нельзя: их нужно обезличивать, для этого служит словарь выше (у словаря приоритет). Изменения действуют сразу.</p>
+        <p class="err-line" role="status">Есть в словаре обезличивания, поэтому продолжают маскироваться: PostgreSQL</p>
+        <ul class="chips" aria-label="Технологии без обезличивания">
+          <li class="schip">Jira <button class="x" data-rm aria-label="Убрать Jira">×</button></li>
+          <li class="schip">Kafka <button class="x" data-rm aria-label="Убрать Kafka">×</button></li>
+          <li class="schip">Airflow <button class="x" data-rm aria-label="Убрать Airflow">×</button></li>
+          <li class="schip">dbt <button class="x" data-rm aria-label="Убрать dbt">×</button></li>
+        </ul>
+        <div class="field" style="margin-top:10px;">
+          <label for="tt-add">Добавить технологии (через запятую или с новой строки)</label>
+          <textarea class="tarea" id="tt-add" rows="2" placeholder="например: ClickHouse, Great Expectations"></textarea>
+        </div>
+        <div class="actions">
+          <button class="btn-sec">Добавить</button>
+          <button class="btn">Сохранить список технологий</button>
+          <span class="saved" role="status">Сохранено</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin:0; font-size:15px;">Сопоставление кандидатов</h3>
+        <p class="note">Действует на новые расчёты. Скрининг оценивает всех кандидатов по навыкам, глубокая оценка — первых N по тексту CV.</p>
+        <div class="grid2" style="max-width:660px;">
+          <div class="field">
+            <label for="ms-deep">Размер глубокой оценки N (2–10)</label>
+            <input class="inp" id="ms-deep" type="number" min="2" max="10" value="5">
+          </div>
+          <div class="field">
+            <label for="ms-batch">Размер пакета скрининга (5–50)</label>
+            <input class="inp" id="ms-batch" type="number" min="5" max="50" value="20">
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn">Сохранить настройки</button>
+          <span class="saved" role="status">Сохранено</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Вкладка «ROS» (FR-041): 7 параметров модели, общие для всех ===== -->
+    <section role="tabpanel" aria-labelledby="tabbtn-ros" data-panel="ros" hidden>
+      <div class="panel">
+        <div class="panel-head"><h3>Модель ROS</h3><span class="spacer"></span></div>
+        <div class="ros-grid">
+          <div class="field"><label for="r1">Billable ч/мес</label><input class="inp" id="r1" type="number" min="1" max="744" value="160"></div>
+          <div class="field"><label for="r2">Косвенные расходы, руб/мес</label><input class="inp" id="r2" type="number" min="0" max="10000000" value="45000"></div>
+          <div class="field"><label for="r3">Налог на прибыль, %</label><input class="inp" id="r3" type="number" min="0" max="100" value="20"></div>
+          <div class="field"><label for="r4">Ставка НДС, %</label><input class="inp" id="r4" type="number" min="0" max="100" value="20"></div>
+          <div class="field"><label for="r5">Страх. взносы до лимита, %</label><input class="inp" id="r5" type="number" min="0" max="100" value="30"></div>
+          <div class="field"><label for="r6">Страх. взносы после лимита, %</label><input class="inp" id="r6" type="number" min="0" max="100" value="15.1"></div>
+          <div class="field"><label for="r7">Лимит ФОТ, руб</label><input class="inp" id="r7" type="number" min="1" max="1000000000" value="2779099"></div>
+        </div>
+        <div class="actions">
+          <button class="btn">Сохранить</button>
+        </div>
+        <p class="note">Сохранено: значения общие для всех пользователей, расчёт ROS использует их сразу.</p>
+      </div>
+    </section>
+
+    <!-- ===== Заглушки — как в коде: «Раздел в разработке.» ===== -->
+    <section role="tabpanel" aria-labelledby="tabbtn-jql" data-panel="jql" hidden>
+      <div class="stub"><p>Раздел в разработке.</p></div>
+    </section>
+    <section role="tabpanel" aria-labelledby="tabbtn-vat" data-panel="vat" hidden>
+      <div class="stub"><p>Раздел в разработке.</p></div>
+    </section>
+    <section role="tabpanel" aria-labelledby="tabbtn-files" data-panel="files" hidden>
+      <div class="stub"><p>Раздел в разработке.</p></div>
+    </section>
+  </main>
+</div>
+
+<!-- ===== Демо-модалки: состав полей по коду (AccessTab/LlmTab), стиль единой системы ===== -->
+<div class="backdrop" id="dlg-adduser" role="dialog" aria-modal="true" aria-labelledby="dlg-adduser-t" hidden>
+  <div class="modal">
+    <h2 id="dlg-adduser-t">Добавить пользователя</h2>
+    <form class="m-form" onsubmit="return false">
+      <div class="field">
+        <label for="au-login">Логин</label>
+        <input class="inp" id="au-login" maxlength="128" required placeholder="логин Jira">
+      </div>
+      <div class="field">
+        <label for="au-role">Роль</label>
+        <select class="sel" id="au-role"><option>Пользователь</option><option>Администратор</option></select>
+      </div>
+      <div class="m-actions">
+        <button class="btn" type="submit">Добавить</button>
+        <button class="btn-sec" data-close>Отмена</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="backdrop" id="dlg-confirm" role="dialog" aria-modal="true" aria-labelledby="dlg-confirm-t" hidden>
+  <div class="modal" style="width:400px;">
+    <h2 id="dlg-confirm-t">Отозвать доступ</h2>
+    <p class="m-text">Отозвать доступ у d.petrov? Все его сессии завершатся сразу.</p>
+    <div class="m-actions">
+      <button class="btn">Подтвердить</button>
+      <button class="btn-sec" data-close>Отмена</button>
+    </div>
+  </div>
+</div>
+
+<div class="backdrop" id="dlg-provider" role="dialog" aria-modal="true" aria-labelledby="dlg-provider-t" hidden>
+  <div class="modal" style="width:480px;">
+    <h2 id="dlg-provider-t">Добавить провайдера</h2>
+    <form class="m-form" onsubmit="return false">
+      <div class="field">
+        <label for="pv-name">Название</label>
+        <input class="inp" id="pv-name" maxlength="128" required>
+      </div>
+      <div class="field">
+        <label for="pv-url">URL (базовый адрес OpenAI-совместимого API)</label>
+        <input class="inp" id="pv-url" type="url" maxlength="512" required placeholder="https://">
+      </div>
+      <label class="check">
+        <input type="checkbox">
+        Внешний провайдер (текст обезличивается, нужно подтверждение; только HTTPS)
+      </label>
+      <div class="field">
+        <label for="pv-model">Модель</label>
+        <input class="inp" id="pv-model" maxlength="128">
+      </div>
+      <div class="field">
+        <label for="pv-timeout">Таймаут запроса, с</label>
+        <input class="inp" id="pv-timeout" type="number" min="1" max="3600" value="60">
+      </div>
+      <div class="field">
+        <label for="pv-key">Ключ API</label>
+        <input class="inp" id="pv-key" type="password" maxlength="4096" autocomplete="new-password">
+      </div>
+      <label class="check">
+        <input type="checkbox">
+        Провайдер по умолчанию
+      </label>
+      <div class="m-actions">
+        <button class="btn" type="submit">Сохранить</button>
+        <button class="btn-sec" data-close>Отмена</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Служебные параметры прототипа
+  var usp = new URLSearchParams(location.search);
+  var w = usp.get("w") || "1280";
+  var th = usp.get("theme") || "light";
+  document.documentElement.dataset.theme = th;
+  document.getElementById("page").style.width = w + "px";
+  document.getElementById("wSel").value = w;
+  document.getElementById("themeSel").value = th;
+  document.getElementById("wSel").onchange = function () {
+    usp.set("w", this.value); location.search = usp.toString();
+  };
+  document.getElementById("themeSel").onchange = function () {
+    usp.set("theme", this.value); location.search = usp.toString();
+  };
+
+  // Переключение вкладок (клик + стрелки ←/→), как role=tablist
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  function selectTab(btn) {
+    tabs.forEach(function (t) {
+      var on = t === btn;
+      t.classList.toggle("on", on);
+      t.setAttribute("aria-selected", String(on));
+      document.querySelector('[data-panel="' + t.dataset.tab + '"]').hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { selectTab(t); });
+    t.addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      var n = tabs[(i + d + tabs.length) % tabs.length];
+      n.focus(); selectTab(n);
+    });
+  });
+
+  // Демо-модалки: открытие, закрытие (кнопка/фон/Esc), фокус в первое поле
+  var lastTrigger = null;
+  function openDlg(sel) {
+    var d = document.querySelector(sel);
+    if (!d) return;
+    lastTrigger = document.activeElement;
+    d.hidden = false;
+    var f = d.querySelector("input, select, textarea, button");
+    if (f) f.focus();
+  }
+  function closeDlg(d) {
+    d.hidden = true;
+    if (lastTrigger) lastTrigger.focus();
+  }
+  document.querySelectorAll("[data-open]").forEach(function (b) {
+    b.addEventListener("click", function () { openDlg(b.dataset.open); });
+  });
+  document.querySelectorAll(".backdrop").forEach(function (d) {
+    d.addEventListener("click", function (e) { if (e.target === d) closeDlg(d); });
+    d.querySelectorAll("[data-close]").forEach(function (b) {
+      b.addEventListener("click", function () { closeDlg(d); });
+    });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      document.querySelectorAll(".backdrop:not([hidden])").forEach(closeDlg);
+    }
+  });
+
+  // Демо: убрать чип (×), включить «Добавить статус» при выборе статуса
+  document.addEventListener("click", function (e) {
+    var x = e.target.closest("[data-rm]");
+    if (x) { var li = x.closest("li"); if (li) li.remove(); }
+  });
+  document.querySelectorAll(".addrow").forEach(function (row) {
+    var sel = row.querySelector(".sel"), btn = row.querySelector(".btn-sec");
+    if (!sel || !btn) return;
+    sel.addEventListener("change", function () { btn.disabled = !sel.value; });
+  });
+</script>
+</body>
+</html>

@@ -75,3 +75,4 @@ qa/testdata/cv/
 tests_load/result_*
 qa/e2e/artifacts/test-results/
 .opencode/
+frontend/tsconfig.tsbuildinfo

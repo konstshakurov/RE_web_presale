@@ -1,6 +1,6 @@
 # ERD — cv_db (схема `cv`)
 
-Актуально по миграциям V001…V010 (26.10.2026). Источник правки — этот файл; диаграмма KON-29 не содержит таблиц V007–V010.
+Актуально по миграциям V001…V013 (30.11.2026). Источник правки — этот файл; диаграмма KON-29 не содержит таблиц V007–V010.
 
 ```mermaid
 erDiagram
@@ -13,8 +13,10 @@ erDiagram
     employee_file ||--o{ search_result : "cv_file_id (main_cv)"
     match_run ||--o{ match_batch : "need_key"
     search_run ||--o{ search_batch : "requested_by, query_hash"
+    role ||--o{ employee_role : "role_id"
+    employee ||--o{ employee_role : "employee_key (jira_key)"
 
-    employee { text jira_key PK "full_name, status, assignable, jira_login, vacation_plan, extra_experience, dept_head_login, dept_head_display_name, dept_head_active, note" }
+    employee { text jira_key PK "full_name, status, assignable, jira_login, vacation_plan, extra_experience, dept_head_login, dept_head_display_name, dept_head_active, note, is_external_bench (V013, инварианты bench_status/bench_assignable, ключ bench-<uuid> или Jira)" }
     employee_file { bigint id PK "employee_key FK, kind, is_archived, archived_at, extracted_text" }
     employee_file_content { bigint file_id PK "content bytea" }
     employee_file_skill { bigint file_id PK "tag PK" }
@@ -28,6 +30,8 @@ erDiagram
     search_result { text query_hash PK "cv_file_id PK, model PK, match_percent, gaps" }
     search_screen { text query_hash "кэш скрининга по навыкам, skills_hash" }
     sync_state { text scope PK "employees" }
+    role { integer id PK "name UNIQUE, is_active; сид 13 значений с PM (V013)" }
+    employee_role { text employee_key PK,FK "role_id PK,FK; M:N, каскад при удалении сотрудника (V013)" }
 ```
 
 Таблицы `match_screen` и `search_screen` (V009) показаны без связей и без перечня колонок — точный состав в `db/migrations/cv_db/V009__two_stage_screening.sql`.

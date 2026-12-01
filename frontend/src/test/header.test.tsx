@@ -79,9 +79,10 @@ describe("шапка: стили (KON-135)", () => {
     expect(rule(".topbar__wordbox")).toContain("padding-bottom: 8px");
   });
 
-  it("активная вкладка --bg, вес 400; чип #3D94FF 22/11; без @font-face", () => {
+  it("активная вкладка --bg, вес 450 (KON-166 кр. 14); чип #3D94FF 22/11; без @font-face", () => {
     expect(rule(".topbar__nav a.active")).toContain("background: var(--bg)");
-    expect(rule(".topbar__nav a")).toContain("font-weight: 400");
+    expect(rule(".topbar__nav a")).toContain("font-weight: 450");
+    expect(rule(".topbar__name")).toContain("font-weight: 450");
     const b = rule(".topbar__badge");
     for (const t of ["#3D94FF", "height: 22px", "border-radius: 11px", "color: #fff"]) expect(b).toContain(t);
     expect(css).not.toContain("@font-face");

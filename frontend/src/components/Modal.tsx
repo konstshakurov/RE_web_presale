@@ -26,6 +26,8 @@ export default function Modal({ title, children, wide, size, meta, footer, onClo
   useEffect(() => {
     const id = Symbol("modal");
     stack.push(id);
+    // Возврат фокуса на триггер после закрытия (KON-168 кр. 9)
+    const prev = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const onKey = (ev: KeyboardEvent) => {
       if (ev.key !== "Escape" || stack[stack.length - 1] !== id) return;
       ev.preventDefault();
@@ -36,6 +38,7 @@ export default function Modal({ title, children, wide, size, meta, footer, onClo
       document.removeEventListener("keydown", onKey);
       const i = stack.indexOf(id);
       if (i >= 0) stack.splice(i, 1);
+      if (prev) prev.focus();
     };
   }, []);
 

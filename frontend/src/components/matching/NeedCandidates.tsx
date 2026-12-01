@@ -8,6 +8,7 @@ import { usePolling } from "../../lib/usePolling";
 import { useProviders } from "../../lib/useProviders";
 import AssignDialog from "../AssignDialog";
 import CvViewer from "../CvViewer";
+import IconRefresh from "../IconRefresh";
 import CandidateList from "./CandidateList";
 import type { CandidateRow } from "./CandidateList";
 import ProviderSelect from "./ProviderSelect";
@@ -146,13 +147,15 @@ export default function NeedCandidates({ needKey, autoStart, onTotal, need, onAs
         {!none && (
           <button
             type="button"
+            className="btn-icon"
             disabled={busy || running}
-            title="Заново оценить всех кандидатов"
+            title="Пересчитать"
+            aria-label="Пересчитать"
             onClick={() =>
               void run(() => api.startMatch(needKey, { provider_id: providerId, force: true }), "Не удалось запустить расчёт")
             }
           >
-            Пересчитать
+            <IconRefresh />
           </button>
         )}
       </div>
@@ -170,25 +173,18 @@ export default function NeedCandidates({ needKey, autoStart, onTotal, need, onAs
           onRetried={() => void reload()}
         />
       )}
-      {data && data.stale && !isRunning(data.status) && (
-        <p className="badge badge--stale">
-          Результат устарел (потребность, заметка или модель изменились) — нажмите «Пересчитать»
-        </p>
-      )}
       {data && data.status === "none" && !running && !error && <p className="muted">Сопоставление ещё не выполнялось.</p>}
       {data && data.calculated_at && (
         <p className="muted" title={SCREEN_HINT}>
-          Рассчитано: {formatDateTime(data.calculated_at)}
-          {data.model ? `, модель ${data.model}` : ""}. Оценено кандидатов: {data.evaluated} из {data.candidates_total}
-          {data.screen_total && (data.screened ?? 0) > 0
-            ? `; предварительная оценка по навыкам: ${data.screened} из ${data.screen_total}`
-            : ""}
-          .
+          {formatDateTime(data.calculated_at)}
+          {data.model ? `, ${data.model}` : ""}. Оценено {data.evaluated} из {data.candidates_total}.
+          {data.stale && !isRunning(data.status) && <span className="calc-stale"> Результат устарел!</span>}
         </p>
       )}
 
       {data && items.length > 0 && <CandidateList
           rows={items.map(toRow)}
+          headless
           onResume={(key, name) => setView({ key, name })}
           onAssign={(key, name) => setAssign({ key, name: name ?? key })}
         />}

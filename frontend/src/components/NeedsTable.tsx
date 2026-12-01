@@ -3,15 +3,15 @@ import { Fragment, useEffect, useState } from "react";
 import { api } from "../api/client";
 import type { DuplicateOut, NeedOut, NeedSort, SortOrder } from "../api/types";
 import { candidatesLabel, contractTypeLabel, duplicatesLabel } from "../lib/matching";
-import { statusClass } from "../lib/statusTone";
 import { formatDateTime, formatRate } from "../lib/needs";
 import ClientRules from "./ClientRules";
+import IconRefresh from "./IconRefresh";
 import { HintLabel } from "./HintButton";
 import MatchingInfo from "./matching/MatchingInfo";
 import NeedCandidates from "./matching/NeedCandidates";
+import NeedsRowMenu from "./NeedsRowMenu";
 import RosDialog from "./ros/RosDialog";
 import StatusActions from "./StatusActions";
-import { rosVisible } from "../lib/ros";
 
 export interface NeedsSort {
   sort: NeedSort;
@@ -25,7 +25,7 @@ interface Props {
   onChanged?: () => void; // статус изменён или кандидат назначен: страница перечитывает список
 }
 
-// Шеврон облачка (KON-165): на одной линии с текстом, поворот без анимации
+// Шеврон облачка/счётчика/клиента (KON-165): на одной линии с текстом, поворот без анимации
 function Chevron() {
   return (
     <span className="chev" aria-hidden="true">
@@ -121,15 +121,21 @@ export default function NeedsTable({ items, sort, onSort, onChanged }: Props) {
             </HintLabel>
           </th>
           <SortHeader field="created" label="Создана" sort={sort} onSort={onSort} />
+          <th className="cell-acts">
+            <span className="sr-only">Действия</span>
+          </th>
         </tr>
       </thead>
       <tbody>
         {items.map((n) => {
+          const hasRate = n.rate?.amount != null;
           const rate = formatRate(n.rate, false);
           const expanded = open === n.jira_key;
+          const candOpen = cand?.key === n.jira_key;
+          const count = counts[n.jira_key];
           return (
             <Fragment key={n.jira_key}>
-              <tr className={expanded ? "is-selected" : undefined}>
+              <tr className={expanded || candOpen ? "is-selected" : undefined}>
                 <td>
                   {n.jira_url ? (
                     <a href={n.jira_url} target="_blank" rel="noreferrer">
@@ -159,8 +165,7 @@ export default function NeedsTable({ items, sort, onSort, onChanged }: Props) {
                     </span>
                   )}
                 </td>
-                <td>
-                  <span className={statusClass(n.status)}>{n.status}</span>
+                <td className="statuscell">
                   <StatusActions
                     need={n}
                     onChanged={() => {
@@ -170,89 +175,102 @@ export default function NeedsTable({ items, sort, onSort, onChanged }: Props) {
                   />
                 </td>
                 <td>
-                  {n.epic_name || n.epic_key || "—"}
-                  {n.epic_key && (
+                  {n.epic_name || n.epic_key ? (
+                    /* Клиент - гиперссылка с шевроном, открывает блок правил (KON-166 раунд 7) */
                     <button
                       type="button"
-                      className="link"
+                      className="client-link"
                       title="Правила клиента"
                       aria-expanded={expanded}
+                      aria-haspopup="dialog"
+                      aria-controls={expanded ? `rules-${n.jira_key}` : undefined}
                       onClick={() => setOpen(expanded ? null : n.jira_key)}
                     >
-                      {expanded ? "Скрыть правила" : "Правила"}
+                      {n.epic_name || n.epic_key}
+                      <Chevron />
                     </button>
+                  ) : (
+                    "—"
                   )}
                 </td>
                 <td>{contractTypeLabel(n.contract_type)}</td>
                 <td className="rate">
-                  <strong>{rate.main}</strong>
-                  {rate.vat && <span className="rate__vat">{rate.vat}</span>}
-                  {rate.proposer && (
-                    <div className="muted rate__proposer" title={rate.proposer}>
-                      {rate.proposer === "от производства" ? "от произв." : rate.proposer}
-                    </div>
+                  {hasRate ? (
+                    <>
+                      <strong>{rate.main}</strong>
+                      {rate.vat && <span className="rate__vat">{rate.vat}</span>}
+                      {rate.proposer && (
+                        <div className="muted rate__proposer" title={rate.proposer}>
+                          {rate.proposer === "от производства" ? "от произв." : rate.proposer}
+                        </div>
+                      )}
+                    </>
+                  ) : (
+                    <span className="rate-none muted">—</span>
                   )}
                 </td>
                 <td>
-                  {cand?.key === n.jira_key ? (
+                  {candOpen ? (
                     <button
                       type="button"
-                      className="link"
-                      title="Скрыть кандидатов"
-                      aria-label="Скрыть кандидатов"
+                      className="cand-count"
+                      aria-label={`Скрыть кандидатов, ${n.jira_key}`}
                       aria-expanded
+                      aria-controls={`cands-${n.jira_key}`}
                       onClick={() => {
                         setCand(null);
                         setRefresh((x) => x + 1);
                       }}
                     >
-                      Скрыть
+                      {count != null ? `${count} канд.` : "Кандидаты"}
+                      <Chevron />
                     </button>
-                  ) : counts[n.jira_key] !== undefined ? (
+                  ) : count !== undefined ? (
+                    /* «N канд. ⌄» (KON-166 раунды 7-8): сокращённая подпись, без переноса */
                     <button
                       type="button"
-                      className="link"
-                      aria-label={`${candidatesLabel(counts[n.jira_key])}, ${n.jira_key}`}
+                      className="cand-count"
+                      aria-label={`${candidatesLabel(count)}, ${n.jira_key}`}
+                      aria-expanded={false}
                       onClick={() => setCand({ key: n.jira_key, start: false })}
                     >
-                      {candidatesLabel(counts[n.jira_key])}
+                      {`${count} канд.`}
+                      <Chevron />
                     </button>
                   ) : (
                     <button
                       type="button"
-                      className="primary-small"
+                      className="btn-icon"
+                      title="Сопоставить"
                       aria-label={`Сопоставить ${n.jira_key}`}
                       onClick={() => setCand({ key: n.jira_key, start: true })}
                     >
-                      Сопоставить
-                    </button>
-                  )}
-                  {/* ROS: контурная кнопка под «Сопоставить» (FR-039, placement KON-161) */}
-                  {rosVisible(n.status) && (
-                    <button
-                      type="button"
-                      className="ros-small"
-                      aria-label={`ROS ${n.jira_key}`}
-                      title="ROS специалиста"
-                      onClick={() => setRosNeed(n)}
-                    >
-                      ROS
+                      <IconRefresh />
                     </button>
                   )}
                 </td>
                 <td>{formatDateTime(n.jira_created_at) || "—"}</td>
+                <td className="cell-acts">
+                  {/* Кебаб (KON-166 раунд 7): «ROS» - расчёт ROS, «Правила» - блок правил клиента */}
+                  <NeedsRowMenu
+                    need={n}
+                    rulesOpen={expanded}
+                    onRos={() => setRosNeed(n)}
+                    onRules={() => setOpen(expanded ? null : n.jira_key)}
+                  />
+                </td>
               </tr>
               {expanded && n.epic_key && (
-                <tr className="needs__details is-selected">
-                  <td colSpan={9}>
-                    <ClientRules epicKey={n.epic_key} needKey={n.jira_key} />
+                <tr className="needs__details is-selected" id={`rules-${n.jira_key}`}>
+                  <td colSpan={10}>
+                    <ClientRules epicKey={n.epic_key} needKey={n.jira_key} onClose={() => setOpen(null)} />
                   </td>
                 </tr>
               )}
               {dupOpen === n.jira_key && (n.duplicates?.length ?? 0) > 0 && (
                 /* Блок дублей (FR-014, KON-165): ключ на линии «Название», классификация (CR-023) */
                 <tr className="needs__details dup-block">
-                  <td colSpan={9}>
+                  <td colSpan={10}>
                     {n.duplicates!.map((d) => {
                       const id = `${n.jira_key}:${d.jira_key}`;
                       const value = cls[id] ?? d.classification;
@@ -303,13 +321,13 @@ export default function NeedsTable({ items, sort, onSort, onChanged }: Props) {
                   </td>
                 </tr>
               )}
-              {cand?.key === n.jira_key && (
-                <tr className="needs__details">
-                  <td colSpan={9}>
+              {candOpen && (
+                <tr className="needs__details is-selected" id={`cands-${n.jira_key}`}>
+                  <td colSpan={10}>
                     <NeedCandidates
-                      key={`${n.jira_key}:${cand.start}`}
+                      key={`${n.jira_key}:${cand!.start}`}
                       needKey={n.jira_key}
-                      autoStart={cand.start}
+                      autoStart={cand!.start}
                       need={n}
                       onAssigned={() => {
                         onChanged?.();

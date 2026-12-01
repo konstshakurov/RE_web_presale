@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 import { api } from "../api/client";
-import type { ActionField, NeedOut, StatusActionOut } from "../api/types";
-import { ACTION_META, statusButtons } from "../lib/assign";
-import type { ActionKey } from "../lib/assign";
+import type { NeedOut, StatusActionOut } from "../api/types";
+import { statusButtons } from "../lib/assign";
+import { statusClass } from "../lib/statusTone";
 import { useJiraOp } from "../lib/useJiraOp";
 import JiraFailure from "./JiraFailure";
 import Modal from "./Modal";
@@ -13,112 +13,197 @@ interface Props {
   onChanged: () => void; // статус изменён в Jira: родитель перечитывает список
 }
 
-// Кнопки-ссылки под чипом статуса (KON-79, KON-96): белый список × статус из кэша, без запросов к Jira.
-// Переходы и поля запрашиваются у Jira при клике; не разрешила - диалог покажет «действие недоступно».
+// Шеврон облачка (KON-166 раунд 7): на одной линии с текстом, поворот без анимации
+function Chevron() {
+  return (
+    <span className="chev" aria-hidden="true">
+      <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor"
+        strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="m3.5 4.5 2.5 3 2.5-3" />
+      </svg>
+    </span>
+  );
+}
+
+// Иконки пунктов меню переходов (эталон variant_a.html, скрин 4)
+function ActionIcon({ action }: { action: string }) {
+  const paths =
+    action === "hire" ? (
+      <>
+        <rect x="2.2" y="5" width="11.6" height="8" rx="1.5" />
+        <path d="M6 5V3.8A1.8 1.8 0 0 1 7.8 2h.4A1.8 1.8 0 0 1 10 3.8V5" />
+      </>
+    ) : action === "no_candidates" ? (
+      <>
+        <circle cx="8" cy="8" r="5.6" />
+        <path d="M4.2 11.8 11.8 4.2" />
+      </>
+    ) : (
+      <>
+        <circle cx="7" cy="7" r="4.5" />
+        <path d="m10.6 10.6 3.9 3.9" />
+      </>
+    );
+  return (
+    <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.5"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {paths}
+    </svg>
+  );
+}
+
+// Меню переходов по облачку статуса (KON-166 раунд 7, FR-011 v1.5/FR-026): переходы запрашиваются
+// у Jira при открытии (GET status-actions), меню - только доступные; поля и подтверждение - как
+// раньше (FR-029). Для статусов без переходов (кэш, KON-79) - облачок без шеврона и неменю.
 export default function StatusActions({ need, onChanged }: Props) {
-  const [open, setOpen] = useState<ActionKey | null>(null);
-  const buttons = statusButtons(need.status);
-  if (buttons.length === 0) return null;
+  const [open, setOpen] = useState(false);
+  const [actions, setActions] = useState<StatusActionOut[] | null>(null);
+  const [picked, setPicked] = useState<StatusActionOut | null>(null);
+  const op = useJiraOp();
+  const id = useId();
+  const wrap = useRef<HTMLSpanElement>(null);
+  const cloud = useRef<HTMLButtonElement>(null);
+  const hasMenu = statusButtons(need.status).length > 0;
+
+  async function load(): Promise<boolean> {
+    setActions(null);
+    return op.run(
+      async () => {
+        const r = await api.statusActions(need.jira_key);
+        setActions(r.actions);
+      },
+      "Не удалось получить переходы Jira",
+    );
+  }
+
+  // Открытие: один запрос к Jira; отказ - меню закрыто, показывается окно отказа (FR-029)
+  async function toggle() {
+    if (open) {
+      setOpen(false);
+      return;
+    }
+    setOpen(true);
+    const ok = await load();
+    if (!ok) setOpen(false);
+  }
+
+  // Фокус на первом пункте после загрузки; Esc и щелчок мимо - закрыть
+  useEffect(() => {
+    if (!open || !actions) return;
+    wrap.current?.querySelector<HTMLButtonElement>(".menu__item")?.focus();
+  }, [open, actions]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      cloud.current?.focus();
+    };
+    const onClick = (e: MouseEvent) => {
+      if (!wrap.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onClick);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onClick);
+    };
+  }, [open]);
+
+  async function retry() {
+    if (op.failure?.kind === "reauth" && !(await op.reauth())) return;
+    op.clear();
+    if (await load()) setOpen(true);
+  }
+
+  function pick(action: StatusActionOut) {
+    setOpen(false);
+    setPicked(action);
+  }
+
+  if (!hasMenu) return <span className={statusClass(need.status)}>{need.status}</span>;
   return (
     <>
-      <div className="acts">
-        {buttons.map((k) => (
-          <button
-            key={k}
-            type="button"
-            className="link link--inline"
-            aria-label={`${ACTION_META[k].label}, ${need.jira_key}`}
-            onClick={() => setOpen(k)}
-          >
-            {ACTION_META[k].label}
-          </button>
-        ))}
-      </div>
-      {open && (
-        <StatusDialog
+      <span className="menuwrap" ref={wrap}>
+        <button
+          ref={cloud}
+          type="button"
+          className={`${statusClass(need.status)} status-btn`}
+          aria-expanded={open}
+          aria-haspopup="menu"
+          aria-controls={id}
+          aria-label={`${need.status}, ${need.jira_key}`}
+          onClick={() => void toggle()}
+        >
+          {need.status}
+          <Chevron />
+        </button>
+        {open && (
+          <span className="menu status-menu" id={id} role="menu" aria-label="Доступные переходы статуса">
+            {!actions && <span className="menu__note">Запрашиваем доступные переходы…</span>}
+            {actions && actions.length === 0 && <span className="menu__note">Переходы недоступны</span>}
+            {actions?.map((a) => (
+              <button
+                key={a.action}
+                type="button"
+                role="menuitem"
+                className="menu__item"
+                aria-label={`${a.target_status}, ${need.jira_key}`}
+                onClick={() => pick(a)}
+              >
+                <span className={`mi${a.action === "no_candidates" ? " mi--err" : ""}`}>
+                  <ActionIcon action={a.action} />
+                </span>
+                {a.target_status}
+              </button>
+            ))}
+          </span>
+        )}
+      </span>
+      {picked && (
+        <StatusForm
           need={need}
-          actionKey={open}
-          onClose={() => setOpen(null)}
+          action={picked}
+          onClose={() => setPicked(null)}
           onDone={() => {
-            setOpen(null);
+            setPicked(null);
             onChanged();
           }}
         />
+      )}
+      {op.failure && !picked && (
+        <Modal
+          title="Переходы статуса"
+          wide
+          size="profile"
+          onClose={op.busy ? undefined : () => op.clear()}
+          footer={
+            <>
+              <button type="button" disabled={op.busy} onClick={() => op.clear()}>
+                Закрыть
+              </button>
+              <span className="modal__acts">
+                <button
+                  type="button"
+                  className="primary"
+                  disabled={op.busy}
+                  onClick={() => void retry()}
+                >
+                  {op.failure.kind === "reauth" ? "Войти и продолжить" : "Повторить"}
+                </button>
+              </span>
+            </>
+          }
+        >
+          <JiraFailure failure={op.failure} what="в получении переходов" pwd={op.pwd} loginError={op.loginError} onEnter={() => void retry()} />
+        </Modal>
       )}
     </>
   );
 }
 
-interface DialogProps {
-  need: NeedOut;
-  actionKey: ActionKey;
-  onClose: () => void;
-  onDone: () => void;
-}
-
-// Один запрос к Jira при открытии диалога (GET status-actions); отказ - текст как есть (FR-029).
-export function StatusDialog({ need, actionKey, onClose, onDone }: DialogProps) {
-  const op = useJiraOp();
-  const meta = ACTION_META[actionKey];
-  const [action, setAction] = useState<StatusActionOut | null>(null);
-  const [loaded, setLoaded] = useState(false);
-
-  async function load() {
-    const ok = await op.run(async () => {
-      const r = await api.statusActions(need.jira_key);
-      setAction(r.actions.find((a) => a.action === actionKey) ?? null);
-    }, "Не удалось получить переходы Jira");
-    setLoaded(ok);
-  }
-
-  useEffect(() => {
-    // однократно при монтировании диалога; плагин react-hooks в проекте не подключён
-    void load();
-  }, []);
-
-  if (loaded && action) return <StatusForm need={need} action={action} onClose={onClose} onDone={onDone} />;
-
-  const reauth = op.failure?.kind === "reauth";
-  async function retry() {
-    if (reauth && !(await op.reauth())) return;
-    await load();
-  }
-  return (
-    <Modal
-      title={meta.title}
-      wide
-      size="profile"
-      onClose={op.busy ? undefined : onClose}
-      footer={
-        <>
-          <button type="button" disabled={op.busy} onClick={onClose}>
-            Закрыть
-          </button>
-          {op.failure && (
-            <span className="modal__acts">
-              <button type="button" className="primary" disabled={op.busy} onClick={() => void retry()}>
-                {reauth ? "Войти и продолжить" : "Повторить"}
-              </button>
-            </span>
-          )}
-        </>
-      }
-    >
-      <JiraFailure failure={op.failure} what="в получении переходов" pwd={op.pwd} loginError={op.loginError} onEnter={() => void retry()} />
-      {!op.failure && !loaded && <p className="muted">Запрашиваем доступные действия в Jira…</p>}
-      {loaded && !action && (
-        <section className="box box--warn" role="alert">
-          <strong>Действие недоступно</strong>
-          <p>
-            Jira не предлагает переход в «{meta.target}» из статуса «{need.status}» (права или воркфлоу).
-          </p>
-        </section>
-      )}
-    </Modal>
-  );
-}
-
-function initialValues(fields: ActionField[]): Record<string, string> {
+function initialValues(fields: StatusActionOut["fields"]): Record<string, string> {
   const v: Record<string, string> = {};
   for (const f of fields) v[f.field_id] = f.prefill_id ?? "";
   return v;

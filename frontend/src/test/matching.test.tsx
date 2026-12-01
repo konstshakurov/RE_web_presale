@@ -211,7 +211,7 @@ describe("Потребности: сопоставление", () => {
     expect(screen.getByRole("button", { name: "Назначить" })).toBeEnabled();
   });
 
-  it("обоснование и рекомендации видны сразу; метка устаревшего результата", async () => {
+  it("обоснование и рекомендации видны сразу; метка устаревшего результата; без заголовков колонок (KON-166)", async () => {
     serve((url) => {
       if (url.includes("/needs/AN-1/match?")) return json(state({ stale: true, items: [item({ stale: true })] }));
     });
@@ -219,7 +219,7 @@ describe("Потребности: сопоставление", () => {
     await userEvent.click(await screen.findByRole("button", { name: "1 кандидат, AN-1" }));
     await screen.findByText("Тестов Тест");
     expect(screen.getByText("Совпадают 1С и REST")).toBeInTheDocument();
-    expect(screen.getByRole("columnheader", { name: "Рекомендации" })).toBeInTheDocument();
+    expect(screen.queryByRole("columnheader", { name: "Рекомендации" })).toBeNull();
     expect(screen.getByText("82%")).toHaveClass("pct--high");
     expect(screen.getAllByText(/устарел/i).length).toBeGreaterThan(0);
     expect(called("POST", "/match")).toHaveLength(0); // просмотр сохранённого не запускает расчёт
@@ -249,7 +249,7 @@ describe("Потребности: сопоставление", () => {
     expect(screen.getByText("Нажмите «Пересчитать», чтобы увидеть, чего не хватает")).toBeInTheDocument();
   });
 
-  it("строка статистики: часть про скрининг только при screened > 0, с подсказкой", async () => {
+  it("строка подсказки: «<дата>, <модель>. Оценено N из M», скрининг в тексте не показывается", async () => {
     const stats = (over: Partial<MatchState>) =>
       serve((url) => {
         if (url.includes("/needs/AN-1/match?")) return json(state({ candidates_total: 4, evaluated: 4, ...over }));
@@ -257,19 +257,20 @@ describe("Потребности: сопоставление", () => {
     stats({ screened: 0, screen_total: 4 });
     renderAt("/needs");
     await userEvent.click(await screen.findByRole("button", { name: "1 кандидат, AN-1" }));
-    const line = await screen.findByText(/Оценено кандидатов: 4 из 4/);
+    const line = await screen.findByText(/Оценено 4 из 4/);
+    expect(line.textContent).toMatch(/^\d{2}\.\d{2}\.2026, \d{2}:\d{2}, qwen\. Оценено 4 из 4\.$/);
     expect(line.textContent).not.toContain("предварительная оценка");
     expect(line).toHaveAttribute("title", expect.stringContaining("быстрый отбор при большом числе кандидатов"));
   });
 
-  it("строка статистики: при screened > 0 показывает предварительную оценку", async () => {
+  it("строка подсказки: при screened > 0 текст про предварительную оценку не показывается", async () => {
     serve((url) => {
       if (url.includes("/needs/AN-1/match?")) return json(state({ candidates_total: 40, evaluated: 30, screened: 40, screen_total: 40 }));
     });
     renderAt("/needs");
     await userEvent.click(await screen.findByRole("button", { name: "1 кандидат, AN-1" }));
-    const line = await screen.findByText(/Оценено кандидатов: 30 из 40/);
-    expect(line.textContent).toContain("предварительная оценка по навыкам: 40 из 40");
+    const line = await screen.findByText(/Оценено 30 из 40/);
+    expect(line.textContent).not.toContain("предварительная оценка");
   });
 
   it("«Показать ещё» берёт следующие 10 по offset; «Оценить следующих» и «Пересчитать» (force)", async () => {

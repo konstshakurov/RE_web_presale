@@ -3,13 +3,15 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ApiError, api } from "../api/client";
 import type { EpicOut, ThesesOut } from "../api/types";
 import { formatDateTime, refreshErrorText } from "../lib/needs";
+import IconClose from "./IconClose";
 
 // Правила клиента (FR-015, BR-006): поля эпика + тезисы из комментариев (KON-160).
 // Тезисы - только информирование: сгенерировано LLM, источник и ссылка у каждого.
+// Заголовок: штамп «Jira <дата, время>» и крестик закрытия (KON-166 раунд 7).
 const REGEN_POLL_MS = 8000;
 const REGEN_MAX_TRIES = 10;
 
-export default function ClientRules({ epicKey, needKey }: { epicKey: string; needKey?: string }) {
+export default function ClientRules({ epicKey, needKey, onClose }: { epicKey: string; needKey?: string; onClose?: () => void }) {
   const [epic, setEpic] = useState<EpicOut | null>(null);
   const [theses, setTheses] = useState<ThesesOut | null>(null);
   const [error, setError] = useState("");
@@ -69,12 +71,19 @@ export default function ClientRules({ epicKey, needKey }: { epicKey: string; nee
   const rules = (epic.rules ?? []).filter((r) => r.value && r.value.trim() !== "");
   return (
     <div className="rules">
-      <h3>Правила клиента: {epic.name}</h3>
-      {epic.stale && <span className="badge badge--stale">данные могут отставать от Jira</span>}
+      <div className="rules-head">
+        <h3>Правила клиента: {epic.name}</h3>
+        {epic.fetched_at && <span className="rules-stamp">Jira {formatDateTime(epic.fetched_at)}</span>}
+        {epic.stale && <span className="badge badge--stale">данные могут отставать от Jira</span>}
+        {onClose && (
+          <button type="button" className="rules-x" aria-label="Закрыть блок правил" onClick={onClose}>
+            <IconClose />
+          </button>
+        )}
+      </div>
       {epic.error?.message && <p className="error">{epic.error.message}</p>}
       <div className="rules__layout">
         <section className="rules__fields" aria-label="Правила из полей карточки эпика">
-          <p className="muted rules__caption">Правила из полей карточки эпика (FR-015)</p>
           {rules.length === 0 ? (
             <p className="muted">Правила клиента не заполнены</p>
           ) : (
@@ -86,9 +95,6 @@ export default function ClientRules({ epicKey, needKey }: { epicKey: string; nee
                 </div>
               ))}
             </dl>
-          )}
-          {epic.fetched_at && (
-            <p className="muted rules__fetched">получено из Jira: {formatDateTime(epic.fetched_at)}</p>
           )}
         </section>
         <div className="rules__theses">

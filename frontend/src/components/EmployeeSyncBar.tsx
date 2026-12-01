@@ -1,4 +1,5 @@
 import type { SyncStamp } from "../api/types";
+import IconRefresh from "./IconRefresh";
 import SyncNotes from "./SyncNotes";
 
 interface Props {
@@ -11,7 +12,8 @@ interface Props {
 }
 
 // Строка заголовка страницы: h1 слева, справа блок «Обновить» (опрос по кнопке, FR-028):
-// штамп «актуально на» и пометки слева, кнопка у правого края. Сообщения - строкой ниже.
+// штамп «<дата, время>» и пометки слева, иконка-кнопка у правого края (KON-166 раунд 7).
+// Сообщения - строкой ниже.
 export default function EmployeeSyncBar({ title, sync, refreshing, onRefresh, error, info }: Props) {
   return (
     <>
@@ -19,8 +21,15 @@ export default function EmployeeSyncBar({ title, sync, refreshing, onRefresh, er
         <h1>{title}</h1>
         <div className="head-sync">
           <SyncNotes sync={sync} />
-          <button type="button" className="btn-secondary" onClick={onRefresh} disabled={refreshing}>
-            {refreshing ? "Обновление…" : "Обновить"}
+          <button
+            type="button"
+            className="btn-icon"
+            onClick={onRefresh}
+            disabled={refreshing}
+            title="Обновить"
+            aria-label="Обновить"
+          >
+            <IconRefresh />
           </button>
         </div>
       </div>

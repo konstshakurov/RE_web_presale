@@ -6,11 +6,31 @@ import type { NeedSort, NeedsPage as NeedsData, SortOrder, StatusGroup, SyncStam
 import NeedsTable from "../components/NeedsTable";
 import ActIcon from "../components/ActIcon";
 import EmployeeSyncBar from "../components/EmployeeSyncBar";
+import IconClose from "../components/IconClose";
 import { refreshErrorText } from "../lib/needs";
 
 const GROUP_KEY = "needs.group"; // выбор фильтра запоминается (FR-035)
 const SEARCH_DEBOUNCE_MS = 350;
 const LIMITS = [50, 100, 200, 500]; // API: limit <= 500
+
+// «Субподряд» -> «Суб» на чипе группы (FR-035, CR-022 п. 3.9; имя группы задаётся в «Настройках»)
+function groupLabel(name: string): string {
+  return name === "Субподряд" ? "Суб" : name;
+}
+
+// Локальная дата в формате гггг-мм-дд (FR-034 v1.4)
+function isoDate(d: Date): string {
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+// Диапазон быстрой кнопки: «Сегодня», последние 7/30 дней включительно
+function presetRange(days: number): { from: string; to: string } {
+  const to = new Date();
+  const from = new Date();
+  from.setDate(from.getDate() - days);
+  return { from: isoDate(from), to: isoDate(to) };
+}
 
 function savedGroup(): string | null {
   try {
@@ -135,6 +155,23 @@ export default function NeedsPage() {
   const rangeInvalid = createdFrom !== "" && createdTo !== "" && createdFrom > createdTo;
   const rangeSet = createdFrom !== "" || createdTo !== "";
 
+  // Быстрые кнопки (FR-034 v1.4): активна та, чей диапазон совпадает с выбранным
+  const PRESETS: { label: string; days: number }[] = [
+    { label: "Сегодня", days: 0 },
+    { label: "7 дней", days: 6 },
+    { label: "30 дней", days: 29 },
+  ];
+  const activePreset = PRESETS.find(
+    (p) => createdFrom === presetRange(p.days).from && createdTo === presetRange(p.days).to,
+  );
+
+  function applyPreset(days: number) {
+    const { from, to } = presetRange(days);
+    setOffset(0);
+    setCreatedFrom(from);
+    setCreatedTo(to);
+  }
+
   function resetDates() {
     setOffset(0);
     setCreatedFrom("");
@@ -183,15 +220,20 @@ export default function NeedsPage() {
             aria-pressed={g.key === group}
             onClick={() => pickGroup(g.key)}
           >
-            {g.name} <span className="filter__count">{g.count}</span>
+            {groupLabel(g.name)} <span className="filter__count">{g.count}</span>
           </button>
         ))}
       </nav>
 
       <div className="c2 dense nfilters">
         <form className="gn" onSubmit={onSearch} role="search">
-          <div className="field">
-            <label htmlFor="needs-q">Поиск</label>
+          <div className="nsearch">
+            <span className="lead" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+                <circle cx="7" cy="7" r="4.5" />
+                <path d="m10.6 10.6 3.9 3.9" />
+              </svg>
+            </span>
             <input
               id="needs-q"
               type="search"
@@ -201,47 +243,53 @@ export default function NeedsPage() {
               maxLength={200}
               onChange={(e) => setSearch(e.target.value)}
             />
-          </div>
-          <div className="field">
-            <span className="hint-label">
-              <label id="needs-dates-l">Создана</label>
-            </span>
-            <div className="datebox" role="group" aria-labelledby="needs-dates-l">
-              <ActIcon name="calendar" size={16} />
-              <input
-                type="date"
-                aria-label="Создана с"
-                value={createdFrom}
-                max={createdTo || undefined}
-                onChange={(e) => {
-                  setOffset(0);
-                  setCreatedFrom(e.target.value);
-                }}
-              />
-              <span className="datebox__dash" aria-hidden="true">
-                —
-              </span>
-              <input
-                type="date"
-                aria-label="Создана по"
-                value={createdTo}
-                min={createdFrom || undefined}
-                onChange={(e) => {
-                  setOffset(0);
-                  setCreatedTo(e.target.value);
-                }}
-              />
-            </div>
-          </div>
-          <div className="field">
-            <span className="sp" aria-hidden="true">
-              &nbsp;
-            </span>
-            <div className="ctl">
-              <button type="button" className="btn-secondary" disabled={!rangeSet} onClick={resetDates}>
-                Сбросить даты
+            {search !== "" && (
+              <button type="button" className="clr" title="Очистить поиск" aria-label="Очистить поиск" onClick={() => setSearch("")}>
+                <IconClose size={13} />
               </button>
-            </div>
+            )}
+          </div>
+          <div className="datebox" role="group" aria-label="Создана, диапазон дат">
+            <ActIcon name="calendar" size={16} />
+            <input
+              type="date"
+              aria-label="Создана с"
+              value={createdFrom}
+              max={createdTo || undefined}
+              onChange={(e) => {
+                setOffset(0);
+                setCreatedFrom(e.target.value);
+              }}
+            />
+            <span className="datebox__dash" aria-hidden="true">
+              —
+            </span>
+            <input
+              type="date"
+              aria-label="Создана по"
+              value={createdTo}
+              min={createdFrom || undefined}
+              onChange={(e) => {
+                setOffset(0);
+                setCreatedTo(e.target.value);
+              }}
+            />
+          </div>
+          <div className="f-quick" role="group" aria-label="Быстрый выбор периода">
+            {PRESETS.map((p) => (
+              <button
+                key={p.label}
+                type="button"
+                className={activePreset?.label === p.label ? "qbtn on" : "qbtn"}
+                aria-pressed={activePreset?.label === p.label}
+                onClick={() => applyPreset(p.days)}
+              >
+                {p.label}
+              </button>
+            ))}
+            <button type="button" className="qbtn" disabled={!rangeSet} onClick={resetDates}>
+              Сбросить даты
+            </button>
           </div>
           {rangeInvalid && (
             <span className="error" role="alert">

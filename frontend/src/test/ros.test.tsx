@@ -70,9 +70,11 @@ function renderNeeds() {
   );
 }
 
+// ROS в кебаб-меню строки (KON-166 раунд 7): кебаб -> пункт «ROS» -> окно
 async function openRos() {
   renderNeeds();
-  await userEvent.click(await screen.findByRole("button", { name: "ROS AN-5919" }));
+  await userEvent.click(await screen.findByRole("button", { name: "Действия, AN-5919" }));
+  await userEvent.click(screen.getByRole("menuitem", { name: "ROS" }));
   return screen.getByRole("dialog", { name: "ROS специалиста" });
 }
 
@@ -205,15 +207,15 @@ describe("Окно «ROS специалиста»", () => {
     expect(hint(dlg)).toContain("1,20");
   });
 
-  it("кнопка ROS скрыта вне статусов действий кандидата", async () => {
+  it("ROS в кебабе скрыт вне статусов действий кандидата; без клиента и без ROS кебаба нет", async () => {
     status = "Отказ по кандидату";
     renderNeeds();
     await screen.findByText("Аналитик 1С");
-    expect(screen.queryByRole("button", { name: "ROS AN-5919" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Действия, AN-5919" })).toBeNull();
     status = "Кандидат назначен";
     renderNeeds();
     await screen.findByText("Аналитик 1С");
-    expect(screen.queryByRole("button", { name: "ROS AN-5919" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Действия, AN-5919" })).toBeNull();
   });
 });
 

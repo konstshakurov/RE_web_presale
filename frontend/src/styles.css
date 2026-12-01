@@ -80,6 +80,14 @@ a { color: var(--accent); }
 .error { color: var(--err); margin: 0; }
 .muted { color: var(--muted); margin: 4px 0; }
 
+/* «Обновить», «Сопоставить», «Пересчитать» - иконка-кнопка 71x34 (KON-166 раунд 7):
+   синяя иконка, контур --border, белая заливка, радиус 8; hover - тинт и синий контур */
+.btn-icon { display: inline-flex; align-items: center; justify-content: center; width: 71px; height: 34px; flex: none; box-sizing: border-box; padding: 0; background: var(--panel); color: var(--n-blue); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+.btn-icon:hover:not(:disabled) { background: var(--n-tint); border-color: var(--n-blue); }
+.btn-icon:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn-icon:disabled { opacity: 0.5; cursor: default; }
+.btn-icon svg { display: block; }
+
 /* Потребности */
 .filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
 /* Чипы фильтров — единый стиль (KON-166/167/168): невыделенные #f7f9fe + --border,
@@ -105,14 +113,14 @@ a { color: var(--accent); }
 .badge--reauth, .badge--error { color: var(--err); }
 /* Таблица: радиус 12 + затемнение по контуру (KON-166/168); separate-границы, чтобы работал радиус */
 .needs { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--contour); }
-.needs th { text-align: left; background: var(--panel-2); padding: 10px 12px; font-size: calc(1em - 2px); }
+.needs th { text-align: left; background: var(--panel-2); padding: 10px 12px; font-size: 13px; }
 .needs th:first-child { border-top-left-radius: 12px; }
 .needs th:last-child { border-top-right-radius: 12px; }
 .needs tbody tr:last-child td:first-child { border-bottom-left-radius: 12px; }
 .needs tbody tr:last-child td:last-child { border-bottom-right-radius: 12px; }
 .needs th button.sort { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; cursor: pointer; color: inherit; }
 .datefilter { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
-.needs td { padding: 10px 12px; border-top: 1px solid var(--border); vertical-align: top; }
+.needs td { padding: 10px 12px; border-top: 1px solid var(--border); vertical-align: top; font-size: 13px; line-height: 1.16; }
 .needs__details td { background: var(--panel-2); }
 .status { color: var(--chip-neu-fg); background: var(--chip-neu-bg); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 450; white-space: nowrap; }
 .status--ok { background: var(--chip-ok-bg); color: var(--chip-ok-fg); }
@@ -120,12 +128,38 @@ a { color: var(--accent); }
 .status--err { background: var(--chip-err-bg); color: var(--chip-err-fg); }
 .status--warn { background: var(--chip-warn-bg); color: var(--chip-warn-fg); }
 .status--bench { background: var(--chip-bench-bg); color: var(--chip-bench-fg); }
+/* Облачко статуса как меню переходов (KON-166 раунд 7): шеврон, поворот, фокус */
+.status-btn { border: 0; cursor: pointer; }
+.status-btn:hover { filter: brightness(0.97); }
+.status .chev { margin-left: 4px; display: inline-flex; }
+.status .chev svg { display: block; opacity: 0.9; transition: transform 0.12s; }
+.status[aria-expanded="true"] .chev svg { transform: rotate(180deg); }
+.status-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.statuscell { position: relative; }
+/* Меню переходов слева от облачка; кебаб-меню - справа (`.acts-menu`) */
+.status-menu { left: 0; right: auto; min-width: 225px; }
+.menu__note { display: block; padding: 8px 10px; color: var(--muted); font-size: 13px; }
+.menu__item .mi--err { color: var(--err); }
 .needs tbody tr:hover { background: var(--row-hover); }
 .needs tbody tr.is-selected { background: var(--row-sel); box-shadow: inset 3px 0 0 var(--primary); }
 .needs tbody tr.is-selected > td:first-child { box-shadow: inset 3px 0 0 var(--primary); }
 .needs tbody tr.is-selected.needs__details td { background: var(--row-sel); }
 .rate__vat { display: block; color: var(--muted); }
 .rate__proposer { display: block; color: var(--muted); white-space: nowrap; max-width: 96px; overflow: hidden; text-overflow: ellipsis; }
+.rate-none { color: var(--muted); }
+.needs td.rate strong { white-space: nowrap; }
+/* Клиент - гиперссылка с шевроном, открывает блок правил (KON-166 раунд 7) */
+.client-link { display: inline-flex; align-items: center; gap: 4px; background: none; border: 0; padding: 0; color: var(--n-blue); font-size: inherit; font-weight: 450; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; text-align: left; }
+.client-link:hover { color: var(--n-blue-hover); }
+.client-link .chev svg { display: block; transition: transform 0.12s; }
+.client-link[aria-expanded="true"] .chev svg { transform: rotate(180deg); }
+.client-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+/* Счётчик «N канд. ⌄» (KON-166 раунды 7-8): текст-ссылка в одну строку */
+.cand-count { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; background: none; border: 0; padding: 0; color: var(--n-blue); font-size: inherit; font-weight: 450; cursor: pointer; text-align: left; }
+.cand-count:hover { text-decoration: underline; text-underline-offset: 2px; }
+.cand-count .chev svg { display: block; transition: transform 0.12s; }
+.cand-count[aria-expanded="true"] .chev svg { transform: rotate(180deg); }
+.cand-count:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 .acts { display: flex; flex-wrap: nowrap; gap: 6px; margin-top: 6px; }
 .acts .act { padding: 6px 4px; }
 .link.link--inline { display: inline; }
@@ -153,21 +187,27 @@ a { color: var(--accent); }
 .modal textarea { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px; font: inherit; width: 100%; }
 .modal .link { padding: 0; }
 .link { background: none; border: 0; color: var(--accent); cursor: pointer; display: block; padding: 2px 0; }
+/* Блок правил (KON-166 раунд 7): заголовок со штампом «Jira <дата, время>» и крестиком закрытия */
+.rules-head { display: flex; align-items: center; gap: 12px; margin: 4px 0 8px; }
+.rules-head h3 { margin: 0; font-size: 15px; line-height: 1.16; }
+.rules-stamp { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.rules-x { margin-left: auto; flex: none; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; }
+.rules-x:hover { background: var(--panel); color: var(--text); }
+.rules-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .rules h3 { margin: 0 0 8px; }
 .rules dl { margin: 0; }
 .rules__layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 28px; align-items: start; }
 .rules__fields, .rules__theses { min-width: 0; }
-.rules__caption { margin: 0 0 4px; }
 .rules__row { display: grid; grid-template-columns: minmax(120px, 180px) minmax(0, 1fr); gap: 14px; padding: 4px 0; }
 .rules dt { font-weight: 600; min-width: 0; }
 .rules dd { margin: 0; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-.rules__fetched { margin-top: 8px; }
 /* Тезисы правил из комментариев эпика (KON-160): список с источниками */
 /* Тезисы правил клиента (KON-160, вариант B): источники скрыты, открываются по клику */
+/* Карточки тезисов - белые на голубом фоне раскрытой строки (KON-166 раунд 7) */
 .theses { margin-top: 6px; border-top: 1px solid var(--border); padding-top: 10px; }
 .theses h4 { margin: 0 0 6px; font-size: 13px; color: var(--muted); font-weight: 600; }
 .theses ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.theses li { padding: 0; background: var(--panel-2); border: 1px solid var(--border); border-radius: 6px; }
+.theses li { padding: 0; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; }
 .theses li.theses__thesis--conflict { border-color: var(--err); }
 .theses li.theses__thesis--open { border-color: var(--accent); }
 .theses__top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; width: 100%; box-sizing: border-box; background: none; border: 0; color: inherit; font: inherit; text-align: left; padding: 8px 12px; cursor: pointer; }
@@ -222,7 +262,7 @@ a { color: var(--accent); }
 .card__title { font-size: 16px; margin: 0; }
 .card__desc { color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; }
 .card__actions, .file__actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: auto; }
-.card__actions button:not(.act), .card__actions .button, .resumes button:not(.link):not(.act):not(.kebab):not(.menu__item) { height: 34px; box-sizing: border-box; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 14px; cursor: pointer; }
+.card__actions button:not(.act):not(.btn-assign), .card__actions .button, .resumes button:not(.link):not(.act):not(.kebab):not(.menu__item) { height: 34px; box-sizing: border-box; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 14px; cursor: pointer; }
 .toolbar input[type="search"] { height: 34px; box-sizing: border-box; background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 10px; cursor: text; }
 .resumes button:disabled { opacity: 0.5; cursor: default; }
 /* «Резюме»: панель фильтров 2а (UX-1 п. 6): сетка, фиксированные 34px у полей и кнопок (единый стиль KON-168) */
@@ -321,11 +361,13 @@ a { color: var(--accent); }
 /* Сопоставление кандидатов и поиск по смыслу (KON-41) */
 .primary-small { height: 28px; box-sizing: border-box; background: var(--primary); color: #fff; border: 1px solid var(--primary); border-radius: 8px; padding: 0 10px; cursor: pointer; display: block; margin-bottom: 4px; }
 .candidates-block { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--contour); padding: 12px 16px; }
-.candidates-block button, .semantic button, .runstatus button:not(.link), .candidates button:not(.pct) { height: 34px; box-sizing: border-box; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 14px; cursor: pointer; }
+.candidates-block button, .semantic button, .runstatus button:not(.link), .candidates button:not(.pct):not(.act):not(.btn-assign) { height: 34px; box-sizing: border-box; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 14px; cursor: pointer; }
 .candidates-block button.primary, .semantic button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
 .candidates-block button:disabled, .semantic button:disabled, .candidates button:disabled { opacity: 0.5; cursor: default; }
 .candidates-block__head { display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; margin-bottom: 8px; }
 .candidates .badge { margin-left: 8px; }
+/* «Результат устарел!» в строке подсказки расчёта (KON-166 раунд 7) */
+.calc-stale { color: var(--warn); font-weight: 600; }
 .provider-select { display: flex; align-items: center; }
 .techpicker input, .techpicker select, .llm-settings textarea, .llm-settings input[type="number"], .modal textarea { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; }
 .pct { display: inline-block; border-radius: 12px; padding: 2px 10px; font-weight: 600; }
@@ -431,7 +473,7 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 .page-head h1 { flex: none; margin: 21px 0 12px; }
 .head-sync { display: flex; align-items: flex-end; justify-content: flex-end; gap: 8px 12px; flex-wrap: nowrap; margin: 0 0 12px auto; flex: 1 1 420px; min-width: 0; }
 .head-sync .sync { justify-content: flex-start; text-align: left; flex: 0 1 auto; min-width: 0; align-items: center; padding-bottom: 6px; }
-.head-sync .btn-secondary { flex: none; margin-left: 4px; }
+.head-sync .btn-secondary, .head-sync .btn-icon { flex: none; margin-left: 4px; }
 .head-msg { margin: 0 0 8px; text-align: left; }
 /* Вторичная контурная кнопка — единый стиль (KON-168): заливка --qbtn-bg, контур --qbtn-border,
    радиус 8, высота 34; hover — синий контур; disabled — приглушённый текст без затемнения */
@@ -441,10 +483,10 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 .btn-secondary:disabled { color: var(--muted); cursor: default; }
 .btn-secondary:disabled:hover { border-color: var(--qbtn-border); }
 :is(.modal, .groups, .jira-banner, .toolbar, .pager, .datefilter, .candidates-block, .semantic, .llm-settings, .runstatus, .resumes, .resume-filters__actions, .search, .cv-search, .files, .card__actions, .sa__row, .ga, .sec__f, .group-card)
-  button:not(.primary):not(.link):not(.act):not(.pm__x):not(.modal__x):not(.note-dlg__danger):not(.note-dlg__clear):not(.hint-btn):not(.pct):not(.primary-small):not(.ros-small):not(.tabs__item):not(.filter__item):not(.sort):not(.btn-secondary):not(.chip button):not(.kebab):not(.menu__item),
+  button:not(.primary):not(.link):not(.act):not(.pm__x):not(.modal__x):not(.note-dlg__danger):not(.note-dlg__clear):not(.hint-btn):not(.pct):not(.primary-small):not(.ros-small):not(.tabs__item):not(.filter__item):not(.sort):not(.btn-secondary):not(.chip button):not(.kebab):not(.menu__item):not(.btn-icon):not(.btn-assign),
 .button:not(.primary) { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; }
 :is(.modal, .groups, .jira-banner, .toolbar, .pager, .datefilter, .candidates-block, .semantic, .llm-settings, .runstatus, .resumes, .resume-filters__actions, .search, .cv-search, .files, .card__actions, .sa__row, .ga, .sec__f, .group-card)
-  button:not(.primary):not(.link):not(.act):not(.pm__x):not(.modal__x):not(.note-dlg__danger):not(.note-dlg__clear):not(.hint-btn):not(.pct):not(.primary-small):not(.ros-small):not(.tabs__item):not(.filter__item):not(.sort):not(.btn-secondary):not(.chip button):not(.reset-btn):not(.kebab):not(.menu__item):hover:not(:disabled),
+  button:not(.primary):not(.link):not(.act):not(.pm__x):not(.modal__x):not(.note-dlg__danger):not(.note-dlg__clear):not(.hint-btn):not(.pct):not(.primary-small):not(.ros-small):not(.tabs__item):not(.filter__item):not(.sort):not(.btn-secondary):not(.chip button):not(.reset-btn):not(.kebab):not(.menu__item):not(.btn-icon):not(.btn-assign):hover:not(:disabled),
 .button:not(.primary):hover:not(:disabled) { border-color: var(--n-blue); color: var(--n-blue); }
 :is(.modal, .groups, .toolbar, .pager, .datefilter, .candidates-block, .semantic, .llm-settings, .runstatus, .resumes, .resume-filters__actions, .search, .cv-search, .files, .card__actions, .sa__row, .ga, .sec__f, .group-card) button:disabled { opacity: 0.5; }
 
@@ -458,7 +500,23 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 
 /* «Потребности»: фильтры в стиле «Резюме» 2а (KON-90, §10.1 п.6) */
 .nfilters { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--contour); padding: 10px 16px; margin-bottom: 12px; }
-.gn { display: grid; grid-template-columns: minmax(220px, 1.4fr) auto auto minmax(0, 1fr); gap: 8px 16px; align-items: start; }
+.gn { display: grid; grid-template-columns: minmax(220px, 1fr) auto auto; gap: 8px 16px; align-items: center; }
+/* Поиск с иконкой слева и очисткой X (KON-166 раунд 9); нативный крестик webkit скрыт */
+.nsearch { position: relative; min-width: 0; }
+.nsearch input { width: 100%; box-sizing: border-box; height: 34px; background: var(--field-bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 32px 0 32px; font: inherit; }
+.nsearch input::-webkit-search-cancel-button { display: none; }
+.nsearch .lead { position: absolute; left: 10px; top: 10px; color: var(--muted); pointer-events: none; display: flex; }
+.nsearch .clr { position: absolute; right: 4px; top: 5px; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; background: none; border: 0; color: var(--muted); cursor: pointer; border-radius: 6px; }
+.nsearch .clr:hover { color: var(--text); background: var(--panel-2); }
+.nsearch .clr:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Быстрые кнопки дат (KON-166): невыделенные #f7f9fe/--border, выделенная #d8e6fb/#1a66d9 */
+.f-quick { display: flex; gap: 8px; flex: none; }
+.qbtn { height: 34px; box-sizing: border-box; padding: 0 14px; background: var(--qbtn-bg); color: var(--n-blue); border: 1px solid var(--qbtn-border); border-radius: 8px; font: inherit; cursor: pointer; white-space: nowrap; }
+.qbtn:hover:not(:disabled):not(.on) { border-color: var(--n-blue); }
+.qbtn.on { background: var(--n-tint-strong); border-color: var(--n-blue); font-weight: 600; }
+.qbtn:disabled { color: var(--muted); cursor: default; }
+.qbtn:disabled:hover { border-color: var(--qbtn-border); }
+.qbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* Поле дат — единый стиль (KON-166 раунд 9): радиус 8, белая заливка (светлая тема), синий фокус контура */
 .datebox { display: flex; align-items: center; gap: 6px; height: 34px; box-sizing: border-box; padding: 0 10px; background: var(--field-bg); border: 1px solid var(--border); border-radius: 8px; color: var(--muted); }
 .datebox .ico { flex: none; }
@@ -590,6 +648,15 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 .btn-addcv:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .btn-addcv svg { display: block; }
 .resume-sum .btn-addcv { margin-left: auto; }
+/* «Назначить» в блоке кандидатов (KON-166 раунд 8): «текст, не кнопка» - синий жирный
+   текст + закрашенная чекбокс-иконка, без контура/фона; hover - подчёркивание */
+.btn-assign { display: inline-flex; align-items: center; gap: 6px; background: transparent; border: 0; padding: 0; color: var(--n-blue); font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.btn-assign:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 2px; }
+.btn-assign:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn-assign:disabled { opacity: 0.5; cursor: default; }
+.btn-assign svg { display: block; flex: none; }
+/* Правая колонка действий карточки кандидата: столбцом, «Назначить» выше «Резюме» (KON-166 раунды 7-8) */
+.needs__details .card__actions { flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 0; }
 
 /* Роли под именем (FR-043 v1.2): серый текст через «·», одна строка, nowrap */
 .emp-roles { color: var(--muted); font-size: 12px; white-space: nowrap; margin-top: 4px; }

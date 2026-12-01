@@ -185,32 +185,41 @@ describe("lib/assign", () => {
   });
 });
 
-describe("Столбец «Статус»: кнопки", () => {
-  it("кнопки из белого списка и кэша: список не обращается к Jira, клик - ровно один запрос", async () => {
+describe("Столбец «Статус»: меню переходов по облачку (KON-166 раунд 7)", () => {
+  // Облачко -> меню доступных переходов (один GET status-actions при открытии) -> пункт -> форма
+  async function openMenu(name: string) {
+    renderNeeds();
+    await userEvent.click(await screen.findByRole("button", { name }, { timeout: 5000 }));
+    await screen.findByRole("menu", { name: "Доступные переходы статуса" });
+  }
+
+  it("меню открывается кликом по облачку: один запрос к Jira, пункты - доступные переходы", async () => {
     actions = {
       need_key: "AN-5919",
       status,
       actions: [{ action: "hire", label: "Найм", target_status: "Найм", comment_required: false, fields: [] }],
     };
     renderNeeds();
-    const hire = await screen.findByRole("button", { name: "Найм, AN-5919" }, { timeout: 5000 });
-    expect(screen.getByRole("button", { name: "Кандидатов нет, AN-5919" })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /^Поиск,/ })).toBeNull();
+    const cloud = await screen.findByRole("button", { name: "Поиск кандидата, AN-5919" }, { timeout: 5000 });
+    expect(cloud).toHaveAttribute("aria-haspopup", "menu");
     expect(calls.filter((c) => c.url.endsWith("/status-actions"))).toHaveLength(0);
-    await userEvent.click(hire);
+    await userEvent.click(cloud);
+    const menu = await screen.findByRole("menu", { name: "Доступные переходы статуса" });
+    expect(within(menu).getByRole("menuitem", { name: "Найм, AN-5919" })).toBeInTheDocument();
+    // переходов «Поиск» из «Поиск кандидата» нет - пункта в меню нет
+    expect(within(menu).queryByRole("menuitem", { name: /^Поиск кандидата,/ })).toBeNull();
+    await userEvent.click(within(menu).getByRole("menuitem", { name: "Найм, AN-5919" }));
     await screen.findByRole("button", { name: "Перевести в «Найм»" });
-    expect(calls.filter((c) => c.url.endsWith("/status-actions"))).toHaveLength(1);
+    expect(calls.filter((c) => c.url.endsWith("/status-actions"))).toHaveLength(1); // переходы запрошены один раз
   });
 
-  it("Jira не предлагает переход: «Действие недоступно»", async () => {
-    renderNeeds();
-    await userEvent.click(await screen.findByRole("button", { name: "Найм, AN-5919" }));
-    const dlg = await screen.findByRole("dialog", { name: "Найм" });
-    expect(await within(dlg).findByText("Действие недоступно")).toBeInTheDocument();
-    expect(within(dlg).queryByRole("button", { name: /Перевести/ })).toBeNull();
+  it("Jira не предлагает переходов: меню с пометкой, формы нет", async () => {
+    await openMenu("Поиск кандидата, AN-5919");
+    expect(await screen.findByText("Переходы недоступны")).toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 
-  it("отказ Jira при запросе переходов: текст как есть, «Повторить»", async () => {
+  it("отказ Jira при запросе переходов: окно отказа, текст как есть, «Повторить» открывает меню", async () => {
     const base = fetchMock.getMockImplementation()!;
     let n = 0;
     fetchMock.mockImplementation(async (url: string, init?: RequestInit) => {
@@ -224,19 +233,19 @@ describe("Столбец «Статус»: кнопки", () => {
       return base(url, init);
     });
     renderNeeds();
-    await userEvent.click(await screen.findByRole("button", { name: "Найм, AN-5919" }));
-    const dlg = await screen.findByRole("dialog", { name: "Найм" });
+    await userEvent.click(await screen.findByRole("button", { name: "Поиск кандидата, AN-5919" }));
+    const dlg = await screen.findByRole("dialog", { name: "Переходы статуса" });
     expect(await within(dlg).findByText("You do not have permission (403)")).toBeInTheDocument();
     await userEvent.click(within(dlg).getByRole("button", { name: "Повторить" }));
-    expect(await screen.findByRole("button", { name: "Перевести в «Найм»" })).toBeInTheDocument();
+    expect(await screen.findByRole("menuitem", { name: "Найм, AN-5919" })).toBeInTheDocument();
   });
 
-  it("«Отказ по кандидату»: под чипом ничего, запрос не уходит", async () => {
+  it("«Отказ по кандидату»: облачок без меню, запрос не уходит", async () => {
     status = "Отказ по кандидату";
     renderNeeds();
     await screen.findByText("Аналитик 1С");
     expect(calls.some((c) => c.url.endsWith("/status-actions"))).toBe(false);
-    expect(screen.queryByText("действия недоступны")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Отказ по кандидату, AN-5919" })).toBeNull();
   });
 
   it("«Кандидатов нет»: причина и комментарий обязательны; отказ Jira как есть, введённое сохранено", async () => {
@@ -251,10 +260,9 @@ describe("Столбец «Статус»: кнопки", () => {
       attempt += 1;
       return attempt === 1 ? json({ detail: { state: "blocked", code: "jira_error", message: "Transition is not valid", completed: [] } }, 502) : json({ ...OK, status: "Кандидатов нет" });
     };
-    renderNeeds();
-    await userEvent.click(await screen.findByRole("button", { name: "Кандидатов нет, AN-5919" }));
-    const dlg = screen.getByRole("dialog", { name: "Кандидатов нет" });
-    await userEvent.click(within(dlg).getByRole("button", { name: "Перевести в «Кандидатов нет»" }));
+    await openMenu("Поиск кандидата, AN-5919");
+    await userEvent.click(screen.getByRole("menuitem", { name: "Кандидатов нет, AN-5919" }));
+    const dlg = screen.getByRole("dialog", { name: "Кандидатов нет" });    await userEvent.click(within(dlg).getByRole("button", { name: "Перевести в «Кандидатов нет»" }));
     expect(within(dlg).getByRole("alert")).toHaveTextContent(/Заполните: Причина/);
     expect(posts("/status")).toHaveLength(0);
     await userEvent.selectOptions(within(dlg).getByLabelText(/Причина/), "r1");
@@ -279,8 +287,8 @@ describe("Столбец «Статус»: кнопки", () => {
       actions: [{ action: "hire", label: "Найм", target_status: "Найм", comment_required: false, fields: [VAT] }],
     };
     post = (url) => (url.endsWith("/status") ? json(OK) : undefined);
-    renderNeeds();
-    await userEvent.click(await screen.findByRole("button", { name: "Найм, AN-5919" }));
+    await openMenu("Поиск кандидата, AN-5919");
+    await userEvent.click(screen.getByRole("menuitem", { name: "Найм, AN-5919" }));
     const dlg = screen.getByRole("dialog", { name: "Найм" });
     expect(within(dlg).getByLabelText(/Включает НДС/)).toHaveValue("v1");
     expect(within(dlg).getByText("Предзаполнено из потребности. Обязательно в Jira.")).toBeInTheDocument();
@@ -297,11 +305,23 @@ describe("Столбец «Статус»: кнопки", () => {
       actions: [{ action: "search", label: "Поиск", target_status: "Поиск кандидата", comment_required: false, fields: [] }],
     };
     post = (url) => (url.endsWith("/status") ? json(OK) : undefined);
-    renderNeeds();
-    await userEvent.click(await screen.findByRole("button", { name: "Поиск, AN-5919" }));
+    await openMenu("Найм, AN-5919");
+    await userEvent.click(screen.getByRole("menuitem", { name: "Поиск кандидата, AN-5919" }));
     await userEvent.click(screen.getByRole("button", { name: "Перевести в «Поиск кандидата»" }));
     await waitFor(() => expect(posts("/status")).toHaveLength(1));
     expect(posts("/status")[0].body).toEqual({ action: "search", comment: "", fields: {} });
+  });
+
+  it("меню закрывается по Esc, фокус возвращается на облачко", async () => {
+    actions = {
+      need_key: "AN-5919",
+      status,
+      actions: [{ action: "hire", label: "Найм", target_status: "Найм", comment_required: false, fields: [] }],
+    };
+    await openMenu("Поиск кандидата, AN-5919");
+    await userEvent.keyboard("{Escape}");
+    expect(screen.queryByRole("menu")).toBeNull();
+    expect(screen.getByRole("button", { name: "Поиск кандидата, AN-5919" })).toHaveAttribute("aria-expanded", "false");
   });
 });
 

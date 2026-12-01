@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import App from "../App";
 import type { DuplicateOut, NeedOut, NeedsPage, SyncStamp } from "../api/types";
+import { ROS_DEFAULTS } from "../lib/ros";
 import { duplicatesLabel } from "../lib/matching";
 
 const ME = {
@@ -144,14 +145,14 @@ describe("Потребности", () => {
     expect(screen.queryByRole("dialog", { name: "Как подбираются кандидаты" })).not.toBeInTheDocument();
   });
 
-  it("пустая ставка - «не указана»; с НДС", async () => {
+  it("пустая ставка - «—»; с НДС", async () => {
     route((u) =>
       u.includes("/sync/needs?")
         ? json(page([need({ rate: {} }), need({ jira_key: "AN-2", rate: { amount: 10, currency: "USD", includes_vat: true } })]))
         : undefined,
     );
     renderNeeds();
-    expect(await screen.findByText("не указана")).toBeInTheDocument();
+    expect(await screen.findByText("—")).toBeInTheDocument();
     expect(screen.getByText(/10 USD/)).toBeInTheDocument();
     expect(screen.getByText(/с НДС/)).toBeInTheDocument();
   });
@@ -282,6 +283,71 @@ describe("Потребности", () => {
     expect(urls.length).toBe(n);
   });
 
+  it("поиск: кнопка X очищает поле и запрос сразу уходит без q", async () => {
+    const urls: string[] = [];
+    route((u) => {
+      if (u.includes("/sync/needs?")) {
+        urls.push(u);
+        return json(page([need()]));
+      }
+    });
+    renderNeeds();
+    await screen.findByRole("cell", { name: "1" });
+    await userEvent.type(screen.getByLabelText("Поиск по ключу и названию"), "abc");
+    await waitFor(() => expect(urls[urls.length - 1]).toContain("q=abc"), { timeout: 2000 });
+    await userEvent.click(screen.getByRole("button", { name: "Очистить поиск" }));
+    expect(screen.getByLabelText("Поиск по ключу и названию")).toHaveValue("");
+    await waitFor(() => expect(urls[urls.length - 1]).not.toContain("q=abc"), { timeout: 300 });
+  });
+
+  it("быстрые кнопки дат: «30 дней» активна и уходит в API; «Сбросить даты» очищает", async () => {
+    const urls: string[] = [];
+    route((u) => {
+      if (u.includes("/sync/needs?")) {
+        urls.push(u);
+        return json(page([need()]));
+      }
+    });
+    renderNeeds();
+    await screen.findByRole("cell", { name: "1" });
+    await userEvent.click(screen.getByRole("button", { name: "30 дней" }));
+    await waitFor(() => expect(urls[urls.length - 1]).toContain("created_from="));
+    const last = urls[urls.length - 1];
+    expect(last).toContain("created_to=");
+    expect(screen.getByRole("button", { name: "30 дней" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Сбросить даты" })).toBeEnabled();
+    await userEvent.click(screen.getByRole("button", { name: "Сбросить даты" }));
+    await waitFor(() => expect(urls[urls.length - 1]).not.toContain("created_from"));
+    expect(screen.getByRole("button", { name: "Сбросить даты" })).toBeDisabled();
+  });
+
+  it("кебаб строки: «ROS» открывает окно ROS, «Правила» - блок правил клиента", async () => {
+    route((u) => {
+      if (u.includes("/sync/needs?")) return json(page([need()]));
+      if (u.endsWith("/admin/ros/settings")) return json({ ...ROS_DEFAULTS });
+      if (u.includes("/sync/epics/AN-100"))
+        return json({ epic_key: "AN-100", name: "Клиент А", stale: false, rules: [] });
+    });
+    renderNeeds();
+    await screen.findByRole("cell", { name: "1" });
+    await userEvent.click(screen.getByRole("button", { name: "Действия, AN-1" }));
+    const menu = screen.getByRole("menu", { name: "Действия" });
+    await userEvent.click(within(menu).getByRole("menuitem", { name: "ROS" }));
+    expect(await screen.findByRole("dialog", { name: "ROS специалиста" })).toBeInTheDocument();
+    // закрыть окно, открыть «Правила»
+    await userEvent.click(within(screen.getByRole("dialog", { name: "ROS специалиста" })).getByRole("button", { name: "Отмена" }));
+    await userEvent.click(screen.getByRole("button", { name: "Действия, AN-1" }));
+    await userEvent.click(within(screen.getByRole("menu", { name: "Действия" })).getByRole("menuitem", { name: "Правила" }));
+    expect(await screen.findByText(/Правила клиента: Клиент А/)).toBeInTheDocument();
+  });
+
+  it("кебаб: у статуса без действий и без клиента меню нет", async () => {
+    route((u) => (u.includes("/sync/needs?") ? json(page([need({ status: "Отказ по кандидату", epic_key: null })])) : undefined));
+    renderNeeds();
+    await screen.findByRole("cell", { name: "1" });
+    expect(screen.queryByRole("button", { name: "Действия, AN-1" })).toBeNull();
+  });
+
   it("«Обновить»: POST scope=needs, перезагрузка и штамп", async () => {
     let refreshBody = "";
     route((u, init) => {
@@ -293,9 +359,11 @@ describe("Потребности", () => {
     });
     renderNeeds();
     await screen.findByRole("cell", { name: "1" });
-    expect(screen.getByText(/актуально на/)).toBeInTheDocument();
+    const stamp = document.querySelector(".sync__stamp")!;
+    expect(stamp.textContent).toMatch(/^\d{2}\.\d{2}\.2026, \d{2}:\d{2}$/); // «<дата, время>» без «актуально на» (KON-166)
+    expect(stamp.textContent).not.toContain("актуально");
     const refreshBtn = screen.getByRole("button", { name: "Обновить" });
-    expect(refreshBtn).toHaveClass("btn-secondary");
+    expect(refreshBtn).toHaveClass("btn-icon");
     expect(refreshBtn.closest(".head-sync")).not.toBeNull();
     await userEvent.click(screen.getByRole("button", { name: "Обновить" }));
     await waitFor(() => expect(refreshBody).toBe('{"scope":"needs"}'));
@@ -351,7 +419,7 @@ describe("Потребности", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent("Сервис недоступен");
   });
 
-  it("правила клиента при раскрытии: только заполненные", async () => {
+  it("правила клиента при раскрытии: только заполненные; штамп «Jira <дата, время>» на заголовке", async () => {
     route((u) => {
       if (u.includes("/sync/needs?")) return json(page([need()]));
       if (u.includes("/sync/epics/AN-100"))
@@ -359,6 +427,7 @@ describe("Потребности", () => {
           epic_key: "AN-100",
           name: "Клиент А",
           stale: false,
+          fetched_at: "2026-11-24T17:31:00Z",
           needs_total: 1,
           rules: [
             { id: "1", name: "Формат резюме", value: "Корпоративный" },
@@ -368,25 +437,31 @@ describe("Потребности", () => {
     });
     renderNeeds();
     await screen.findByRole("cell", { name: "1" });
-    await userEvent.click(screen.getByRole("button", { name: "Правила" }));
+    await userEvent.click(screen.getByRole("button", { name: /Клиент А/ }));
     expect(await screen.findByText("Формат резюме")).toBeInTheDocument();
     expect(screen.getByText("Корпоративный")).toBeInTheDocument();
     expect(screen.queryByText("Пустое правило")).not.toBeInTheDocument();
+    // штамп «Jira <дата, время>» на строке заголовка; строки «Правила из полей…» нет (KON-166 раунд 7)
+    const stamp = document.querySelector(".rules-stamp")!;
+    expect(stamp.textContent).toMatch(/^Jira \d{2}\.\d{2}\.2026, \d{2}:\d{2}$/);
+    expect(screen.queryByText(/Правила из полей/)).toBeNull();
   });
 
-  it("раскрытая строка получает is-selected, после «Скрыть правила» - снимается; статус - цветной чип (KON-150)", async () => {
+  it("раскрытая строка получает is-selected; крестик закрывает и возвращает шеврон клиента (KON-166)", async () => {
     route((u) => {
       if (u.includes("/sync/needs?")) return json(page([need()]));
-      if (u.includes("/client-rules")) return json({ epic_key: "E-1", stale: false, needs_total: 1, rules: [] });
+      if (u.includes("/sync/epics/AN-100")) return json({ epic_key: "AN-100", name: "Клиент А", stale: false, rules: [] });
+      if (u.includes("/client-rules")) return json({ status: "empty", need_key: "AN-1", epic_key: "AN-100", theses: [], generated_at: null, provider: null, task_submitted: null });
     });
     renderNeeds();
     await screen.findByRole("cell", { name: "1" });
     const row = screen.getAllByRole("row")[1];
     expect(row).not.toHaveClass("is-selected");
-    await userEvent.click(screen.getByRole("button", { name: "Правила" }));
+    await userEvent.click(screen.getByRole("button", { name: /Клиент А/ }));
     expect(screen.getAllByRole("row")[1]).toHaveClass("is-selected");
-    await userEvent.click(screen.getByRole("button", { name: "Скрыть правила" }));
+    await userEvent.click(screen.getByRole("button", { name: "Закрыть блок правил" }));
     expect(screen.getAllByRole("row")[1]).not.toHaveClass("is-selected");
+    expect(screen.getByRole("button", { name: /Клиент А/ })).toHaveAttribute("aria-expanded", "false");
   });
 
   it("401 приложения - конец сессии: переход на вход, без сообщения об ошибке", async () => {

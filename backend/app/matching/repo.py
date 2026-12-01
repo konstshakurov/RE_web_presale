@@ -510,7 +510,7 @@ class MatchRepo:
                 f"{frm} WHERE {where} ORDER BY e.full_name, e.jira_key LIMIT %s OFFSET %s",
                 [*params, limit, offset],
             ).fetchall()
-        out = [ResumeRow(*r[:14], tuple(r[14]), r[15], tuple(r[16])) for r in rows]
+        out = [ResumeRow(*r[:13], tuple(r[13]), r[14], tuple(r[15])) for r in rows]
         return out, total
 
     def resume_status_counts(

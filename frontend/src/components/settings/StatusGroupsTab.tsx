@@ -105,8 +105,8 @@ export default function StatusGroupsTab() {
       {data && (
         <section className="group-card" aria-label="Прочие">
           <h3>
-            Прочие <span className="filter__count">{data.other_count}</span>
-          </h3>
+              Прочие <span className="badge-def badge-def--count">{data.other_count}</span>
+            </h3>
           {data.other.length === 0 ? (
             <p className="muted">Все известные статусы входят в группы.</p>
           ) : (
@@ -187,7 +187,7 @@ function GroupCard({ group, choices, first, last, onMove, onRename, onDelete, on
         ) : (
           <>
             <h3>
-              {group.name} <span className="filter__count">{group.need_count}</span>
+              {group.name} <span className="badge-def badge-def--count">{group.need_count}</span>
             </h3>
             <button type="button" onClick={() => setEditing(true)}>
               Переименовать

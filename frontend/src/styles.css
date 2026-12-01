@@ -446,6 +446,8 @@ a { color: var(--accent); }
 .llm-settings .group-card button.link--danger { color: var(--err); }
 /* Бейдж «по умолчанию» у провайдера (KON-168): пастель-облачко синим */
 .badge-def { display: inline-block; border-radius: 999px; padding: 2px 9px; margin-left: 6px; background: var(--n-tint-strong); color: var(--n-blue); font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+/* Счётчик в шапке карточки группы - тот же бейдж, нейтральный тон (KON-168) */
+.badge-def--count { background: var(--panel-2); color: var(--muted); font-weight: 450; }
 /* Таблица провайдеров: панель внутри карточки без двойного затемнения; на 1024 прокручивается в контейнере (KON-168 кр. 8) */
 .group-card .needs { box-shadow: none; }
 .needs-scroll { overflow-x: auto; }

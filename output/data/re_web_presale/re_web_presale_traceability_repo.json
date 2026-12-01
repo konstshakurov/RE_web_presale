@@ -2,7 +2,7 @@
   "project": "re_web_presale",
   "formality_level": "Standard",
   "created": "2026-10-02",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "requirements": [
     {
       "id": "FR-001",
@@ -25871,14 +25871,14 @@
       "id": "FR-042",
       "type": "functional",
       "title": "Добавление кандидата внешнего бэнча в разделе «Резюме»",
-      "version": "1.2",
+      "version": "1.3",
       "status": "approved",
       "priority": "High",
       "owner": "Владелец продукта (Руководитель направления Аналитики)",
-      "stability": "Unknown",
+      "stability": "Volatile",
       "source_artifact": "output\\data\\re_web_presale\\specs\\fr_042_добавление_кандидата_внешнего_.md",
       "added": "2026-11-30",
-      "last_reviewed": "2026-11-30",
+      "last_reviewed": "2026-12-01",
       "history": [
         {
           "date": "2026-11-30",
@@ -25934,6 +25934,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-027 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "baselined",
+          "baseline_version": "v2.18",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -26006,6 +26027,27 @@
           "action": "baselined",
           "baseline_version": "v2.17",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-027 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "baselined",
+          "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -26013,14 +26055,14 @@
       "id": "FR-044",
       "type": "functional",
       "title": "Чипс-фильтр «Внешн. бэнч» в разделе «Сотрудники»",
-      "version": "1.0",
+      "version": "1.1",
       "status": "approved",
       "priority": "High",
       "owner": "Владелец продукта (Руководитель направления Аналитики)",
       "stability": "Unknown",
       "source_artifact": "output\\data\\re_web_presale\\specs\\fr_044_чипс-фильтр_«внешн._бэнч»_в_ра.md",
       "added": "2026-11-30",
-      "last_reviewed": "2026-11-30",
+      "last_reviewed": "2026-12-01",
       "history": [
         {
           "date": "2026-11-30",
@@ -26076,6 +26118,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-027 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "baselined",
+          "baseline_version": "v2.18",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -26148,6 +26211,27 @@
           "action": "baselined",
           "baseline_version": "v2.16",
           "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-027 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "baselined",
+          "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров"
         }
       ]
     },
@@ -26155,14 +26239,14 @@
       "id": "FR-046",
       "type": "functional",
       "title": "Кебаб-меню в разделе «Резюме»: редактирование ролей сотрудника",
-      "version": "1.1",
+      "version": "1.2",
       "status": "approved",
       "priority": "High",
       "owner": "Владелец продукта (Руководитель направления Аналитики)",
       "stability": "Unknown",
       "source_artifact": "output\\data\\re_web_presale\\specs\\fr_046_кебаб-меню_в_разделе_«резюме»_.md",
       "added": "2026-11-30",
-      "last_reviewed": "2026-11-30",
+      "last_reviewed": "2026-12-01",
       "history": [
         {
           "date": "2026-11-30",
@@ -26218,6 +26302,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-027 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "baselined",
+          "baseline_version": "v2.18",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -26360,6 +26465,27 @@
           "date": "2026-11-30",
           "action": "baselined",
           "baseline_version": "v2.17",
+          "decided_by": "Константин Шакуров"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-027 approved by Константин Шакуров"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "baselined",
+          "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров"
         }
       ]
@@ -26905,6 +27031,79 @@
         "rationale": "Решения владельца 30.11.2026 по итогам Arch-ревью: п. 3 «ОК» (кандидат без Основного CV не включается в сопоставление, включается после загрузки CV) и п. 4 «ОК» (удалённый кандидат скрывается из сохранённых результатов чтением, без пересчёта кэшей). Cost Low — уточнение трактовок до начала реализации.",
         "modification_notes": "",
         "decision_date": "2026-11-30"
+      }
+    },
+    {
+      "id": "CR-027",
+      "type": "change_request",
+      "title": "BF-13: права редактирования bench-кандидата — только Админ; FR-044 — семантика чипа приведена к реализации (решения владельца 01.12.2026)",
+      "description": "Решения владельца 01.12.2026 по открытым вопросам BF-13:\n1. Редактирование bench-кандидата (Имя, РО, замена Основного CV) — только пользователи в роли Админ. Роли — все допущенные (без изменений). Реализация приведена в соответствие (backend PUT + frontend).\n2. Чип FR-044: владелец делегировал выбор аналитику. Выбрано: оставить реализацию — чип в OR-группе статусов (сочетается со статусами по ИЛИ, как в FR-002 «статусы между собой — ИЛИ»), что консистентно с утверждённым прототипом KON-167; эквивалентность поведения по AC подтверждена QA (инвариант ADR-012). Формулировка FR-044 приведена к реализации; ADR-012 дополнен примечанием.\n3. Паттерн ключа bench-<uuid> — оставлен как есть (без изменений).\nЦели: FR-042, FR-044, FR-046.",
+      "initiator": "Константин Шакуров (владелец; решения 01.12.2026)",
+      "cr_type": "change_existing",
+      "formality": "standard",
+      "urgency": "Normal",
+      "project_phase": "development",
+      "regulatory": false,
+      "target_req_ids": [
+        "FR-042",
+        "FR-044",
+        "FR-046"
+      ],
+      "related_cr_ids": [],
+      "status": "approved",
+      "opened_date": "2026-12-01",
+      "impact_analysis": {
+        "affected_count": 6,
+        "affected_ids": [
+          "UC-007",
+          "FR-043",
+          "FR-045",
+          "FR-042",
+          "FR-044",
+          "FR-046"
+        ],
+        "impact_auto": "Medium",
+        "impact_score": 2,
+        "schedule_auto": "Medium",
+        "schedule_score": 2,
+        "by_relation": {
+          "derives": [
+            "UC-007",
+            "FR-043",
+            "FR-045"
+          ]
+        },
+        "volatile_req_ids": [],
+        "priority_conflicts": [],
+        "no_br_trace": [
+          "FR-042",
+          "FR-044",
+          "FR-046"
+        ],
+        "analysis_date": "2026-12-01"
+      },
+      "score": {
+        "benefit": "Medium",
+        "benefit_n": 2,
+        "cost": "Low",
+        "cost_n": 1,
+        "urgency": "Normal",
+        "urgency_n": 1,
+        "impact_auto": "Medium",
+        "impact_n": 2,
+        "schedule_auto": "Medium",
+        "schedule_n": 2,
+        "total_score": 4.0,
+        "formula_verdict": "🟡 Modify",
+        "ba_notes": "Права: ужесточение редактирования bench-кандидата до Админа — правка в уже реализованном PUT-эндпоинте и UI (малый объём). FR-044 — приведение формулировки к реализованной семантике без изменения поведения. До старта использования функции.",
+        "scored_date": "2026-12-01"
+      },
+      "decision": {
+        "verdict": "Approved",
+        "decided_by": "Константин Шакуров",
+        "rationale": "Решения владельца 01.12.2026: п. 1 — «Редактировать могут только пользователи в роли Админ»; п. 2 — выбор семантики чипа делегирован аналитику (выбрано сохранение реализации в OR-группе статусов); п. 3 — паттерн ключа оставлен. Cost Low.",
+        "modification_notes": "",
+        "decision_date": "2026-12-01"
       }
     }
   ],
@@ -29365,6 +29564,27 @@
       "relation": "modifies",
       "rationale": "CR CR-026 modifies FR-047",
       "added_date": "2026-11-30"
+    },
+    {
+      "from": "CR-027",
+      "to": "FR-042",
+      "relation": "modifies",
+      "rationale": "CR CR-027 modifies FR-042",
+      "added_date": "2026-12-01"
+    },
+    {
+      "from": "CR-027",
+      "to": "FR-044",
+      "relation": "modifies",
+      "rationale": "CR CR-027 modifies FR-044",
+      "added_date": "2026-12-01"
+    },
+    {
+      "from": "CR-027",
+      "to": "FR-046",
+      "relation": "modifies",
+      "rationale": "CR CR-027 modifies FR-046",
+      "added_date": "2026-12-01"
     }
   ],
   "history": [
@@ -36605,6 +36825,66 @@
       "reason": "CR-026: уточнение трактовок по итогам Arch-ревью, подтверждено владельцем 30.11.2026",
       "note": "",
       "date": "2026-11-30"
+    },
+    {
+      "date": "2026-12-01",
+      "action": "cr_opened",
+      "cr_id": "CR-027",
+      "initiator": "Константин Шакуров (владелец; решения 01.12.2026)"
+    },
+    {
+      "date": "2026-12-01",
+      "action": "cr_resolved",
+      "cr_id": "CR-027",
+      "decision": "Approved",
+      "decided_by": "Константин Шакуров",
+      "updated_requirements": [
+        "FR-043",
+        "FR-044",
+        "FR-042",
+        "UC-007",
+        "FR-046",
+        "FR-045"
+      ]
+    },
+    {
+      "action": "requirement_updated",
+      "req_id": "FR-042",
+      "changes": {
+        "version": {
+          "from": "1.2",
+          "to": "1.3"
+        }
+      },
+      "reason": "CR-027: права редактирования bench — только Админ; FR-044 формулировка приведена к реализации (решения владельца 01.12.2026)",
+      "note": "",
+      "date": "2026-12-01"
+    },
+    {
+      "action": "requirement_updated",
+      "req_id": "FR-046",
+      "changes": {
+        "version": {
+          "from": "1.1",
+          "to": "1.2"
+        }
+      },
+      "reason": "CR-027: права редактирования bench — только Админ; FR-044 формулировка приведена к реализации (решения владельца 01.12.2026)",
+      "note": "",
+      "date": "2026-12-01"
+    },
+    {
+      "action": "requirement_updated",
+      "req_id": "FR-044",
+      "changes": {
+        "version": {
+          "from": "1.0",
+          "to": "1.1"
+        }
+      },
+      "reason": "CR-027: права редактирования bench — только Админ; FR-044 формулировка приведена к реализации (решения владельца 01.12.2026)",
+      "note": "",
+      "date": "2026-12-01"
     }
   ]
 }

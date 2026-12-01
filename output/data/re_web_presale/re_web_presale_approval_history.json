@@ -6696,6 +6696,96 @@
         "ERD-001": true,
         "DD-001": true
       }
+    },
+    "APKG-CR027-CLOSE": {
+      "package_id": "APKG-CR027-CLOSE",
+      "package_title": "CR-027 — BF-13: права редактирования bench — только Админ; FR-044 семантика чипа (решения владельца 01.12.2026): FR-042 v1.3, FR-046 v1.2, FR-044 v1.1",
+      "approach": "predictive",
+      "approach_source": "указан в этом вызове",
+      "audience": "all",
+      "sprint_number": "",
+      "req_ids": [
+        "FR-042",
+        "FR-046",
+        "FR-044"
+      ],
+      "created_date": "2026-12-01",
+      "stakeholder_decisions": {
+        "Константин Шакуров": {
+          "stakeholder_name": "Константин Шакуров",
+          "raci": "accountable",
+          "overall_decision": "approved",
+          "req_decisions": [
+            {
+              "req_id": "FR-042",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-046",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-044",
+              "decision": "approved"
+            }
+          ],
+          "rejection_reason": "",
+          "comment": "Решения владельца 01.12.2026 по открытым вопросам BF-13: (1) «Редактировать могут только пользователи в роли Админ» — FR-042 v1.3/FR-046 v1.2: Имя, РО, замена Основного CV bench-кандидата — только Админ, роли — все допущенные; реализация приводится в соответствие (backend PUT + frontend). (2) Семантика чипа FR-044 — выбор делегирован аналитику; выбрано: чип в OR-группе статусов (ИЛИ со статусами — как в FR-002), формулировка приведена к реализации, ADR-012 дополнен примечанием. (3) Паттерн ключа bench-<uuid> — оставлен. Без условий.",
+          "recorded_date": "2026-12-01"
+        }
+      },
+      "baseline_version": "v2.18",
+      "status": "baselined",
+      "verification_snapshot": {
+        "FR-042": false,
+        "FR-046": false,
+        "FR-044": false
+      }
+    },
+    "APKG-CR027-RESTORE": {
+      "package_id": "APKG-CR027-RESTORE",
+      "package_title": "Восстановление статусов после BFS CR-027",
+      "approach": "predictive",
+      "approach_source": "указан в этом вызове",
+      "audience": "all",
+      "sprint_number": "",
+      "req_ids": [
+        "UC-007",
+        "FR-043",
+        "FR-045"
+      ],
+      "created_date": "2026-12-01",
+      "stakeholder_decisions": {
+        "Константин Шакуров": {
+          "stakeholder_name": "Константин Шакуров",
+          "raci": "accountable",
+          "overall_decision": "approved",
+          "req_decisions": [
+            {
+              "req_id": "UC-007",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-043",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-045",
+              "decision": "approved"
+            }
+          ],
+          "rejection_reason": "",
+          "comment": "Восстановление статусов `approved` после BFS CR-027: содержание UC-007, FR-043, FR-045 не менялось; целевые требования CR-027 утверждены в APKG-CR027-CLOSE (baseline v2.18).",
+          "recorded_date": "2026-12-01"
+        }
+      },
+      "baseline_version": "v2.19",
+      "status": "baselined",
+      "verification_snapshot": {
+        "UC-007": false,
+        "FR-043": false,
+        "FR-045": false
+      }
     }
   },
   "baselines": [
@@ -7639,7 +7729,53 @@
           "recorded_date": "2026-11-30"
         }
       }
+    },
+    {
+      "baseline_version": "v2.18",
+      "package_id": "APKG-CR027-CLOSE",
+      "package_title": "CR-027 — BF-13: права редактирования bench — только Админ; FR-044 семантика чипа (решения владельца 01.12.2026): FR-042 v1.3, FR-046 v1.2, FR-044 v1.1",
+      "approach": "predictive",
+      "created_date": "2026-12-01",
+      "decided_by": "Константин Шакуров",
+      "approved_req_ids": [
+        "FR-042",
+        "FR-046",
+        "FR-044"
+      ],
+      "open_conditions": [],
+      "force_created": false,
+      "forced_gates": [],
+      "stakeholder_summary": {
+        "Константин Шакуров": {
+          "raci": "accountable",
+          "overall_decision": "approved",
+          "recorded_date": "2026-12-01"
+        }
+      }
+    },
+    {
+      "baseline_version": "v2.19",
+      "package_id": "APKG-CR027-RESTORE",
+      "package_title": "Восстановление статусов после BFS CR-027",
+      "approach": "predictive",
+      "created_date": "2026-12-01",
+      "decided_by": "Константин Шакуров",
+      "approved_req_ids": [
+        "UC-007",
+        "FR-043",
+        "FR-045"
+      ],
+      "open_conditions": [],
+      "force_created": false,
+      "forced_gates": [],
+      "stakeholder_summary": {
+        "Константин Шакуров": {
+          "raci": "accountable",
+          "overall_decision": "approved",
+          "recorded_date": "2026-12-01"
+        }
+      }
     }
   ],
-  "updated": "2026-11-30"
+  "updated": "2026-12-01"
 }

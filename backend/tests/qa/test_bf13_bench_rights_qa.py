@@ -118,14 +118,18 @@ def test_user_edits_roles_of_bench_and_jira_employee():
 
 
 def test_user_cannot_edit_name_ro_file_or_delete():
-    """FR-042/FR-045: Имя/РО/CV bench-кандидата в требованиях не ограничены Админом
-    (ограничены добавление/удаление - Админ, роли - все допущенные); реализация даёт
-    200 всем допущенным (трактовка Dev, замечание в отчёт). Удаление - только Админ (403).
-    Имя/РО у сотрудника из Jira запрещены и Админу (FR-046)."""
+    """FR-042 v1.3 (CR-027): Имя/РО/Основное CV bench-кандидата меняет только Админ -
+    не-Админ получает отказ всего запроса (403); роли - все допущенные. Удаление - только
+    Админ (403). Имя/РО у сотрудника из Jira запрещены и Админу (FR-046)."""
     setup_world()
     client, headers, _ = make_client(role="user")
     r = client.put(f"/cv/employees/{BENCH}", data={"name": "Новое Имя"}, headers=headers)
-    assert r.status_code == 200  # см. docstring: в требованиях запрета нет, реализация разрешает
+    assert r.status_code == 403  # CR-027: не-Админ - отказ всего запроса
+    assert repo.employees[BENCH]["full_name"] == "Кандидат Внешний"
+    r = client.put(f"/cv/employees/{BENCH}", data={"dept_head_login": "ivanov"}, headers=headers)
+    assert r.status_code == 403
+    r = client.put(f"/cv/employees/{BENCH}", data={"dept_head_login": "petrov"}, headers=headers)
+    assert r.status_code == 403  # отказ и при невалидном РО - право проверяется первым
     r = client.delete(f"/cv/employees/{BENCH}", headers=headers)
     assert r.status_code == 403 and BENCH in repo.employees
     # Имя/РО у сотрудника из Jira запрещены и Админу (FR-046)

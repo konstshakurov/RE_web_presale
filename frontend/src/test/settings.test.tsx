@@ -68,7 +68,7 @@ afterEach(() => {
 });
 
 describe("Настройки: допущенные", () => {
-  it("показывает таблицу: логин, роль, статус, даты; заглушки остальных вкладок", async () => {
+  it("показывает таблицу: логин, роль, статус-облачка, даты; заглушки остальных вкладок", async () => {
     serve({ users: [user("boss", { role: "admin" }), user("ivan", { active: false })] });
     renderAt("/settings");
     const table = await screen.findByRole("table");
@@ -76,11 +76,39 @@ describe("Настройки: допущенные", () => {
     expect(rows).toHaveLength(3);
     expect(within(rows[1]).getByText("boss")).toBeInTheDocument();
     expect(within(rows[1]).getByText("Администратор")).toBeInTheDocument();
-    expect(within(rows[2]).getByText("Отозван")).toBeInTheDocument();
+    // Статус - pill-облачка (KON-168): «Допущен» зелёная пастель, «Отозван» нейтральный тон
+    expect(within(rows[1]).getByText("Допущен")).toHaveClass("status", "status--ok");
+    expect(within(rows[2]).getByText("Отозван")).toHaveClass("status");
+    expect(within(rows[2]).getByText("Отозван")).not.toHaveClass("status--err");
     expect(within(rows[2]).getByRole("button", { name: "Вернуть доступ" })).toBeInTheDocument();
+    // Кнопка «Добавить» над таблицей без панели-тулбара; пояснение про последнего админа
+    expect(within(table).queryByRole("button", { name: "Добавить" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Добавить" }).closest(".toolbar")).toBeNull();
+    expect(screen.getByText(/Последнего администратора отозвать нельзя/)).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole("tab", { name: "НДС" }));
     expect(screen.getByText(/Раздел в разработке/)).toBeInTheDocument();
+    expect(screen.getByText("Раздел в разработке.").closest(".stub")).not.toBeNull();
+  });
+
+  it("вкладки: tablist со стрелками ←/→, фокус и выбор переходят по кругу (KON-168 кр. 1, 9)", async () => {
+    serve({});
+    renderAt("/settings");
+    const first = await screen.findByRole("tab", { name: "Доступ" });
+    expect(first).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tab", { name: "ROS" })).toHaveAttribute("tabindex", "-1");
+
+    await userEvent.type(first, "{ArrowRight}");
+    const groups = screen.getByRole("tab", { name: "Группы статусов" });
+    expect(groups).toHaveAttribute("aria-selected", "true");
+    expect(groups).toHaveFocus();
+    expect(first).toHaveAttribute("aria-selected", "false");
+
+    await userEvent.type(groups, "{ArrowLeft}{ArrowLeft}");
+    // Доступ → ROS: по кругу влево
+    const ros = screen.getByRole("tab", { name: "ROS" });
+    expect(ros).toHaveAttribute("aria-selected", "true");
+    expect(ros).toHaveFocus();
   });
 
   it("добавление: логин и роль, список обновляется без перезагрузки", async () => {

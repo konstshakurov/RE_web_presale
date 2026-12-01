@@ -64,7 +64,8 @@ function ProvidersSection() {
       )}
       {items === null && !error && <p className="muted">Загрузка…</p>}
       {items && (
-        <table className="needs">
+        <div className="needs-scroll">
+          <table className="needs needs--providers">
           <thead>
             <tr>
               <th>Название</th>
@@ -80,7 +81,7 @@ function ProvidersSection() {
             {items.map((p) => (
               <tr key={p.id}>
                 <td>
-                  {p.name} {p.is_default && <span className="status">по умолчанию</span>}
+                  {p.name} {p.is_default && <span className="badge-def">по умолчанию</span>}
                 </td>
                 <td>{p.is_external ? "Внешний" : "Внутренний"}</td>
                 <td>{p.url}</td>
@@ -98,7 +99,8 @@ function ProvidersSection() {
               </tr>
             ))}
           </tbody>
-        </table>
+          </table>
+        </div>
       )}
       {edit && (
         <ProviderDialog
@@ -396,7 +398,11 @@ function DictionarySection() {
             <button type="submit" className="primary" disabled={busy}>
               Сохранить словарь
             </button>
-            {saved && <span role="status">Сохранено</span>}
+            {saved && (
+              <span role="status" className="saved">
+                Сохранено
+              </span>
+            )}
           </div>
         </form>
       )}
@@ -519,7 +525,11 @@ function TechTermsSection() {
             <button type="button" className="primary" disabled={busy} onClick={() => void onSave()}>
               Сохранить список технологий
             </button>
-            {saved && <span role="status">Сохранено</span>}
+            {saved && (
+              <span role="status" className="saved">
+                Сохранено
+              </span>
+            )}
           </div>
         </div>
       )}
@@ -616,7 +626,11 @@ function MatchSettingsSection() {
             <button type="submit" className="primary" disabled={busy}>
               Сохранить настройки
             </button>
-            {saved && <span role="status">Сохранено</span>}
+            {saved && (
+              <span role="status" className="saved">
+                Сохранено
+              </span>
+            )}
           </div>
         </form>
       )}

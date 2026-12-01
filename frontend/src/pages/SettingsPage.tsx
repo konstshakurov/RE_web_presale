@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { KeyboardEvent } from "react";
 
 import AccessTab from "../components/settings/AccessTab";
 import LlmTab from "../components/settings/LlmTab";
@@ -17,8 +18,21 @@ const TABS = [
   { key: "ros", title: "ROS" },
 ] as const;
 
+// Экран «Настройки» в едином стиле (KON-168): вкладки - tablist со стрелками ←/→,
+// заглушки - панель с одной строкой «Раздел в разработке.»
 export default function SettingsPage() {
   const [tab, setTab] = useState<(typeof TABS)[number]["key"]>("access");
+
+  // Стрелки ←/→ циклически переключают вкладки и переносят фокус (эталон KON-168)
+  function onTabKeyDown(e: KeyboardEvent<HTMLButtonElement>) {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    const i = TABS.findIndex((t) => t.key === tab);
+    const next = TABS[(i + (e.key === "ArrowRight" ? 1 : -1) + TABS.length) % TABS.length];
+    setTab(next.key);
+    document.getElementById(`tab-${next.key}`)?.focus();
+  }
+
   return (
     <section>
       <h1>Настройки</h1>
@@ -26,23 +40,29 @@ export default function SettingsPage() {
         {TABS.map((t) => (
           <button
             key={t.key}
+            id={`tab-${t.key}`}
             type="button"
             role="tab"
             aria-selected={t.key === tab}
+            aria-controls={`panel-${t.key}`}
+            tabIndex={t.key === tab ? 0 : -1}
             className={t.key === tab ? "tabs__item tabs__item--active" : "tabs__item"}
             onClick={() => setTab(t.key)}
+            onKeyDown={onTabKeyDown}
           >
             {t.title}
           </button>
         ))}
       </div>
-      <div role="tabpanel">
+      <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
         {tab === "access" && <AccessTab />}
         {tab === "groups" && <StatusGroupsTab />}
         {tab === "llm" && <LlmTab />}
         {tab === "ros" && <RosTab />}
         {TABS.some((t) => t.key === tab && "stub" in t) && (
-          <p className="muted">Раздел в разработке.</p>
+          <section className="stub">
+            <p>Раздел в разработке.</p>
+          </section>
         )}
       </div>
     </section>

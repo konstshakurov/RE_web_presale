@@ -60,11 +60,13 @@ export default function StatusGroupsTab() {
 
   return (
     <div className="groups">
-      <p className="muted">
-        Статус может входить в несколько групп. Группы «Прочие» (статусы вне групп) и «Все статусы» виртуальные и не
-        редактируются.
-      </p>
-      <form className="toolbar" onSubmit={(e) => void onCreate(e)}>
+      <section className="group-card">
+        <p className="muted groups-note">
+          Статус может входить в несколько групп. Группы «Прочие» (статусы вне групп) и «Все статусы» виртуальные и не
+          редактируются.
+        </p>
+      </section>
+      <form className="group-card groups-form" onSubmit={(e) => void onCreate(e)}>
         <label>
           Новая группа
           <input
@@ -193,13 +195,13 @@ function GroupCard({ group, choices, first, last, onMove, onRename, onDelete, on
           </>
         )}
         <span className="group-card__spacer" />
-        <button type="button" aria-label={`Выше: ${group.name}`} disabled={first} onClick={() => onMove(-1)}>
+        <button type="button" className="group-card__icon" aria-label={`Выше: ${group.name}`} disabled={first} onClick={() => onMove(-1)}>
           ↑
         </button>
-        <button type="button" aria-label={`Ниже: ${group.name}`} disabled={last} onClick={() => onMove(1)}>
+        <button type="button" className="group-card__icon" aria-label={`Ниже: ${group.name}`} disabled={last} onClick={() => onMove(1)}>
           ↓
         </button>
-        <button type="button" onClick={onDelete}>
+        <button type="button" className="group-card__danger" onClick={onDelete}>
           Удалить
         </button>
       </header>

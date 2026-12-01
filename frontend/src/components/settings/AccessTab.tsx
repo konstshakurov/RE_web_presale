@@ -35,7 +35,8 @@ export default function AccessTab() {
 
   return (
     <div>
-      <div className="toolbar">
+      {/* Раунд 1 (KON-168): кнопка «Добавить» непосредственно над таблицей, без панели-тулбара */}
+      <div className="access-add">
         <button type="button" className="primary" onClick={() => setAdding(true)}>
           Добавить
         </button>
@@ -63,7 +64,10 @@ export default function AccessTab() {
               <tr key={u.login}>
                 <td>{u.login}</td>
                 <td>{u.role === "admin" ? "Администратор" : "Пользователь"}</td>
-                <td>{u.active ? "Допущен" : "Отозван"}</td>
+                <td>
+                  {/* Облачка-статусы (KON-168): «Допущен» - зелёная пастель, «Отозван» - нейтральный тон */}
+                  {u.active ? <span className="status status--ok">Допущен</span> : <span className="status">Отозван</span>}
+                </td>
                 <td>{formatDateTime(u.created_at)}</td>
                 <td>{formatDateTime(u.updated_at)}</td>
                 <td>
@@ -76,6 +80,7 @@ export default function AccessTab() {
           </tbody>
         </table>
       )}
+      {users && <p className="muted access-note">Последнего администратора отозвать нельзя — сервер откажет с пояснением.</p>}
       {adding && (
         <AddUserDialog
           onClose={() => setAdding(false)}

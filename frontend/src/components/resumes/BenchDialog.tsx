@@ -10,6 +10,7 @@ import Modal from "../Modal";
 export interface BenchDialogProps {
   mode: "create" | "edit";
   emp?: EmployeeOut; // только для mode="edit"
+  isAdmin: boolean; // Имя/РО/«Добавить основное CV» bench-кандидата - право Админа (CR-027, FR-042 v1.3)
   hasMainCv: boolean; // замена Основного CV - по FR-039 (с архивом)
   limits: CvLimits | null;
   deptHeads: DeptHead[];
@@ -23,8 +24,13 @@ export interface BenchDialogProps {
 // здесь и в окне редактирования bench (решение владельца 30.11.2026). Замена существующего
 // Основного CV - по правилам FR-039 (с архивом). Ошибки валидации - по ответам backend
 // (422/413/415); недопустимый файл на сервер не уходит (проверка до отправки, FR-022 п. 3).
-export default function BenchDialog({ mode, emp, hasMainCv, limits, deptHeads, dhState, onClose, onSaved }: BenchDialogProps) {
+// CR-027: у bench-кандидата Имя, РО и «Добавить основное CV» в окне редактирования редактируемы
+// только Админом (у остальных допущенных read-only); роли редактируют все допущенные (FR-021).
+export default function BenchDialog({ mode, emp, isAdmin, hasMainCv, limits, deptHeads, dhState, onClose, onSaved }: BenchDialogProps) {
   const bench = mode === "create" || !!emp?.is_external_bench;
+  // Окно добавления открывается только Админу (FR-042); в окне редактирования bench-поля -
+  // только Админ (CR-027); у не-bench Имя/РО из Jira - read-only (FR-046)
+  const benchEditable = mode === "create" || isAdmin;
   const [name, setName] = useState(emp?.full_name ?? "");
   const [deptHead, setDeptHead] = useState(emp?.dept_head_login ?? "");
   const [selected, setSelected] = useState<string[]>(emp?.roles ?? []);
@@ -95,12 +101,18 @@ export default function BenchDialog({ mode, emp, hasMainCv, limits, deptHeads, d
         mode === "create"
           ? await api.createBench({ name: trimmed, deptHeadLogin: deptHead, roles: selected, file })
           : bench
-            ? await api.updateEmployee(emp!.jira_key, {
-                name: trimmed,
-                deptHeadLogin: deptHead,
-                roles: selected,
-                file: file ?? undefined,
-              })
+            ? await api.updateEmployee(
+                emp!.jira_key,
+                // CR-027: Имя/РО/CV bench-кандидата шлёт только Админ; не-Админ - только роли
+                benchEditable
+                  ? {
+                      name: trimmed,
+                      deptHeadLogin: deptHead,
+                      roles: selected,
+                      file: file ?? undefined,
+                    }
+                  : { roles: selected },
+              )
             : await api.updateEmployee(emp!.jira_key, { roles: selected }); // Имя/РО из Jira, только чтение (FR-046)
       onSaved(out);
     } catch (err) {
@@ -116,7 +128,9 @@ export default function BenchDialog({ mode, emp, hasMainCv, limits, deptHeads, d
     mode === "create"
       ? "Кандидат получит статус «Внешн. бэнч» и участвует в сопоставлении (FR-047)"
       : bench
-        ? "Кандидат внешнего бэнча"
+        ? benchEditable
+          ? "Кандидат внешнего бэнча"
+          : "Кандидат внешнего бэнча. Редактирование кандидата доступно Админу (CR-027)"
         : "Данные из Jira: Имя и РО доступны только для чтения (FR-046)";
 
   const footer = (
@@ -146,24 +160,30 @@ export default function BenchDialog({ mode, emp, hasMainCv, limits, deptHeads, d
           ref={nameRef}
           type="text"
           value={name}
-          readOnly={busy || !bench}
+          readOnly={busy || !bench || !benchEditable}
           maxLength={200}
           required
-          aria-describedby={bench ? undefined : "bench-name-hint"}
+          aria-describedby={bench && benchEditable ? undefined : "bench-name-hint"}
           placeholder="Фамилия Имя"
           onChange={(e) => {
             setName(e.target.value);
             setError("");
           }}
         />
-        {!bench && <p id="bench-name-hint" className="hint">Имя берётся из Jira и не редактируется</p>}
+        {!bench ? (
+          <p id="bench-name-hint" className="hint">Имя берётся из Jira и не редактируется</p>
+        ) : (
+          !benchEditable && (
+            <p id="bench-name-hint" className="hint">Редактирование кандидата доступно Админу</p>
+          )
+        )}
 
         <label htmlFor="bench-dept">РО</label>
         {bench ? (
           <select
             id="bench-dept"
             value={dhState === "ready" ? deptHead : ""}
-            disabled={busy || dhState !== "ready"}
+            disabled={busy || dhState !== "ready" || !benchEditable}
             aria-describedby="bench-dept-hint"
             onChange={(e) => {
               setDeptHead(e.target.value);
@@ -184,7 +204,9 @@ export default function BenchDialog({ mode, emp, hasMainCv, limits, deptHeads, d
         )}
         <p id="bench-dept-hint" className="hint">
           {dhState === "ready" || !bench
-            ? "Если РО не указан, у кандидата будет «Без РО» (FR-002)"
+            ? bench && !benchEditable
+              ? "Редактирование кандидата доступно Админу"
+              : "Если РО не указан, у кандидата будет «Без РО» (FR-002)"
             : dhState === "loading"
               ? "Загружаем список РО…"
               : "Список РО недоступен, повторите позже"}
@@ -232,13 +254,17 @@ export default function BenchDialog({ mode, emp, hasMainCv, limits, deptHeads, d
               id="bench-file"
               type="file"
               accept={exts}
-              disabled={busy}
+              disabled={busy || !benchEditable}
               onChange={(e) => pickFile(e.target.files?.[0] ?? null)}
             />
             <p className="hint">
-              {file ? `Выбран файл: ${file.name}. ` : ""}
+              {!benchEditable
+                ? "Редактирование кандидата доступно Админу. "
+                : file
+                  ? `Выбран файл: ${file.name}. `
+                  : ""}
               {`Допустимые форматы: ${exts}. Не более ${limits?.max_file_mb ?? 10} МБ, один файл.`}
-              {mode === "edit" && hasMainCv && " Текущее основное CV будет заменено и сохранится в архиве (последние 3 версии)."}
+              {benchEditable && mode === "edit" && hasMainCv && " Текущее основное CV будет заменено и сохранится в архиве (последние 3 версии)."}
             </p>
           </>
         )}

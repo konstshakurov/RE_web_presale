@@ -6,7 +6,8 @@ Jira (FR-028) bench-строки не трогает. Файл CV идёт че�
 извлечение текста при загрузке, замена Основного CV - по FR-039 (с архивом 3 версий).
 
 Права (FR-021/FR-042): добавление и удаление кандидата - Админ; просмотр ролей и их
-редактирование - все допущенные.
+редактирование - все допущенные. Редактирование bench-кандидата (Имя, РО, Основное CV) -
+только Админ (CR-027, FR-042 v1.3); роли - все допущенные.
 """
 from __future__ import annotations
 
@@ -216,7 +217,7 @@ def _await_view(repo: CvRepo, key: str, replaced_file_id: int | None = None) -> 
 @router.put(
     "/employees/{employee_key}", response_model=BenchEmployeeOut,
     responses={
-        403: {"description": "CSRF"},
+        403: {"description": "CSRF; Имя/РО/Основное CV bench-кандидата меняет только Админ (FR-042 v1.3)"},
         404: {"description": EMPLOYEE_NOT_FOUND},
         413: {"description": "Файл больше лимита"},
         415: {"description": "Недопустимый формат файла"},
@@ -237,17 +238,23 @@ async def update_employee(
 ) -> BenchEmployeeOut:
     """Редактировать карточку (FR-046). У bench - Имя, РО, роли, «Добавить основное CV»
     (замена по FR-039, с архивом); у сотрудников из Jira - только роли (Имя/РО read-only).
+    Имя, РО и Основное CV bench-кандидата меняет только Админ (CR-027, FR-042 v1.3): не-Админ
+    с любым из этих полей получает отказ всего запроса (403); роли - все допущенные.
     Поля заменяются только переданные: без ролей список ролей не меняется (roles=[] - убрать все)."""
     repo = _repo(request)
     view = await run_in_threadpool(repo.get_employee_view, employee_key)
     if view is None:
         raise HTTPException(status_code=404, detail=EMPLOYEE_NOT_FOUND)
 
-    if (name is not None or dept_head_login is not None or file is not None) \
-            and not view.is_external_bench:
+    bench_touch = name is not None or dept_head_login is not None or file is not None
+    if bench_touch and not view.is_external_bench:
         raise HTTPException(
             status_code=422,
             detail="Имя, РО и Основное CV редактируются только у кандидата внешнего бэнча")
+    if bench_touch and ctx.role != "admin":  # CR-027: не-Админ - отклоняется весь запрос
+        raise HTTPException(
+            status_code=403,
+            detail="Имя, РО и Основное CV кандидата редактирует только Админ (FR-042)")
     if roles is not None:  # валидация ролей до записи: замена файла не должна остаться одна
         _roles_or_422(repo, roles)
     new_name = new_dh = None

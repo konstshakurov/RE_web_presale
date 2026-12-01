@@ -454,6 +454,7 @@ export default function ResumesPage() {
         <BenchDialog
           mode={benchFor.mode}
           emp={benchFor.mode === "edit" ? benchFor.emp : undefined}
+          isAdmin={isAdmin} // CR-027: Имя/РО/CV bench-кандидата в окне редактирования - только Админ
           hasMainCv={
             benchFor.mode === "edit"
               ? (byEmployee.get(benchFor.emp.jira_key) ?? []).some((f) => f.kind === "main_cv")

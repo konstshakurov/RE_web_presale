@@ -304,6 +304,31 @@ def test_put_non_bench_roles_only():
     assert r.status_code == 422  # «Добавить основное CV» - только у bench (FR-046)
 
 
+def test_put_bench_requires_admin_for_name_dh_file():
+    """CR-027 (FR-042 v1.3): Имя/РО/Основное CV bench-кандидата меняет только Админ;
+    не-Админ с любым из этих полей - отказ всего запроса 403, роли - ок (FR-021)."""
+    client, headers, repo = make_client(FakeBenchRepo(), role="user")
+    key = "bench-33333333-3333-4333-8333-333333333333"
+    repo._seed(key, "Кандидат Внешний", bench=True, roles=("СА",))
+    r = client.put(f"/cv/employees/{key}", data={"name": "Новое Имя"}, headers=headers)
+    assert r.status_code == 403 and "Админ" in r.json()["detail"]
+    assert repo.employees[key]["full_name"] == "Кандидат Внешний"  # запрос отклонён целиком
+    r = client.put(f"/cv/employees/{key}", data={"dept_head_login": "ivanov"}, headers=headers)
+    assert r.status_code == 403
+    assert repo.employees[key]["dept_head_login"] is None
+    r = client.put(f"/cv/employees/{key}", data={"roles": "СА"},
+                   files={"file": ("cv.docx", DOCX, "x"), "file_name": (None, "cv.docx")},
+                   headers=headers)
+    assert r.status_code == 403
+    assert repo.current_main(key) is None  # замена CV не-Админом не выполняется
+    # только роли - все допущенные (без изменений)
+    r = client.put(f"/cv/employees/{key}", data={"roles": "Data"}, headers=headers)
+    assert r.status_code == 200
+    body = r.json()
+    assert body["roles"] == ["Data"] and body["full_name"] == "Кандидат Внешний"
+    assert body["dept_head_login"] is None and body["main_cv"] is None
+
+
 def test_put_unknown_role_and_missing_card():
     client, headers, repo = make_client(FakeBenchRepo())
     assert client.put("/cv/employees/bench-11111111-1111-4111-8111-111111111111",

@@ -335,6 +335,37 @@ describe("«Резюме»: кебаб-меню строки (FR-045/FR-046)", (
     expect(fd.getAll("roles")).toEqual(["БА", "СА"]);
   });
 
+  it("не-Админ у bench: Имя/РО/CV read-only с подсказкой, роли редактирует; PUT только роли (CR-027)", async () => {
+    const user = userEvent.setup();
+    setup(
+      {
+        employees: [bench()],
+        extra: (u, init) =>
+          init?.method === "PUT" && u.includes("/cv/employees/bench-") ? json(benchOut()) : undefined,
+      },
+      "/resumes",
+    );
+    await screen.findByText("Кандидат Внешний");
+    await user.click(screen.getByRole("button", { name: "Действия: Кандидат Внешний" }));
+    const menu = await screen.findByRole("menu", { name: "Действия" });
+    await user.click(within(menu).getByRole("menuitem", { name: "Редактировать" }));
+    const dlg = await screen.findByRole("dialog", { name: "Редактировать: Кандидат Внешний" });
+    expect(within(dlg).getByLabelText("Имя")).toHaveAttribute("readonly");
+    expect(within(dlg).getByLabelText("РО")).toBeDisabled();
+    expect(within(dlg).getByLabelText("Добавить основное CV")).toBeDisabled();
+    expect(within(dlg).getAllByText("Редактирование кандидата доступно Админу").length).toBeGreaterThan(0);
+    // роли - все допущенные (FR-021)
+    await user.click(within(dlg).getByRole("checkbox", { name: "БА" }));
+    await user.click(within(dlg).getByRole("button", { name: "Сохранить" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    const put = calls.find((c) => c.init?.method === "PUT" && c.url.includes("/cv/employees/bench-"))!;
+    const fd = put.init!.body as FormData;
+    expect(fd.get("name")).toBeNull(); // Имя/РО/CV не-Админ не отправляет
+    expect(fd.get("dept_head_login")).toBeNull();
+    expect(fd.get("file")).toBeNull();
+    expect([...(fd.getAll("roles") as string[])].sort()).toEqual(["БА", "СА", "Data"].sort());
+  });
+
   it("«Удалить» активен только для bench и Админа: подтверждение «Да/Нет», DELETE, список перечитывается", async () => {
     const user = userEvent.setup();
     let deleted = false;

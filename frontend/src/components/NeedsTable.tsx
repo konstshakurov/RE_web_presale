@@ -176,7 +176,9 @@ export default function NeedsTable({ items, sort, onSort, onChanged }: Props) {
                 </td>
                 <td>
                   {n.epic_name || n.epic_key ? (
-                    /* Клиент - гиперссылка с шевроном, открывает блок правил (KON-166 раунд 7) */
+                    /* Клиент - гиперссылка с шевроном, открывает блок правил (KON-166 раунд 7).
+                       Название не переносится: при нехватке ширины усекается с многоточием,
+                       шеврон остаётся рядом (Pre.Dev-68) */
                     <button
                       type="button"
                       className="client-link"
@@ -186,7 +188,7 @@ export default function NeedsTable({ items, sort, onSort, onChanged }: Props) {
                       aria-controls={expanded ? `rules-${n.jira_key}` : undefined}
                       onClick={() => setOpen(expanded ? null : n.jira_key)}
                     >
-                      {n.epic_name || n.epic_key}
+                      <span className="client-link__text">{n.epic_name || n.epic_key}</span>
                       <Chevron />
                     </button>
                   ) : (

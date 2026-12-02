@@ -20,7 +20,7 @@ export interface BenchDialogProps {
 }
 
 // Модальное окно кандидата внешнего бэнча (FR-042/FR-046): Имя (обязательное), РО («Без РО»
-// при пустом), Роли - мультивыбор из GET /cv/roles; «Добавить основное CV» (doc/docx) - только
+// при пустом), Роли - чипы-переключатели в ряд (Pre.Dev-68) из GET /cv/roles; «Добавить основное CV» (doc/docx) - только
 // здесь и в окне редактирования bench (решение владельца 30.11.2026). Замена существующего
 // Основного CV - по правилам FR-039 (с архивом). Ошибки валидации - по ответам backend
 // (422/413/415); недопустимый файл на сервер не уходит (проверка до отправки, FR-022 п. 3).
@@ -223,25 +223,27 @@ export default function BenchDialog({ mode, emp, isAdmin, hasMainCv, limits, dep
               <span className="spinner" aria-hidden="true" /> Загрузка ролей…
             </p>
           ) : (
-            <div className="bench-roles__list">
+            /* Роли - чипы в ряд с переносом, как мультивыбор статусов (Pre.Dev-68):
+               невыделенные #f7f9fe/--border, выделенные #d8e6fb/#1a66d9 + галочка */
+            <div className="filter filter--multi bench-roles__list">
               {list.map((r) => (
-                <label key={r.id} className="bench-roles__item">
-                  <input
-                    type="checkbox"
-                    checked={selected.includes(r.name)}
-                    disabled={!r.is_active}
-                    onChange={() => toggle(r.name)}
-                  />
+                <button
+                  key={r.id}
+                  type="button"
+                  className="filter__item"
+                  aria-pressed={selected.includes(r.name)}
+                  disabled={!r.is_active}
+                  onClick={() => toggle(r.name)}
+                >
                   {r.name}
-                  {!r.is_active && <span className="muted"> (устаревшая)</span>}
-                </label>
+                  {!r.is_active && <span className="chipopt-extra"> (устаревшая)</span>}
+                </button>
               ))}
               {currentNotInList.map((r) => (
-                <label key={r} className="bench-roles__item">
-                  <input type="checkbox" checked disabled />
+                <button key={r} type="button" className="filter__item" aria-pressed disabled>
                   {r}
-                  <span className="muted"> (устаревшая)</span>
-                </label>
+                  <span className="chipopt-extra"> (устаревшая)</span>
+                </button>
               ))}
             </div>
           )}

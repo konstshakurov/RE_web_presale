@@ -219,8 +219,9 @@ describe("«Резюме»: кнопка «+ Добавить CV» (FR-042)", ()
     const ro = within(dlg).getByLabelText("РО") as HTMLSelectElement;
     expect([...ro.options].map((o) => o.text)).toEqual(["Без РО", "Анна Яблокова", "Павел Орлов"]);
     await user.selectOptions(ro, "orlov");
-    await user.click(within(dlg).getByRole("checkbox", { name: "СА" }));
-    await user.click(within(dlg).getByRole("checkbox", { name: "Data" }));
+    // Роли - чипы-переключатели (Pre.Dev-68 п. 5), aria-pressed вместо checkbox
+    await user.click(within(dlg).getByRole("button", { name: "СА" }));
+    await user.click(within(dlg).getByRole("button", { name: "Data" }));
     await user.upload(within(dlg).getByLabelText("Добавить основное CV"), new File(["x"], "cv.docx"));
 
     const before = calls.filter((c) => c.url.includes("/sync/employees?")).length;
@@ -291,12 +292,12 @@ describe("«Резюме»: кебаб-меню строки (FR-045/FR-046)", (
     const dlg = await screen.findByRole("dialog", { name: "Редактировать: Кандидат Внешний" });
     expect(within(dlg).getByLabelText("Имя")).toHaveValue("Кандидат Внешний");
     expect((within(dlg).getByLabelText("РО") as HTMLSelectElement).value).toBe(""); // «Без РО»
-    expect(within(dlg).getByRole("checkbox", { name: "СА" })).toBeChecked();
-    expect(within(dlg).getByRole("checkbox", { name: "Data" })).toBeChecked();
+    expect(within(dlg).getByRole("button", { name: "СА" })).toHaveAttribute("aria-pressed", "true");
+    expect(within(dlg).getByRole("button", { name: "Data" })).toHaveAttribute("aria-pressed", "true");
     expect(within(dlg).getByLabelText("Добавить основное CV")).toBeInTheDocument();
     await user.type(within(dlg).getByLabelText("Имя"), " (обновлён)");
     await user.selectOptions(within(dlg).getByLabelText("РО"), "orlov");
-    await user.click(within(dlg).getByRole("checkbox", { name: "БА" }));
+    await user.click(within(dlg).getByRole("button", { name: "БА" }));
     await user.click(within(dlg).getByRole("button", { name: "Сохранить" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     const put = calls.find((c) => c.init?.method === "PUT" && c.url.includes("/cv/employees/bench-"))!;
@@ -325,7 +326,7 @@ describe("«Резюме»: кебаб-меню строки (FR-045/FR-046)", (
     expect(within(dlg).getByLabelText("Имя")).toHaveAttribute("readonly");
     expect(within(dlg).getByLabelText("РО")).toBeDisabled();
     expect(within(dlg).queryByLabelText("Добавить основное CV")).not.toBeInTheDocument();
-    await user.click(within(dlg).getByRole("checkbox", { name: "СА" }));
+    await user.click(within(dlg).getByRole("button", { name: "СА" }));
     await user.click(within(dlg).getByRole("button", { name: "Сохранить" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     const put = calls.find((c) => c.init?.method === "PUT" && c.url.includes("/cv/employees/EMP-1"))!;
@@ -355,7 +356,7 @@ describe("«Резюме»: кебаб-меню строки (FR-045/FR-046)", (
     expect(within(dlg).getByLabelText("Добавить основное CV")).toBeDisabled();
     expect(within(dlg).getAllByText("Редактирование кандидата доступно Админу").length).toBeGreaterThan(0);
     // роли - все допущенные (FR-021)
-    await user.click(within(dlg).getByRole("checkbox", { name: "БА" }));
+    await user.click(within(dlg).getByRole("button", { name: "БА" }));
     await user.click(within(dlg).getByRole("button", { name: "Сохранить" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     const put = calls.find((c) => c.init?.method === "PUT" && c.url.includes("/cv/employees/bench-"))!;

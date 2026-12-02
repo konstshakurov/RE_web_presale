@@ -844,9 +844,10 @@ describe("Единый стиль «Резюме» (KON-167, Pre.Dev-67)", () =>
     expect(css).toContain("background-color: var(--field-bg); color: var(--text);"); // глобальный select (KON-168)
   });
 
-  it("модалка bench: чекбоксы ролей - «чекбокс + подпись» в строке (не колонкой)", () => {
-    expect(rule(".bench-roles .bench-roles__item {")).toContain("flex-direction: row");
+  it("модалка bench: роли - чипы в ряд с переносом, как мультивыбор статусов (Pre.Dev-68)", () => {
+    expect(rule(".bench-roles__list {")).toContain("flex-wrap: wrap");
     expect(rule(".bench-roles__list {")).toContain("max-height: 220px");
+    expect(rule(".bench-roles .filter {")).toContain("margin: 0");
   });
 
   it("панель фильтров «Резюме» - единый контур радиус 12 с затемнением (вместе с семантическим поиском)", () => {

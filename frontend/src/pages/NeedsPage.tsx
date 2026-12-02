@@ -229,7 +229,7 @@ export default function NeedsPage() {
         <form className="gn" onSubmit={onSearch} role="search">
           <div className="nsearch">
             <span className="lead" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
                 <circle cx="7" cy="7" r="4.5" />
                 <path d="m10.6 10.6 3.9 3.9" />
               </svg>
@@ -320,16 +320,20 @@ export default function NeedsPage() {
           ) : (
             <NeedsTable items={data.items} sort={{ sort, order }} onSort={onSort} onChanged={() => void Promise.all([loadGroups(), loadNeeds()])} />
           )}
-          <div className="pager">
+          <div className="pager pager--page">
+            {/* Пейджер (Pre.Dev-68): посимвольно по эталону KON-166 — счётчик «1–N из M» слева,
+                кнопки «Назад/Вперёд» и селект «На странице» справа */}
             <span>
-              {from}–{to} из {total}
+              {from}–{to} из {total.toLocaleString("ru-RU")}
             </span>
-            <button type="button" disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - limit))}>
-              Назад
-            </button>
-            <button type="button" disabled={offset + limit >= total} onClick={() => setOffset(offset + limit)}>
-              Вперёд
-            </button>
+            <span className="pg-btns">
+              <button type="button" disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - limit))}>
+                Назад
+              </button>
+              <button type="button" disabled={offset + limit >= total} onClick={() => setOffset(offset + limit)}>
+                Вперёд
+              </button>
+            </span>
             <label>
               На странице
               <select

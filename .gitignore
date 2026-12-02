@@ -76,5 +76,6 @@ tests_load/result_*
 qa/e2e/artifacts/test-results/
 # Pre.Dev-68: скриншоты и попарные сравнения — локальные артефакты визуального гейта, не коммитятся
 qa/shots_predev68/
+qa/shots_predev69/
 .opencode/
 frontend/tsconfig.tsbuildinfo

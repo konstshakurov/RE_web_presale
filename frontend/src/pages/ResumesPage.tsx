@@ -385,8 +385,8 @@ export default function ResumesPage() {
                         ) : (
                           e.full_name
                         )}
-                        {/* Роли под именем (FR-043 v1.2): серый текст через «·», одна строка */}
-                        {e.roles && e.roles.length > 0 && <span className="emp-roles">{e.roles.join(" · ")}</span>}
+                        {/* Роли на отдельной строке (FR-043 v1.2, Pre.Dev-69): имя — строка 1, роли — строка 2, статус — строка 3 */}
+                        {e.roles && e.roles.length > 0 && <div className="emp-roles">{e.roles.join(" · ")}</div>}
                         <div className="emp__chip">
                           <span className={statusClass(e.status)}>{e.status}</span>
                         </div>

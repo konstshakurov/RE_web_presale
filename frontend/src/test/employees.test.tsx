@@ -784,7 +784,7 @@ describe("Сотрудники: фильтры статусов и РО (CR-012)
   });
 });
 
-// Единый стиль «Резюме»/«Сотрудников» (Pre.Dev-67, KON-167): панель фильтров раунд 2, карточки CV, строки 13px
+// Единый стиль «Резюме»/«Сотрудников» (Pre.Dev-67, KON-167): панель фильтров раунд 2, карточки CV, строки 14px (Pre.Dev-69)
 describe("Единый стиль «Резюме» (KON-167, Pre.Dev-67)", () => {
   let css = "";
   beforeAll(async () => {
@@ -825,8 +825,8 @@ describe("Единый стиль «Резюме» (KON-167, Pre.Dev-67)", () =>
     expect(css).toContain(".filter--multi .filter__item[aria-pressed=\"true\"]::before { content: \"\\2713\\00a0\"; }");
   });
 
-  it("строки таблицы «Резюме» и строка итогов «Сотрудников» - 13px", () => {
-    expect(css).toContain(".needs.resumes td { font-size: 13px; line-height: 1.16; }");
+  it("строки таблицы «Резюме» 14px/1.35 и строка итогов «Сотрудников» 13px (Pre.Dev-69)", () => {
+    expect(css).toContain(".needs.resumes td { font-size: 14px; line-height: 1.35; }");
     expect(rule(".fsum {")).toContain("font-size: 13px");
   });
 

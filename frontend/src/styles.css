@@ -45,6 +45,9 @@ select {
 }
 html { scroll-padding-top: 64px; }
 body { margin: 0; font-family: system-ui, sans-serif; color: var(--text); background: var(--bg); font-weight: 450; }
+/* База типографики (Pre.Dev-69, решение владельца 02.12): основные тексты 14px,
+   второстепенные 13px переопределяются точечно; межстрочный 1.16 базой, 1.35 - в таблицах и карточках */
+body { font-size: 14px; line-height: 1.16; }
 /* Заголовок страницы — единый стиль (KON-166/168): 30px/700 */
 h1 { font-size: 30px; font-weight: 700; line-height: 1.16; letter-spacing: -0.01em; }
 a { color: var(--accent); }
@@ -58,12 +61,13 @@ a { color: var(--accent); }
 .topbar__word { position: absolute; left: 0; bottom: calc(var(--logo-h) * -5.76 / 48); display: block; height: calc(var(--logo-h) * 21.5 / 48); width: auto; }
 .topbar__brand:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 .topbar__nav { display: flex; align-self: stretch; align-items: flex-end; gap: 2px; flex: 1 0 auto; }
-.topbar__nav a { display: flex; align-items: center; height: calc(64px - 8px); padding: 0 16px 8px; border-radius: 8px 8px 0 0; color: var(--nav-text); text-decoration: none; font-size: 16px; font-weight: 450; line-height: 1.2; white-space: nowrap; }
+/* Шапка (Pre.Dev-69): nav/имя пользователя 14px/450 по эталону KON-166 */
+.topbar__nav a { display: flex; align-items: center; height: calc(64px - 8px); padding: 0 16px 8px; border-radius: 8px 8px 0 0; color: var(--nav-text); text-decoration: none; font-size: 14px; font-weight: 450; line-height: 1.2; white-space: nowrap; }
 .topbar__nav a:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
 .topbar__nav a.active { background: var(--bg); color: var(--text); }
 .topbar__nav a:focus-visible, .topbar__out:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 .topbar__user { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 0 1 auto; }
-.topbar__name { color: #fff; max-width: 280px; min-width: 0; font-size: 16px; font-weight: 450; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topbar__name { color: #fff; max-width: 280px; min-width: 0; font-size: 14px; font-weight: 450; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .topbar__badge { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px 0 6px; border-radius: 11px; background: #3D94FF; color: #fff; font-size: 12px; font-weight: 600; line-height: 1; }
 .topbar__badge svg { flex: none; }
 .topbar__out { flex: none; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; padding: 0; background: transparent; border: 0; border-radius: 4px; color: rgba(255, 255, 255, 0.75); cursor: pointer; }
@@ -96,7 +100,8 @@ a { color: var(--accent); }
 .filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
 /* Чипы фильтров — единый стиль (KON-166/167/168): невыделенные #f7f9fe + --border,
    выделенные #d8e6fb + контур 1px #1a66d9 (текст синий), pill 999px */
-.filter__item { display: inline-flex; align-items: center; background: var(--chip-bg); color: var(--chip-fg); border: 1px solid var(--chip-border); border-radius: 999px; padding: 7px 15px; font-size: 13.5px; font-weight: 450; cursor: pointer; }
+/* Чипы групп статусов (Pre.Dev-69): 14px как основной текст */
+.filter__item { display: inline-flex; align-items: center; background: var(--chip-bg); color: var(--chip-fg); border: 1px solid var(--chip-border); border-radius: 999px; padding: 7px 15px; font-size: 14px; font-weight: 450; cursor: pointer; }
 .filter__item:hover { border-color: var(--n-blue); }
 .filter__item:focus-visible { outline: 2px solid var(--n-blue); outline-offset: 2px; }
 .filter__item--active { background: var(--n-tint-strong); border-color: var(--n-blue); }
@@ -117,14 +122,16 @@ a { color: var(--accent); }
 .badge--reauth, .badge--error { color: var(--err); }
 /* Таблица: радиус 12 + затемнение по контуру (KON-166/168); separate-границы, чтобы работал радиус */
 .needs { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--contour); }
-.needs th { text-align: left; background: var(--panel-2); padding: 10px 12px; font-size: 13px; }
+/* Заголовки таблиц (Pre.Dev-69): 14px/600 */
+.needs th { text-align: left; background: var(--panel-2); padding: 10px 12px; font-size: 14px; font-weight: 600; }
 .needs th:first-child { border-top-left-radius: 12px; }
 .needs th:last-child { border-top-right-radius: 12px; }
 .needs tbody tr:last-child td:first-child { border-bottom-left-radius: 12px; }
 .needs tbody tr:last-child td:last-child { border-bottom-right-radius: 12px; }
 .needs th button.sort { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; cursor: pointer; color: inherit; }
 .datefilter { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
-.needs td { padding: 10px 12px; border-top: 1px solid var(--border); vertical-align: top; font-size: 13px; line-height: 1.16; }
+/* Ячейки основной таблицы (Pre.Dev-69, решение владельца 02.12): 14px/1.35 во всех столбцах */
+.needs td { padding: 10px 12px; border-top: 1px solid var(--border); vertical-align: top; font-size: 14px; line-height: 1.35; }
 .needs__details td { background: var(--panel-2); }
 .status { color: var(--chip-neu-fg); background: var(--chip-neu-bg); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 450; white-space: nowrap; }
 .status--ok { background: var(--chip-ok-bg); color: var(--chip-ok-fg); }
@@ -230,7 +237,8 @@ a { color: var(--accent); }
   .rules__layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 }
 .empty { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--contour); padding: 16px; }
-.pager { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+/* Пейджер — второстепенная строка 13px (Pre.Dev-69); кнопки наследуют шрифт */
+.pager { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: 13px; }
 .pager label { margin-left: auto; display: flex; gap: 8px; align-items: center; }
 /* Пейджер списка потребностей (Pre.Dev-68 п. 6): посимвольно по эталону KON-166 —
    серый счётчик «1–N из M» слева; «Назад/Вперёд» (padding 6px 12px) и селект «На странице»
@@ -342,25 +350,27 @@ a { color: var(--accent); }
 .files__list { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 8px; }
 /* Карточка CV (KON-167 раунд 2): заливка #f7f9fe (светлая) / --panel (тёмная), радиус 8, контур + тень */
 .file { background: var(--file-card-bg); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--contour); padding: 8px 12px; }
-/* Строка 1: «Основное CV (дд.мм.гггг, чч:мм)» - серым мелким, время в скобках на верхней строке */
+/* Карточка CV (Pre.Dev-69): имя файла 14px (основной), метка «Основное CV (дата, время)» и
+   мета/действия — второстепенные 13px, метка-заголовок остаётся 12px серым */
 .file__kind { display: block; color: var(--muted); font-size: 12px; }
-.file__name { display: block; font-weight: 600; font-size: 13px; margin-top: 2px; word-break: break-word; }
-.file__meta { font-size: 12.5px; margin: 2px 0 0; }
+.file__name { display: block; font-weight: 600; font-size: 14px; margin-top: 2px; word-break: break-word; }
+.file__meta { font-size: 13px; margin: 2px 0 0; }
 .files__archive { margin-top: 8px; padding: 8px; background: var(--panel-2); border-radius: 8px; }
 .link--danger { color: var(--err); display: inline; }
 /* Строка 3: «Скачать/Просмотр» синими текст-ссылками, «Удалить» красным (KON-167) */
 .file__actions { gap: 12px; margin-top: 5px; }
-.file__actions a, .file__actions .link { font: inherit; font-size: 12.5px; text-decoration: none; }
+.file__actions a, .file__actions .link { font: inherit; font-size: 13px; text-decoration: none; }
 .file__actions a:hover, .file__actions .link:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 2px; }
 .file__actions .link--danger { color: var(--err); }
 /* Под карточками: «+ Добавить» слева (синяя ссылка с плюсом), «Архив основного CV» справа (серый текст) */
 .files-addrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.files-add { display: inline-flex; align-items: center; gap: 5px; background: none; border: 0; padding: 0; color: var(--n-blue); font-size: 13px; font-weight: 450; cursor: pointer; white-space: nowrap; }
+/* «+ Добавить» — основное действие 14px, «Архив основного CV» — второстепенное 13px (Pre.Dev-69) */
+.files-add { display: inline-flex; align-items: center; gap: 5px; background: none; border: 0; padding: 0; color: var(--n-blue); font-size: 14px; font-weight: 450; cursor: pointer; white-space: nowrap; }
 .files-add:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 2px; }
 .files-add:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .files-add:disabled { opacity: 0.5; cursor: default; }
 .files-add svg { display: block; }
-.archive-link { background: none; border: 0; padding: 0; color: var(--muted); font-size: 12.5px; cursor: pointer; white-space: nowrap; }
+.archive-link { background: none; border: 0; padding: 0; color: var(--muted); font-size: 13px; cursor: pointer; white-space: nowrap; }
 .archive-link:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 2px; }
 .archive-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .archive-link:disabled { opacity: 0.5; cursor: default; }
@@ -429,13 +439,14 @@ a { color: var(--accent); }
 .primary-small { height: 28px; box-sizing: border-box; background: var(--primary); color: #fff; border: 1px solid var(--primary); border-radius: 8px; padding: 0 10px; cursor: pointer; display: block; margin-bottom: 4px; }
 /* Блок «Кандидаты на N» в раскрытой строке потребности (KON-166 раунды 6–8):
    без собственной панели - лежит на фоне строки (светлая: голубой --row-sel), карточки кандидатов - белые */
-.candidates-block { padding: 2px 6px 16px; font-size: 13px; }
+/* Блок «Кандидаты на N» (Pre.Dev-69): второстепенные тексты 13px; карточки кандидатов — 14px/1.35 */
+.candidates-block { padding: 2px 6px 16px; font-size: 13px; line-height: 1.35; }
 .candidates-block button:not(.act):not(.btn-assign):not(.hint-btn), .semantic button:not(.hint-btn), .runstatus button:not(.link):not(.hint-btn), .candidates button:not(.pct):not(.act):not(.btn-assign):not(.hint-btn) { height: 34px; box-sizing: border-box; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 14px; cursor: pointer; }
 .candidates-block button.primary, .semantic button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
 .candidates-block button:disabled, .semantic button:disabled, .candidates button:disabled { opacity: 0.5; cursor: default; }
 .candidates-block__head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 8px 0 2px; }
 .candidates-block__head .hint-label { font-size: 15px; }
-.candidates-block__calc { font-size: 12.5px; color: var(--muted); }
+.candidates-block__calc { font-size: 13px; color: var(--muted); }
 .candidates-block__ctl { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 /* «Результат устарел!» в строке подсказки расчёта (KON-166 раунд 7) */
 .calc-stale { color: var(--warn); font-weight: 600; }
@@ -448,20 +459,22 @@ a { color: var(--accent); }
 .pct--high { background: #c9efdc; color: #0b5c3e; }
 .pct--mid { background: #fbeabc; color: #7a4f00; }
 .pct--low { background: #f4c7c3; color: #8f1d14; }
-.candidate-note { margin-top: 5px; white-space: pre-wrap; font-size: 12px; }
+.candidate-note { margin-top: 5px; white-space: pre-wrap; font-size: 13px; }
 .pct--none { background: var(--panel-2); color: var(--muted); border: 1px solid var(--border); }
 /* Карточка кандидата в блоке потребности (KON-166 раунды 6–8): белая карточка на фоне блока,
    4 колонки: ФИО + статус-облачко | % + навыки (+ заметка) | обоснование + «Чего не хватает» | кнопки */
 .cand-cards { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
-.cand-card { display: grid; grid-template-columns: 180px 220px minmax(0, 1fr) auto; gap: 14px; align-items: start; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-size: 12.5px; }
+/* Карточка кандидата (Pre.Dev-69): основной текст 14px, межстрочный 1.35 по карточке;
+   обоснование/«Чего не хватает»/заметка — второстепенные 13px (правила ниже) */
+.cand-card { display: grid; grid-template-columns: 180px 220px minmax(0, 1fr) auto; gap: 14px; align-items: start; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-size: 14px; line-height: 1.35; }
 .cand-name { font-weight: 600; }
 .cand-chip { margin-top: 4px; display: inline-block; }
 .cand-skills { color: var(--muted); margin-top: 5px; }
 /* Блок «Чего не хватает до 100%»: отступы по эталону KON-166 (cand-why/список);
    межстрочный интервал 1.35 — по эталону: при переносе строк абзаца 1.16 «сливает»
    строки в нахлёст (Pre.Dev-68 п. 1а) */
-.rationale { white-space: pre-wrap; line-height: 1.35; }
-.gaps { margin: 6px 0 0; line-height: 1.35; }
+.rationale { white-space: pre-wrap; line-height: 1.35; font-size: 13px; }
+.gaps { margin: 6px 0 0; line-height: 1.35; font-size: 13px; }
 .gaps__title { font-weight: 600; }
 .gaps ul { margin: 2px 0 0; padding-left: 16px; }
 .gaps--full { color: var(--ok); font-weight: 600; }
@@ -473,6 +486,7 @@ a { color: var(--accent); }
 .semantic { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--contour); padding: 12px 16px; margin-bottom: 16px; }
 /* Поиск по смыслу (KON-78 п. 7): продолжение панели фильтров, один ряд 34px */
 .resume-panel > .semantic { border-top-color: var(--border); border-radius: 0 0 12px 12px; margin-bottom: 0; padding: 8px 16px 12px; box-shadow: none; }
+.semantic .muted { font-size: 13px; }
 .sa { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
 .sa__h { display: flex; align-items: center; min-height: 20px; }
 .sa__row { display: flex; align-items: center; gap: 8px; min-width: 0; }
@@ -482,8 +496,8 @@ a { color: var(--accent); }
 .semantic .sem-in { display: block; flex: 1 1 auto; min-width: 0; box-sizing: border-box; height: 34px; background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; font: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sem-in::placeholder { color: var(--muted); }
 .foot { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-top: 4px; }
-.hint { font-size: 12px; line-height: 1.4; color: var(--muted); margin: 0; }
-.counter { font-size: 12px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hint { font-size: 13px; line-height: 1.4; color: var(--muted); margin: 0; }
+.counter { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .counter--bad { color: var(--err); }
 @container (max-width: 1100px) {
   /* Правая группа «Условие/Уволенные/Сбросить» переносится единым блоком (KON-167 кр. 4) */
@@ -612,7 +626,7 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 .nfilters .nsearch input { height: 40px; font-size: 14px; padding: 0 36px; }
 .nfilters .nsearch .lead { left: 12px; top: 12px; }
 .nfilters .nsearch .clr { right: 8px; top: 8px; }
-.nfilters .qbtn { height: 40px; font-size: 13.5px; }
+.nfilters .qbtn { height: 40px; font-size: 14px; }
 /* Быстрые кнопки дат (KON-166): невыделенные #f7f9fe/--border, выделенная #d8e6fb/#1a66d9 */
 .f-quick { display: flex; gap: 8px; flex: none; }
 .qbtn { height: 34px; box-sizing: border-box; padding: 0 14px; background: var(--qbtn-bg); color: var(--n-blue); border: 1px solid var(--qbtn-border); border-radius: 8px; font: inherit; cursor: pointer; white-space: nowrap; }
@@ -625,12 +639,17 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
    Pre.Dev-68 п. 2: ОДНА иконка календаря слева контура, нативные иконки в полях убраны;
    высота 40px и шрифт дат 13.5px — по эталону */
 .datebox { display: flex; align-items: center; gap: 6px; height: 34px; box-sizing: border-box; padding: 0 10px; background: var(--field-bg); border: 1px solid var(--border); border-radius: 8px; color: var(--muted); }
-.datebox .ico { flex: none; }
+/* Pre.Dev-69: иконка календаря слева кликабельна (кнопка) - showPicker() на поле «с»;
+   нативный индикатор webkit скрыт (одна иконка слева), выпадение работает в Chrome/Edge */
+.datebox .datebox__pick { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; padding: 0; background: none; border: 0; border-radius: 4px; color: var(--muted); cursor: pointer; }
+.datebox .datebox__pick:hover { color: var(--text); }
+.datebox .datebox__pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.datebox .datebox__pick svg { display: block; }
 .datebox input[type="date"] { height: 28px; width: auto; min-width: 0; background: transparent; border: 0; color: var(--text); font: inherit; padding: 0 2px; }
 .datebox input[type="date"]::-webkit-calendar-picker-indicator { display: none; }
 .datebox:focus-within { border-color: var(--n-blue); outline: none; }
 .nfilters .datebox { height: 40px; }
-.nfilters .datebox input[type="date"] { height: 32px; font-size: 13.5px; width: 10ch; }
+.nfilters .datebox input[type="date"] { height: 32px; font-size: 14px; width: 10ch; }
 .gn > .error { grid-column: 1 / -1; }
 
 /* Редактор заметки в «Резюме» (KON-115, вариант B) */
@@ -728,7 +747,7 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); }
 .cls-menu button { display: flex; gap: 8px; align-items: center; width: 100%; text-align: left;
   background: none; border: none; padding: 7px 10px; border-radius: 7px;
-  color: var(--text); font-size: 13px; line-height: 1.3; cursor: pointer; }
+  color: var(--text); font-size: 14px; line-height: 1.3; cursor: pointer; }
 .cls-menu button:hover { background: var(--panel-2); }
 .cls-menu .mark { width: 16px; color: var(--ok); flex: none; }
 .ros { display: grid; gap: 12px; }
@@ -756,14 +775,14 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 /* Кнопка «+ Добавить CV» на строке итогов (FR-042): текстовая, синяя, жирная, без контура/фона */
 .resume-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 2px 2px 10px; font-size: 13px; color: var(--muted); }
 .resume-sum b { color: var(--text); font-weight: 600; }
-.btn-addcv { display: inline-flex; align-items: center; gap: 5px; background: none; border: 0; padding: 0; color: var(--n-blue); font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.btn-addcv { display: inline-flex; align-items: center; gap: 5px; background: none; border: 0; padding: 0; color: var(--n-blue); font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
 .btn-addcv:hover { text-decoration: underline; text-underline-offset: 2px; }
 .btn-addcv:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .btn-addcv svg { display: block; }
 .resume-sum .btn-addcv { margin-left: auto; }
-/* «Назначить» в блоке кандидатов (KON-166 раунд 8): «текст, не кнопка» - синий жирный
+/* «Назначить» в блоке кандидатов (KON-166 раунд 8; Pre.Dev-69: 14px): «текст, не кнопка» - синий жирный
    текст + закрашенная чекбокс-иконка, без контура/фона; hover - подчёркивание */
-.btn-assign { display: inline-flex; align-items: center; gap: 6px; background: transparent; border: 0; padding: 0; color: var(--n-blue); font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.btn-assign { display: inline-flex; align-items: center; gap: 6px; background: transparent; border: 0; padding: 0; color: var(--n-blue); font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
 .btn-assign:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 2px; }
 .btn-assign:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .btn-assign:disabled { opacity: 0.5; cursor: default; }
@@ -771,10 +790,12 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 /* Правая колонка действий карточки кандидата: столбцом, «Назначить» выше «Резюме» (KON-166 раунды 7-8) */
 .needs__details .card__actions { flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 0; }
 
-/* Роли под именем (FR-043 v1.2): серый текст через «·», одна строка, nowrap */
-.emp-roles { color: var(--muted); font-size: 12px; white-space: nowrap; margin-top: 4px; }
+/* Роли под именем (FR-043 v1.2; Pre.Dev-69: роли на ОТДЕЛЬНОЙ строке, имя выше, статус ниже):
+   серый текст через «·», одна строка, без переноса; display: block переносит на новую строку */
+.emp-roles { display: block; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 4px; }
 .cards .emp-roles { margin-top: 0; }
-.needs.resumes td { font-size: 13px; line-height: 1.16; }
+/* Столбцы «Резюме» (Pre.Dev-69, решение владельца 02.12): 14px/1.35, как основная таблица «Потребностей» */
+.needs.resumes td { font-size: 14px; line-height: 1.35; }
 
 /* Кебаб-меню строки (FR-045/FR-046): меню в 4px от триггера, выровнено по правому краю (KON-166 раунд 8) */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -784,7 +805,8 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 .kebab:hover { background: var(--panel-2); color: var(--text); }
 .kebab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .menu { position: absolute; top: calc(100% + 4px); right: 0; z-index: 30; min-width: 200px; padding: 5px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 10px 30px rgba(16, 24, 40, 0.16); }
-.menu__item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 6px; background: none; color: var(--text); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+/* Пункты выпадающих меню (Pre.Dev-69): 14px как основные кнопки; .menu__note — второстепенная 13px */
+.menu__item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 6px; background: none; color: var(--text); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
 .menu__item:hover:not(:disabled) { background: var(--row-hover); }
 .menu__item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .menu__item .mi { color: var(--muted); display: flex; }
@@ -801,7 +823,7 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 .bench-dlg input[type="text"], .bench-dlg select { height: 34px; box-sizing: border-box; background: var(--field-bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 10px; font: inherit; }
 .bench-dlg select { padding: 0 26px 0 10px; }
 .bench-dlg input[readonly] { opacity: 0.7; }
-.bench-dlg .hint { font-size: 12px; }
+.bench-dlg .hint { font-size: 13px; }
 /* Роли (Pre.Dev-68 п. 5): чипы В РЯД с переносом — как чипы мультивыбора статусов
    (невыделенные #f7f9fe/--border, выбранные #d8e6fb/#1a66d9 + галочка — классы .filter__item);
    контейнер с прокруткой, заголовок «Роли» */

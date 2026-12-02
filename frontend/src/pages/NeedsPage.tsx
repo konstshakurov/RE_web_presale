@@ -40,6 +40,17 @@ function savedGroup(): string | null {
   }
 }
 
+// Выпадающий календарь (Pre.Dev-69, решение владельца 02.12): нативный индикатор webkit скрыт,
+// выпадение вызывается программно через showPicker(); Chrome/Edge — всплывающий календарь,
+// старые браузеры — просто фокус. Требует пользовательского жеста, ошибки глотаются.
+function openPicker(el: HTMLInputElement | null) {
+  try {
+    el?.showPicker();
+  } catch {
+    el?.focus();
+  }
+}
+
 // Стартовая группа - «Без кандидата», если есть; иначе первая реальная, иначе «Все статусы».
 function startGroup(groups: StatusGroup[]): string {
   const saved = savedGroup();
@@ -66,6 +77,8 @@ export default function NeedsPage() {
   const [order, setOrder] = useState<SortOrder>("desc");
   const [limit, setLimit] = useState(100);
   const [offset, setOffset] = useState(0);
+  const fromRef = useRef<HTMLInputElement>(null);
+  const toRef = useRef<HTMLInputElement>(null);
   const seq = useRef(0);
 
   const loadGroups = useCallback(async (): Promise<StatusGroup[]> => {
@@ -250,12 +263,22 @@ export default function NeedsPage() {
             )}
           </div>
           <div className="datebox" role="group" aria-label="Создана, диапазон дат">
-            <ActIcon name="calendar" size={16} />
+            <button
+              type="button"
+              className="datebox__pick"
+              title="Открыть календарь"
+              aria-label="Открыть календарь"
+              onClick={() => openPicker(fromRef.current)}
+            >
+              <ActIcon name="calendar" size={16} />
+            </button>
             <input
+              ref={fromRef}
               type="date"
               aria-label="Создана с"
               value={createdFrom}
               max={createdTo || undefined}
+              onClick={(e) => openPicker(e.currentTarget)}
               onChange={(e) => {
                 setOffset(0);
                 setCreatedFrom(e.target.value);
@@ -265,10 +288,12 @@ export default function NeedsPage() {
               —
             </span>
             <input
+              ref={toRef}
               type="date"
               aria-label="Создана по"
               value={createdTo}
               min={createdFrom || undefined}
+              onClick={(e) => openPicker(e.currentTarget)}
               onChange={(e) => {
                 setOffset(0);
                 setCreatedTo(e.target.value);

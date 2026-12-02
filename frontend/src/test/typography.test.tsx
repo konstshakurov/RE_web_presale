@@ -1,0 +1,146 @@
+// Pre.Dev-69 (REW-70): типографика по решениям владельца 02.12.2026.
+// База 14px/1.16; таблицы 14px/1.35; второстепенные 13px; шапка 14px; календарь открывается showPicker().
+import { fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { beforeAll, describe, expect, it, vi } from "vitest";
+
+import NeedsPage from "../pages/NeedsPage";
+
+let css = "";
+beforeAll(async () => {
+  const fs = "node:fs";
+  const { readFileSync } = (await import(/* @vite-ignore */ fs)) as { readFileSync: (p: string, e: string) => string };
+  css = readFileSync("src/styles.css", "utf-8");
+});
+
+const rule = (prefix: string) => css.split(/\r?\n/).find((l) => l.startsWith(prefix)) ?? "";
+
+describe("База типографики (Pre.Dev-69)", () => {
+  it("body: база 14px / 1.16", () => {
+    expect(css).toContain("body { font-size: 14px; line-height: 1.16; }");
+  });
+
+  it("шапка: пункты меню и имя пользователя 14px/450", () => {
+    expect(rule(".topbar__nav a {")).toContain("font-size: 14px");
+    expect(rule(".topbar__name {")).toContain("font-size: 14px");
+  });
+
+  it("h1 30px/700 не тронут", () => {
+    expect(css).toContain("h1 { font-size: 30px; font-weight: 700; line-height: 1.16;");
+  });
+});
+
+describe("«Потребности» (Pre.Dev-69)", () => {
+  it("основная таблица: td 14px/1.35 во всех столбцах, th 14px/600", () => {
+    expect(rule(".needs td {")).toContain("font-size: 14px");
+    expect(rule(".needs td {")).toContain("line-height: 1.35");
+    expect(rule(".needs th {")).toContain("font-size: 14px");
+    expect(rule(".needs th {")).toContain("font-weight: 600");
+  });
+
+  it("чипы групп статусов 14px", () => {
+    expect(rule(".filter__item {")).toContain("font-size: 14px");
+  });
+
+  it("кнопки дат и поля дат 14px", () => {
+    expect(rule(".nfilters .qbtn {")).toContain("font-size: 14px");
+    expect(rule('.nfilters .datebox input[type="date"] {')).toContain("font-size: 14px");
+  });
+
+  it("«Назначить» 14px", () => {
+    expect(rule(".btn-assign {")).toContain("font-size: 14px");
+  });
+
+  it("кнопки выпадающих меню 14px", () => {
+    expect(rule(".menu__item {")).toContain("font-size: 14px");
+  });
+
+  it("поиск «Ключ или название» остаётся 14px", () => {
+    expect(rule(".nfilters .nsearch input {")).toContain("font-size: 14px");
+  });
+});
+
+describe("Карточки кандидатов (Pre.Dev-69)", () => {
+  it("карточка: основной текст 14px/1.35", () => {
+    expect(rule(".cand-card {")).toContain("font-size: 14px");
+    expect(rule(".cand-card {")).toContain("line-height: 1.35");
+  });
+
+  it("второстепенные блоки карточки 13px: обоснование, «Чего не хватает», заметка, подсказки", () => {
+    expect(rule(".rationale {")).toContain("font-size: 13px");
+    expect(rule(".rationale {")).toContain("line-height: 1.35");
+    expect(rule(".gaps {")).toContain("font-size: 13px");
+    expect(rule(".gaps {")).toContain("line-height: 1.35");
+    expect(rule(".candidate-note {")).toContain("font-size: 13px");
+    expect(rule(".candidates-block__calc {")).toContain("font-size: 13px");
+  });
+
+  it("блок кандидатов: второстепенный текст 13px, межстрочный 1.35", () => {
+    expect(rule(".candidates-block {")).toContain("font-size: 13px");
+    expect(rule(".candidates-block {")).toContain("line-height: 1.35");
+  });
+
+  it("пейджер — второстепенная строка 13px", () => {
+    expect(rule(".pager {")).toContain("font-size: 13px");
+  });
+});
+
+describe("«Резюме» (Pre.Dev-69)", () => {
+  it("столбцы таблицы 14px/1.35", () => {
+    expect(rule(".needs.resumes td {")).toContain("font-size: 14px");
+    expect(rule(".needs.resumes td {")).toContain("line-height: 1.35");
+  });
+
+  it("роли — отдельная строка (display: block), порядок имя → роли → статус", () => {
+    expect(rule(".emp-roles {")).toContain("display: block");
+  });
+
+  it("карточка CV: имя файла 14px, метка 12px, мета/действия 13px", () => {
+    expect(rule(".file__name {")).toContain("font-size: 14px");
+    expect(rule(".file__kind {")).toContain("font-size: 12px");
+    expect(rule(".file__meta {")).toContain("font-size: 13px");
+    expect(rule(".file__actions a, .file__actions .link {")).toContain("font-size: 13px");
+  });
+
+  it("«+ Добавить»/«+ Добавить CV» 14px, «Архив основного CV» 13px", () => {
+    expect(rule(".files-add {")).toContain("font-size: 14px");
+    expect(rule(".btn-addcv {")).toContain("font-size: 14px");
+    expect(rule(".archive-link {")).toContain("font-size: 13px");
+  });
+
+  it("семантический поиск: пояснение и счётчик «0/500» 13px", () => {
+    expect(rule(".hint {")).toContain("font-size: 13px");
+    expect(rule(".counter {")).toContain("font-size: 13px");
+  });
+});
+
+describe("Выпадающий календарь (Pre.Dev-69)", () => {
+  const ME = { login: "test.user", role: "user", jira_status: { state: "ok" }, sections: [], csrf_token: "FAKE_csrf" };
+  const GROUPS = { groups: [{ key: "all", id: null, name: "Все статусы", count: 0 }], statuses: [], sync: null };
+
+  it("клик по иконке календаря вызывает showPicker() поля «Создана с» (jsdom: фолбэк — фокус)", async () => {
+    const fetchMock = vi.fn(async (url: string) => {
+      const json = (body: unknown, status = 200) =>
+        new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
+      if (url.endsWith("/auth/me")) return json(ME);
+      if (url.endsWith("/sync/needs/groups")) return json(GROUPS);
+      return json({ items: [], total: 0, limit: 100, offset: 0, sync: null });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const { unmount } = render(
+      <MemoryRouter initialEntries={["/needs"]}>
+        <NeedsPage />
+      </MemoryRouter>,
+    );
+    const pick = await screen.findByRole("button", { name: "Открыть календарь" });
+    const from = screen.getByLabelText("Создана с") as HTMLInputElement;
+    // jsdom не умеет showPicker: должен сработать фолбэк - фокус на поле «Создана с»
+    fireEvent.click(pick);
+    expect(document.activeElement).toBe(from);
+    // клик по самому полю тоже вызывает showPicker (в браузере), в jsdom - просто фокус
+    fireEvent.click(from);
+    expect(document.activeElement).toBe(from);
+    unmount();
+    vi.unstubAllGlobals();
+  });
+});

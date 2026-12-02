@@ -1,0 +1,84 @@
+[
+  {
+    "theme": "light",
+    "css_bundle": "/assets/index-DMWmYJSX.css",
+    "semantic": [
+      {
+        "fs": "14px",
+        "lh": "16.24",
+        "family": "system-ui, sans-serif",
+        "weight": "450",
+        "text": "",
+        "cls": "hint-btn"
+      },
+      {
+        "fs": "14px",
+        "lh": "16.24",
+        "family": "system-ui, sans-serif",
+        "weight": "450",
+        "text": "Найти",
+        "cls": "primary"
+      }
+    ],
+    "match_btn": {
+      "fs": "14px",
+      "lh": "18.90",
+      "family": "system-ui, sans-serif",
+      "weight": "450",
+      "text": "Сопоставить",
+      "cls": "primary",
+      "h": "34px",
+      "need": "Кандидаты на ANALYTICS-1001"
+    },
+    "ros_save": {
+      "fs": "14px",
+      "lh": "16.24",
+      "family": "system-ui, sans-serif",
+      "weight": "450",
+      "text": "Сохранить",
+      "cls": "primary",
+      "h": "34px"
+    }
+  },
+  {
+    "theme": "dark",
+    "css_bundle": "/assets/index-DMWmYJSX.css",
+    "semantic": [
+      {
+        "fs": "14px",
+        "lh": "16.24",
+        "family": "system-ui, sans-serif",
+        "weight": "450",
+        "text": "",
+        "cls": "hint-btn"
+      },
+      {
+        "fs": "14px",
+        "lh": "16.24",
+        "family": "system-ui, sans-serif",
+        "weight": "450",
+        "text": "Найти",
+        "cls": "primary"
+      }
+    ],
+    "match_btn": {
+      "fs": "14px",
+      "lh": "18.90",
+      "family": "system-ui, sans-serif",
+      "weight": "450",
+      "text": "Сопоставить",
+      "cls": "primary",
+      "h": "34px",
+      "need": "Кандидаты на ANALYTICS-1001"
+    },
+    "ros_save": {
+      "fs": "14px",
+      "lh": "16.24",
+      "family": "system-ui, sans-serif",
+      "weight": "450",
+      "text": "Сохранить",
+      "cls": "primary",
+      "h": "34px"
+    }
+  }
+]

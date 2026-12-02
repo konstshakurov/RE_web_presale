@@ -1,0 +1,964 @@
+[
+  {
+    "theme": "light",
+    "needs": {
+      "body": {
+        "fs": "14px",
+        "lh": "16.24"
+      },
+      "topbar": {
+        "nav_link": {
+          "fs": "14px",
+          "lh": "16.80"
+        },
+        "name": {
+          "fs": "14px",
+          "lh": "16.80"
+        }
+      },
+      "td_cells": [
+        {
+          "col": 0,
+          "header": "Ключ",
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        {
+          "col": 1,
+          "header": "Автор",
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        {
+          "col": 2,
+          "header": "Название",
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        {
+          "col": 3,
+          "header": "Статус",
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        {
+          "col": 4,
+          "header": "Клиент",
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        {
+          "col": 5,
+          "header": "Контракт",
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        {
+          "col": 6,
+          "header": "Ставка",
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        {
+          "col": 7,
+          "header": "Кандидаты",
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        {
+          "col": 8,
+          "header": "Создана ▼",
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        {
+          "col": 9,
+          "header": "Действия",
+          "fs": "14px",
+          "lh": "18.90"
+        }
+      ],
+      "th": [
+        {
+          "fs": "14px",
+          "weight": "600",
+          "lh": "16.24",
+          "text": "Ключ"
+        },
+        {
+          "fs": "14px",
+          "weight": "600",
+          "lh": "16.24",
+          "text": "Автор"
+        },
+        {
+          "fs": "14px",
+          "weight": "600",
+          "lh": "16.24",
+          "text": "Название"
+        },
+        {
+          "fs": "14px",
+          "weight": "600",
+          "lh": "16.24",
+          "text": "Статус"
+        },
+        {
+          "fs": "14px",
+          "weight": "600",
+          "lh": "16.24",
+          "text": "Клиент"
+        },
+        {
+          "fs": "14px",
+          "weight": "600",
+          "lh": "16.24",
+          "text": "Контракт"
+        }
+      ],
+      "cand_card": {
+        "card_base": {
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        "name": {
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        "skills": {
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        "rationale": {
+          "fs": "13px",
+          "lh": "17.55"
+        },
+        "gaps": {
+          "fs": "13px",
+          "lh": "17.55"
+        },
+        "gaps_title": null,
+        "note": null
+      },
+      "cand_card_note_any": null,
+      "cand_card_gaps_title_any": null,
+      "block_outside": {
+        "block_base": {
+          "fs": "13px",
+          "lh": "17.55"
+        },
+        "calc_hint": {
+          "fs": "13px",
+          "lh": "17.55"
+        },
+        "pager": {
+          "fs": "13px",
+          "lh": "17.55"
+        },
+        "pager_link": {
+          "fs": "13px",
+          "lh": "15.08"
+        },
+        "head_children": [
+          {
+            "cls": "hint-label",
+            "fs": "15px",
+            "lh": "20.25"
+          },
+          {
+            "cls": "strong",
+            "fs": "15px",
+            "lh": "20.25"
+          },
+          {
+            "cls": "hint-btn",
+            "fs": "15px",
+            "lh": "20.25"
+          },
+          {
+            "cls": "svg",
+            "fs": "15px",
+            "lh": "20.25"
+          },
+          {
+            "cls": "circle",
+            "fs": "15px",
+            "lh": "20.25"
+          },
+          {
+            "cls": "path",
+            "fs": "15px",
+            "lh": "20.25"
+          },
+          {
+            "cls": "path",
+            "fs": "15px",
+            "lh": "20.25"
+          },
+          {
+            "cls": "candidates-block__calc",
+            "fs": "13px",
+            "lh": "17.55"
+          },
+          {
+            "cls": "candidates-block__ctl",
+            "fs": "13px",
+            "lh": "17.55"
+          },
+          {
+            "cls": "provider-select",
+            "fs": "13px",
+            "lh": "17.55"
+          },
+          {
+            "cls": "select",
+            "fs": "12.5px",
+            "lh": "16.88"
+          },
+          {
+            "cls": "option",
+            "fs": "12.5px",
+            "lh": "16.88"
+          },
+          {
+            "cls": "option",
+            "fs": "12.5px",
+            "lh": "16.88"
+          },
+          {
+            "cls": "option",
+            "fs": "12.5px",
+            "lh": "16.88"
+          },
+          {
+            "cls": "btn-icon",
+            "fs": "13.3333px",
+            "lh": "NaN"
+          },
+          {
+            "cls": "svg",
+            "fs": "13.3333px",
+            "lh": "NaN"
+          },
+          {
+            "cls": "path",
+            "fs": "13.3333px",
+            "lh": "NaN"
+          },
+          {
+            "cls": "path",
+            "fs": "13.3333px",
+            "lh": "NaN"
+          }
+        ]
+      },
+      "fs14": {
+        "td": {
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        "client_link": {
+          "fs": "14px",
+          "lh": "NaN"
+        },
+        "chip": {
+          "fs": "14px",
+          "lh": "NaN"
+        },
+        "qbtn": {
+          "fs": "14px",
+          "lh": "16.24"
+        },
+        "reset_dates": {
+          "fs": "14px",
+          "lh": "16.24"
+        },
+        "btn_assign": {
+          "fs": "14px",
+          "lh": "NaN"
+        },
+        "btn_resume": {
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        "cand_count": {
+          "fs": "14px",
+          "lh": "NaN"
+        },
+        "search": {
+          "fs": "14px",
+          "lh": "16.24"
+        },
+        "date_input": {
+          "fs": "14px",
+          "lh": "16.24"
+        },
+        "sync_stamp": {
+          "fs": "14px",
+          "lh": "16.24"
+        }
+      },
+      "fs13": {
+        "rationale": {
+          "fs": "13px",
+          "lh": "17.55"
+        },
+        "gaps": {
+          "fs": "13px",
+          "lh": "17.55"
+        },
+        "note": null,
+        "calc": {
+          "fs": "13px",
+          "lh": "17.55"
+        },
+        "block": {
+          "fs": "13px",
+          "lh": "17.55"
+        },
+        "pager": {
+          "fs": "13px",
+          "lh": "17.55"
+        }
+      },
+      "status_btn": {
+        "fs": "12px",
+        "lh": "NaN"
+      },
+      "kebab_btn": {
+        "fs": "13.3333px",
+        "lh": "NaN"
+      },
+      "align": {
+        "flexDirection": "column",
+        "alignItems": "flow-start",
+        "justifyContent": "normal",
+        "assignLeft": 1129.875,
+        "resumeLeft": 1129.875,
+        "actionsLeft": 1129.875,
+        "aligned": true
+      },
+      "calendar": {
+        "pickButtonsCount": 1,
+        "pickButtonAria": "Открыть календарь",
+        "nativeIndicatorDisplay": "block",
+        "showPickerCall": "ok"
+      }
+    },
+    "calendar_focused_after_click": "Открыть календарь",
+    "status_menu": {
+      "open": true,
+      "item": {
+        "fs": "14px"
+      }
+    },
+    "kebab_menu": {
+      "open": true,
+      "item": {
+        "fs": "14px"
+      }
+    },
+    "resumes": {
+      "td_cells": [
+        {
+          "col": 0,
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        {
+          "col": 1,
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        {
+          "col": 2,
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        {
+          "col": 3,
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        {
+          "col": 4,
+          "fs": "14px",
+          "lh": "18.90"
+        }
+      ],
+      "emp": {
+        "name": {
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        "roles": {
+          "fs": "12px",
+          "lh": "16.20",
+          "display": "block"
+        },
+        "chip": {
+          "fs": "12px",
+          "lh": "16.20"
+        },
+        "rolesFound": true
+      },
+      "emp_rows_y": {
+        "name_y": 934,
+        "roles_y": 957.9,
+        "chip_y": 978.1,
+        "separate": true
+      },
+      "skills_cell": {
+        "fs": "14px",
+        "lh": "18.90"
+      },
+      "note_cell": {
+        "fs": "14px",
+        "lh": "18.90"
+      },
+      "cv_card": {
+        "name": {
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        "kind": {
+          "fs": "12px",
+          "lh": "16.20"
+        },
+        "meta": null,
+        "actions": [
+          {
+            "fs": "13px",
+            "lh": "17.55"
+          },
+          {
+            "fs": "13px",
+            "lh": "17.55"
+          }
+        ]
+      },
+      "add_cv": {
+        "fs": "14px",
+        "lh": "NaN"
+      },
+      "files_add": {
+        "fs": "14px",
+        "lh": "NaN"
+      },
+      "archive": {
+        "fs": "13px",
+        "lh": "NaN"
+      },
+      "filters": {
+        "input": {
+          "fs": "14px",
+          "lh": "16.24"
+        },
+        "select": {
+          "fs": "14px",
+          "lh": "16.24"
+        },
+        "button": {
+          "fs": "12.5px",
+          "lh": "20.00"
+        },
+        "label": {
+          "fs": "12.5px",
+          "lh": "20.00"
+        }
+      },
+      "semantic": {
+        "hint": {
+          "fs": "13px",
+          "lh": "18.20"
+        },
+        "counter": {
+          "fs": "13px",
+          "lh": "15.08"
+        },
+        "muted": null
+      }
+    }
+  },
+  {
+    "theme": "dark",
+    "needs": {
+      "body": {
+        "fs": "14px",
+        "lh": "16.24"
+      },
+      "topbar": {
+        "nav_link": {
+          "fs": "14px",
+          "lh": "16.80"
+        },
+        "name": {
+          "fs": "14px",
+          "lh": "16.80"
+        }
+      },
+      "td_cells": [
+        {
+          "col": 0,
+          "header": "Ключ",
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        {
+          "col": 1,
+          "header": "Автор",
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        {
+          "col": 2,
+          "header": "Название",
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        {
+          "col": 3,
+          "header": "Статус",
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        {
+          "col": 4,
+          "header": "Клиент",
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        {
+          "col": 5,
+          "header": "Контракт",
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        {
+          "col": 6,
+          "header": "Ставка",
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        {
+          "col": 7,
+          "header": "Кандидаты",
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        {
+          "col": 8,
+          "header": "Создана ▼",
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        {
+          "col": 9,
+          "header": "Действия",
+          "fs": "14px",
+          "lh": "18.90"
+        }
+      ],
+      "th": [
+        {
+          "fs": "14px",
+          "weight": "600",
+          "lh": "16.24",
+          "text": "Ключ"
+        },
+        {
+          "fs": "14px",
+          "weight": "600",
+          "lh": "16.24",
+          "text": "Автор"
+        },
+        {
+          "fs": "14px",
+          "weight": "600",
+          "lh": "16.24",
+          "text": "Название"
+        },
+        {
+          "fs": "14px",
+          "weight": "600",
+          "lh": "16.24",
+          "text": "Статус"
+        },
+        {
+          "fs": "14px",
+          "weight": "600",
+          "lh": "16.24",
+          "text": "Клиент"
+        },
+        {
+          "fs": "14px",
+          "weight": "600",
+          "lh": "16.24",
+          "text": "Контракт"
+        }
+      ],
+      "cand_card": {
+        "card_base": {
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        "name": {
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        "skills": {
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        "rationale": {
+          "fs": "13px",
+          "lh": "17.55"
+        },
+        "gaps": {
+          "fs": "13px",
+          "lh": "17.55"
+        },
+        "gaps_title": null,
+        "note": null
+      },
+      "cand_card_note_any": null,
+      "cand_card_gaps_title_any": null,
+      "block_outside": {
+        "block_base": {
+          "fs": "13px",
+          "lh": "17.55"
+        },
+        "calc_hint": {
+          "fs": "13px",
+          "lh": "17.55"
+        },
+        "pager": {
+          "fs": "13px",
+          "lh": "17.55"
+        },
+        "pager_link": {
+          "fs": "13px",
+          "lh": "15.08"
+        },
+        "head_children": [
+          {
+            "cls": "hint-label",
+            "fs": "15px",
+            "lh": "20.25"
+          },
+          {
+            "cls": "strong",
+            "fs": "15px",
+            "lh": "20.25"
+          },
+          {
+            "cls": "hint-btn",
+            "fs": "15px",
+            "lh": "20.25"
+          },
+          {
+            "cls": "svg",
+            "fs": "15px",
+            "lh": "20.25"
+          },
+          {
+            "cls": "circle",
+            "fs": "15px",
+            "lh": "20.25"
+          },
+          {
+            "cls": "path",
+            "fs": "15px",
+            "lh": "20.25"
+          },
+          {
+            "cls": "path",
+            "fs": "15px",
+            "lh": "20.25"
+          },
+          {
+            "cls": "candidates-block__calc",
+            "fs": "13px",
+            "lh": "17.55"
+          },
+          {
+            "cls": "candidates-block__ctl",
+            "fs": "13px",
+            "lh": "17.55"
+          },
+          {
+            "cls": "provider-select",
+            "fs": "13px",
+            "lh": "17.55"
+          },
+          {
+            "cls": "select",
+            "fs": "12.5px",
+            "lh": "16.88"
+          },
+          {
+            "cls": "option",
+            "fs": "12.5px",
+            "lh": "16.88"
+          },
+          {
+            "cls": "option",
+            "fs": "12.5px",
+            "lh": "16.88"
+          },
+          {
+            "cls": "option",
+            "fs": "12.5px",
+            "lh": "16.88"
+          },
+          {
+            "cls": "btn-icon",
+            "fs": "13.3333px",
+            "lh": "NaN"
+          },
+          {
+            "cls": "svg",
+            "fs": "13.3333px",
+            "lh": "NaN"
+          },
+          {
+            "cls": "path",
+            "fs": "13.3333px",
+            "lh": "NaN"
+          },
+          {
+            "cls": "path",
+            "fs": "13.3333px",
+            "lh": "NaN"
+          }
+        ]
+      },
+      "fs14": {
+        "td": {
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        "client_link": {
+          "fs": "14px",
+          "lh": "NaN"
+        },
+        "chip": {
+          "fs": "14px",
+          "lh": "NaN"
+        },
+        "qbtn": {
+          "fs": "14px",
+          "lh": "16.24"
+        },
+        "reset_dates": {
+          "fs": "14px",
+          "lh": "16.24"
+        },
+        "btn_assign": {
+          "fs": "14px",
+          "lh": "NaN"
+        },
+        "btn_resume": {
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        "cand_count": {
+          "fs": "14px",
+          "lh": "NaN"
+        },
+        "search": {
+          "fs": "14px",
+          "lh": "16.24"
+        },
+        "date_input": {
+          "fs": "14px",
+          "lh": "16.24"
+        },
+        "sync_stamp": {
+          "fs": "14px",
+          "lh": "16.24"
+        }
+      },
+      "fs13": {
+        "rationale": {
+          "fs": "13px",
+          "lh": "17.55"
+        },
+        "gaps": {
+          "fs": "13px",
+          "lh": "17.55"
+        },
+        "note": null,
+        "calc": {
+          "fs": "13px",
+          "lh": "17.55"
+        },
+        "block": {
+          "fs": "13px",
+          "lh": "17.55"
+        },
+        "pager": {
+          "fs": "13px",
+          "lh": "17.55"
+        }
+      },
+      "status_btn": {
+        "fs": "12px",
+        "lh": "NaN"
+      },
+      "kebab_btn": {
+        "fs": "13.3333px",
+        "lh": "NaN"
+      },
+      "align": {
+        "flexDirection": "column",
+        "alignItems": "flow-start",
+        "justifyContent": "normal",
+        "assignLeft": 1129.875,
+        "resumeLeft": 1129.875,
+        "actionsLeft": 1129.875,
+        "aligned": true
+      },
+      "calendar": {
+        "pickButtonsCount": 1,
+        "pickButtonAria": "Открыть календарь",
+        "nativeIndicatorDisplay": "block",
+        "showPickerCall": "ok"
+      }
+    },
+    "calendar_focused_after_click": "Открыть календарь",
+    "status_menu": {
+      "open": true,
+      "item": {
+        "fs": "14px"
+      }
+    },
+    "kebab_menu": {
+      "open": true,
+      "item": {
+        "fs": "14px"
+      }
+    },
+    "resumes": {
+      "td_cells": [
+        {
+          "col": 0,
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        {
+          "col": 1,
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        {
+          "col": 2,
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        {
+          "col": 3,
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        {
+          "col": 4,
+          "fs": "14px",
+          "lh": "18.90"
+        }
+      ],
+      "emp": {
+        "name": {
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        "roles": {
+          "fs": "12px",
+          "lh": "16.20",
+          "display": "block"
+        },
+        "chip": {
+          "fs": "12px",
+          "lh": "16.20"
+        },
+        "rolesFound": true
+      },
+      "emp_rows_y": {
+        "name_y": 934,
+        "roles_y": 957.9,
+        "chip_y": 978.1,
+        "separate": true
+      },
+      "skills_cell": {
+        "fs": "14px",
+        "lh": "18.90"
+      },
+      "note_cell": {
+        "fs": "14px",
+        "lh": "18.90"
+      },
+      "cv_card": {
+        "name": {
+          "fs": "14px",
+          "lh": "18.90"
+        },
+        "kind": {
+          "fs": "12px",
+          "lh": "16.20"
+        },
+        "meta": null,
+        "actions": [
+          {
+            "fs": "13px",
+            "lh": "17.55"
+          },
+          {
+            "fs": "13px",
+            "lh": "17.55"
+          }
+        ]
+      },
+      "add_cv": {
+        "fs": "14px",
+        "lh": "NaN"
+      },
+      "files_add": {
+        "fs": "14px",
+        "lh": "NaN"
+      },
+      "archive": {
+        "fs": "13px",
+        "lh": "NaN"
+      },
+      "filters": {
+        "input": {
+          "fs": "14px",
+          "lh": "16.24"
+        },
+        "select": {
+          "fs": "14px",
+          "lh": "16.24"
+        },
+        "button": {
+          "fs": "12.5px",
+          "lh": "20.00"
+        },
+        "label": {
+          "fs": "12.5px",
+          "lh": "20.00"
+        }
+      },
+      "semantic": {
+        "hint": {
+          "fs": "13px",
+          "lh": "18.20"
+        },
+        "counter": {
+          "fs": "13px",
+          "lh": "15.08"
+        },
+        "muted": null
+      }
+    }
+  }
+]

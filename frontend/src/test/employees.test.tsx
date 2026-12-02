@@ -796,7 +796,9 @@ describe("Единый стиль «Резюме» (KON-167, Pre.Dev-67)", () =>
 
   it("панель фильтров: flex, «Технологии» растянуто, правая группа прижата к правой границе (раунд 2)", () => {
     expect(rule(".resume-filters.ga {")).toContain("display: flex");
-    expect(rule(".resume-filters.ga > .field--tech {")).toContain("flex: 1 1 320px");
+    // basis 240 (min-width 280 сохранён): на 1280 вся строка фильтров вмещается в один ряд, как в прототипе
+    expect(rule(".resume-filters.ga > .field--tech {")).toContain("flex: 1 1 240px");
+    expect(rule(".resume-filters.ga > .field--tech {")).toContain("min-width: 280px");
     const fgroup = rule(".resume-filters.ga > .fgroup {");
     expect(fgroup).toContain("margin-left: auto");
   });
@@ -826,5 +828,36 @@ describe("Единый стиль «Резюме» (KON-167, Pre.Dev-67)", () =>
   it("строки таблицы «Резюме» и строка итогов «Сотрудников» - 13px", () => {
     expect(css).toContain(".needs.resumes td { font-size: 13px; line-height: 1.16; }");
     expect(rule(".fsum {")).toContain("font-size: 13px");
+  });
+
+  // Pre.Dev-67 (правки по скриншотам продакшена, KON-166/167/168)
+  it("«+ Добавить» и «Архив основного CV» - текстовые ссылки, без контура/фона кнопки", () => {
+    // исключены из общих правил кнопок (.files и .resumes)
+    expect(css).toContain(":not(.files-add):not(.archive-link)");
+    expect(rule(".files-add {")).toContain("background: none");
+    expect(rule(".archive-link {")).toContain("background: none");
+  });
+
+  it("поля фильтров и модалок - белая заливка --field-bg (светлая тема), не серо-заливные", () => {
+    expect(rule(".field input:not([type=\"checkbox\"]) {")).toContain("background: var(--field-bg)");
+    expect(rule(".bench-dlg input[type=\"text\"], .bench-dlg select {")).toContain("background: var(--field-bg)");
+    expect(css).toContain("background-color: var(--field-bg); color: var(--text);"); // глобальный select (KON-168)
+  });
+
+  it("модалка bench: чекбоксы ролей - «чекбокс + подпись» в строке (не колонкой)", () => {
+    expect(rule(".bench-roles .bench-roles__item {")).toContain("flex-direction: row");
+    expect(rule(".bench-roles__list {")).toContain("max-height: 220px");
+  });
+
+  it("панель фильтров «Резюме» - единый контур радиус 12 с затемнением (вместе с семантическим поиском)", () => {
+    expect(rule(".resume-panel {")).toContain("box-shadow: var(--contour)");
+    expect(rule(".resume-panel {")).toContain("border-radius: 12px");
+    expect(rule(".resume-filters {")).toContain("box-shadow: none");
+  });
+
+  it("вкладка ROS: подписи 12.5px серым над полями, поля 34px с --field-bg, «Сохранить» - первичная 34px", () => {
+    expect(rule(".ros-grid .field {")).toContain("font-size: 12.5px");
+    expect(rule(".ros-grid input[type=\"number\"], .match-settings input[type=\"number\"] {")).toContain("background: var(--field-bg)");
+    expect(rule(".ros-actions .primary {")).toContain("height: 34px");
   });
 });

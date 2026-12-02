@@ -18,7 +18,7 @@ export interface CandidateRow {
   note?: string | null;
   noteAuthor?: string | null;
   noteUpdatedAt?: string | null;
-  stale: boolean;
+  stale: boolean; // признак устаревания показывается только в подсказке блока (KON-166 раунд 8), здесь не рендерится
   tags: string[]; // совпавшие технологии
 }
 
@@ -27,7 +27,7 @@ interface Props {
   onResume: (key: string, name?: string) => void;
   assign?: boolean; // кнопка «Назначить» (только в потребностях)
   onAssign?: (key: string, name?: string) => void; // окно «Назначить» (FR-008, KON-44)
-  headless?: boolean; // без строки заголовков колонок (блок потребности, KON-166 раунд 6)
+  headless?: boolean; // без строки заголовков колонок: карточки в блоке потребности (KON-166 раунды 6–8)
 }
 
 export const GAPS_TITLE = "Чего не хватает до 100%";
@@ -61,69 +61,114 @@ export function AssignIcon() {
   );
 }
 
+// Общее содержимое колонок «Совпадение» и «Рекомендации» и кнопок - без бейджа «устарело» (KON-166 раунд 8).
+function MatchCell({ r }: { r: CandidateRow }) {
+  return (
+    <>
+      <span className={r.percent === null ? "pct pct--none" : `pct pct--${percentTone(r.percent)}`}>
+        {r.percent === null ? "без оценки" : `${r.percent}%`}
+      </span>
+      {r.preliminary && <div className="muted">предварительно</div>}
+      {r.sourceLabel && <div className="muted">{r.sourceLabel}</div>}
+      {r.tags.length > 0 && <div className="cand-skills">{r.tags.join(", ")}</div>}
+      {r.note && (
+        <div className="candidate-note" title={[r.noteAuthor, formatDateTime(r.noteUpdatedAt)].filter(Boolean).join(", ")}>
+          <span className="note-icon" aria-hidden="true">
+            ✎
+          </span>{" "}
+          Заметка: {r.note}
+        </div>
+      )}
+    </>
+  );
+}
+
+function RationaleCell({ r }: { r: CandidateRow }) {
+  return (
+    <>
+      <div className="rationale">{r.rationale || "Обоснование не указано"}</div>
+      <GapsBlock gaps={r.gaps} />
+    </>
+  );
+}
+
+function ActionsCell({
+  r,
+  assign,
+  onAssign,
+  onResume,
+}: {
+  r: CandidateRow;
+  assign: boolean;
+  onAssign?: (key: string, name?: string) => void;
+  onResume: (key: string, name?: string) => void;
+}) {
+  return (
+    <div className="card__actions">
+      {/* Порядок сверху вниз: «Назначить» (синий текст + чекбокс-иконка), ниже «Резюме» (серый) - KON-166 раунд 8 */}
+      {assign && !r.isExternalBench && (
+        <button type="button" className="btn-assign" disabled={!onAssign} onClick={() => onAssign?.(r.key, r.name)}>
+          <AssignIcon />
+          Назначить
+        </button>
+      )}
+      <button type="button" className="act" onClick={() => onResume(r.key, r.name)}>
+        <ActIcon name="doc" size={15} />
+        Резюме
+      </button>
+    </div>
+  );
+}
+
 export default function CandidateList({ rows, onResume, assign = true, onAssign, headless = false }: Props) {
+  // Блок «Кандидаты на N» потребности: белые карточки без строки заголовков и ключей (KON-166 раунды 6–8)
+  if (headless) {
+    return (
+      <div className="cand-cards">
+        {rows.map((r) => (
+          <div className="cand-card" key={r.key}>
+            <div className="cand-card__who">
+              <div className="cand-name">{r.name}</div>
+              <span className={`${statusClass(r.status)} cand-chip`}>{r.status}</span>
+            </div>
+            {/* ячейки-обёртки обязательны: прямые дети .cand-card становились grid-элементами */}
+            <div>
+              <MatchCell r={r} />
+            </div>
+            <div>
+              <RationaleCell r={r} />
+            </div>
+            <ActionsCell r={r} assign={assign} onAssign={onAssign} onResume={onResume} />
+          </div>
+        ))}
+      </div>
+    );
+  }
   return (
     <table className="needs candidates">
-      {!headless && (
-        <thead>
-          <tr>
-            <th>Кандидат</th>
-            <th>Совпадение</th>
-            <th>Рекомендации</th>
-            <th />
-          </tr>
-        </thead>
-      )}
+      <thead>
+        <tr>
+          <th>Кандидат</th>
+          <th>Совпадение</th>
+          <th>Рекомендации</th>
+          <th />
+        </tr>
+      </thead>
       <tbody>
         {rows.map((r) => (
           <tr key={r.key}>
             <td>
               {r.name}
               <span className={statusClass(r.status)}>{r.status}</span>
-              {r.stale && (
-                <span className="badge badge--stale" title="Потребность, заметка или модель изменились">
-                  устарело
-                </span>
-              )}
             </td>
             <td>
-              <span className={r.percent === null ? "pct pct--none" : `pct pct--${percentTone(r.percent)}`}>
-                {r.percent === null ? "без оценки" : `${r.percent}%`}
-              </span>
-              {r.preliminary && <div className="muted">предварительно</div>}
-              {r.sourceLabel && <div className="muted">{r.sourceLabel}</div>}
-              {r.tags.length > 0 && <div className="muted">{r.tags.join(", ")}</div>}
-              {r.note && (
-                <div className="candidate-note" title={[r.noteAuthor, formatDateTime(r.noteUpdatedAt)].filter(Boolean).join(", ")}>
-                  <span className="note-icon" aria-hidden="true">
-                    ✎
-                  </span>{" "}
-                  Заметка: {r.note}
-                </div>
-              )}
+              <MatchCell r={r} />
             </td>
             <td>
-              <div className="rationale">{r.rationale || "Обоснование не указано"}</div>
-              <GapsBlock gaps={r.gaps} />
+              <RationaleCell r={r} />
             </td>
             <td>
-              <div className="card__actions">
-                {assign && !r.isExternalBench && (
-                  <button
-                    type="button"
-                    className="btn-assign"
-                    disabled={!onAssign}
-                    onClick={() => onAssign?.(r.key, r.name)}
-                  >
-                    <AssignIcon />
-                    Назначить
-                  </button>
-                )}
-                <button type="button" className="act" onClick={() => onResume(r.key, r.name)}>
-                  <ActIcon name="doc" size={15} />
-                  Резюме
-                </button>
-              </div>
+              <ActionsCell r={r} assign={assign} onAssign={onAssign} onResume={onResume} />
             </td>
           </tr>
         ))}

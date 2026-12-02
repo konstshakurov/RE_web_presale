@@ -133,31 +133,41 @@ export default function NeedCandidates({ needKey, autoStart, onTotal, need, onAs
           <strong>Кандидаты на {needKey}</strong>
           <MatchingInfo />
         </HintLabel>
-        <ProviderSelect providers={providers} value={providerId} onChange={setProviderId} disabled={busy || running} />
-        {none && !running && (
-          <button
-            type="button"
-            className="primary"
-            disabled={busy}
-            onClick={() => void run(() => api.startMatch(needKey, { provider_id: providerId }), "Не удалось запустить сопоставление")}
-          >
-            Сопоставить
-          </button>
+        {/* Подсказка расчёта в строке заголовка; «Результат устарел!» - только здесь (KON-166 раунды 7–8) */}
+        {data?.calculated_at && (
+          <span className="candidates-block__calc" title={SCREEN_HINT}>
+            {formatDateTime(data.calculated_at)}
+            {data.model ? `, ${data.model}` : ""}. Оценено {data.evaluated} из {data.candidates_total}.
+            {data.stale && !isRunning(data.status) && <span className="calc-stale"> Результат устарел!</span>}
+          </span>
         )}
-        {!none && (
-          <button
-            type="button"
-            className="btn-icon"
-            disabled={busy || running}
-            title="Пересчитать"
-            aria-label="Пересчитать"
-            onClick={() =>
-              void run(() => api.startMatch(needKey, { provider_id: providerId, force: true }), "Не удалось запустить расчёт")
-            }
-          >
-            <IconRefresh />
-          </button>
-        )}
+        <span className="candidates-block__ctl">
+          <ProviderSelect providers={providers} value={providerId} onChange={setProviderId} disabled={busy || running} />
+          {none && !running && (
+            <button
+              type="button"
+              className="primary"
+              disabled={busy}
+              onClick={() => void run(() => api.startMatch(needKey, { provider_id: providerId }), "Не удалось запустить сопоставление")}
+            >
+              Сопоставить
+            </button>
+          )}
+          {!none && (
+            <button
+              type="button"
+              className="btn-icon"
+              disabled={busy || running}
+              title="Пересчитать"
+              aria-label="Пересчитать"
+              onClick={() =>
+                void run(() => api.startMatch(needKey, { provider_id: providerId, force: true }), "Не удалось запустить расчёт")
+              }
+            >
+              <IconRefresh />
+            </button>
+          )}
+        </span>
       </div>
 
       {error && (
@@ -174,13 +184,6 @@ export default function NeedCandidates({ needKey, autoStart, onTotal, need, onAs
         />
       )}
       {data && data.status === "none" && !running && !error && <p className="muted">Сопоставление ещё не выполнялось.</p>}
-      {data && data.calculated_at && (
-        <p className="muted" title={SCREEN_HINT}>
-          {formatDateTime(data.calculated_at)}
-          {data.model ? `, ${data.model}` : ""}. Оценено {data.evaluated} из {data.candidates_total}.
-          {data.stale && !isRunning(data.status) && <span className="calc-stale"> Результат устарел!</span>}
-        </p>
-      )}
 
       {data && items.length > 0 && <CandidateList
           rows={items.map(toRow)}

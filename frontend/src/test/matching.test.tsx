@@ -211,7 +211,7 @@ describe("Потребности: сопоставление", () => {
     expect(screen.getByRole("button", { name: "Назначить" })).toBeEnabled();
   });
 
-  it("обоснование и рекомендации видны сразу; метка устаревшего результата; без заголовков колонок (KON-166)", async () => {
+  it("обоснование и рекомендации видны сразу; «Результат устарел!» только в подсказке у заголовка, без бейджа у кандидата (KON-166 раунд 8)", async () => {
     serve((url) => {
       if (url.includes("/needs/AN-1/match?")) return json(state({ stale: true, items: [item({ stale: true })] }));
     });
@@ -221,7 +221,11 @@ describe("Потребности: сопоставление", () => {
     expect(screen.getByText("Совпадают 1С и REST")).toBeInTheDocument();
     expect(screen.queryByRole("columnheader", { name: "Рекомендации" })).toBeNull();
     expect(screen.getByText("82%")).toHaveClass("pct--high");
-    expect(screen.getAllByText(/устарел/i).length).toBeGreaterThan(0);
+    // признак устаревания - в строке подсказки у заголовка блока…
+    expect(screen.getByText(/Результат устарел!/)).toBeInTheDocument();
+    // …и НЕ бейджем у каждого кандидата (KON-166 раунд 8)
+    expect(screen.queryByText("устарело")).toBeNull();
+    expect(screen.queryByText(/Потребность, заметка или модель изменились/)).toBeNull();
     expect(called("POST", "/match")).toHaveLength(0); // просмотр сохранённого не запускает расчёт
   });
 

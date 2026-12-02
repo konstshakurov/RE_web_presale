@@ -85,6 +85,17 @@ describe("Карточки кандидатов (Pre.Dev-69)", () => {
   });
 });
 
+describe("Первичные кнопки .primary (Pre.Dev-69, фикс QA-дефекта «Найти» 13.33px)", () => {
+  it(".primary: font-size 14px («Найти», «Сопоставить», ROS «Сохранить», модалки)", () => {
+    expect(rule(".primary {")).toContain("font-size: 14px");
+    expect(rule(".primary {")).toContain("font: inherit");
+  });
+
+  it("ROS «Сохранить»: явного 13px больше нет — наследует базовый .primary 14px", () => {
+    expect(rule(".ros-actions .primary {")).not.toContain("font-size: 13px");
+  });
+});
+
 describe("«Резюме» (Pre.Dev-69)", () => {
   it("столбцы таблицы 14px/1.35", () => {
     expect(rule(".needs.resumes td {")).toContain("font-size: 14px");

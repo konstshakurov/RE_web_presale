@@ -850,6 +850,15 @@ describe("Единый стиль «Резюме» (KON-167, Pre.Dev-67)", () =>
     expect(rule(".bench-roles .filter {")).toContain("margin: 0");
   });
 
+  it("модалка bench: невыделенные чипы ролей не перебиваются .modal button - фон --chip-bg (Pre.Dev-68, замечание QA)", () => {
+    // специфичность 0,2,0 против 0,1,1 у .modal button
+    expect(rule(".bench-roles .filter__item {")).toContain("background: var(--chip-bg)");
+    expect(rule(".bench-roles .filter__item {")).toContain("color: var(--chip-fg)");
+    // hover и выбранное состояние не затронуты
+    expect(rule(".filter__item:hover {")).toContain("border-color: var(--n-blue)");
+    expect(rule(".filter--multi .filter__item[aria-pressed=\"true\"] {")).toContain("background: var(--n-tint-strong)");
+  });
+
   it("панель фильтров «Резюме» - единый контур радиус 12 с затемнением (вместе с семантическим поиском)", () => {
     expect(rule(".resume-panel {")).toContain("box-shadow: var(--contour)");
     expect(rule(".resume-panel {")).toContain("border-radius: 12px");

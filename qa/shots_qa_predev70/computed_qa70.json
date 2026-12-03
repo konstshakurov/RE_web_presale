@@ -1,0 +1,942 @@
+[
+  {
+    "tag": "light_1280",
+    "llm": {
+      "providersCount": 3,
+      "rows": [
+        {
+          "sameRow": true,
+          "gapPx": null,
+          "spanDisplay": "flex",
+          "spanGap": "12px",
+          "spanWhiteSpace": "nowrap",
+          "buttons": [
+            {
+              "text": "Изменить",
+              "x": 1054.16,
+              "y": 353.69,
+              "w": 74.64,
+              "h": 34,
+              "display": "block",
+              "fontSize": "13px",
+              "padding": "2px 8px",
+              "lineHeight": "normal",
+              "whiteSpace": "nowrap"
+            },
+            {
+              "text": "Удалить",
+              "x": 1140.8,
+              "y": 353.69,
+              "w": 65.64,
+              "h": 34,
+              "display": "block",
+              "fontSize": "13px",
+              "padding": "2px 8px",
+              "lineHeight": "normal",
+              "whiteSpace": "nowrap"
+            }
+          ]
+        },
+        {
+          "sameRow": true,
+          "gapPx": null,
+          "spanDisplay": "flex",
+          "spanGap": "12px",
+          "spanWhiteSpace": "nowrap",
+          "buttons": [
+            {
+              "text": "Изменить",
+              "x": 1054.16,
+              "y": 408.69,
+              "w": 74.64,
+              "h": 34,
+              "display": "block",
+              "fontSize": "13px",
+              "padding": "2px 8px",
+              "lineHeight": "normal",
+              "whiteSpace": "nowrap"
+            },
+            {
+              "text": "Удалить",
+              "x": 1140.8,
+              "y": 408.69,
+              "w": 65.64,
+              "h": 34,
+              "display": "block",
+              "fontSize": "13px",
+              "padding": "2px 8px",
+              "lineHeight": "normal",
+              "whiteSpace": "nowrap"
+            }
+          ]
+        },
+        {
+          "sameRow": true,
+          "gapPx": null,
+          "spanDisplay": "flex",
+          "spanGap": "12px",
+          "spanWhiteSpace": "nowrap",
+          "buttons": [
+            {
+              "text": "Изменить",
+              "x": 1054.16,
+              "y": 463.69,
+              "w": 74.64,
+              "h": 34,
+              "display": "block",
+              "fontSize": "13px",
+              "padding": "2px 8px",
+              "lineHeight": "normal",
+              "whiteSpace": "nowrap"
+            },
+            {
+              "text": "Удалить",
+              "x": 1140.8,
+              "y": 463.69,
+              "w": 65.64,
+              "h": 34,
+              "display": "block",
+              "fontSize": "13px",
+              "padding": "2px 8px",
+              "lineHeight": "normal",
+              "whiteSpace": "nowrap"
+            }
+          ]
+        }
+      ]
+    },
+    "dups": {
+      "pills": 3,
+      "measure": {
+        "items": 1,
+        "first": {
+          "key": {
+            "fs": "13px",
+            "lh": "17.55px",
+            "weight": "600"
+          },
+          "title": {
+            "fs": "13px",
+            "lh": "17.55px",
+            "weight": "450"
+          },
+          "type": {
+            "fs": "13px",
+            "lh": "17.55px",
+            "weight": "450"
+          },
+          "rate": {
+            "fs": "13px",
+            "lh": "17.55px",
+            "weight": "450"
+          },
+          "texts": [
+            {
+              "cls": "dup-key",
+              "text": "1003"
+            },
+            {
+              "cls": "dup-title",
+              "text": "Системный аналитик в проект Альфа-3 (бан"
+            },
+            {
+              "cls": "dup-type",
+              "text": "Прямой"
+            },
+            {
+              "cls": "dup-rate",
+              "text": "2 800"
+            },
+            {
+              "cls": "dup-pct",
+              "text": "87%"
+            },
+            {
+              "cls": "cls",
+              "text": "Похожая"
+            }
+          ]
+        },
+        "allKeysFs": [
+          "13px"
+        ]
+      }
+    },
+    "regress": {
+      "chip": {
+        "fs": "14px",
+        "lh": "NaN"
+      },
+      "client": {
+        "fs": "14px",
+        "lh": "NaN"
+      },
+      "pager": {
+        "fs": "13px",
+        "lh": "15.08"
+      },
+      "assign_align": {
+        "assignLeft": 1129.875,
+        "resumeLeft": 1129.875,
+        "actionsLeft": 1129.875,
+        "aligned": true,
+        "assignFs": "14px",
+        "resumeFs": "14px"
+      },
+      "resumes_td": {
+        "fs": "14px",
+        "lh": "18.9px"
+      }
+    },
+    "kebab": {
+      "rows": 21,
+      "first": {
+        "cellRight": 1255,
+        "kebabRight": 1243,
+        "gap": 12,
+        "textAlign": "right"
+      },
+      "last": {
+        "cellRight": 1255,
+        "kebabRight": 1243,
+        "gap": 12,
+        "textAlign": "right"
+      }
+    },
+    "bench": {
+      "title": "Добавить кандидата внешнего бэнча",
+      "meta": "Кандидат получит статус «Внешн. бэнч» и участвует в сопоставлении",
+      "hints": [
+        "Если РО не указан, у кандидата будет «Без РО»",
+        "Допустимые форматы: .doc, .docx. Не более 10 МБ, один файл."
+      ],
+      "legend": "Роли",
+      "bodyText": "Добавить кандидата внешнего бэнчаКандидат получит статус «Внешн. бэнч» и участвует в сопоставленииИмяРОБез РОЕсли РО не указан, у кандидата будет «Без РО»Роли1CBiBitrixDWHDataPMProductRPAБАДругаяСАСА/БАТех писДобавить основное CVДопустимые форматы: .doc, .docx. Не более 10 МБ, один файл.ОтменаСохранить",
+      "hasFrId": false,
+      "chipsCount": 13,
+      "unselectedChip": {
+        "text": "1C",
+        "bg": "rgb(247, 249, 254)",
+        "border": "rgb(221, 227, 234)",
+        "color": "rgb(26, 102, 217)",
+        "fontSize": "14px",
+        "lh": "normal"
+      },
+      "selectedChip": {
+        "text": "1C",
+        "bg": "rgb(216, 230, 251)",
+        "border": "rgb(26, 102, 217)",
+        "color": "rgb(26, 102, 217)",
+        "fontSize": "14px",
+        "lh": "normal",
+        "before": "\"✓ \"",
+        "height": 34
+      }
+    }
+  },
+  {
+    "tag": "light_1024",
+    "llm": {
+      "providersCount": 3,
+      "rows": [
+        {
+          "sameRow": true,
+          "gapPx": null,
+          "spanDisplay": "flex",
+          "spanGap": "12px",
+          "spanWhiteSpace": "nowrap",
+          "buttons": [
+            {
+              "text": "Изменить",
+              "x": 817.69,
+              "y": 369.92,
+              "w": 74.64,
+              "h": 34,
+              "display": "block",
+              "fontSize": "13px",
+              "padding": "2px 8px",
+              "lineHeight": "normal",
+              "whiteSpace": "nowrap"
+            },
+            {
+              "text": "Удалить",
+              "x": 904.33,
+              "y": 369.92,
+              "w": 65.64,
+              "h": 34,
+              "display": "block",
+              "fontSize": "13px",
+              "padding": "2px 8px",
+              "lineHeight": "normal",
+              "whiteSpace": "nowrap"
+            }
+          ]
+        },
+        {
+          "sameRow": true,
+          "gapPx": null,
+          "spanDisplay": "flex",
+          "spanGap": "12px",
+          "spanWhiteSpace": "nowrap",
+          "buttons": [
+            {
+              "text": "Изменить",
+              "x": 817.69,
+              "y": 429.33,
+              "w": 74.64,
+              "h": 34,
+              "display": "block",
+              "fontSize": "13px",
+              "padding": "2px 8px",
+              "lineHeight": "normal",
+              "whiteSpace": "nowrap"
+            },
+            {
+              "text": "Удалить",
+              "x": 904.33,
+              "y": 429.33,
+              "w": 65.64,
+              "h": 34,
+              "display": "block",
+              "fontSize": "13px",
+              "padding": "2px 8px",
+              "lineHeight": "normal",
+              "whiteSpace": "nowrap"
+            }
+          ]
+        },
+        {
+          "sameRow": true,
+          "gapPx": null,
+          "spanDisplay": "flex",
+          "spanGap": "12px",
+          "spanWhiteSpace": "nowrap",
+          "buttons": [
+            {
+              "text": "Изменить",
+              "x": 817.69,
+              "y": 484.33,
+              "w": 74.64,
+              "h": 34,
+              "display": "block",
+              "fontSize": "13px",
+              "padding": "2px 8px",
+              "lineHeight": "normal",
+              "whiteSpace": "nowrap"
+            },
+            {
+              "text": "Удалить",
+              "x": 904.33,
+              "y": 484.33,
+              "w": 65.64,
+              "h": 34,
+              "display": "block",
+              "fontSize": "13px",
+              "padding": "2px 8px",
+              "lineHeight": "normal",
+              "whiteSpace": "nowrap"
+            }
+          ]
+        }
+      ]
+    },
+    "dups": {
+      "pills": 3,
+      "measure": {
+        "items": 1,
+        "first": {
+          "key": {
+            "fs": "13px",
+            "lh": "17.55px",
+            "weight": "600"
+          },
+          "title": {
+            "fs": "13px",
+            "lh": "17.55px",
+            "weight": "450"
+          },
+          "type": {
+            "fs": "13px",
+            "lh": "17.55px",
+            "weight": "450"
+          },
+          "rate": {
+            "fs": "13px",
+            "lh": "17.55px",
+            "weight": "450"
+          },
+          "texts": [
+            {
+              "cls": "dup-key",
+              "text": "1003"
+            },
+            {
+              "cls": "dup-title",
+              "text": "Системный аналитик в проект Альфа-3 (бан"
+            },
+            {
+              "cls": "dup-type",
+              "text": "Прямой"
+            },
+            {
+              "cls": "dup-rate",
+              "text": "2 800"
+            },
+            {
+              "cls": "dup-pct",
+              "text": "87%"
+            },
+            {
+              "cls": "cls",
+              "text": "Похожая"
+            }
+          ]
+        },
+        "allKeysFs": [
+          "13px"
+        ]
+      }
+    },
+    "regress": {
+      "chip": {
+        "fs": "14px",
+        "lh": "NaN"
+      },
+      "client": {
+        "fs": "14px",
+        "lh": "NaN"
+      },
+      "pager": {
+        "fs": "13px",
+        "lh": "15.08"
+      },
+      "assign_align": {
+        "assignLeft": 873.875,
+        "resumeLeft": 873.875,
+        "actionsLeft": 873.875,
+        "aligned": true,
+        "assignFs": "14px",
+        "resumeFs": "14px"
+      },
+      "resumes_td": {
+        "fs": "14px",
+        "lh": "18.9px"
+      }
+    },
+    "kebab": {
+      "rows": 21,
+      "first": {
+        "cellRight": 999,
+        "kebabRight": 987,
+        "gap": 12,
+        "textAlign": "right"
+      },
+      "last": {
+        "cellRight": 999,
+        "kebabRight": 987,
+        "gap": 12,
+        "textAlign": "right"
+      }
+    },
+    "bench": {
+      "title": "Добавить кандидата внешнего бэнча",
+      "meta": "Кандидат получит статус «Внешн. бэнч» и участвует в сопоставлении",
+      "hints": [
+        "Если РО не указан, у кандидата будет «Без РО»",
+        "Допустимые форматы: .doc, .docx. Не более 10 МБ, один файл."
+      ],
+      "legend": "Роли",
+      "bodyText": "Добавить кандидата внешнего бэнчаКандидат получит статус «Внешн. бэнч» и участвует в сопоставленииИмяРОБез РОЕсли РО не указан, у кандидата будет «Без РО»Роли1CBiBitrixDWHDataPMProductRPAБАДругаяСАСА/БАТех писДобавить основное CVДопустимые форматы: .doc, .docx. Не более 10 МБ, один файл.ОтменаСохранить",
+      "hasFrId": false,
+      "chipsCount": 13,
+      "unselectedChip": {
+        "text": "1C",
+        "bg": "rgb(247, 249, 254)",
+        "border": "rgb(221, 227, 234)",
+        "color": "rgb(26, 102, 217)",
+        "fontSize": "14px",
+        "lh": "normal"
+      },
+      "selectedChip": {
+        "text": "1C",
+        "bg": "rgb(216, 230, 251)",
+        "border": "rgb(26, 102, 217)",
+        "color": "rgb(26, 102, 217)",
+        "fontSize": "14px",
+        "lh": "normal",
+        "before": "\"✓ \"",
+        "height": 34
+      }
+    }
+  },
+  {
+    "tag": "dark_1280",
+    "llm": {
+      "providersCount": 3,
+      "rows": [
+        {
+          "sameRow": true,
+          "gapPx": null,
+          "spanDisplay": "flex",
+          "spanGap": "12px",
+          "spanWhiteSpace": "nowrap",
+          "buttons": [
+            {
+              "text": "Изменить",
+              "x": 1054.16,
+              "y": 353.69,
+              "w": 74.64,
+              "h": 34,
+              "display": "block",
+              "fontSize": "13px",
+              "padding": "2px 8px",
+              "lineHeight": "normal",
+              "whiteSpace": "nowrap"
+            },
+            {
+              "text": "Удалить",
+              "x": 1140.8,
+              "y": 353.69,
+              "w": 65.64,
+              "h": 34,
+              "display": "block",
+              "fontSize": "13px",
+              "padding": "2px 8px",
+              "lineHeight": "normal",
+              "whiteSpace": "nowrap"
+            }
+          ]
+        },
+        {
+          "sameRow": true,
+          "gapPx": null,
+          "spanDisplay": "flex",
+          "spanGap": "12px",
+          "spanWhiteSpace": "nowrap",
+          "buttons": [
+            {
+              "text": "Изменить",
+              "x": 1054.16,
+              "y": 408.69,
+              "w": 74.64,
+              "h": 34,
+              "display": "block",
+              "fontSize": "13px",
+              "padding": "2px 8px",
+              "lineHeight": "normal",
+              "whiteSpace": "nowrap"
+            },
+            {
+              "text": "Удалить",
+              "x": 1140.8,
+              "y": 408.69,
+              "w": 65.64,
+              "h": 34,
+              "display": "block",
+              "fontSize": "13px",
+              "padding": "2px 8px",
+              "lineHeight": "normal",
+              "whiteSpace": "nowrap"
+            }
+          ]
+        },
+        {
+          "sameRow": true,
+          "gapPx": null,
+          "spanDisplay": "flex",
+          "spanGap": "12px",
+          "spanWhiteSpace": "nowrap",
+          "buttons": [
+            {
+              "text": "Изменить",
+              "x": 1054.16,
+              "y": 463.69,
+              "w": 74.64,
+              "h": 34,
+              "display": "block",
+              "fontSize": "13px",
+              "padding": "2px 8px",
+              "lineHeight": "normal",
+              "whiteSpace": "nowrap"
+            },
+            {
+              "text": "Удалить",
+              "x": 1140.8,
+              "y": 463.69,
+              "w": 65.64,
+              "h": 34,
+              "display": "block",
+              "fontSize": "13px",
+              "padding": "2px 8px",
+              "lineHeight": "normal",
+              "whiteSpace": "nowrap"
+            }
+          ]
+        }
+      ]
+    },
+    "dups": {
+      "pills": 3,
+      "measure": {
+        "items": 1,
+        "first": {
+          "key": {
+            "fs": "13px",
+            "lh": "17.55px",
+            "weight": "600"
+          },
+          "title": {
+            "fs": "13px",
+            "lh": "17.55px",
+            "weight": "450"
+          },
+          "type": {
+            "fs": "13px",
+            "lh": "17.55px",
+            "weight": "450"
+          },
+          "rate": {
+            "fs": "13px",
+            "lh": "17.55px",
+            "weight": "450"
+          },
+          "texts": [
+            {
+              "cls": "dup-key",
+              "text": "1003"
+            },
+            {
+              "cls": "dup-title",
+              "text": "Системный аналитик в проект Альфа-3 (бан"
+            },
+            {
+              "cls": "dup-type",
+              "text": "Прямой"
+            },
+            {
+              "cls": "dup-rate",
+              "text": "2 800"
+            },
+            {
+              "cls": "dup-pct",
+              "text": "87%"
+            },
+            {
+              "cls": "cls",
+              "text": "Похожая"
+            }
+          ]
+        },
+        "allKeysFs": [
+          "13px"
+        ]
+      }
+    },
+    "regress": {
+      "chip": {
+        "fs": "14px",
+        "lh": "NaN"
+      },
+      "client": {
+        "fs": "14px",
+        "lh": "NaN"
+      },
+      "pager": {
+        "fs": "13px",
+        "lh": "15.08"
+      },
+      "assign_align": {
+        "assignLeft": 1129.875,
+        "resumeLeft": 1129.875,
+        "actionsLeft": 1129.875,
+        "aligned": true,
+        "assignFs": "14px",
+        "resumeFs": "14px"
+      },
+      "resumes_td": {
+        "fs": "14px",
+        "lh": "18.9px"
+      }
+    },
+    "kebab": {
+      "rows": 21,
+      "first": {
+        "cellRight": 1255,
+        "kebabRight": 1243,
+        "gap": 12,
+        "textAlign": "right"
+      },
+      "last": {
+        "cellRight": 1255,
+        "kebabRight": 1243,
+        "gap": 12,
+        "textAlign": "right"
+      }
+    },
+    "bench": {
+      "title": "Добавить кандидата внешнего бэнча",
+      "meta": "Кандидат получит статус «Внешн. бэнч» и участвует в сопоставлении",
+      "hints": [
+        "Если РО не указан, у кандидата будет «Без РО»",
+        "Допустимые форматы: .doc, .docx. Не более 10 МБ, один файл."
+      ],
+      "legend": "Роли",
+      "bodyText": "Добавить кандидата внешнего бэнчаКандидат получит статус «Внешн. бэнч» и участвует в сопоставленииИмяРОБез РОЕсли РО не указан, у кандидата будет «Без РО»Роли1CBiBitrixDWHDataPMProductRPAБАДругаяСАСА/БАТех писДобавить основное CVДопустимые форматы: .doc, .docx. Не более 10 МБ, один файл.ОтменаСохранить",
+      "hasFrId": false,
+      "chipsCount": 13,
+      "unselectedChip": {
+        "text": "1C",
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgb(50, 63, 75)",
+        "color": "rgb(62, 142, 247)",
+        "fontSize": "14px",
+        "lh": "normal"
+      },
+      "selectedChip": {
+        "text": "1C",
+        "bg": "rgb(35, 44, 55)",
+        "border": "rgb(62, 142, 247)",
+        "color": "rgb(62, 142, 247)",
+        "fontSize": "14px",
+        "lh": "normal",
+        "before": "\"✓ \"",
+        "height": 34
+      }
+    }
+  },
+  {
+    "tag": "dark_1024",
+    "llm": {
+      "providersCount": 3,
+      "rows": [
+        {
+          "sameRow": true,
+          "gapPx": null,
+          "spanDisplay": "flex",
+          "spanGap": "12px",
+          "spanWhiteSpace": "nowrap",
+          "buttons": [
+            {
+              "text": "Изменить",
+              "x": 817.69,
+              "y": 369.92,
+              "w": 74.64,
+              "h": 34,
+              "display": "block",
+              "fontSize": "13px",
+              "padding": "2px 8px",
+              "lineHeight": "normal",
+              "whiteSpace": "nowrap"
+            },
+            {
+              "text": "Удалить",
+              "x": 904.33,
+              "y": 369.92,
+              "w": 65.64,
+              "h": 34,
+              "display": "block",
+              "fontSize": "13px",
+              "padding": "2px 8px",
+              "lineHeight": "normal",
+              "whiteSpace": "nowrap"
+            }
+          ]
+        },
+        {
+          "sameRow": true,
+          "gapPx": null,
+          "spanDisplay": "flex",
+          "spanGap": "12px",
+          "spanWhiteSpace": "nowrap",
+          "buttons": [
+            {
+              "text": "Изменить",
+              "x": 817.69,
+              "y": 429.33,
+              "w": 74.64,
+              "h": 34,
+              "display": "block",
+              "fontSize": "13px",
+              "padding": "2px 8px",
+              "lineHeight": "normal",
+              "whiteSpace": "nowrap"
+            },
+            {
+              "text": "Удалить",
+              "x": 904.33,
+              "y": 429.33,
+              "w": 65.64,
+              "h": 34,
+              "display": "block",
+              "fontSize": "13px",
+              "padding": "2px 8px",
+              "lineHeight": "normal",
+              "whiteSpace": "nowrap"
+            }
+          ]
+        },
+        {
+          "sameRow": true,
+          "gapPx": null,
+          "spanDisplay": "flex",
+          "spanGap": "12px",
+          "spanWhiteSpace": "nowrap",
+          "buttons": [
+            {
+              "text": "Изменить",
+              "x": 817.69,
+              "y": 484.33,
+              "w": 74.64,
+              "h": 34,
+              "display": "block",
+              "fontSize": "13px",
+              "padding": "2px 8px",
+              "lineHeight": "normal",
+              "whiteSpace": "nowrap"
+            },
+            {
+              "text": "Удалить",
+              "x": 904.33,
+              "y": 484.33,
+              "w": 65.64,
+              "h": 34,
+              "display": "block",
+              "fontSize": "13px",
+              "padding": "2px 8px",
+              "lineHeight": "normal",
+              "whiteSpace": "nowrap"
+            }
+          ]
+        }
+      ]
+    },
+    "dups": {
+      "pills": 3,
+      "measure": {
+        "items": 1,
+        "first": {
+          "key": {
+            "fs": "13px",
+            "lh": "17.55px",
+            "weight": "600"
+          },
+          "title": {
+            "fs": "13px",
+            "lh": "17.55px",
+            "weight": "450"
+          },
+          "type": {
+            "fs": "13px",
+            "lh": "17.55px",
+            "weight": "450"
+          },
+          "rate": {
+            "fs": "13px",
+            "lh": "17.55px",
+            "weight": "450"
+          },
+          "texts": [
+            {
+              "cls": "dup-key",
+              "text": "1003"
+            },
+            {
+              "cls": "dup-title",
+              "text": "Системный аналитик в проект Альфа-3 (бан"
+            },
+            {
+              "cls": "dup-type",
+              "text": "Прямой"
+            },
+            {
+              "cls": "dup-rate",
+              "text": "2 800"
+            },
+            {
+              "cls": "dup-pct",
+              "text": "87%"
+            },
+            {
+              "cls": "cls",
+              "text": "Похожая"
+            }
+          ]
+        },
+        "allKeysFs": [
+          "13px"
+        ]
+      }
+    },
+    "regress": {
+      "chip": {
+        "fs": "14px",
+        "lh": "NaN"
+      },
+      "client": {
+        "fs": "14px",
+        "lh": "NaN"
+      },
+      "pager": {
+        "fs": "13px",
+        "lh": "15.08"
+      },
+      "assign_align": {
+        "assignLeft": 873.875,
+        "resumeLeft": 873.875,
+        "actionsLeft": 873.875,
+        "aligned": true,
+        "assignFs": "14px",
+        "resumeFs": "14px"
+      },
+      "resumes_td": {
+        "fs": "14px",
+        "lh": "18.9px"
+      }
+    },
+    "kebab": {
+      "rows": 21,
+      "first": {
+        "cellRight": 999,
+        "kebabRight": 987,
+        "gap": 12,
+        "textAlign": "right"
+      },
+      "last": {
+        "cellRight": 999,
+        "kebabRight": 987,
+        "gap": 12,
+        "textAlign": "right"
+      }
+    },
+    "bench": {
+      "title": "Добавить кандидата внешнего бэнча",
+      "meta": "Кандидат получит статус «Внешн. бэнч» и участвует в сопоставлении",
+      "hints": [
+        "Если РО не указан, у кандидата будет «Без РО»",
+        "Допустимые форматы: .doc, .docx. Не более 10 МБ, один файл."
+      ],
+      "legend": "Роли",
+      "bodyText": "Добавить кандидата внешнего бэнчаКандидат получит статус «Внешн. бэнч» и участвует в сопоставленииИмяРОБез РОЕсли РО не указан, у кандидата будет «Без РО»Роли1CBiBitrixDWHDataPMProductRPAБАДругаяСАСА/БАТех писДобавить основное CVДопустимые форматы: .doc, .docx. Не более 10 МБ, один файл.ОтменаСохранить",
+      "hasFrId": false,
+      "chipsCount": 13,
+      "unselectedChip": {
+        "text": "1C",
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgb(50, 63, 75)",
+        "color": "rgb(62, 142, 247)",
+        "fontSize": "14px",
+        "lh": "normal"
+      },
+      "selectedChip": {
+        "text": "1C",
+        "bg": "rgb(35, 44, 55)",
+        "border": "rgb(62, 142, 247)",
+        "color": "rgb(62, 142, 247)",
+        "fontSize": "14px",
+        "lh": "normal",
+        "before": "\"✓ \"",
+        "height": 34
+      }
+    }
+  }
+]

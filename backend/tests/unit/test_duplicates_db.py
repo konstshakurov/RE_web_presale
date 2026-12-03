@@ -8,7 +8,6 @@ from __future__ import annotations
 import os
 
 import pytest
-from psycopg_pool import ConnectionPool
 
 from app.app_repo import create_pool
 from app.sync.repo import SyncRepo

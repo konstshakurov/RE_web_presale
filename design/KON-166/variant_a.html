@@ -1,6 +1,10 @@
 <!doctype html>
 <!--
-  KON-166 (Pre.UX-16) · Вариант A — «Потребности», раунд 9 (правка владельца 03.12.2026:
+  KON-166 (Pre.UX-16) · Вариант A — «Потребности», раунд 10 (правка владельца 03.12.2026,
+  день): шеврон селекта — с отступом ~12px от правого края (эталон — поле «РО» блока
+  фильтров KON-167): пейджер «На странице» переведён на кастомный SVG-шеврон, у «LLM по
+  умолчанию» отступ увеличен 8px → 12px (padding-right 30px); «Создана ▼» — всегда в одну
+  строку (th.c-created nowrap). Предыдущий раунд 9 (правка владельца 03.12.2026:
   столбец «Клиент» — длина названия max 22 символа, длиннее — обрезка по символам «...»;
   демо — строка 5990: «ООО Глобал Логистик интеграция» → «ООО Глобал Логистик ин...»).
   Предыдущий раунд 8 (Pre.UX-19: унификация 14px/1.35
@@ -213,6 +217,9 @@
   th.c-key{width:60px} th.c-author{width:110px} th.c-status{width:200px}
   th.c-client{width:150px} th.c-contract{width:96px} th.c-rate{width:112px}
   th.c-cand{width:110px} th.c-created{width:132px} th.c-acts{width:44px}
+  /* Правка владельца 03.12 (день): сортировка «Создана ▼» — всегда в одну строку,
+     без переноса «▼» при любом масштабе (подтверждено на 1024/1280) */
+  th.c-created { white-space:nowrap; }
 
   td .key { color:var(--n-blue); text-decoration:underline; text-underline-offset:2px; }
   td .title { display:block; }
@@ -332,12 +339,13 @@
   .cands-head .calc { font-size:13px; color:var(--muted); line-height:1.35; }
   .calc .stale { color:var(--warn,#8f5c10); font-weight:600; }
   .cands-head .ctl { margin-left:auto; display:flex; gap:8px; align-items:center; }
-  /* Селект «LLM по умолчанию»: высота 34px как у иконка-кнопок (раунд 7); шеврон с отступом от края */
+  /* Селект «LLM по умолчанию»: высота 34px как у иконка-кнопок (раунд 7); шеврон с отступом
+     ~12px от края (правка владельца 03.12, день; было 8px), padding-right 30px */
   .cands select {
     appearance:none; height:34px; border:1px solid var(--border); border-radius:8px;
-    background:var(--field-bg); color:var(--text); font-size:12.5px; padding:0 26px 0 8px;
+    background:var(--field-bg); color:var(--text); font-size:12.5px; padding:0 30px 0 8px;
     background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12' fill='none' stroke='%235a6a7f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 4.5 2.5 3 2.5-3'/%3E%3C/svg%3E");
-    background-repeat:no-repeat; background-position:right 8px center;
+    background-repeat:no-repeat; background-position:right 12px center;
   }
   [data-theme="dark"] .cands select {
     background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12' fill='none' stroke='%239aa5b1' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 4.5 2.5 3 2.5-3'/%3E%3C/svg%3E");
@@ -390,9 +398,17 @@
   }
   .pager button:disabled { opacity:.5; cursor:default; }
   .pager label { display:flex; gap:8px; align-items:center; }
+  /* Правка владельца 03.12 (день): «На странице» переведён на кастомный шеврон
+     с отступом ~12px от правого края (эталон — поле «РО» фильтров KON-167) */
   .pager select {
+    appearance:none; -webkit-appearance:none; cursor:pointer;
     border:1px solid var(--border); border-radius:8px; background:var(--field-bg);
-    color:var(--text); font-size:13px; padding:5px 8px;
+    color:var(--text); font-size:13px; padding:5px 30px 5px 8px;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12' fill='none' stroke='%235a6a7f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 4.5 2.5 3 2.5-3'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 12px center;
+  }
+  [data-theme="dark"] .pager select {
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12' fill='none' stroke='%239aa5b1' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 4.5 2.5 3 2.5-3'/%3E%3C/svg%3E");
   }
 
   .chev { display:inline-flex; }
@@ -403,7 +419,7 @@
 <!-- Служебная панель прототипа — не часть интерфейса -->
 <div class="proto">
   <b>KON-166 · Прототип · Вариант A</b>
-  <span class="dim">раунд 8 — унификация 14px/1.35 по мандату владельца 03.12.2026 (Pre.UX-19)</span>
+  <span class="dim">раунд 10 — шеврон селектов 12px, «Создана ▼» nowrap (правка владельца 03.12)</span>
   <span style="flex:1"></span>
   <label>Тема <select id="themeSel"><option value="light">светлая (А2)</option><option value="dark">тёмная</option></select></label>
   <label>Ширина <select id="wSel"><option value="1280">1280</option><option value="1024">1024</option></select></label>

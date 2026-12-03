@@ -2,6 +2,10 @@
 <!--
   KON-167 (Pre.UX-17) · Раздел «Резюме» — раунд 7 (Pre.UX-19: унификация 14px/1.35
   по мандату владельца 03.12.2026 — прототип становится эталоном для фронтенда).
+  Раунд 8 (правка владельца 03.12.2026, день): шеврон ВСЕХ селектов — с отступом ~12px
+  от правого края (эталон вида — поле «РО» блока фильтров); нативные селекты («РО»,
+  «Условие», «LLM по умолчанию», пейджер «На странице», «РО» модалки bench) переведены
+  на тот же кастомный SVG-шеврон, что в KON-166/168; padding-right увеличен до 30px.
   Раунд 7: чипы статусов, «+ Добавить CV», «+ Добавить», статус-пилюли, поле поиска
   и кнопки меню — 14px; строки таблицы — 14px; line-height 1.35 во всех столбцах
   (включая роли и статус-облачка); подсказки/строки итогов/пейджер — 13px/1.35;
@@ -348,13 +352,33 @@
   .m-actions { display:flex; gap:8px; justify-content:flex-end; margin-top:20px; }
 
   .chev { display:inline-flex; }
+
+  /* Правка владельца 03.12 (день): шеврон селекта — с отступом ~12px от правого края
+     (эталон вида — поле «РО» блока фильтров). Применено ко ВСЕМ селектам прототипа:
+     «РО» (фильтры), «Условие», «LLM по умолчанию» (семантический поиск),
+     «На странице» (пейджер), «РО» (модалка bench). Нативные селекты переведены на
+     тот же кастомный SVG-шеврон, что в KON-166/168, — вид поля «РО» сохранён. */
+  .field select, .matchsel, .pager select, .modal .sel {
+    appearance:none; -webkit-appearance:none; cursor:pointer;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12' fill='none' stroke='%235a6a7f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 4.5 2.5 3 2.5-3'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 12px center;
+  }
+  [data-theme="dark"] .field select, [data-theme="dark"] .matchsel,
+  [data-theme="dark"] .pager select, [data-theme="dark"] .modal .sel {
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12' fill='none' stroke='%239aa5b1' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 4.5 2.5 3 2.5-3'/%3E%3C/svg%3E");
+  }
+  /* padding-right увеличен: текст не заходит под шеврон (12px отступ + 10px шеврон + зазор) */
+  .field select { padding:0 30px 0 10px; }
+  .matchsel { padding:0 30px 0 8px; }
+  .pager select { padding:5px 30px 5px 8px; }
+  .modal .sel { padding:0 30px 0 10px; }
 </style>
 </head>
 <body>
 <!-- Служебная панель прототипа — не часть интерфейса -->
 <div class="proto">
   <b>KON-167 · Прототип · Раздел «Резюме»</b>
-  <span class="dim">раунд 7 — 14px/1.35 (мандат 03.12.2026) + модалка bench (эталон, Pre.UX-19)</span>
+  <span class="dim">раунд 8 — шеврон селектов 12px (правка владельца 03.12) · 14px/1.35 + модалка bench</span>
   <span style="flex:1"></span>
   <label>Тема <select id="themeSel"><option value="light">светлая (А2)</option><option value="dark">тёмная</option></select></label>
   <label>Ширина <select id="wSel"><option value="1280">1280</option><option value="1024">1024</option></select></label>

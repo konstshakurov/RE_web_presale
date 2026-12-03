@@ -249,7 +249,7 @@ export default function CvTemplateDialog({ needKey, employeeKey, employeeName, o
           </>
         ) : step === "confirm" ? (
           <>
-            <span className="footnote">Текст уходит во внешнюю LLM обезличенным (FR-023).</span>
+            <span className="footnote">Текст уходит во внешнюю LLM обезличенным.</span>
             <span style={{ flex: 1 }} />
             <button type="button" className="btn" onClick={() => {
               setConfirming(false);
@@ -380,7 +380,7 @@ export default function CvTemplateDialog({ needKey, employeeKey, employeeName, o
       {step === "confirm" && (
         <div className="cvtpl__progress" role="status">
           <span>
-            <strong>Отправка во внешнюю LLM</strong> — текст будет обезличен (FR-023).
+            <strong>Отправка во внешнюю LLM</strong> — текст будет обезличен.
             Подтвердите отправку.
           </span>
         </div>

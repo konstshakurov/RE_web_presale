@@ -1,0 +1,1083 @@
+# Compare19: machine-diff computed proto ↔ stand
+
+
+
+Всего расхождений свойств: **639**
+
+
+
+### needs_light_1280
+- **topbar** (proto: `.topbar` · stand: `.topbar`)
+  - `height`: прототип = `56px`, стенд = `64px`
+  - `gap`: прототип = `28px`, стенд = `20px`
+  - `align-items`: прототип = `stretch`, стенд = `center`
+- **brand_word** (proto: `.brand__word` · stand: `.topbar__word`)
+  - `width`: прототип = `69.6406px`, стенд = `70.6562px`
+- **nav** (proto: `.topnav` · stand: `.topbar__nav`)
+  - `gap`: прототип = `4px`, стенд = `2px`
+  - `высота,px`: прототип = `56`, стенд = `64`
+- **nav_link** (proto: `.topnav a:not(.active)` · stand: `.topbar__nav a:not(.active)`)
+  - `color`: прототип = `rgb(255, 255, 255)`, стенд = `rgb(203, 210, 217)`
+- **nav_active** (proto: `.topnav a.active` · stand: `.topbar__nav a.active`)
+  - `font-weight`: прототип = `500`, стенд = `450`
+  - `margin-top`: прототип = `8px`, стенд = `0px`
+  - `высота,px`: прототип = `48`, стенд = `56`
+- **topuser** (proto: `.topuser` · stand: `.topbar__user`)
+  - `высота,px`: прототип = `56`, стенд = `36`
+- **badge_admin** (proto: `.badge-admin` · stand: `.topbar__badge`)
+  - `border-radius`: прототип = `999px`, стенд = `11px`
+  - `padding`: прототип = `3px 10px`, стенд = `0px 8px 0px 6px`
+  - `height`: прототип = `19.3281px`, стенд = `22px`
+  - `высота,px`: прототип = `19.3`, стенд = `22`
+  - `ширина,px`: прототип = `57`, стенд = `70.6`
+- **logout** (proto: `.iconbtn` · stand: `.topbar__out`)
+  - `color`: прототип = `rgb(255, 255, 255)`, стенд = `rgba(255, 255, 255, 0.75)`
+  - `width`: прототип = `30px`, стенд = `36px`
+  - `height`: прототип = `20px`, стенд = `36px`
+  - `высота,px`: прототип = `20`, стенд = `36`
+  - `ширина,px`: прототип = `30`, стенд = `36`
+- **page_head** (proto: `.page-head` · stand: `.page-head`)
+  - `margin`: прототип = `22px 0px 14px`, стенд = `0px 0px 4px`
+  - `align-items`: прототип = `center`, стенд = `flow-end`
+- **h1** (proto: `h1` · stand: `.page-head h1`)
+  - `margin`: прототип = `0px`, стенд = `21px 0px 12px`
+- **chips** (proto: `.chips` · stand: `nav.filter`)
+  - `margin`: прототип = `0px 0px 14px`, стенд = `8px 0px 16px`
+- **chip** (proto: `.chip` · stand: `.filter__item`)
+  - `background`: прототип = `rgb(247, 249, 254) none repeat scroll 0% 0% / auto padding-box border-box`, стенд = `rgb(216, 230, 251) none repeat scroll 0% 0% / auto padding-box border-box`
+  - `border-color`: прототип = `rgb(221, 227, 234)`, стенд = `rgb(26, 102, 217)`
+- **filters** (proto: `.filters` · stand: `.nfilters`)
+  - `padding`: прототип = `12px`, стенд = `10px 16px`
+  - `gap`: прототип = `10px`, стенд = `normal`
+  - `margin-bottom`: прототип = `8px`, стенд = `12px`
+  - `высота,px`: прототип = `66`, стенд = `62`
+- **search_lead** (proto: `.f-search .lead` · stand: `.nfilters .nsearch .lead`)
+  - `высота,px`: прототип = `19.2`, стенд = `16`
+- **datebox** (proto: `.f-dates` · stand: `.datebox`)
+  - `gap`: прототип = `8px`, стенд = `6px`
+- **date_input** (proto: `.f-dates .f-date` · stand: `.nfilters .datebox input[type=date]`)
+  - `height`: прототип = `16.2344px`, стенд = `32px`
+  - `высота,px`: прототип = `16.2`, стенд = `32`
+- **tablewrap** (proto: `.tablewrap` · stand: `table.needs`)
+  - `высота,px`: прототип = `1085.2`, стенд = `944.6`
+- **th** (proto: `thead th` · stand: `table.needs thead th`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `color`: прототип = `rgb(90, 106, 127)`, стенд = `rgb(30, 41, 59)`
+  - `border-bottom-width`: прототип = `1px`, стенд = `0px`
+  - `border-bottom-color`: прототип = `rgb(221, 227, 234)`, стенд = `rgb(30, 41, 59)`
+  - `высота,px`: прототип = `36.1`, стенд = `38`
+- **td** (proto: `tbody td` · stand: `table.needs tbody td`)
+  - `border-top-color`: прототип = `rgb(30, 41, 59)`, стенд = `rgb(221, 227, 234)`
+  - `высота,px`: прототип = `95.6`, стенд = `49`
+- **status** (proto: `.status` · stand: `.needs td .status`)
+  - `padding`: прототип = `5px 10px`, стенд = `3px 10px`
+  - `background-color`: прототип = `rgb(220, 244, 231)`, стенд = `rgb(253, 239, 207)`
+  - `color`: прототип = `rgb(18, 99, 63)`, стенд = `rgb(118, 74, 0)`
+  - `высота,px`: прототип = `28.9`, стенд = `22`
+- **status_info** (proto: `.status--info` · stand: `.needs .status--info`)
+  - `высота,px`: прототип = `28.9`, стенд = `22`
+- **status_warn** (proto: `.status--warn` · stand: `.needs .status--warn`)
+  - `высота,px`: прототип = `28.9`, стенд = `22`
+- **menu** (proto: `.menu` · stand: `.menu`)
+  - `min-width`: прототип = `160px`, стенд = `200px`
+- **pager** (proto: `.pager` · stand: `.pager--page`)
+  - `line-height`: прототип = `17.55px`, стенд = `15.08px`
+  - `высота,px`: прототип = `31.5`, стенд = `29`
+- **pager_btn** (proto: `.pager .pg-btns button` · stand: `.pager--page .pg-btns button`)
+  - `height`: прототип = `31.5469px`, стенд = `29px`
+  - `высота,px`: прототип = `31.5`, стенд = `29`
+- **cands** (proto: `.cands` · stand: `.candidates-block`)
+  - `высота,px`: прототип = `247.9`, стенд = `572.7`
+- **cands_h3** (proto: `.cands-head h3` · stand: `.candidates-block__head`)
+  - `font-size`: прототип = `15px`, стенд = `13px`
+  - `font-weight`: прототип = `700`, стенд = `450`
+  - `margin`: прототип = `0px`, стенд = `8px 0px 2px`
+  - `высота,px`: прототип = `17.4`, стенд = `34`
+- **cand_card** (proto: `.cand-card` · stand: `.cand-card`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `line-height`: прототип = `17.55px`, стенд = `18.9px`
+  - `margin-top`: прототип = `8px`, стенд = `0px`
+- **cand_name** (proto: `.cand-name` · stand: `.cand-name`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+- **pct** (proto: `.pct` · stand: `.pct`)
+  - `background-color`: прототип = `rgb(201, 239, 220)`, стенд = `rgb(244, 199, 195)`
+  - `color`: прототип = `rgb(11, 92, 62)`, стенд = `rgb(143, 29, 20)`
+- **cand_skills** (proto: `.cand-skills` · stand: `.cand-skills`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+- **btn_sec** (proto: `.btn-sec` · stand: `.cand-card button.act`)
+  - `padding`: прототип = `0px`, стенд = `6px 8px`
+  - `высота,px`: прототип = `18.9`, стенд = `30.9`
+- **rules_stamp** (proto: `.rules-stamp` · stand: `.rules-stamp`)
+  - `font-size`: прототип = `14px`, стенд = `12px`
+
+
+### needs_light_1920
+- НЕТ ПАРНОГО ДАМПА СТЕНДА
+
+
+### needs_dark_1280
+- **topbar** (proto: `.topbar` · stand: `.topbar`)
+  - `height`: прототип = `56px`, стенд = `64px`
+  - `gap`: прототип = `28px`, стенд = `20px`
+  - `align-items`: прототип = `stretch`, стенд = `center`
+- **brand_word** (proto: `.brand__word` · stand: `.topbar__word`)
+  - `width`: прототип = `69.6406px`, стенд = `70.6562px`
+- **nav** (proto: `.topnav` · stand: `.topbar__nav`)
+  - `gap`: прототип = `4px`, стенд = `2px`
+  - `высота,px`: прототип = `56`, стенд = `64`
+- **nav_link** (proto: `.topnav a:not(.active)` · stand: `.topbar__nav a:not(.active)`)
+  - `color`: прототип = `rgb(255, 255, 255)`, стенд = `rgb(203, 210, 217)`
+- **nav_active** (proto: `.topnav a.active` · stand: `.topbar__nav a.active`)
+  - `font-weight`: прототип = `500`, стенд = `450`
+  - `margin-top`: прототип = `8px`, стенд = `0px`
+  - `высота,px`: прототип = `48`, стенд = `56`
+- **topuser** (proto: `.topuser` · stand: `.topbar__user`)
+  - `высота,px`: прототип = `56`, стенд = `36`
+- **badge_admin** (proto: `.badge-admin` · stand: `.topbar__badge`)
+  - `border-radius`: прототип = `999px`, стенд = `11px`
+  - `padding`: прототип = `3px 10px`, стенд = `0px 8px 0px 6px`
+  - `height`: прототип = `19.3281px`, стенд = `22px`
+  - `высота,px`: прототип = `19.3`, стенд = `22`
+  - `ширина,px`: прототип = `57`, стенд = `70.6`
+- **logout** (proto: `.iconbtn` · stand: `.topbar__out`)
+  - `color`: прототип = `rgb(255, 255, 255)`, стенд = `rgba(255, 255, 255, 0.75)`
+  - `width`: прототип = `30px`, стенд = `36px`
+  - `height`: прототип = `20px`, стенд = `36px`
+  - `высота,px`: прототип = `20`, стенд = `36`
+  - `ширина,px`: прототип = `30`, стенд = `36`
+- **page_head** (proto: `.page-head` · stand: `.page-head`)
+  - `margin`: прототип = `22px 0px 14px`, стенд = `0px 0px 4px`
+  - `align-items`: прототип = `center`, стенд = `flow-end`
+- **h1** (proto: `h1` · stand: `.page-head h1`)
+  - `margin`: прототип = `0px`, стенд = `21px 0px 12px`
+- **chips** (proto: `.chips` · stand: `nav.filter`)
+  - `margin`: прототип = `0px 0px 14px`, стенд = `8px 0px 16px`
+- **chip** (proto: `.chip` · stand: `.filter__item`)
+  - `background`: прототип = `rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box`, стенд = `rgb(35, 44, 55) none repeat scroll 0% 0% / auto padding-box border-box`
+  - `border-color`: прототип = `rgb(50, 63, 75)`, стенд = `rgb(62, 142, 247)`
+- **filters** (proto: `.filters` · stand: `.nfilters`)
+  - `padding`: прототип = `12px`, стенд = `10px 16px`
+  - `gap`: прототип = `10px`, стенд = `normal`
+  - `margin-bottom`: прототип = `8px`, стенд = `12px`
+  - `высота,px`: прототип = `66`, стенд = `62`
+- **search_lead** (proto: `.f-search .lead` · stand: `.nfilters .nsearch .lead`)
+  - `высота,px`: прототип = `19.2`, стенд = `16`
+- **datebox** (proto: `.f-dates` · stand: `.datebox`)
+  - `gap`: прототип = `8px`, стенд = `6px`
+- **date_input** (proto: `.f-dates .f-date` · stand: `.nfilters .datebox input[type=date]`)
+  - `height`: прототип = `16.2344px`, стенд = `32px`
+  - `высота,px`: прототип = `16.2`, стенд = `32`
+- **tablewrap** (proto: `.tablewrap` · stand: `table.needs`)
+  - `высота,px`: прототип = `1085.2`, стенд = `944.6`
+- **th** (proto: `thead th` · stand: `table.needs thead th`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `color`: прототип = `rgb(154, 165, 177)`, стенд = `rgb(228, 231, 235)`
+  - `border-bottom-width`: прототип = `1px`, стенд = `0px`
+  - `border-bottom-color`: прототип = `rgb(50, 63, 75)`, стенд = `rgb(228, 231, 235)`
+  - `высота,px`: прототип = `36.1`, стенд = `38`
+- **td** (proto: `tbody td` · stand: `table.needs tbody td`)
+  - `border-top-color`: прототип = `rgb(228, 231, 235)`, стенд = `rgb(50, 63, 75)`
+  - `высота,px`: прототип = `95.6`, стенд = `49`
+- **status** (proto: `.status` · stand: `.needs td .status`)
+  - `padding`: прототип = `5px 10px`, стенд = `3px 10px`
+  - `высота,px`: прототип = `28.9`, стенд = `22`
+- **status_info** (proto: `.status--info` · stand: `.needs .status--info`)
+  - `высота,px`: прототип = `28.9`, стенд = `22`
+- **status_warn** (proto: `.status--warn` · stand: `.needs .status--warn`)
+  - `высота,px`: прототип = `28.9`, стенд = `22`
+- **pager** (proto: `.pager` · stand: `.pager--page`)
+  - `line-height`: прототип = `17.55px`, стенд = `15.08px`
+  - `высота,px`: прототип = `31.5`, стенд = `29`
+- **pager_btn** (proto: `.pager .pg-btns button` · stand: `.pager--page .pg-btns button`)
+  - `height`: прототип = `31.5469px`, стенд = `29px`
+  - `высота,px`: прототип = `31.5`, стенд = `29`
+- **cands** (proto: `.cands` · stand: `.candidates-block`)
+  - `высота,px`: прототип = `247.9`, стенд = `572.7`
+- **cands_h3** (proto: `.cands-head h3` · stand: `.candidates-block__head`)
+  - `font-size`: прототип = `15px`, стенд = `13px`
+  - `font-weight`: прототип = `700`, стенд = `450`
+  - `margin`: прототип = `0px`, стенд = `8px 0px 2px`
+  - `высота,px`: прототип = `17.4`, стенд = `34`
+- **cand_card** (proto: `.cand-card` · stand: `.cand-card`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `line-height`: прототип = `17.55px`, стенд = `18.9px`
+  - `margin-top`: прототип = `8px`, стенд = `0px`
+- **cand_name** (proto: `.cand-name` · stand: `.cand-name`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+- **pct** (proto: `.pct` · stand: `.pct`)
+  - `background-color`: прототип = `rgb(201, 239, 220)`, стенд = `rgb(244, 199, 195)`
+  - `color`: прототип = `rgb(11, 92, 62)`, стенд = `rgb(143, 29, 20)`
+- **cand_skills** (proto: `.cand-skills` · stand: `.cand-skills`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+- **btn_sec** (proto: `.btn-sec` · stand: `.cand-card button.act`)
+  - `padding`: прототип = `0px`, стенд = `6px 8px`
+  - `высота,px`: прототип = `18.9`, стенд = `30.9`
+- **rules_stamp** (proto: `.rules-stamp` · stand: `.rules-stamp`)
+  - `font-size`: прототип = `14px`, стенд = `12px`
+
+
+### needs_dark_1920
+- НЕТ ПАРНОГО ДАМПА СТЕНДА
+
+
+### resumes_light_1280
+- **topbar** (proto: `.topbar` · stand: `.topbar`)
+  - `height`: прототип = `56px`, стенд = `64px`
+  - `gap`: прототип = `28px`, стенд = `20px`
+  - `align-items`: прототип = `stretch`, стенд = `center`
+- **brand_word** (proto: `.brand__word` · stand: `.topbar__word`)
+  - `width`: прототип = `69.6406px`, стенд = `70.6562px`
+- **nav** (proto: `.topnav` · stand: `.topbar__nav`)
+  - `gap`: прототип = `4px`, стенд = `2px`
+  - `высота,px`: прототип = `56`, стенд = `64`
+- **nav_link** (proto: `.topnav a:not(.active)` · stand: `.topbar__nav a:not(.active)`)
+  - `color`: прототип = `rgb(255, 255, 255)`, стенд = `rgb(203, 210, 217)`
+- **nav_active** (proto: `.topnav a.active` · stand: `.topbar__nav a.active`)
+  - `font-weight`: прототип = `500`, стенд = `450`
+  - `margin-top`: прототип = `8px`, стенд = `0px`
+  - `высота,px`: прототип = `48`, стенд = `56`
+- **topuser** (proto: `.topuser` · stand: `.topbar__user`)
+  - `высота,px`: прототип = `56`, стенд = `36`
+- **badge_admin** (proto: `.badge-admin` · stand: `.topbar__badge`)
+  - `border-radius`: прототип = `999px`, стенд = `11px`
+  - `padding`: прототип = `3px 10px`, стенд = `0px 8px 0px 6px`
+  - `height`: прототип = `19.3281px`, стенд = `22px`
+  - `высота,px`: прототип = `19.3`, стенд = `22`
+  - `ширина,px`: прототип = `57`, стенд = `70.6`
+- **logout** (proto: `.iconbtn` · stand: `.topbar__out`)
+  - `color`: прототип = `rgb(255, 255, 255)`, стенд = `rgba(255, 255, 255, 0.75)`
+  - `width`: прототип = `30px`, стенд = `36px`
+  - `height`: прототип = `20px`, стенд = `36px`
+  - `высота,px`: прототип = `20`, стенд = `36`
+  - `ширина,px`: прототип = `30`, стенд = `36`
+- **page_head** (proto: `.page-head` · stand: `.page-head`)
+  - `margin`: прототип = `22px 0px 14px`, стенд = `0px 0px 4px`
+  - `align-items`: прототип = `center`, стенд = `flow-end`
+- **h1** (proto: `h1` · stand: `.page-head h1`)
+  - `margin`: прототип = `0px`, стенд = `21px 0px 12px`
+- **chips** (proto: `.chips` · stand: `nav.filter--multi`)
+  - `margin`: прототип = `0px 0px 14px`, стенд = `8px 0px 16px`
+  - `высота,px`: прототип = `68.5`, стенд = `75`
+- **chip** (proto: `.chip` · stand: `.filter__item`)
+  - `padding`: прототип = `6px 14px`, стенд = `7px 15px`
+  - `background`: прототип = `rgb(247, 249, 254) none repeat scroll 0% 0% / auto padding-box border-box`, стенд = `rgb(216, 230, 251) none repeat scroll 0% 0% / auto padding-box border-box`
+  - `border-color`: прототип = `rgb(221, 227, 234)`, стенд = `rgb(26, 102, 217)`
+  - `height`: прототип = `30.2344px`, стенд = `35px`
+  - `высота,px`: прототип = `30.2`, стенд = `35`
+- **chip_on** (proto: `.chip.on` · stand: `.filter__item[aria-pressed=true]`)
+  - `высота,px`: прототип = `30.2`, стенд = `35`
+- **chip_cnt** (proto: `.chip .cnt` · stand: `.filter__count`)
+  - `margin-left`: прототип = `6px`, стенд = `7px`
+- **panel** (proto: `.panel` · stand: `.resume-filters`)
+  - `padding`: прототип = `14px`, стенд = `10px 16px`
+  - `border-color`: прототип = `rgb(221, 227, 234)`, стенд = `rgb(221, 227, 234) rgb(221, 227, 234) rgb(30, 41, 59)`
+  - `box-shadow`: прототип = `rgba(16, 24, 40, 0.08) 0px 1px 3px 0px`, стенд = `none`
+  - `margin-bottom`: прототип = `10px`, стенд = `0px`
+  - `высота,px`: прототип = `157`, стенд = `106.1`
+- **flabel** (proto: `.field label, .field .flabel` · stand: `.resume-filters.ga .field > label`)
+  - `margin-bottom`: прототип = `5px`, стенд = `0px`
+  - `line-height`: прототип = `14.5px`, стенд = `20px`
+  - `высота,px`: прототип = `14.5`, стенд = `20`
+- **search_input** (proto: `.field input[type=search]` · stand: `.resume-filters .field--search input`)
+  - `height`: прототип = `36px`, стенд = `34px`
+  - `высота,px`: прототип = `36`, стенд = `34`
+- **ro_sel** (proto: `.field select` · stand: `.resume-filters .field--ro select`)
+  - `height`: прототип = `36px`, стенд = `34px`
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `высота,px`: прототип = `36`, стенд = `34`
+- **matchsel** (proto: `.matchsel` · stand: `.resume-filters .field--match select`)
+  - `height`: прототип = `36px`, стенд = `34px`
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `высота,px`: прототип = `36`, стенд = `34`
+- **switchrow** (proto: `.switchrow` · stand: `.resume-filters .ctl`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `height`: прототип = `36px`, стенд = `34px`
+  - `высота,px`: прототип = `36`, стенд = `34`
+- **sw** (proto: `.sw` · stand: `.switch input`)
+  - `width`: прототип = `34px`, стенд = `36px`
+  - `border-radius`: прототип = `999px`, стенд = `10px`
+  - `border-color`: прототип = `rgb(221, 227, 234)`, стенд = `rgb(90, 106, 127)`
+  - `ширина,px`: прототип = `34`, стенд = `36`
+- **btn_reset** (proto: `.btn-reset` · stand: `.resume-filters__actions button.reset-btn`)
+  - `height`: прототип = `36px`, стенд = `34px`
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `background-color`: прототип = `rgb(238, 241, 245)`, стенд = `rgb(255, 255, 255)`
+  - `высота,px`: прототип = `36`, стенд = `34`
+- **sem_row** (proto: `.semantic-row` · stand: `.semantic`)
+  - `gap`: прототип = `10px`, стенд = `normal`
+  - `margin-top`: прототип = `12px`, стенд = `0px`
+  - `display`: прототип = `flex`, стенд = `block`
+  - `align-items`: прототип = `center`, стенд = `normal`
+  - `padding`: прототип = `0px`, стенд = `8px 16px 12px`
+  - `background`: прототип = `rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box`, стенд = `rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box`
+  - `border-color`: прототип = `rgb(30, 41, 59)`, стенд = `rgb(221, 227, 234)`
+  - `высота,px`: прототип = `36`, стенд = `106.2`
+- **sem_lab** (proto: `.semantic-row .lab` · stand: `.semantic .hint-label`)
+  - `font-size`: прототип = `12.5px`, стенд = `14px`
+  - `color`: прототип = `rgb(90, 106, 127)`, стенд = `rgb(30, 41, 59)`
+  - `высота,px`: прототип = `14.5`, стенд = `18`
+- **sem_input** (proto: `.semantic-row input[type=text]` · stand: `.semantic .sem-in`)
+  - `height`: прототип = `36px`, стенд = `34px`
+  - `padding`: прототип = `0px 10px`, стенд = `6px 8px`
+  - `background-color`: прототип = `rgb(255, 255, 255)`, стенд = `rgb(238, 241, 245)`
+  - `высота,px`: прототип = `36`, стенд = `34`
+- **sem_sel** (proto: `.semantic-row .matchsel` · stand: `.semantic .provider-select select`)
+  - `height`: прототип = `36px`, стенд = `34px`
+  - `font-size`: прототип = `12.5px`, стенд = `14px`
+  - `width`: прототип = `151px`, стенд = `240px`
+  - `высота,px`: прототип = `36`, стенд = `34`
+- **btn_find** (proto: `.btn-find` · stand: `.semantic .sa__row button.primary`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `font-weight`: прототип = `500`, стенд = `450`
+  - `border`: прототип = `0px none rgb(255, 255, 255)`, стенд = `1px solid rgb(36, 112, 200)`
+- **sem_hint** (proto: `.semantic-hint` · stand: `.semantic .hint`)
+  - `margin-top`: прототип = `6px`, стенд = `0px`
+  - `justify-content`: прототип = `space-between`, стенд = `normal`
+  - `line-height`: прототип = `17.55px`, стенд = `18.2px`
+- **count_line** (proto: `.count-line` · stand: `.resume-sum`)
+  - `line-height`: прототип = `17.55px`, стенд = `15.08px`
+- **th** (proto: `thead th` · stand: `table.needs thead th`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `color`: прототип = `rgb(90, 106, 127)`, стенд = `rgb(30, 41, 59)`
+  - `border-bottom-color`: прототип = `rgb(221, 227, 234)`, стенд = `rgb(30, 41, 59)`
+- **td** (proto: `tbody td` · stand: `table.needs tbody td`)
+  - `border-top-color`: прототип = `rgb(30, 41, 59)`, стенд = `rgb(221, 227, 234)`
+  - `высота,px`: прототип = `206.1`, стенд = `64.8`
+- **emp_name** (proto: `.emp-name` · stand: `.needs.resumes td a`)
+  - `color`: прототип = `rgb(26, 102, 217)`, стенд = `rgb(35, 104, 184)`
+  - `text-underline-offset`: прототип = `2px`, стенд = `auto`
+- **emp_status** (proto: `.emp-status` · stand: `.needs.resumes .emp__chip`)
+  - `margin-top`: прототип = `5px`, стенд = `6px`
+  - `высота,px`: прототип = `24.9`, стенд = `18.9`
+- **status** (proto: `.status` · stand: `.needs.resumes .status`)
+  - `background-color`: прототип = `rgb(224, 235, 251)`, стенд = `rgb(253, 239, 207)`
+  - `color`: прототип = `rgb(28, 79, 158)`, стенд = `rgb(118, 74, 0)`
+- **cv_card** (proto: `.cv-card` · stand: `.file`)
+  - `высота,px`: прототип = `75.6`, стенд = `81.6`
+- **cv_name** (proto: `.cv-name` · stand: `.file__name`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+- **cv_links** (proto: `.cv-links` · stand: `.file__actions`)
+  - `высота,px`: прототип = `16.9`, стенд = `21.5`
+- **cv_link** (proto: `.cv-links a` · stand: `.file__actions a`)
+  - `color`: прототип = `rgb(26, 102, 217)`, стенд = `rgb(35, 104, 184)`
+- **files_none** (proto: `.files__none` · stand: `.files__none`)
+  - `font-size`: прототип = `12.5px`, стенд = `14px`
+- **note** (proto: `.note` · stand: `.needs.resumes .note`)
+  - `color`: прототип = `rgb(30, 41, 59)`, стенд = `rgb(90, 106, 127)`
+  - `высота,px`: прототип = `37.8`, стенд = `19`
+- **act** (proto: `.act` · stand: `.needs.resumes button.act`)
+  - `padding`: прототип = `0px`, стенд = `6px 8px`
+  - `высота,px`: прототип = `18.9`, стенд = `30.9`
+- **modal** (proto: `.modal` · stand: `.modal`)
+  - `width`: прототип = `460px`, стенд = `560px`
+  - `padding`: прототип = `20px 24px`, стенд = `0px`
+- **modal_h3** (proto: `.modal h3` · stand: `.modal .modal__head h2`)
+  - `font-size`: прототип = `16px`, стенд = `18px`
+  - `line-height`: прототип = `20.8px`, стенд = `23.4px`
+  - `высота,px`: прототип = `20.8`, стенд = `23.4`
+- **modal_meta** (proto: `.m-meta` · stand: `.modal .modal__meta`)
+  - `margin`: прототип = `0px 0px 4px`, стенд = `6px 0px 0px`
+  - `line-height`: прототип = `17.55px`, стенд = `15.08px`
+  - `высота,px`: прототип = `35.1`, стенд = `15.1`
+- **modal_label** (proto: `.modal label, .modal .m-legend` · stand: `.bench-dlg label`)
+  - `font-size`: прототип = `12.5px`, стенд = `14px`
+  - `color`: прототип = `rgb(90, 106, 127)`, стенд = `rgb(30, 41, 59)`
+  - `margin`: прототип = `14px 0px 5px`, стенд = `0px`
+  - `font-weight`: прототип = `450`, стенд = `600`
+  - `высота,px`: прототип = `14.5`, стенд = `16.2`
+- **modal_hint** (proto: `.m-hint` · stand: `.bench-dlg .hint`)
+  - `margin`: прототип = `5px 0px 0px`, стенд = `0px`
+  - `line-height`: прототип = `17.55px`, стенд = `18.2px`
+- **rolechips** (proto: `.rolechips` · stand: `.bench-roles__list`)
+  - `margin`: прототип = `2px 0px 0px`, стенд = `0px`
+  - `высота,px`: прототип = `106.7`, стенд = `76`
+- **rolchip** (proto: `.rolchip` · stand: `.bench-roles .filter__item`)
+  - `padding`: прототип = `6px 14px`, стенд = `0px 14px`
+  - `border-radius`: прототип = `999px`, стенд = `8px`
+  - `background`: прототип = `rgb(216, 230, 251) none repeat scroll 0% 0% / auto padding-box border-box`, стенд = `rgb(247, 249, 254) none repeat scroll 0% 0% / auto padding-box border-box`
+  - `border-color`: прототип = `rgb(26, 102, 217)`, стенд = `rgb(221, 227, 234)`
+  - `высота,px`: прототип = `30.2`, стенд = `34`
+- **modal_file** (proto: `.m-file` · stand: `.bench-dlg input[type=file]`)
+  - `padding`: прототип = `7px 10px`, стенд = `0px 10px`
+  - `background-color`: прототип = `rgb(255, 255, 255)`, стенд = `rgb(238, 241, 245)`
+  - `border-style`: прототип = `dashed`, стенд = `solid`
+  - `высота,px`: прототип = `37`, стенд = `34`
+- **modal_actions** (proto: `.m-actions` · stand: `.modal__foot`)
+  - `justify-content`: прототип = `flow-end`, стенд = `space-between`
+  - `margin-top`: прототип = `20px`, стенд = `0px`
+  - `padding`: прототип = `0px`, стенд = `12px 24px`
+  - `высота,px`: прототип = `34`, стенд = `59`
+
+
+### resumes_light_1920
+- НЕТ ПАРНОГО ДАМПА СТЕНДА
+
+
+### resumes_dark_1280
+- **topbar** (proto: `.topbar` · stand: `.topbar`)
+  - `height`: прототип = `56px`, стенд = `64px`
+  - `gap`: прототип = `28px`, стенд = `20px`
+  - `align-items`: прототип = `stretch`, стенд = `center`
+- **brand_word** (proto: `.brand__word` · stand: `.topbar__word`)
+  - `width`: прототип = `69.6406px`, стенд = `70.6562px`
+- **nav** (proto: `.topnav` · stand: `.topbar__nav`)
+  - `gap`: прототип = `4px`, стенд = `2px`
+  - `высота,px`: прототип = `56`, стенд = `64`
+- **nav_link** (proto: `.topnav a:not(.active)` · stand: `.topbar__nav a:not(.active)`)
+  - `color`: прототип = `rgb(255, 255, 255)`, стенд = `rgb(203, 210, 217)`
+- **nav_active** (proto: `.topnav a.active` · stand: `.topbar__nav a.active`)
+  - `font-weight`: прототип = `500`, стенд = `450`
+  - `margin-top`: прототип = `8px`, стенд = `0px`
+  - `высота,px`: прототип = `48`, стенд = `56`
+- **topuser** (proto: `.topuser` · stand: `.topbar__user`)
+  - `высота,px`: прототип = `56`, стенд = `36`
+- **badge_admin** (proto: `.badge-admin` · stand: `.topbar__badge`)
+  - `border-radius`: прототип = `999px`, стенд = `11px`
+  - `padding`: прототип = `3px 10px`, стенд = `0px 8px 0px 6px`
+  - `height`: прототип = `19.3281px`, стенд = `22px`
+  - `высота,px`: прототип = `19.3`, стенд = `22`
+  - `ширина,px`: прототип = `57`, стенд = `70.6`
+- **logout** (proto: `.iconbtn` · stand: `.topbar__out`)
+  - `color`: прототип = `rgb(255, 255, 255)`, стенд = `rgba(255, 255, 255, 0.75)`
+  - `width`: прототип = `30px`, стенд = `36px`
+  - `height`: прототип = `20px`, стенд = `36px`
+  - `высота,px`: прототип = `20`, стенд = `36`
+  - `ширина,px`: прототип = `30`, стенд = `36`
+- **page_head** (proto: `.page-head` · stand: `.page-head`)
+  - `margin`: прототип = `22px 0px 14px`, стенд = `0px 0px 4px`
+  - `align-items`: прототип = `center`, стенд = `flow-end`
+- **h1** (proto: `h1` · stand: `.page-head h1`)
+  - `margin`: прототип = `0px`, стенд = `21px 0px 12px`
+- **chips** (proto: `.chips` · stand: `nav.filter--multi`)
+  - `margin`: прототип = `0px 0px 14px`, стенд = `8px 0px 16px`
+  - `высота,px`: прототип = `68.5`, стенд = `75`
+- **chip** (proto: `.chip` · stand: `.filter__item`)
+  - `padding`: прототип = `6px 14px`, стенд = `7px 15px`
+  - `background`: прототип = `rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box`, стенд = `rgb(35, 44, 55) none repeat scroll 0% 0% / auto padding-box border-box`
+  - `border-color`: прототип = `rgb(50, 63, 75)`, стенд = `rgb(62, 142, 247)`
+  - `height`: прототип = `30.2344px`, стенд = `35px`
+  - `высота,px`: прототип = `30.2`, стенд = `35`
+- **chip_on** (proto: `.chip.on` · stand: `.filter__item[aria-pressed=true]`)
+  - `высота,px`: прототип = `30.2`, стенд = `35`
+- **chip_cnt** (proto: `.chip .cnt` · stand: `.filter__count`)
+  - `margin-left`: прототип = `6px`, стенд = `7px`
+- **panel** (proto: `.panel` · stand: `.resume-filters`)
+  - `padding`: прототип = `14px`, стенд = `10px 16px`
+  - `border-color`: прототип = `rgb(50, 63, 75)`, стенд = `rgb(50, 63, 75) rgb(50, 63, 75) rgb(228, 231, 235)`
+  - `margin-bottom`: прототип = `10px`, стенд = `0px`
+  - `высота,px`: прототип = `157`, стенд = `106.1`
+- **flabel** (proto: `.field label, .field .flabel` · stand: `.resume-filters.ga .field > label`)
+  - `margin-bottom`: прототип = `5px`, стенд = `0px`
+  - `line-height`: прототип = `14.5px`, стенд = `20px`
+  - `высота,px`: прототип = `14.5`, стенд = `20`
+- **search_input** (proto: `.field input[type=search]` · stand: `.resume-filters .field--search input`)
+  - `height`: прототип = `36px`, стенд = `34px`
+  - `высота,px`: прототип = `36`, стенд = `34`
+- **ro_sel** (proto: `.field select` · stand: `.resume-filters .field--ro select`)
+  - `height`: прототип = `36px`, стенд = `34px`
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `высота,px`: прототип = `36`, стенд = `34`
+- **matchsel** (proto: `.matchsel` · stand: `.resume-filters .field--match select`)
+  - `height`: прототип = `36px`, стенд = `34px`
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `высота,px`: прототип = `36`, стенд = `34`
+- **switchrow** (proto: `.switchrow` · stand: `.resume-filters .ctl`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `height`: прототип = `36px`, стенд = `34px`
+  - `высота,px`: прототип = `36`, стенд = `34`
+- **sw** (proto: `.sw` · stand: `.switch input`)
+  - `width`: прототип = `34px`, стенд = `36px`
+  - `border-radius`: прототип = `999px`, стенд = `10px`
+  - `border-color`: прототип = `rgb(50, 63, 75)`, стенд = `rgb(154, 165, 177)`
+  - `ширина,px`: прототип = `34`, стенд = `36`
+- **btn_reset** (proto: `.btn-reset` · stand: `.resume-filters__actions button.reset-btn`)
+  - `height`: прототип = `36px`, стенд = `34px`
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `background-color`: прототип = `rgb(35, 44, 55)`, стенд = `rgb(27, 34, 43)`
+  - `высота,px`: прототип = `36`, стенд = `34`
+- **sem_row** (proto: `.semantic-row` · stand: `.semantic`)
+  - `gap`: прототип = `10px`, стенд = `normal`
+  - `margin-top`: прототип = `12px`, стенд = `0px`
+  - `display`: прототип = `flex`, стенд = `block`
+  - `align-items`: прототип = `center`, стенд = `normal`
+  - `padding`: прототип = `0px`, стенд = `8px 16px 12px`
+  - `background`: прототип = `rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box`, стенд = `rgb(27, 34, 43) none repeat scroll 0% 0% / auto padding-box border-box`
+  - `border-color`: прототип = `rgb(228, 231, 235)`, стенд = `rgb(50, 63, 75)`
+  - `высота,px`: прототип = `36`, стенд = `106.2`
+- **sem_lab** (proto: `.semantic-row .lab` · stand: `.semantic .hint-label`)
+  - `font-size`: прототип = `12.5px`, стенд = `14px`
+  - `color`: прототип = `rgb(154, 165, 177)`, стенд = `rgb(228, 231, 235)`
+  - `высота,px`: прототип = `14.5`, стенд = `18`
+- **sem_input** (proto: `.semantic-row input[type=text]` · stand: `.semantic .sem-in`)
+  - `height`: прототип = `36px`, стенд = `34px`
+  - `padding`: прототип = `0px 10px`, стенд = `6px 8px`
+  - `высота,px`: прототип = `36`, стенд = `34`
+- **sem_sel** (proto: `.semantic-row .matchsel` · stand: `.semantic .provider-select select`)
+  - `height`: прототип = `36px`, стенд = `34px`
+  - `font-size`: прототип = `12.5px`, стенд = `14px`
+  - `width`: прототип = `151px`, стенд = `240px`
+  - `высота,px`: прототип = `36`, стенд = `34`
+- **btn_find** (proto: `.btn-find` · stand: `.semantic .sa__row button.primary`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `font-weight`: прототип = `500`, стенд = `450`
+  - `border`: прототип = `0px none rgb(255, 255, 255)`, стенд = `1px solid rgb(40, 112, 212)`
+- **sem_hint** (proto: `.semantic-hint` · stand: `.semantic .hint`)
+  - `margin-top`: прототип = `6px`, стенд = `0px`
+  - `justify-content`: прототип = `space-between`, стенд = `normal`
+  - `line-height`: прототип = `17.55px`, стенд = `18.2px`
+- **count_line** (proto: `.count-line` · stand: `.resume-sum`)
+  - `line-height`: прототип = `17.55px`, стенд = `15.08px`
+- **th** (proto: `thead th` · stand: `table.needs thead th`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `color`: прототип = `rgb(154, 165, 177)`, стенд = `rgb(228, 231, 235)`
+  - `border-bottom-color`: прототип = `rgb(50, 63, 75)`, стенд = `rgb(228, 231, 235)`
+- **td** (proto: `tbody td` · stand: `table.needs tbody td`)
+  - `border-top-color`: прототип = `rgb(228, 231, 235)`, стенд = `rgb(50, 63, 75)`
+  - `высота,px`: прототип = `206.1`, стенд = `64.8`
+- **emp_name** (proto: `.emp-name` · stand: `.needs.resumes td a`)
+  - `text-underline-offset`: прототип = `2px`, стенд = `auto`
+- **emp_status** (proto: `.emp-status` · stand: `.needs.resumes .emp__chip`)
+  - `margin-top`: прототип = `5px`, стенд = `6px`
+  - `высота,px`: прототип = `24.9`, стенд = `18.9`
+- **cv_card** (proto: `.cv-card` · stand: `.file`)
+  - `высота,px`: прототип = `75.6`, стенд = `81.6`
+- **cv_name** (proto: `.cv-name` · stand: `.file__name`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+- **cv_links** (proto: `.cv-links` · stand: `.file__actions`)
+  - `высота,px`: прототип = `16.9`, стенд = `21.5`
+- **files_none** (proto: `.files__none` · stand: `.files__none`)
+  - `font-size`: прототип = `12.5px`, стенд = `14px`
+- **note** (proto: `.note` · stand: `.needs.resumes .note`)
+  - `color`: прототип = `rgb(228, 231, 235)`, стенд = `rgb(154, 165, 177)`
+  - `высота,px`: прототип = `37.8`, стенд = `19`
+- **act** (proto: `.act` · stand: `.needs.resumes button.act`)
+  - `padding`: прототип = `0px`, стенд = `6px 8px`
+  - `высота,px`: прототип = `18.9`, стенд = `30.9`
+
+
+### resumes_dark_1920
+- НЕТ ПАРНОГО ДАМПА СТЕНДА
+
+
+### settings_access_light_1280
+- **topbar** (proto: `.topbar` · stand: `.topbar`)
+  - `height`: прототип = `56px`, стенд = `64px`
+  - `gap`: прототип = `28px`, стенд = `20px`
+  - `align-items`: прототип = `stretch`, стенд = `center`
+- **brand_word** (proto: `.brand__word` · stand: `.topbar__word`)
+  - `width`: прототип = `69.6406px`, стенд = `70.6562px`
+- **nav** (proto: `.topnav` · stand: `.topbar__nav`)
+  - `gap`: прототип = `4px`, стенд = `2px`
+  - `высота,px`: прототип = `56`, стенд = `64`
+- **nav_link** (proto: `.topnav a:not(.active)` · stand: `.topbar__nav a:not(.active)`)
+  - `color`: прототип = `rgb(255, 255, 255)`, стенд = `rgb(203, 210, 217)`
+- **nav_active** (proto: `.topnav a.active` · stand: `.topbar__nav a.active`)
+  - `font-weight`: прототип = `500`, стенд = `450`
+  - `margin-top`: прототип = `8px`, стенд = `0px`
+  - `высота,px`: прототип = `48`, стенд = `56`
+- **topuser** (proto: `.topuser` · stand: `.topbar__user`)
+  - `высота,px`: прототип = `56`, стенд = `36`
+- **badge_admin** (proto: `.badge-admin` · stand: `.topbar__badge`)
+  - `border-radius`: прототип = `999px`, стенд = `11px`
+  - `padding`: прототип = `3px 10px`, стенд = `0px 8px 0px 6px`
+  - `height`: прототип = `19.3281px`, стенд = `22px`
+  - `высота,px`: прототип = `19.3`, стенд = `22`
+  - `ширина,px`: прототип = `57`, стенд = `70.6`
+- **logout** (proto: `.iconbtn` · stand: `.topbar__out`)
+  - `color`: прототип = `rgb(255, 255, 255)`, стенд = `rgba(255, 255, 255, 0.75)`
+  - `width`: прототип = `30px`, стенд = `36px`
+  - `height`: прототип = `20px`, стенд = `36px`
+  - `высота,px`: прототип = `20`, стенд = `36`
+  - `ширина,px`: прототип = `30`, стенд = `36`
+- **btn** (proto: `.btn` · stand: `.access-add .primary`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `font-weight`: прототип = `500`, стенд = `450`
+- **th** (proto: `thead th` · stand: `table.needs thead th`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `color`: прототип = `rgb(90, 106, 127)`, стенд = `rgb(30, 41, 59)`
+  - `border-bottom-color`: прототип = `rgb(221, 227, 234)`, стенд = `rgb(30, 41, 59)`
+- **td** (proto: `tbody td` · stand: `table.needs tbody td`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `line-height`: прототип = `15.08px`, стенд = `18.9px`
+  - `border-top-color`: прототип = `rgb(30, 41, 59)`, стенд = `rgb(221, 227, 234)`
+- **status** (proto: `.status` · stand: `.group-card .status, table.needs .status`)
+  - `font-size`: прототип = `12px`, стенд = `14px`
+  - `высота,px`: прототип = `19.9`, стенд = `25`
+
+
+### settings_modal_light_1280
+- **modal** (proto: `.modal` · stand: `.modal`)
+  - `width`: прототип = `440px`, стенд = `340px`
+  - `padding`: прототип = `20px 24px`, стенд = `24px`
+- **modal_h2** (proto: `.modal h2` · stand: `.modal h2`)
+  - `font-size`: прототип = `16px`, стенд = `21px`
+  - `line-height`: прототип = `20.8px`, стенд = `24.36px`
+- **modal_actions** (proto: `.m-actions` · stand: `.modal__actions`)
+  - `justify-content`: прототип = `flow-end`, стенд = `normal`
+  - `margin-top`: прототип = `16px`, стенд = `12px`
+
+
+### settings_groups_light_1280
+- **topbar** (proto: `.topbar` · stand: `.topbar`)
+  - `height`: прототип = `56px`, стенд = `64px`
+  - `gap`: прототип = `28px`, стенд = `20px`
+  - `align-items`: прототип = `stretch`, стенд = `center`
+- **brand_word** (proto: `.brand__word` · stand: `.topbar__word`)
+  - `width`: прототип = `69.6406px`, стенд = `70.6562px`
+- **nav** (proto: `.topnav` · stand: `.topbar__nav`)
+  - `gap`: прототип = `4px`, стенд = `2px`
+  - `высота,px`: прототип = `56`, стенд = `64`
+- **nav_link** (proto: `.topnav a:not(.active)` · stand: `.topbar__nav a:not(.active)`)
+  - `color`: прототип = `rgb(255, 255, 255)`, стенд = `rgb(203, 210, 217)`
+- **nav_active** (proto: `.topnav a.active` · stand: `.topbar__nav a.active`)
+  - `font-weight`: прототип = `500`, стенд = `450`
+  - `margin-top`: прототип = `8px`, стенд = `0px`
+  - `высота,px`: прототип = `48`, стенд = `56`
+- **topuser** (proto: `.topuser` · stand: `.topbar__user`)
+  - `высота,px`: прототип = `56`, стенд = `36`
+- **badge_admin** (proto: `.badge-admin` · stand: `.topbar__badge`)
+  - `border-radius`: прототип = `999px`, стенд = `11px`
+  - `padding`: прототип = `3px 10px`, стенд = `0px 8px 0px 6px`
+  - `height`: прототип = `19.3281px`, стенд = `22px`
+  - `высота,px`: прототип = `19.3`, стенд = `22`
+  - `ширина,px`: прототип = `57`, стенд = `70.6`
+- **logout** (proto: `.iconbtn` · stand: `.topbar__out`)
+  - `color`: прототип = `rgb(255, 255, 255)`, стенд = `rgba(255, 255, 255, 0.75)`
+  - `width`: прототип = `30px`, стенд = `36px`
+  - `height`: прототип = `20px`, стенд = `36px`
+  - `высота,px`: прототип = `20`, стенд = `36`
+  - `ширина,px`: прототип = `30`, стенд = `36`
+- **panel** (proto: `.panel` · stand: `.group-card`)
+  - `margin-bottom`: прототип = `10px`, стенд = `12px`
+- **panel_note** (proto: `.panel .note` · stand: `.group-card p.muted, .llm-settings .group-card > p.muted`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `max-width`: прототип = `980px`, стенд = `none`
+- **btn_sec** (proto: `.btn-sec` · stand: `.group-card__add button:not(.primary)`)
+  - `font-weight`: прототип = `450`, стенд = `400`
+  - `color`: прототип = `rgb(90, 106, 127)`, стенд = `rgb(30, 41, 59)`
+- **btn_sm** (proto: `.btn-sm` · stand: `.group-card__head button:not(.primary)`)
+  - `font-size`: прототип = `12.5px`, стенд = `13.3333px`
+  - `font-weight`: прототип = `450`, стенд = `400`
+- **badge_def** (proto: `.badge-def` · stand: `.badge-def`)
+  - `font-weight`: прототип = `600`, стенд = `450`
+- **inp** (proto: `.inp` · stand: `.group-card input`)
+  - `background-color`: прототип = `rgb(255, 255, 255)`, стенд = `rgb(238, 241, 245)`
+- **sel** (proto: `.sel` · stand: `.group-card select`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+- **chips** (proto: `.chips` · stand: `.group-card ul.chips`)
+  - `margin`: прототип = `10px 0px 0px`, стенд = `12px 0px`
+- **toolbar** (proto: `.toolbar` · stand: `.groups-form`)
+  - `gap`: прототип = `10px`, стенд = `16px`
+  - `align-items`: прототип = `end`, стенд = `flow-end`
+  - `высота,px`: прототип = `53.5`, стенд = `84.2`
+- **addrow** (proto: `.addrow` · stand: `.group-card__add`)
+  - `margin-top`: прототип = `10px`, стенд = `8px`
+- **addrow_sel** (proto: `.addrow .sel` · stand: `.group-card__add select`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+
+
+### settings_llm_light_1280
+- **topbar** (proto: `.topbar` · stand: `.topbar`)
+  - `height`: прототип = `56px`, стенд = `64px`
+  - `gap`: прототип = `28px`, стенд = `20px`
+  - `align-items`: прототип = `stretch`, стенд = `center`
+- **brand_word** (proto: `.brand__word` · stand: `.topbar__word`)
+  - `width`: прототип = `69.6406px`, стенд = `70.6562px`
+- **nav** (proto: `.topnav` · stand: `.topbar__nav`)
+  - `gap`: прототип = `4px`, стенд = `2px`
+  - `высота,px`: прототип = `56`, стенд = `64`
+- **nav_link** (proto: `.topnav a:not(.active)` · stand: `.topbar__nav a:not(.active)`)
+  - `color`: прототип = `rgb(255, 255, 255)`, стенд = `rgb(203, 210, 217)`
+- **nav_active** (proto: `.topnav a.active` · stand: `.topbar__nav a.active`)
+  - `font-weight`: прототип = `500`, стенд = `450`
+  - `margin-top`: прототип = `8px`, стенд = `0px`
+  - `высота,px`: прототип = `48`, стенд = `56`
+- **topuser** (proto: `.topuser` · stand: `.topbar__user`)
+  - `высота,px`: прототип = `56`, стенд = `36`
+- **badge_admin** (proto: `.badge-admin` · stand: `.topbar__badge`)
+  - `border-radius`: прототип = `999px`, стенд = `11px`
+  - `padding`: прототип = `3px 10px`, стенд = `0px 8px 0px 6px`
+  - `height`: прототип = `19.3281px`, стенд = `22px`
+  - `высота,px`: прототип = `19.3`, стенд = `22`
+  - `ширина,px`: прототип = `57`, стенд = `70.6`
+- **logout** (proto: `.iconbtn` · stand: `.topbar__out`)
+  - `color`: прототип = `rgb(255, 255, 255)`, стенд = `rgba(255, 255, 255, 0.75)`
+  - `width`: прототип = `30px`, стенд = `36px`
+  - `height`: прототип = `20px`, стенд = `36px`
+  - `высота,px`: прототип = `20`, стенд = `36`
+  - `ширина,px`: прототип = `30`, стенд = `36`
+- **panel** (proto: `.panel` · stand: `.group-card`)
+  - `margin-bottom`: прототип = `10px`, стенд = `12px`
+  - `высота,px`: прототип = `223.6`, стенд = `307.7`
+- **panel_note** (proto: `.panel .note` · stand: `.group-card p.muted, .llm-settings .group-card > p.muted`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `margin`: прототип = `8px 0px 0px`, стенд = `4px 0px`
+  - `max-width`: прототип = `980px`, стенд = `none`
+  - `высота,px`: прототип = `30.2`, стенд = `32.5`
+- **tlink** (proto: `.tlink` · stand: `.prov-acts button.link`)
+  - `color`: прототип = `rgb(26, 102, 217)`, стенд = `rgb(35, 104, 184)`
+  - `высота,px`: прототип = `15.1`, стенд = `34`
+- **tlink_gap** (proto: `.tlink + .tlink` · stand: `.prov-acts`)
+  - `margin-left`: прототип = `12px`, стенд = `0px`
+  - `gap`: прототип = `normal`, стенд = `12px`
+  - `высота,px`: прототип = `15.1`, стенд = `34`
+- **tlink_danger** (proto: `.tlink--danger` · stand: `.prov-acts .link--danger`)
+  - `высота,px`: прототип = `15.1`, стенд = `34`
+- **th** (proto: `thead th` · stand: `table.needs thead th`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `color`: прототип = `rgb(90, 106, 127)`, стенд = `rgb(30, 41, 59)`
+  - `border-bottom-color`: прототип = `rgb(221, 227, 234)`, стенд = `rgb(30, 41, 59)`
+- **td** (proto: `tbody td` · stand: `table.needs tbody td`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `line-height`: прототип = `15.08px`, стенд = `18.9px`
+  - `border-top-color`: прототип = `rgb(30, 41, 59)`, стенд = `rgb(221, 227, 234)`
+  - `высота,px`: прототип = `37.3`, стенд = `55`
+- **grid2** (proto: `.grid2` · stand: `.dictionary`)
+  - `высота,px`: прототип = `232.5`, стенд = `288.5`
+
+
+### settings_ros_light_1280
+- **topbar** (proto: `.topbar` · stand: `.topbar`)
+  - `height`: прототип = `56px`, стенд = `64px`
+  - `gap`: прототип = `28px`, стенд = `20px`
+  - `align-items`: прототип = `stretch`, стенд = `center`
+- **brand_word** (proto: `.brand__word` · stand: `.topbar__word`)
+  - `width`: прототип = `69.6406px`, стенд = `70.6562px`
+- **nav** (proto: `.topnav` · stand: `.topbar__nav`)
+  - `gap`: прототип = `4px`, стенд = `2px`
+  - `высота,px`: прототип = `56`, стенд = `64`
+- **nav_link** (proto: `.topnav a:not(.active)` · stand: `.topbar__nav a:not(.active)`)
+  - `color`: прототип = `rgb(255, 255, 255)`, стенд = `rgb(203, 210, 217)`
+- **nav_active** (proto: `.topnav a.active` · stand: `.topbar__nav a.active`)
+  - `font-weight`: прототип = `500`, стенд = `450`
+  - `margin-top`: прототип = `8px`, стенд = `0px`
+  - `высота,px`: прототип = `48`, стенд = `56`
+- **topuser** (proto: `.topuser` · stand: `.topbar__user`)
+  - `высота,px`: прототип = `56`, стенд = `36`
+- **badge_admin** (proto: `.badge-admin` · stand: `.topbar__badge`)
+  - `border-radius`: прототип = `999px`, стенд = `11px`
+  - `padding`: прототип = `3px 10px`, стенд = `0px 8px 0px 6px`
+  - `height`: прототип = `19.3281px`, стенд = `22px`
+  - `высота,px`: прототип = `19.3`, стенд = `22`
+  - `ширина,px`: прототип = `57`, стенд = `70.6`
+- **logout** (proto: `.iconbtn` · stand: `.topbar__out`)
+  - `color`: прототип = `rgb(255, 255, 255)`, стенд = `rgba(255, 255, 255, 0.75)`
+  - `width`: прототип = `30px`, стенд = `36px`
+  - `height`: прототип = `20px`, стенд = `36px`
+  - `высота,px`: прототип = `20`, стенд = `36`
+  - `ширина,px`: прототип = `30`, стенд = `36`
+- **panel** (proto: `.panel` · stand: `.group-card`)
+  - `margin-bottom`: прототип = `10px`, стенд = `12px`
+  - `высота,px`: прототип = `378.5`, стенд = `355.4`
+
+
+### settings_access_dark_1280
+- **topbar** (proto: `.topbar` · stand: `.topbar`)
+  - `height`: прототип = `56px`, стенд = `64px`
+  - `gap`: прототип = `28px`, стенд = `20px`
+  - `align-items`: прототип = `stretch`, стенд = `center`
+- **brand_word** (proto: `.brand__word` · stand: `.topbar__word`)
+  - `width`: прототип = `69.6406px`, стенд = `70.6562px`
+- **nav** (proto: `.topnav` · stand: `.topbar__nav`)
+  - `gap`: прототип = `4px`, стенд = `2px`
+  - `высота,px`: прототип = `56`, стенд = `64`
+- **nav_link** (proto: `.topnav a:not(.active)` · stand: `.topbar__nav a:not(.active)`)
+  - `color`: прототип = `rgb(255, 255, 255)`, стенд = `rgb(203, 210, 217)`
+- **nav_active** (proto: `.topnav a.active` · stand: `.topbar__nav a.active`)
+  - `font-weight`: прототип = `500`, стенд = `450`
+  - `margin-top`: прототип = `8px`, стенд = `0px`
+  - `высота,px`: прототип = `48`, стенд = `56`
+- **topuser** (proto: `.topuser` · stand: `.topbar__user`)
+  - `высота,px`: прототип = `56`, стенд = `36`
+- **badge_admin** (proto: `.badge-admin` · stand: `.topbar__badge`)
+  - `border-radius`: прототип = `999px`, стенд = `11px`
+  - `padding`: прототип = `3px 10px`, стенд = `0px 8px 0px 6px`
+  - `height`: прототип = `19.3281px`, стенд = `22px`
+  - `высота,px`: прототип = `19.3`, стенд = `22`
+  - `ширина,px`: прототип = `57`, стенд = `70.6`
+- **logout** (proto: `.iconbtn` · stand: `.topbar__out`)
+  - `color`: прототип = `rgb(255, 255, 255)`, стенд = `rgba(255, 255, 255, 0.75)`
+  - `width`: прототип = `30px`, стенд = `36px`
+  - `height`: прототип = `20px`, стенд = `36px`
+  - `высота,px`: прототип = `20`, стенд = `36`
+  - `ширина,px`: прототип = `30`, стенд = `36`
+- **btn** (proto: `.btn` · stand: `.access-add .primary`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `font-weight`: прототип = `500`, стенд = `450`
+- **th** (proto: `thead th` · stand: `table.needs thead th`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `color`: прототип = `rgb(154, 165, 177)`, стенд = `rgb(228, 231, 235)`
+  - `border-bottom-color`: прототип = `rgb(50, 63, 75)`, стенд = `rgb(228, 231, 235)`
+- **td** (proto: `tbody td` · stand: `table.needs tbody td`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `line-height`: прототип = `15.08px`, стенд = `18.9px`
+  - `border-top-color`: прототип = `rgb(228, 231, 235)`, стенд = `rgb(50, 63, 75)`
+- **status** (proto: `.status` · stand: `.group-card .status, table.needs .status`)
+  - `font-size`: прототип = `12px`, стенд = `14px`
+  - `высота,px`: прототип = `19.9`, стенд = `25`
+
+
+### settings_groups_dark_1280
+- **topbar** (proto: `.topbar` · stand: `.topbar`)
+  - `height`: прототип = `56px`, стенд = `64px`
+  - `gap`: прототип = `28px`, стенд = `20px`
+  - `align-items`: прототип = `stretch`, стенд = `center`
+- **brand_word** (proto: `.brand__word` · stand: `.topbar__word`)
+  - `width`: прототип = `69.6406px`, стенд = `70.6562px`
+- **nav** (proto: `.topnav` · stand: `.topbar__nav`)
+  - `gap`: прототип = `4px`, стенд = `2px`
+  - `высота,px`: прототип = `56`, стенд = `64`
+- **nav_link** (proto: `.topnav a:not(.active)` · stand: `.topbar__nav a:not(.active)`)
+  - `color`: прототип = `rgb(255, 255, 255)`, стенд = `rgb(203, 210, 217)`
+- **nav_active** (proto: `.topnav a.active` · stand: `.topbar__nav a.active`)
+  - `font-weight`: прототип = `500`, стенд = `450`
+  - `margin-top`: прототип = `8px`, стенд = `0px`
+  - `высота,px`: прототип = `48`, стенд = `56`
+- **topuser** (proto: `.topuser` · stand: `.topbar__user`)
+  - `высота,px`: прототип = `56`, стенд = `36`
+- **badge_admin** (proto: `.badge-admin` · stand: `.topbar__badge`)
+  - `border-radius`: прототип = `999px`, стенд = `11px`
+  - `padding`: прототип = `3px 10px`, стенд = `0px 8px 0px 6px`
+  - `height`: прототип = `19.3281px`, стенд = `22px`
+  - `высота,px`: прототип = `19.3`, стенд = `22`
+  - `ширина,px`: прототип = `57`, стенд = `70.6`
+- **logout** (proto: `.iconbtn` · stand: `.topbar__out`)
+  - `color`: прототип = `rgb(255, 255, 255)`, стенд = `rgba(255, 255, 255, 0.75)`
+  - `width`: прототип = `30px`, стенд = `36px`
+  - `height`: прототип = `20px`, стенд = `36px`
+  - `высота,px`: прототип = `20`, стенд = `36`
+  - `ширина,px`: прототип = `30`, стенд = `36`
+- **panel** (proto: `.panel` · stand: `.group-card`)
+  - `margin-bottom`: прототип = `10px`, стенд = `12px`
+- **panel_note** (proto: `.panel .note` · stand: `.group-card p.muted, .llm-settings .group-card > p.muted`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `max-width`: прототип = `980px`, стенд = `none`
+- **btn_sec** (proto: `.btn-sec` · stand: `.group-card__add button:not(.primary)`)
+  - `font-weight`: прототип = `450`, стенд = `400`
+  - `color`: прототип = `rgb(154, 165, 177)`, стенд = `rgb(228, 231, 235)`
+- **btn_sm** (proto: `.btn-sm` · stand: `.group-card__head button:not(.primary)`)
+  - `font-size`: прототип = `12.5px`, стенд = `13.3333px`
+  - `font-weight`: прототип = `450`, стенд = `400`
+- **badge_def** (proto: `.badge-def` · stand: `.badge-def`)
+  - `font-weight`: прототип = `600`, стенд = `450`
+- **sel** (proto: `.sel` · stand: `.group-card select`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+- **chips** (proto: `.chips` · stand: `.group-card ul.chips`)
+  - `margin`: прототип = `10px 0px 0px`, стенд = `12px 0px`
+- **toolbar** (proto: `.toolbar` · stand: `.groups-form`)
+  - `gap`: прототип = `10px`, стенд = `16px`
+  - `align-items`: прототип = `end`, стенд = `flow-end`
+  - `высота,px`: прототип = `53.5`, стенд = `84.2`
+- **addrow** (proto: `.addrow` · stand: `.group-card__add`)
+  - `margin-top`: прототип = `10px`, стенд = `8px`
+- **addrow_sel** (proto: `.addrow .sel` · stand: `.group-card__add select`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+
+
+### settings_llm_dark_1280
+- **topbar** (proto: `.topbar` · stand: `.topbar`)
+  - `height`: прототип = `56px`, стенд = `64px`
+  - `gap`: прототип = `28px`, стенд = `20px`
+  - `align-items`: прототип = `stretch`, стенд = `center`
+- **brand_word** (proto: `.brand__word` · stand: `.topbar__word`)
+  - `width`: прототип = `69.6406px`, стенд = `70.6562px`
+- **nav** (proto: `.topnav` · stand: `.topbar__nav`)
+  - `gap`: прототип = `4px`, стенд = `2px`
+  - `высота,px`: прототип = `56`, стенд = `64`
+- **nav_link** (proto: `.topnav a:not(.active)` · stand: `.topbar__nav a:not(.active)`)
+  - `color`: прототип = `rgb(255, 255, 255)`, стенд = `rgb(203, 210, 217)`
+- **nav_active** (proto: `.topnav a.active` · stand: `.topbar__nav a.active`)
+  - `font-weight`: прототип = `500`, стенд = `450`
+  - `margin-top`: прототип = `8px`, стенд = `0px`
+  - `высота,px`: прототип = `48`, стенд = `56`
+- **topuser** (proto: `.topuser` · stand: `.topbar__user`)
+  - `высота,px`: прототип = `56`, стенд = `36`
+- **badge_admin** (proto: `.badge-admin` · stand: `.topbar__badge`)
+  - `border-radius`: прототип = `999px`, стенд = `11px`
+  - `padding`: прототип = `3px 10px`, стенд = `0px 8px 0px 6px`
+  - `height`: прототип = `19.3281px`, стенд = `22px`
+  - `высота,px`: прототип = `19.3`, стенд = `22`
+  - `ширина,px`: прототип = `57`, стенд = `70.6`
+- **logout** (proto: `.iconbtn` · stand: `.topbar__out`)
+  - `color`: прототип = `rgb(255, 255, 255)`, стенд = `rgba(255, 255, 255, 0.75)`
+  - `width`: прототип = `30px`, стенд = `36px`
+  - `height`: прототип = `20px`, стенд = `36px`
+  - `высота,px`: прототип = `20`, стенд = `36`
+  - `ширина,px`: прототип = `30`, стенд = `36`
+- **panel** (proto: `.panel` · stand: `.group-card`)
+  - `margin-bottom`: прототип = `10px`, стенд = `12px`
+  - `высота,px`: прототип = `223.6`, стенд = `307.7`
+- **panel_note** (proto: `.panel .note` · stand: `.group-card p.muted, .llm-settings .group-card > p.muted`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `margin`: прототип = `8px 0px 0px`, стенд = `4px 0px`
+  - `max-width`: прототип = `980px`, стенд = `none`
+  - `высота,px`: прототип = `30.2`, стенд = `32.5`
+- **tlink** (proto: `.tlink` · stand: `.prov-acts button.link`)
+  - `высота,px`: прототип = `15.1`, стенд = `34`
+- **tlink_gap** (proto: `.tlink + .tlink` · stand: `.prov-acts`)
+  - `margin-left`: прототип = `12px`, стенд = `0px`
+  - `gap`: прототип = `normal`, стенд = `12px`
+  - `высота,px`: прототип = `15.1`, стенд = `34`
+- **tlink_danger** (proto: `.tlink--danger` · stand: `.prov-acts .link--danger`)
+  - `высота,px`: прототип = `15.1`, стенд = `34`
+- **th** (proto: `thead th` · stand: `table.needs thead th`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `color`: прототип = `rgb(154, 165, 177)`, стенд = `rgb(228, 231, 235)`
+  - `border-bottom-color`: прототип = `rgb(50, 63, 75)`, стенд = `rgb(228, 231, 235)`
+- **td** (proto: `tbody td` · stand: `table.needs tbody td`)
+  - `font-size`: прототип = `13px`, стенд = `14px`
+  - `line-height`: прототип = `15.08px`, стенд = `18.9px`
+  - `border-top-color`: прототип = `rgb(228, 231, 235)`, стенд = `rgb(50, 63, 75)`
+  - `высота,px`: прототип = `37.3`, стенд = `55`
+- **grid2** (proto: `.grid2` · stand: `.dictionary`)
+  - `высота,px`: прототип = `232.5`, стенд = `288.5`
+
+
+### settings_ros_dark_1280
+- **topbar** (proto: `.topbar` · stand: `.topbar`)
+  - `height`: прототип = `56px`, стенд = `64px`
+  - `gap`: прототип = `28px`, стенд = `20px`
+  - `align-items`: прототип = `stretch`, стенд = `center`
+- **brand_word** (proto: `.brand__word` · stand: `.topbar__word`)
+  - `width`: прототип = `69.6406px`, стенд = `70.6562px`
+- **nav** (proto: `.topnav` · stand: `.topbar__nav`)
+  - `gap`: прототип = `4px`, стенд = `2px`
+  - `высота,px`: прототип = `56`, стенд = `64`
+- **nav_link** (proto: `.topnav a:not(.active)` · stand: `.topbar__nav a:not(.active)`)
+  - `color`: прототип = `rgb(255, 255, 255)`, стенд = `rgb(203, 210, 217)`
+- **nav_active** (proto: `.topnav a.active` · stand: `.topbar__nav a.active`)
+  - `font-weight`: прототип = `500`, стенд = `450`
+  - `margin-top`: прототип = `8px`, стенд = `0px`
+  - `высота,px`: прототип = `48`, стенд = `56`
+- **topuser** (proto: `.topuser` · stand: `.topbar__user`)
+  - `высота,px`: прототип = `56`, стенд = `36`
+- **badge_admin** (proto: `.badge-admin` · stand: `.topbar__badge`)
+  - `border-radius`: прототип = `999px`, стенд = `11px`
+  - `padding`: прототип = `3px 10px`, стенд = `0px 8px 0px 6px`
+  - `height`: прототип = `19.3281px`, стенд = `22px`
+  - `высота,px`: прототип = `19.3`, стенд = `22`
+  - `ширина,px`: прототип = `57`, стенд = `70.6`
+- **logout** (proto: `.iconbtn` · stand: `.topbar__out`)
+  - `color`: прототип = `rgb(255, 255, 255)`, стенд = `rgba(255, 255, 255, 0.75)`
+  - `width`: прототип = `30px`, стенд = `36px`
+  - `height`: прототип = `20px`, стенд = `36px`
+  - `высота,px`: прототип = `20`, стенд = `36`
+  - `ширина,px`: прототип = `30`, стенд = `36`
+- **panel** (proto: `.panel` · stand: `.group-card`)
+  - `margin-bottom`: прототип = `10px`, стенд = `12px`
+  - `высота,px`: прототип = `378.5`, стенд = `355.4`
+
+
+## Отсутствующие / невидимые элементы
+
+- needs_light_1280 :: jql — не найден/невидим на стенде (stand sel: null)
+- needs_light_1280 :: status_ok — не найден/невидим на стенде (stand sel: .needs .status--ok)
+- needs_light_1280 :: status_err — не найден/невидим на стенде (stand sel: .needs .status--err)
+- needs_light_1280 :: rate_main — не найден/невидим на стенде (stand sel: .needs td.rate strong)
+- needs_light_1280 :: rate_sub — не найден/невидим на стенде (stand sel: .needs .rate__vat)
+- needs_light_1280 :: pct_mid — не найден/невидим на стенде (stand sel: .pct--mid)
+- needs_light_1280 :: why_t — не найден/невидим на стенде (stand sel: .gaps__title)
+- needs_light_1280 :: gaps_list — не найден/невидим на стенде (stand sel: .gaps ul)
+- needs_light_1280 :: cand_note — не найден/невидим на стенде (stand sel: .candidate-note)
+- needs_light_1280 :: btn_assign — не найден/невидим на стенде (stand sel: .btn-assign)
+- needs_light_1280 :: rules_kv — не найден/невидим на стенде (stand sel: .rules__row)
+- needs_light_1280 :: rules_dt — не найден/невидим на стенде (stand sel: .rules dt)
+- needs_light_1280 :: rule_card — не найден/невидим на стенде (stand sel: .theses li)
+- needs_light_1280 :: rule_src — не найден/невидим на стенде (stand sel: .theses__count)
+- needs_dark_1280 :: jql — не найден/невидим на стенде (stand sel: null)
+- needs_dark_1280 :: status_ok — не найден/невидим на стенде (stand sel: .needs .status--ok)
+- needs_dark_1280 :: status_err — не найден/невидим на стенде (stand sel: .needs .status--err)
+- needs_dark_1280 :: rate_main — не найден/невидим на стенде (stand sel: .needs td.rate strong)
+- needs_dark_1280 :: rate_sub — не найден/невидим на стенде (stand sel: .needs .rate__vat)
+- needs_dark_1280 :: menu — не найден/невидим на стенде (stand sel: .menu)
+- needs_dark_1280 :: menu_item — не найден/невидим на стенде (stand sel: .menu .menu__item)
+- needs_dark_1280 :: pct_mid — не найден/невидим на стенде (stand sel: .pct--mid)
+- needs_dark_1280 :: why_t — не найден/невидим на стенде (stand sel: .gaps__title)
+- needs_dark_1280 :: gaps_list — не найден/невидим на стенде (stand sel: .gaps ul)
+- needs_dark_1280 :: cand_note — не найден/невидим на стенде (stand sel: .candidate-note)
+- needs_dark_1280 :: btn_assign — не найден/невидим на стенде (stand sel: .btn-assign)
+- needs_dark_1280 :: rules_kv — не найден/невидим на стенде (stand sel: .rules__row)
+- needs_dark_1280 :: rules_dt — не найден/невидим на стенде (stand sel: .rules dt)
+- needs_dark_1280 :: rule_card — не найден/невидим на стенде (stand sel: .theses li)
+- needs_dark_1280 :: rule_src — не найден/невидим на стенде (stand sel: .theses__count)
+- resumes_light_1280 :: menu — не найден/невидим на стенде (stand sel: .menu)
+- resumes_light_1280 :: menu_item — не найден/невидим на стенде (stand sel: .menu .menu__item)
+- resumes_light_1280 :: menu_danger — не найден/невидим на стенде (stand sel: .menu .menu__item--danger)
+- resumes_light_1280 :: pager — не найден/невидим на стенде (stand sel: .pager)
+- resumes_light_1280 :: pager_btn — не найден/невидим на стенде (stand sel: .pager .pg-btns button)
+- resumes_light_1280 :: pager_sel — не найден/невидим на стенде (stand sel: .pager select)
+- resumes_light_1280 :: rolchip_on — не найден/невидим на стенде (stand sel: .bench-roles .filter__item[aria-pressed=true])
+- resumes_light_1280 :: btn — не найден/невидим на стенде (stand sel: .bench-dlg button.primary)
+- resumes_light_1280 :: btn_sec2 — не найден/невидим на стенде (stand sel: .bench-dlg button:not(.primary):not(.filter__item):not(.menu__item))
+- resumes_dark_1280 :: menu — не найден/невидим на стенде (stand sel: .menu)
+- resumes_dark_1280 :: menu_item — не найден/невидим на стенде (stand sel: .menu .menu__item)
+- resumes_dark_1280 :: menu_danger — не найден/невидим на стенде (stand sel: .menu .menu__item--danger)
+- resumes_dark_1280 :: pager — не найден/невидим на стенде (stand sel: .pager)
+- resumes_dark_1280 :: pager_btn — не найден/невидим на стенде (stand sel: .pager .pg-btns button)
+- resumes_dark_1280 :: pager_sel — не найден/невидим на стенде (stand sel: .pager select)
+- resumes_dark_1280 :: modal — не найден/невидим на стенде (stand sel: .modal)
+- resumes_dark_1280 :: modal_h3 — не найден/невидим на стенде (stand sel: .modal .modal__head h2)
+- resumes_dark_1280 :: modal_meta — не найден/невидим на стенде (stand sel: .modal .modal__meta)
+- resumes_dark_1280 :: modal_label — не найден/невидим на стенде (stand sel: .bench-dlg label)
+- resumes_dark_1280 :: modal_inp — не найден/невидим на стенде (stand sel: .bench-dlg input[type=text])
+- resumes_dark_1280 :: modal_sel — не найден/невидим на стенде (stand sel: .bench-dlg select)
+- resumes_dark_1280 :: modal_hint — не найден/невидим на стенде (stand sel: .bench-dlg .hint)
+- resumes_dark_1280 :: rolechips — не найден/невидим на стенде (stand sel: .bench-roles__list)
+- resumes_dark_1280 :: rolchip — не найден/невидим на стенде (stand sel: .bench-roles .filter__item)
+- resumes_dark_1280 :: rolchip_on — не найден/невидим на стенде (stand sel: .bench-roles .filter__item[aria-pressed=true])
+- resumes_dark_1280 :: modal_file — не найден/невидим на стенде (stand sel: .bench-dlg input[type=file])
+- resumes_dark_1280 :: modal_actions — не найден/невидим на стенде (stand sel: .modal__foot)
+- resumes_dark_1280 :: btn — не найден/невидим на стенде (stand sel: .bench-dlg button.primary)
+- resumes_dark_1280 :: btn_sec2 — не найден/невидим на стенде (stand sel: .bench-dlg button:not(.primary):not(.filter__item):not(.menu__item))
+- settings_access_light_1280 :: page_head — не найден/невидим на стенде (stand sel: .page-head)
+- settings_access_light_1280 :: h1 — не найден/невидим на стенде (stand sel: .page-head h1)
+- settings_access_light_1280 :: tlink — не найден/невидим на стенде (stand sel: .prov-acts button.link)
+- settings_groups_light_1280 :: page_head — не найден/невидим на стенде (stand sel: .page-head)
+- settings_groups_light_1280 :: h1 — не найден/невидим на стенде (stand sel: .page-head h1)
+- settings_groups_light_1280 :: btn — не найден/невидим на стенде (stand sel: .access-add .primary)
+- settings_groups_light_1280 :: ros_label — не найден/невидим на стенде (stand sel: .ros-grid .field label)
+- settings_llm_light_1280 :: page_head — не найден/невидим на стенде (stand sel: .page-head)
+- settings_llm_light_1280 :: h1 — не найден/невидим на стенде (stand sel: .page-head h1)
+- settings_llm_light_1280 :: btn — не найден/невидим на стенде (stand sel: .access-add .primary)
+- settings_llm_light_1280 :: btn_sec — не найден/невидим на стенде (stand sel: .group-card__add button:not(.primary))
+- settings_llm_light_1280 :: chips — не найден/невидим на стенде (stand sel: .group-card ul.chips)
+- settings_llm_light_1280 :: schip — не найден/невидим на стенде (stand sel: .group-card .chip)
+- settings_llm_light_1280 :: schip_x — не найден/невидим на стенде (stand sel: .group-card .chip button)
+- settings_llm_light_1280 :: ros_label — не найден/невидим на стенде (stand sel: .ros-grid .field label)
+- settings_llm_light_1280 :: saved — не найден/невидим на стенде (stand sel: .saved)
+- settings_llm_light_1280 :: err_line — не найден/невидим на стенде (stand sel: .group-card p.error)
+- settings_llm_light_1280 :: gcard_h3 — элемента нет на СТЕНДЕ (proto sel: .gcard .panel-head h3)
+- settings_llm_light_1280 :: modal_actions — элемента нет на СТЕНДЕ (proto sel: .m-actions)
+- settings_ros_light_1280 :: page_head — не найден/невидим на стенде (stand sel: .page-head)
+- settings_ros_light_1280 :: h1 — не найден/невидим на стенде (stand sel: .page-head h1)
+- settings_ros_light_1280 :: panel_note — не найден/невидим на стенде (stand sel: .group-card p.muted, .llm-settings .group-card > p.muted)
+- settings_ros_light_1280 :: btn — не найден/невидим на стенде (stand sel: .access-add .primary)
+- settings_ros_light_1280 :: ros_label — не найден/невидим на стенде (stand sel: .ros-grid .field label)
+- settings_ros_light_1280 :: actions — не найден/невидим на стенде (stand sel: .modal__actions)
+- settings_ros_light_1280 :: gcard_h3 — элемента нет на СТЕНДЕ (proto sel: .gcard .panel-head h3)
+- settings_access_dark_1280 :: page_head — не найден/невидим на стенде (stand sel: .page-head)
+- settings_access_dark_1280 :: h1 — не найден/невидим на стенде (stand sel: .page-head h1)
+- settings_access_dark_1280 :: tlink — не найден/невидим на стенде (stand sel: .prov-acts button.link)
+- settings_groups_dark_1280 :: page_head — не найден/невидим на стенде (stand sel: .page-head)
+- settings_groups_dark_1280 :: h1 — не найден/невидим на стенде (stand sel: .page-head h1)
+- settings_groups_dark_1280 :: btn — не найден/невидим на стенде (stand sel: .access-add .primary)
+- settings_groups_dark_1280 :: ros_label — не найден/невидим на стенде (stand sel: .ros-grid .field label)
+- settings_llm_dark_1280 :: page_head — не найден/невидим на стенде (stand sel: .page-head)
+- settings_llm_dark_1280 :: h1 — не найден/невидим на стенде (stand sel: .page-head h1)
+- settings_llm_dark_1280 :: btn — не найден/невидим на стенде (stand sel: .access-add .primary)
+- settings_llm_dark_1280 :: btn_sec — не найден/невидим на стенде (stand sel: .group-card__add button:not(.primary))
+- settings_llm_dark_1280 :: chips — не найден/невидим на стенде (stand sel: .group-card ul.chips)
+- settings_llm_dark_1280 :: schip — не найден/невидим на стенде (stand sel: .group-card .chip)
+- settings_llm_dark_1280 :: schip_x — не найден/невидим на стенде (stand sel: .group-card .chip button)
+- settings_llm_dark_1280 :: ros_label — не найден/невидим на стенде (stand sel: .ros-grid .field label)
+- settings_llm_dark_1280 :: saved — не найден/невидим на стенде (stand sel: .saved)
+- settings_llm_dark_1280 :: err_line — не найден/невидим на стенде (stand sel: .group-card p.error)
+- settings_llm_dark_1280 :: gcard_h3 — элемента нет на СТЕНДЕ (proto sel: .gcard .panel-head h3)
+- settings_llm_dark_1280 :: modal_actions — элемента нет на СТЕНДЕ (proto sel: .m-actions)
+- settings_ros_dark_1280 :: page_head — не найден/невидим на стенде (stand sel: .page-head)
+- settings_ros_dark_1280 :: h1 — не найден/невидим на стенде (stand sel: .page-head h1)
+- settings_ros_dark_1280 :: panel_note — не найден/невидим на стенде (stand sel: .group-card p.muted, .llm-settings .group-card > p.muted)
+- settings_ros_dark_1280 :: btn — не найден/невидим на стенде (stand sel: .access-add .primary)
+- settings_ros_dark_1280 :: ros_label — не найден/невидим на стенде (stand sel: .ros-grid .field label)
+- settings_ros_dark_1280 :: actions — не найден/невидим на стенде (stand sel: .modal__actions)
+- settings_ros_dark_1280 :: gcard_h3 — элемента нет на СТЕНДЕ (proto sel: .gcard .panel-head h3)

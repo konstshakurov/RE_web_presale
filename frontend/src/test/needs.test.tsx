@@ -477,6 +477,27 @@ describe("Потребности", () => {
   });
 });
 
+describe("Клиент: обрезка названия по символам (Pre.Dev-71, эталон KON-166 раунд 9/10)", () => {
+  it("название >22 симв → 22 симв + «...» (не CSS-ellipsis), полное название в title", async () => {
+    route((u) =>
+      u.includes("/sync/needs?")
+        ? json(page([
+            need({ jira_key: "AN-10", epic_key: "SA-100", epic_name: "ООО Глобал Логистик интеграция" }),
+            need({ jira_key: "AN-11", epic_key: "SA-101", epic_name: "Атлас Ритейл" }),
+          ]))
+        : undefined,
+    );
+    renderNeeds();
+    // «ООО Глобал Логистик ин» — ровно 22 символа с пробелами, как в примере владельца
+    const long = await screen.findByRole("button", { name: "ООО Глобал Логистик ин..." });
+    expect(long).toHaveAttribute("title", "ООО Глобал Логистик интеграция");
+    expect(long.className).toContain("client-link");
+    const short = screen.getByRole("button", { name: "Атлас Ритейл" });
+    expect(short).not.toHaveAttribute("title");
+    expect(short.textContent).not.toContain("...");
+  });
+});
+
 describe("Дубли потребностей (FR-014, KON-165)", () => {
   const dup: DuplicateOut = {
     jira_key: "AN-2", title: "Субподряд «Открытые решения»", match_percent: 52,

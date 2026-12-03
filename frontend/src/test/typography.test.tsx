@@ -14,6 +14,11 @@ beforeAll(async () => {
 });
 
 const rule = (prefix: string) => css.split(/\r?\n/).find((l) => l.startsWith(prefix)) ?? "";
+// Многострочный блок: текст от начала строки-префикса до ближайшей закрывающей «}»
+const block = (prefix: string) => {
+  const from = css.indexOf(prefix);
+  return from === -1 ? "" : css.slice(from, css.indexOf("}", from));
+};
 
 describe("База типографики (Pre.Dev-69)", () => {
   it("body: база 14px / 1.16", () => {
@@ -144,6 +149,37 @@ describe("Pre.Dev-70 (REW-71): правки UI по прод-скринам вл
 
   it("кебаб строки «Резюме» прижат к правому краю колонки", () => {
     expect(rule(".needs.resumes td.cell-acts {")).toContain("text-align: right");
+  });
+});
+
+describe("Pre.Dev-71 (Pre.UX-19): правки владельца 03.12 — шеврон селектов 12px, «Создана ▼» nowrap, пилюля статуса, клиент", () => {
+  it("глобальный select: кастомный шеврон 12px от края, padding 0 30px 0 10px (эталон — поле «РО» KON-167)", () => {
+    expect(block("select {")).toContain("padding: 0 30px 0 10px");
+    expect(block("select {")).toContain("background-position: right 12px center");
+    expect(css).not.toContain("right 8px center");
+  });
+
+  it("пейджер «На странице»: кастомный шеврон 12px, padding 5px 30px 5px 8px (нативной стрелки нет)", () => {
+    expect(rule(".pager--page select {")).not.toContain("appearance: auto");
+    expect(rule(".pager--page select {")).toContain("padding: 5px 30px 5px 8px");
+  });
+
+  it("bench-модалка «РО»: padding 0 30px 0 10px (эталон .modal .sel KON-167)", () => {
+    expect(rule(".bench-dlg select {")).toContain("padding: 0 30px 0 10px");
+  });
+
+  it("«Создана ▼»: th.c-created nowrap — не переносится ни на одной ширине (эталон KON-166 раунд 10)", () => {
+    expect(rule(".needs th.c-created {")).toContain("white-space: nowrap");
+  });
+
+  it("статус-облачко 14px/450 — размер и вес как у чипов (эталон KON-166/167)", () => {
+    expect(rule(".status {")).toContain("font-size: 14px");
+    expect(rule(".status {")).toContain("font-weight: 450");
+  });
+
+  it("клиент: обрезка в JS по символам — CSS-ellipsis механики больше нет", () => {
+    expect(css).not.toContain("client-link__text");
+    expect(rule(".client-link {")).not.toContain("text-overflow");
   });
 });
 

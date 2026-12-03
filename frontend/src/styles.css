@@ -33,14 +33,16 @@
     color-scheme: light;
   }
 }
-/* Единый стиль селектов (KON-168): высота 34, кастомный шеврон с отступом 8px от края,
-   контур --border, радиус 8; контекстные правила ниже задают то же самое явно */
+/* Единый стиль селектов (KON-168 + Pre.UX-19, правка владельца 03.12): высота 34,
+   кастомный шеврон с отступом 12px от края (эталон вида — поле «РО» KON-167), padding-right
+   30px (12px отступ + 10px шеврон + зазор, текст не заходит под шеврон), контур --border,
+   радиус 8; контекстные правила ниже задают то же самое явно */
 select {
   appearance: none; -webkit-appearance: none;
-  box-sizing: border-box; height: 34px; padding: 0 26px 0 10px;
+  box-sizing: border-box; height: 34px; padding: 0 30px 0 10px;
   background-color: var(--field-bg); color: var(--text);
   border: 1px solid var(--border); border-radius: 8px;
-  background-image: var(--sel-chev); background-repeat: no-repeat; background-position: right 8px center;
+  background-image: var(--sel-chev); background-repeat: no-repeat; background-position: right 12px center;
   font: inherit; cursor: pointer;
 }
 html { scroll-padding-top: 64px; }
@@ -133,11 +135,16 @@ a { color: var(--accent); }
 .needs tbody tr:last-child td:first-child { border-bottom-left-radius: 12px; }
 .needs tbody tr:last-child td:last-child { border-bottom-right-radius: 12px; }
 .needs th button.sort { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; cursor: pointer; color: inherit; }
+/* Правка владельца 03.12 (эталон KON-166 раунд 10, th.c-created): «Создана ▼» — всегда
+   в одну строку, на любой ширине; nowrap наследуется кнопке сортировки */
+.needs th.c-created { white-space: nowrap; }
 .datefilter { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
 /* Ячейки основной таблицы (Pre.Dev-69, решение владельца 02.12): 14px/1.35 во всех столбцах */
 .needs td { padding: 10px 12px; border-top: 1px solid var(--border); vertical-align: top; font-size: 14px; line-height: 1.35; }
 .needs__details td { background: var(--panel-2); }
-.status { color: var(--chip-neu-fg); background: var(--chip-neu-bg); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 450; white-space: nowrap; }
+/* Статус-облачко (Pre.UX-19): 14px/450 — размер и вес как у чипов (эталон KON-166/167);
+   pill 999px, пастель statusTone */
+.status { color: var(--chip-neu-fg); background: var(--chip-neu-bg); border-radius: 999px; padding: 3px 10px; font-size: 14px; font-weight: 450; white-space: nowrap; }
 .status--ok { background: var(--chip-ok-bg); color: var(--chip-ok-fg); }
 .status--info { background: var(--chip-info-bg); color: var(--chip-info-fg); }
 .status--err { background: var(--chip-err-bg); color: var(--chip-err-fg); }
@@ -163,11 +170,11 @@ a { color: var(--accent); }
 .rate__proposer { display: block; color: var(--muted); white-space: nowrap; max-width: 96px; overflow: hidden; text-overflow: ellipsis; }
 .rate-none { color: var(--muted); }
 .needs td.rate strong { white-space: nowrap; }
-/* Клиент - гиперссылка с шевроном, открывает блок правил (KON-166 раунд 7) */
-/* Клиент (раунд 7 + Pre.Dev-68): гиперссылка с шевроном — открывает блок «Правила клиента»;
-   название не переносится на вторую строку — усекается с многоточием, шеврон остаётся рядом */
-.client-link { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; white-space: nowrap; background: none; border: 0; padding: 0; color: var(--n-blue); font-size: inherit; font-weight: 450; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; text-align: left; }
-.client-link__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* Клиент (раунд 7 + Pre.Dev-68): гиперссылка с шевроном — открывает блок «Правила клиента».
+   Правка владельца 03.12 (эталон KON-166 раунд 9/10): название >22 симв обрезается
+   ПО СИМВОЛАМ в JS + «...» (три ASCII-точки), НЕ CSS-ellipsis; nowrap, шеврон прижат рядом.
+   Полное название — в title (только у обрезанных строк, как в эталоне) */
+.client-link { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; background: none; border: 0; padding: 0; color: var(--n-blue); font-size: inherit; font-weight: 450; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; text-align: left; }
 .client-link .chev { flex: none; }
 .client-link:hover { color: var(--n-blue-hover); }
 .client-link .chev svg { display: block; transition: transform 0.12s; }
@@ -246,12 +253,13 @@ a { color: var(--accent); }
 .pager label { margin-left: auto; display: flex; gap: 8px; align-items: center; }
 /* Пейджер списка потребностей (Pre.Dev-68 п. 6): посимвольно по эталону KON-166 —
    серый счётчик «1–N из M» слева; «Назад/Вперёд» (padding 6px 12px) и селект «На странице»
-   (нативный, 13px) прижаты к правому краю */
+   (13px) прижаты к правому краю. Селект — кастомный шеврон 12px (Pre.UX-19, эталон
+   KON-167: .pager select padding 5px 30px 5px 8px); appearance/шеврон/рамка — глобальный select */
 .pager--page { font-size: 13px; color: var(--muted); }
 .pager--page .pg-btns { margin-left: auto; display: flex; gap: 8px; }
 .pager--page button { height: auto; padding: 6px 12px; font-size: 13px; }
 .pager--page label { margin-left: 0; }
-.pager--page select { appearance: auto; -webkit-appearance: auto; height: auto; padding: 5px 8px; font-size: 13px; background-image: none; }
+.pager--page select { height: auto; padding: 5px 30px 5px 8px; font-size: 13px; }
 
 /* Настройки: вкладки, модальные окна, баннер Jira, группы статусов */
 /* Вкладки — единый стиль (KON-168): 13.5px, линия 2px снизу, hover — текст, фокус-кольцо внутри */
@@ -833,7 +841,7 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 .bench-dlg { display: flex; flex-direction: column; gap: 10px; }
 .bench-dlg label { font-weight: 600; }
 .bench-dlg input[type="text"], .bench-dlg select { height: 34px; box-sizing: border-box; background: var(--field-bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 10px; font: inherit; }
-.bench-dlg select { padding: 0 26px 0 10px; }
+.bench-dlg select { padding: 0 30px 0 10px; }
 .bench-dlg input[readonly] { opacity: 0.7; }
 .bench-dlg .hint { font-size: 13px; }
 /* Роли (Pre.Dev-68 п. 5): чипы В РЯД с переносом — как чипы мультивыбора статусов

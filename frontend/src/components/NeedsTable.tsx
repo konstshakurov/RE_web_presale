@@ -53,7 +53,7 @@ function SortHeader({ field, label, sort, onSort }: { field: NeedSort; label: st
   const active = sort?.sort === field;
   const dir = active ? sort.order : undefined;
   return (
-    <th aria-sort={dir === "asc" ? "ascending" : dir === "desc" ? "descending" : "none"}>
+    <th className="c-created" aria-sort={dir === "asc" ? "ascending" : dir === "desc" ? "descending" : "none"}>
       <button type="button" className="sort" onClick={() => onSort?.(field)}>
         {label}
         <span aria-hidden="true">{dir === "asc" ? " ▲" : dir === "desc" ? " ▼" : ""}</span>
@@ -65,6 +65,13 @@ function SortHeader({ field, label, sort, onSort }: { field: NeedSort; label: st
 // В колонке «Ключ» показываем только номер: ANALYTICS-5903 -> 5903 (ссылка по-прежнему ведёт в Jira)
 export function shortKey(key: string): string {
   return key.replace(/^[A-Z][A-Z0-9_]*-(?=\d+$)/, "");
+}
+
+// Правило владельца 03.12 (эталон KON-166 раунд 9/10): название клиента — max 22 символа,
+// длиннее — обрезка ПО СИМВОЛАМ + «...» (три ASCII-точки, НЕ CSS-ellipsis), как в примере
+// владельца: «ООО Глобал Логистик интеграция» → «ООО Глобал Логистик ин...»
+export function truncateClientName(name: string): string {
+  return name.length > 22 ? `${name.slice(0, 22)}...` : name;
 }
 
 export default function NeedsTable({ items, sort, onSort, onChanged }: Props) {
@@ -133,6 +140,7 @@ export default function NeedsTable({ items, sort, onSort, onChanged }: Props) {
           const expanded = open === n.jira_key;
           const candOpen = cand?.key === n.jira_key;
           const count = counts[n.jira_key];
+          const clientName = n.epic_name || n.epic_key || "";
           return (
             <Fragment key={n.jira_key}>
               <tr className={expanded || candOpen ? "is-selected" : undefined}>
@@ -177,18 +185,18 @@ export default function NeedsTable({ items, sort, onSort, onChanged }: Props) {
                 <td>
                   {n.epic_name || n.epic_key ? (
                     /* Клиент - гиперссылка с шевроном, открывает блок правил (KON-166 раунд 7).
-                       Название не переносится: при нехватке ширины усекается с многоточием,
-                       шеврон остаётся рядом (Pre.Dev-68) */
+                       Название не переносится; >22 симв обрезается по символам + «...»
+                       (truncateClientName, эталон KON-166 раунд 9/10), полное название — в title */
                     <button
                       type="button"
                       className="client-link"
-                      title="Правила клиента"
+                      title={clientName.length > 22 ? clientName : undefined}
                       aria-expanded={expanded}
                       aria-haspopup="dialog"
                       aria-controls={expanded ? `rules-${n.jira_key}` : undefined}
                       onClick={() => setOpen(expanded ? null : n.jira_key)}
                     >
-                      <span className="client-link__text">{n.epic_name || n.epic_key}</span>
+                      {truncateClientName(clientName)}
                       <Chevron />
                     </button>
                   ) : (

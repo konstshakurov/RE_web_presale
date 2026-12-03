@@ -159,6 +159,7 @@ class CvRepo:
             r = conn.execute(
                 "SELECT dept_head_login, max(dept_head_display_name) FROM cv.employee "
                 "WHERE dept_head_login = %s "
+                "GROUP BY dept_head_login "
                 "HAVING NOT bool_and(dept_head_active IS NOT DISTINCT FROM false)",
                 (login.lower(),),
             ).fetchone()

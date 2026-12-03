@@ -1,8 +1,15 @@
 <!doctype html>
 <!--
-  KON-167 (Pre.UX-17) · Раздел «Резюме» — раунд 7 (Pre.UX-19: унификация 14px/1.35
-  по мандату владельца 03.12.2026 — прототип становится эталоном для фронтенда).
-  Раунд 8 (правка владельца 03.12.2026, день): шеврон ВСЕХ селектов — с отступом ~12px
+  KON-167 (Pre.UX-17) · Раздел «Резюме» — раунд 9 (решения владельца 03.12.2026, группа Б —
+  сверка конфликтов эталонов): поля «Резюме» — высота 36px (как в прототипе), но
+  font-size 14px — поиск, «РО», «Условие», «LLM по умолчанию» (ширина по содержимому
+  ~151px), строка «показать» у тумблера, кнопка «Сбросить» (фон --panel-2), кнопка «Найти»
+  14px/500 без рамки; высоты 36px не менялись. Б-1/Б-2/Б-4 сверены посимвольно без правок:
+  заголовки таблицы 13px/600 muted + граница снизу 1px --border; пилюли статусов 3px 10px
+  (KON-167 свой размер, конфликт с KON-166 разрешён в пользу каждого экрана); шапка 56px,
+  зазор 28px, неактивные #fff, активный 500, бейдж «Админ» 11.5px/600, «Выйти» #fff 18px.
+  Детали — README, раздел «группа Б».
+  Предыдущий раунд 8 (правка владельца 03.12.2026, день): шеврон ВСЕХ селектов — с отступом ~12px
   от правого края (эталон вида — поле «РО» блока фильтров); нативные селекты («РО»,
   «Условие», «LLM по умолчанию», пейджер «На странице», «РО» модалки bench) переведены
   на тот же кастомный SVG-шеврон, что в KON-166/168; padding-right увеличен до 30px.
@@ -21,7 +28,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KON-167 · Раздел «Резюме» (раунд 7: 14px/1.35 + модалка bench)</title>
+<title>KON-167 · Раздел «Резюме» (раунд 9, группа Б: поля 14px)</title>
 <style>
   /* ===== Токены: тёмная = «как сейчас» (тёмная тема не меняется) ===== */
   :root {
@@ -122,19 +129,19 @@
   .field--tech { flex:1 1 320px; min-width:280px; }
   .fgroup { display:flex; gap:16px; align-items:end; margin-left:auto; flex-wrap:wrap; }
   .field label, .field .flabel { display:flex; gap:5px; align-items:center; font-size:12.5px; color:var(--muted); margin-bottom:5px; }
+  /* Б-3 (решение владельца 03.12): поля — высота 36px (как в прототипе), font-size 14px */
   .field input[type="search"], .field select {
     height:36px; border:1px solid var(--border); border-radius:8px;
-    background:var(--field-bg); color:var(--text); font:inherit; font-size:13px; padding:0 10px;
+    background:var(--field-bg); color:var(--text); font:inherit; font-size:14px; padding:0 10px;
   }
-  /* Pre.UX-19: поле поиска — 14px (мандат владельца 03.12.2026) */
-  .field input[type="search"] { width:240px; font-size:14px; }
+  .field input[type="search"] { width:240px; }
   .hint-i { color:var(--muted); display:inline-flex; }
-  .switchrow { display:flex; align-items:center; gap:8px; height:36px; font-size:13px; }
+  .switchrow { display:flex; align-items:center; gap:8px; height:36px; font-size:14px; } /* Б-3: строка «показать» — 14px, как поля */
   .sw { width:34px; height:20px; border-radius:999px; background:var(--panel-2); border:1px solid var(--border); position:relative; display:inline-block; }
   .sw::after { content:""; position:absolute; top:1px; left:1px; width:16px; height:16px; border-radius:50%; background:var(--muted); }
   .btn-reset {
     height:36px; padding:0 14px; background:var(--panel-2); color:var(--text);
-    border:1px solid var(--border); border-radius:8px; font-size:13px; cursor:pointer;
+    border:1px solid var(--border); border-radius:8px; font-size:14px; cursor:pointer; /* Б-3: 14px, серая --panel-2 */
   }
   .btn-reset:hover { border-color:var(--n-blue); color:var(--n-blue); }
   .techbox {
@@ -145,7 +152,7 @@
   .tag { display:inline-flex; align-items:center; gap:4px; background:var(--n-tint); color:var(--n-blue); border-radius:6px; padding:2px 8px; font-size:12.5px; }
   .tag .x { cursor:pointer; border:0; background:none; color:inherit; padding:0; display:flex; }
   .techbox .ph { color:var(--muted); font-size:12.5px; }
-  .matchsel { height:36px; border:1px solid var(--border); border-radius:8px; background:var(--field-bg); color:var(--text); font-size:12.5px; padding:0 8px; }
+  .matchsel { height:36px; border:1px solid var(--border); border-radius:8px; background:var(--field-bg); color:var(--text); font-size:14px; padding:0 8px; } /* Б-3: 14px; «LLM по умолчанию» — ширина по содержимому (~151px) */
 
   /* Семантический поиск */
   .semantic-row { display:flex; gap:10px; align-items:center; margin-top:12px; }
@@ -154,7 +161,7 @@
   .semantic-row .matchsel { flex:none; }
   .btn-find {
     height:34px; padding:0 18px; background:var(--primary); color:#fff;
-    border:0; border-radius:8px; font-size:13px; font-weight:500; cursor:pointer; flex:none;
+    border:0; border-radius:8px; font-size:14px; font-weight:500; cursor:pointer; flex:none; /* Б-3: 14px/500, БЕЗ рамки */
   }
   .btn-find:hover { background:var(--primary-hover); }
   .semantic-hint { display:flex; justify-content:space-between; gap:12px; margin-top:6px; font-size:13px; color:var(--muted); line-height:1.35; }
@@ -378,7 +385,7 @@
 <!-- Служебная панель прототипа — не часть интерфейса -->
 <div class="proto">
   <b>KON-167 · Прототип · Раздел «Резюме»</b>
-  <span class="dim">раунд 8 — шеврон селектов 12px (правка владельца 03.12) · 14px/1.35 + модалка bench</span>
+  <span class="dim">раунд 9 — поля «Резюме» 14px (решения владельца 03.12, группа Б)</span>
   <span style="flex:1"></span>
   <label>Тема <select id="themeSel"><option value="light">светлая (А2)</option><option value="dark">тёмная</option></select></label>
   <label>Ширина <select id="wSel"><option value="1280">1280</option><option value="1024">1024</option></select></label>

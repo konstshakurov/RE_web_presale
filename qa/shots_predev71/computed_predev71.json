@@ -1,0 +1,1142 @@
+[
+  {
+    "tag": "light_1280",
+    "selects": [
+      {
+        "label": "(без метки)",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "5px 30px 5px 8px",
+        "fontSize": "13px",
+        "height": 27.08,
+        "visible": true
+      }
+    ],
+    "createdTh": {
+      "whiteSpace": "nowrap",
+      "btnWhiteSpace": "nowrap",
+      "thHeight": 38,
+      "btnHeight": 16.23,
+      "oneLine": true,
+      "text": "Создана ▼"
+    },
+    "statusPill": {
+      "text": "Требуется кандидат",
+      "fontSize": "14px",
+      "fontWeight": "450",
+      "borderRadius": "999px"
+    },
+    "clients": [
+      {
+        "text": "CLN-3",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-1",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-1",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-2",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-1",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-2",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-1",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      }
+    ],
+    "resumesSelects": [
+      {
+        "label": "resume-dept-head",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Условие совпадения технологий",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Модель",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      }
+    ],
+    "benchSelect": {
+      "label": "bench-dept",
+      "backgroundPosition": "calc(100% - 12px) 50%",
+      "padding": "0px 30px 0px 10px",
+      "appearance": "none"
+    },
+    "settingsSelects": [],
+    "settingsSelects_Доступ": [],
+    "settingsSelects_Группы статусов": [
+      {
+        "label": "Статус для группы «Без кандидата»",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Статус для группы «Кандидат назначен»",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Статус для группы «Интервью»",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Статус для группы «Закреплён»",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      }
+    ]
+  },
+  {
+    "tag": "light_1024",
+    "selects": [
+      {
+        "label": "(без метки)",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "5px 30px 5px 8px",
+        "fontSize": "13px",
+        "height": 27.08,
+        "visible": true
+      }
+    ],
+    "createdTh": {
+      "whiteSpace": "nowrap",
+      "btnWhiteSpace": "nowrap",
+      "thHeight": 38,
+      "btnHeight": 16.23,
+      "oneLine": true,
+      "text": "Создана ▼"
+    },
+    "statusPill": {
+      "text": "Требуется кандидат",
+      "fontSize": "14px",
+      "fontWeight": "450",
+      "borderRadius": "999px"
+    },
+    "clients": [
+      {
+        "text": "CLN-3",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-1",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-1",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-2",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-1",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-2",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-1",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      }
+    ],
+    "resumesSelects": [
+      {
+        "label": "resume-dept-head",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Условие совпадения технологий",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Модель",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      }
+    ],
+    "benchSelect": {
+      "label": "bench-dept",
+      "backgroundPosition": "calc(100% - 12px) 50%",
+      "padding": "0px 30px 0px 10px",
+      "appearance": "none"
+    },
+    "settingsSelects": [],
+    "settingsSelects_Доступ": [],
+    "settingsSelects_Группы статусов": [
+      {
+        "label": "Статус для группы «Без кандидата»",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Статус для группы «Кандидат назначен»",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Статус для группы «Интервью»",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Статус для группы «Закреплён»",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      }
+    ]
+  },
+  {
+    "tag": "light_1920",
+    "selects": [
+      {
+        "label": "(без метки)",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "5px 30px 5px 8px",
+        "fontSize": "13px",
+        "height": 27.08,
+        "visible": true
+      }
+    ],
+    "createdTh": {
+      "whiteSpace": "nowrap",
+      "btnWhiteSpace": "nowrap",
+      "thHeight": 38,
+      "btnHeight": 16.23,
+      "oneLine": true,
+      "text": "Создана ▼"
+    },
+    "statusPill": {
+      "text": "Требуется кандидат",
+      "fontSize": "14px",
+      "fontWeight": "450",
+      "borderRadius": "999px"
+    },
+    "clients": [
+      {
+        "text": "CLN-3",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-1",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-1",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-2",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-1",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-2",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-1",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      }
+    ],
+    "resumesSelects": [
+      {
+        "label": "resume-dept-head",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Условие совпадения технологий",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Модель",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      }
+    ],
+    "benchSelect": {
+      "label": "bench-dept",
+      "backgroundPosition": "calc(100% - 12px) 50%",
+      "padding": "0px 30px 0px 10px",
+      "appearance": "none"
+    },
+    "settingsSelects": [],
+    "settingsSelects_Доступ": [],
+    "settingsSelects_Группы статусов": [
+      {
+        "label": "Статус для группы «Без кандидата»",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Статус для группы «Кандидат назначен»",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Статус для группы «Интервью»",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Статус для группы «Закреплён»",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      }
+    ]
+  },
+  {
+    "tag": "dark_1280",
+    "selects": [
+      {
+        "label": "(без метки)",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "5px 30px 5px 8px",
+        "fontSize": "13px",
+        "height": 27.08,
+        "visible": true
+      }
+    ],
+    "createdTh": {
+      "whiteSpace": "nowrap",
+      "btnWhiteSpace": "nowrap",
+      "thHeight": 38,
+      "btnHeight": 16.23,
+      "oneLine": true,
+      "text": "Создана ▼"
+    },
+    "statusPill": {
+      "text": "Требуется кандидат",
+      "fontSize": "14px",
+      "fontWeight": "450",
+      "borderRadius": "999px"
+    },
+    "clients": [
+      {
+        "text": "CLN-3",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-1",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-1",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-2",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-1",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-2",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-1",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      }
+    ],
+    "resumesSelects": [
+      {
+        "label": "resume-dept-head",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Условие совпадения технологий",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Модель",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      }
+    ],
+    "benchSelect": {
+      "label": "bench-dept",
+      "backgroundPosition": "calc(100% - 12px) 50%",
+      "padding": "0px 30px 0px 10px",
+      "appearance": "none"
+    },
+    "settingsSelects": [],
+    "settingsSelects_Доступ": [],
+    "settingsSelects_Группы статусов": [
+      {
+        "label": "Статус для группы «Без кандидата»",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Статус для группы «Кандидат назначен»",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Статус для группы «Интервью»",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Статус для группы «Закреплён»",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      }
+    ]
+  },
+  {
+    "tag": "dark_1024",
+    "selects": [
+      {
+        "label": "(без метки)",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "5px 30px 5px 8px",
+        "fontSize": "13px",
+        "height": 27.08,
+        "visible": true
+      }
+    ],
+    "createdTh": {
+      "whiteSpace": "nowrap",
+      "btnWhiteSpace": "nowrap",
+      "thHeight": 38,
+      "btnHeight": 16.23,
+      "oneLine": true,
+      "text": "Создана ▼"
+    },
+    "statusPill": {
+      "text": "Требуется кандидат",
+      "fontSize": "14px",
+      "fontWeight": "450",
+      "borderRadius": "999px"
+    },
+    "clients": [
+      {
+        "text": "CLN-3",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-1",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-1",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-2",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-1",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-2",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-1",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      }
+    ],
+    "resumesSelects": [
+      {
+        "label": "resume-dept-head",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Условие совпадения технологий",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Модель",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      }
+    ],
+    "benchSelect": {
+      "label": "bench-dept",
+      "backgroundPosition": "calc(100% - 12px) 50%",
+      "padding": "0px 30px 0px 10px",
+      "appearance": "none"
+    },
+    "settingsSelects": [],
+    "settingsSelects_Доступ": [],
+    "settingsSelects_Группы статусов": [
+      {
+        "label": "Статус для группы «Без кандидата»",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Статус для группы «Кандидат назначен»",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Статус для группы «Интервью»",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Статус для группы «Закреплён»",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      }
+    ]
+  },
+  {
+    "tag": "dark_1920",
+    "selects": [
+      {
+        "label": "(без метки)",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "5px 30px 5px 8px",
+        "fontSize": "13px",
+        "height": 27.08,
+        "visible": true
+      }
+    ],
+    "createdTh": {
+      "whiteSpace": "nowrap",
+      "btnWhiteSpace": "nowrap",
+      "thHeight": 38,
+      "btnHeight": 16.23,
+      "oneLine": true,
+      "text": "Создана ▼"
+    },
+    "statusPill": {
+      "text": "Требуется кандидат",
+      "fontSize": "14px",
+      "fontWeight": "450",
+      "borderRadius": "999px"
+    },
+    "clients": [
+      {
+        "text": "CLN-3",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-1",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-1",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-2",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-1",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-2",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      },
+      {
+        "text": "CLN-1",
+        "len": 5,
+        "title": null,
+        "fontSize": "14px",
+        "whiteSpace": "nowrap",
+        "textOverflow": "clip",
+        "overflow": "visible",
+        "ellipsisChar": false,
+        "threeDots": false
+      }
+    ],
+    "resumesSelects": [
+      {
+        "label": "resume-dept-head",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Условие совпадения технологий",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Модель",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      }
+    ],
+    "benchSelect": {
+      "label": "bench-dept",
+      "backgroundPosition": "calc(100% - 12px) 50%",
+      "padding": "0px 30px 0px 10px",
+      "appearance": "none"
+    },
+    "settingsSelects": [],
+    "settingsSelects_Доступ": [],
+    "settingsSelects_Группы статусов": [
+      {
+        "label": "Статус для группы «Без кандидата»",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Статус для группы «Кандидат назначен»",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Статус для группы «Интервью»",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      },
+      {
+        "label": "Статус для группы «Закреплён»",
+        "cls": "",
+        "backgroundPosition": "calc(100% - 12px) 50%",
+        "appearance": "none",
+        "padding": "0px 30px 0px 10px",
+        "fontSize": "14px",
+        "height": 34,
+        "visible": true
+      }
+    ]
+  }
+]

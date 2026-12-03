@@ -127,11 +127,12 @@ describe("«Резюме» (Pre.Dev-69)", () => {
 
 describe("Pre.Dev-70 (REW-71): правки UI по прод-скринам владельца", () => {
   it("провайдеры LLM: «Изменить»/«Удалить» в одну строку, как .tlink прототипа KON-168", () => {
+    // Селектор усилен (0,4,1), чтобы перебить .llm-settings .group-card button.link (0,3,1) — QA Pre.Dev-70 1.1
     expect(rule(".prov-acts {")).toContain("display: flex");
     expect(rule(".prov-acts {")).toContain("gap: 12px");
-    expect(rule(".prov-acts button.link {")).toContain("display: inline");
-    expect(rule(".prov-acts button.link {")).toContain("padding: 0");
-    expect(rule(".prov-acts button.link {")).toContain("font-size: 13px");
+    expect(rule(".llm-settings .group-card .prov-acts button.link {")).toContain("display: inline");
+    expect(rule(".llm-settings .group-card .prov-acts button.link {")).toContain("padding: 0");
+    expect(rule(".llm-settings .group-card .prov-acts button.link {")).toContain("font-size: 13px");
   });
 
   it("карточка дублей: обе части 13px/1.35 (левая как правая)", () => {

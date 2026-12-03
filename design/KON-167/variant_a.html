@@ -1,19 +1,23 @@
 <!doctype html>
 <!--
-  KON-167 (Pre.UX-17) · Раздел «Резюме» — корректировки владельца (REW-47 / BF-02).
-  Единый стиль системы по KON-166 (вес 450, 13px, line-height 1.16, чипы #f7f9fe/--border,
-  выделенные #d8e6fb + 1px #1a66d9, pill-облачка statusTone, меню в 4px от триггера,
-  затемнение контуров). Раунд-корректировки: кебаб ⋮ в строке (Удалить — только для
+  KON-167 (Pre.UX-17) · Раздел «Резюме» — раунд 7 (Pre.UX-19: унификация 14px/1.35
+  по мандату владельца 03.12.2026 — прототип становится эталоном для фронтенда).
+  Раунд 7: чипы статусов, «+ Добавить CV», «+ Добавить», статус-пилюли, поле поиска
+  и кнопки меню — 14px; строки таблицы — 14px; line-height 1.35 во всех столбцах
+  (включая роли и статус-облачка); подсказки/строки итогов/пейджер — 13px/1.35;
+  база body остаётся 14px/1.16. Добавлено демо модалки bench (эталон: тексты без
+  ссылок на FR, «Роли» — чипы в ряд с переносом, поля 34px, кнопки 34px).
+  Предыдущий раунд-блок (REW-47 / BF-02, раунды 1–6): кебаб ⋮ в строке (Удалить — только для
   «Внешн. бэнч», Редактировать — всегда); карточки CV по скрину владельца (время загрузки
-  в скобках на верхней строке); роли под именем — ОБА варианта на разных карточках:
-  (A) серый текст через «·», (B) серые нейтральные пилюли.
+  в скобках на верхней строке); роли под именем — вариант A (серый текст через «·»),
+  статус на следующей строке; единый стиль KON-166.
   Данные вымышленные. Ширина/тема: ?w=1280|1024&theme=light|dark или селекторы служебной панели.
 -->
 <html lang="ru" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KON-167 · Раздел «Резюме» — корректировки владельца</title>
+<title>KON-167 · Раздел «Резюме» (раунд 7: 14px/1.35 + модалка bench)</title>
 <style>
   /* ===== Токены: тёмная = «как сейчас» (тёмная тема не меняется) ===== */
   :root {
@@ -81,7 +85,7 @@
   .btn-addcv {
     display:inline-flex; align-items:center; gap:5px;
     background:none; border:0; padding:0;
-    color:var(--n-blue); font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap;
+    color:var(--n-blue); font-size:14px; font-weight:700; cursor:pointer; white-space:nowrap;
   }
   .btn-addcv:hover { text-decoration:underline; text-underline-offset:2px; }
   .btn-addcv svg { display:block; }
@@ -92,7 +96,7 @@
     display:inline-flex; align-items:center;
     background:var(--chip-bg); color:var(--chip-fg);
     border:1px solid var(--chip-border); border-radius:999px;
-    padding:6px 14px; font-size:13px; font-weight:450; cursor:pointer;
+    padding:6px 14px; font-size:14px; font-weight:450; cursor:pointer;
   }
   .chip .cnt { opacity:.6; font-weight:400; margin-left:6px; }
   .chip:hover { border-color:var(--n-blue); }
@@ -115,7 +119,8 @@
     height:36px; border:1px solid var(--border); border-radius:8px;
     background:var(--field-bg); color:var(--text); font:inherit; font-size:13px; padding:0 10px;
   }
-  .field input[type="search"] { width:240px; }
+  /* Pre.UX-19: поле поиска — 14px (мандат владельца 03.12.2026) */
+  .field input[type="search"] { width:240px; font-size:14px; }
   .hint-i { color:var(--muted); display:inline-flex; }
   .switchrow { display:flex; align-items:center; gap:8px; height:36px; font-size:13px; }
   .sw { width:34px; height:20px; border-radius:999px; background:var(--panel-2); border:1px solid var(--border); position:relative; display:inline-block; }
@@ -138,16 +143,16 @@
   /* Семантический поиск */
   .semantic-row { display:flex; gap:10px; align-items:center; margin-top:12px; }
   .semantic-row .lab { font-size:12.5px; color:var(--muted); display:flex; gap:5px; align-items:center; }
-  .semantic-row input { flex:1; height:36px; border:1px solid var(--border); border-radius:8px; background:var(--field-bg); color:var(--text); font:inherit; font-size:13px; padding:0 10px; }
+  .semantic-row input { flex:1; height:36px; border:1px solid var(--border); border-radius:8px; background:var(--field-bg); color:var(--text); font:inherit; font-size:14px; padding:0 10px; }
   .semantic-row .matchsel { flex:none; }
   .btn-find {
     height:34px; padding:0 18px; background:var(--primary); color:#fff;
     border:0; border-radius:8px; font-size:13px; font-weight:500; cursor:pointer; flex:none;
   }
   .btn-find:hover { background:var(--primary-hover); }
-  .semantic-hint { display:flex; justify-content:space-between; gap:12px; margin-top:6px; font-size:12px; color:var(--muted); }
+  .semantic-hint { display:flex; justify-content:space-between; gap:12px; margin-top:6px; font-size:13px; color:var(--muted); line-height:1.35; }
 
-  .count-line { display:flex; align-items:center; gap:12px; margin:2px 2px 10px; font-size:13px; color:var(--muted); }
+  .count-line { display:flex; align-items:center; gap:12px; margin:2px 2px 10px; font-size:13px; color:var(--muted); line-height:1.35; }
   .count-line b { font-weight:600; color:var(--text); }
   /* Раунд 3: «+ CV» — на строке итогов, справа над правым краем таблицы */
   .count-line .btn-addcv { margin-left:auto; }
@@ -164,7 +169,8 @@
   }
   thead th:first-child { border-top-left-radius:12px; }
   thead th:last-child { border-top-right-radius:12px; }
-  tbody td { padding:10px 12px; border-top:1px solid var(--border); vertical-align:top; font-size:13px; }
+  tbody td { padding:10px 12px; border-top:1px solid var(--border); vertical-align:top;
+    font-size:14px; line-height:1.35; } /* Pre.UX-19: 14px/1.35 во всех столбцах (вкл. роли и облачка) */
   tbody tr:first-child td { border-top:0; }
   tbody tr:hover td { background:var(--row-hover); }
   th.c-acts { width:44px; }
@@ -181,7 +187,7 @@
   /* Статус-облачко сотрудника: круглое pill, пастельные прежние цвета, вес 450 */
   .status {
     display:inline-block; border-radius:999px; padding:3px 10px;
-    font-size:12px; font-weight:450; white-space:nowrap;
+    font-size:14px; font-weight:450; white-space:nowrap;
     background:#eaedf2; color:#44546a;
   }
   [data-theme="dark"] .status { background:var(--panel-2); color:#34c38f; }
@@ -211,7 +217,7 @@
   .files-add {
     display:inline-flex; align-items:center; gap:5px;
     background:none; border:0; padding:0; color:var(--n-blue);
-    font-size:13px; font-weight:450; cursor:pointer;
+    font-size:14px; font-weight:450; cursor:pointer;
   }
   .files-add:hover { text-decoration:underline; text-underline-offset:2px; }
   .files-add svg { display:block; }
@@ -251,7 +257,7 @@
   .menu button {
     display:flex; align-items:center; gap:10px; width:100%;
     padding:8px 10px; border:0; border-radius:6px; background:none;
-    color:var(--text); font-size:13px; text-align:left; cursor:pointer;
+    color:var(--text); font-size:14px; text-align:left; cursor:pointer;
   }
   .menu button:hover:not(:disabled) { background:var(--row-hover); }
   .menu button:focus-visible { outline:2px solid var(--n-blue); outline-offset:-2px; }
@@ -262,13 +268,77 @@
   .menu button:disabled { color:var(--muted); opacity:.55; cursor:default; }
   .menu button:disabled .mi { opacity:.55; }
 
-  /* Пагинация */
-  .pager { display:flex; align-items:center; gap:12px; margin-top:12px; font-size:13px; color:var(--muted); }
+  /* Пагинация — Pre.UX-19: 13px/1.35 (второстепенная строка вне карточки) */
+  .pager { display:flex; align-items:center; gap:12px; margin-top:12px; font-size:13px; color:var(--muted); line-height:1.35; }
   .pager .pg-btns { margin-left:auto; display:flex; gap:8px; }
   .pager button { background:var(--panel); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:6px 12px; font-size:13px; cursor:pointer; }
   .pager button:disabled { opacity:.5; cursor:default; }
   .pager label { display:flex; gap:8px; align-items:center; }
   .pager select { border:1px solid var(--border); border-radius:8px; background:var(--field-bg); color:var(--text); font-size:13px; padding:5px 8px; }
+
+  /* ===== Кнопки модалки (единый стиль системы; Pre.UX-19: высота 34px) ===== */
+  .btn {
+    height:34px; padding:0 16px; flex:none;
+    background:var(--primary); color:#fff;
+    border:1px solid var(--primary); border-radius:8px;
+    font-size:14px; font-weight:500; cursor:pointer; white-space:nowrap;
+  }
+  .btn:hover:not(:disabled) { background:var(--primary-hover, var(--primary)); border-color:var(--primary-hover, var(--primary)); }
+  .btn:focus-visible { outline:2px solid var(--n-blue); outline-offset:2px; }
+  .btn-sec {
+    height:34px; padding:0 14px; flex:none;
+    background:var(--panel); color:var(--text);
+    border:1px solid var(--border); border-radius:8px;
+    font-size:14px; font-weight:450; cursor:pointer; white-space:nowrap;
+  }
+  .btn-sec:hover { border-color:var(--n-blue); color:var(--n-blue); }
+  .btn-sec:focus-visible { outline:2px solid var(--n-blue); outline-offset:2px; }
+
+  /* ===== Демо: модалка bench (Pre.UX-19) — эталон для фронтенда =====
+     Тексты интерфейса БЕЗ ссылок на FR; блок «Роли» — чипы В РЯД с переносом
+     (как чипы мультивыбора статусов), НЕ вертикальный список; поля 34px
+     (белые в светлой теме); кнопки 34px. */
+  .demostage { margin:28px 0 0; }
+  .demostage > h2 { margin:0 0 10px; font-size:15px; line-height:1.16; }
+  .demo-backdrop {
+    display:flex; justify-content:center;
+    background:rgba(0,0,0,.55); border-radius:12px; padding:32px 20px;
+  }
+  .modal {
+    background:var(--panel); border:1px solid var(--border); border-radius:12px;
+    box-shadow:0 10px 30px rgba(16,24,40,.16); width:460px; max-width:100%;
+    padding:20px 24px;
+  }
+  [data-theme="dark"] .modal { box-shadow:0 10px 30px rgba(0,0,0,.5); }
+  .modal h3 { margin:0 0 6px; font-size:16px; line-height:1.3; }
+  .modal .m-meta { margin:0 0 4px; font-size:13px; color:var(--muted); line-height:1.35; }
+  .modal label, .modal .m-legend {
+    display:block; font-size:12.5px; color:var(--muted); margin:14px 0 5px;
+  }
+  .modal .inp, .modal .sel {
+    width:100%; height:34px; padding:0 10px; /* поля 34px, белые в светлой теме (--field-bg) */
+    border:1px solid var(--border); border-radius:8px;
+    background:var(--field-bg); color:var(--text); font:inherit; font-size:14px;
+  }
+  .modal .inp:focus, .modal .sel:focus { outline:none; border-color:var(--n-blue); }
+  .modal .inp:focus-visible, .modal .sel:focus-visible { outline:2px solid var(--n-blue); outline-offset:1px; }
+  .modal .m-hint { margin:5px 0 0; font-size:13px; color:var(--muted); line-height:1.35; }
+  /* «Роли» — чипы в ряд с переносом, как мультивыбор статусов (Pre.Dev-68) */
+  .rolechips { display:flex; flex-wrap:wrap; gap:8px; margin:2px 0 0; padding:0; }
+  .rolchip {
+    display:inline-flex; align-items:center;
+    background:var(--chip-bg); color:var(--chip-fg);
+    border:1px solid var(--chip-border); border-radius:999px;
+    padding:6px 14px; font-size:14px; font-weight:450; cursor:pointer;
+  }
+  .rolchip:hover { border-color:var(--n-blue); }
+  .rolchip.on { background:var(--n-tint-strong); border-color:var(--n-blue); }
+  .rolchip:focus-visible { outline:2px solid var(--n-blue); outline-offset:2px; }
+  .modal .m-file {
+    display:block; width:100%; font:inherit; font-size:13px; color:var(--text);
+    border:1px dashed var(--border); border-radius:8px; background:var(--field-bg); padding:7px 10px;
+  }
+  .m-actions { display:flex; gap:8px; justify-content:flex-end; margin-top:20px; }
 
   .chev { display:inline-flex; }
 </style>
@@ -277,7 +347,7 @@
 <!-- Служебная панель прототипа — не часть интерфейса -->
 <div class="proto">
   <b>KON-167 · Прототип · Раздел «Резюме»</b>
-  <span class="dim">корректировки владельца: кебаб, карточки CV, роли (A/B), единый стиль KON-166</span>
+  <span class="dim">раунд 7 — 14px/1.35 (мандат 03.12.2026) + модалка bench (эталон, Pre.UX-19)</span>
   <span style="flex:1"></span>
   <label>Тема <select id="themeSel"><option value="light">светлая (А2)</option><option value="dark">тёмная</option></select></label>
   <label>Ширина <select id="wSel"><option value="1280">1280</option><option value="1024">1024</option></select></label>
@@ -572,6 +642,50 @@
         <select><option>50</option><option selected>100</option><option>200</option><option>500</option></select>
       </label>
     </div>
+
+    <!-- ===== Демо-состояние: модалка bench (эталон, Pre.UX-19) =====
+         Показана статично в потоке страницы ради скриншотов; в продукте открывается
+         поверх таблицы (кнопка «+ Добавить CV» и кебаб-«Редактировать» bench-кандидата).
+         Тексты — БЕЗ ссылок на FR; «Роли» — чипы в ряд с переносом; поля 34px; кнопки 34px. -->
+    <section class="demostage" aria-label="Демо: модалка bench">
+      <h2>Демо-состояние: модалка bench (открыта)</h2>
+      <div class="demo-backdrop">
+        <div class="modal" role="dialog" aria-labelledby="benchdlg-t" aria-describedby="benchdlg-m">
+          <h3 id="benchdlg-t">Добавить кандидата внешнего бэнча</h3>
+          <p class="m-meta" id="benchdlg-m">Кандидат получит статус «Внешн. бэнч» и участвует в сопоставлении</p>
+          <label for="b-name">Имя</label>
+          <input class="inp" id="b-name" type="text" maxlength="200" placeholder="Фамилия Имя">
+          <label for="b-dept">РО</label>
+          <select class="sel" id="b-dept" aria-describedby="b-dept-h">
+            <option>Без РО</option><option>Ветлугина А.</option><option>Зуев Д.</option><option>Мартова Е.</option>
+          </select>
+          <p class="m-hint" id="b-dept-h">Если РО не указан, у кандидата будет «Без РО»</p>
+          <span class="m-legend" id="b-roles-l">Роли</span>
+          <div class="rolechips" role="group" aria-labelledby="b-roles-l">
+            <button class="rolchip on" aria-pressed="true">✓ СА/БА</button>
+            <button class="rolchip" aria-pressed="false">СА</button>
+            <button class="rolchip" aria-pressed="false">БА</button>
+            <button class="rolchip on" aria-pressed="true">✓ Data</button>
+            <button class="rolchip" aria-pressed="false">Product</button>
+            <button class="rolchip" aria-pressed="false">DWH</button>
+            <button class="rolchip" aria-pressed="false">1C</button>
+            <button class="rolchip" aria-pressed="false">Bitrix</button>
+            <button class="rolchip" aria-pressed="false">RPA</button>
+            <button class="rolchip" aria-pressed="false">Тех пис</button>
+            <button class="rolchip" aria-pressed="false">Bi</button>
+            <button class="rolchip" aria-pressed="false">PM</button>
+            <button class="rolchip" aria-pressed="false">Другая</button>
+          </div>
+          <label for="b-file">Добавить основное CV</label>
+          <input class="m-file" id="b-file" type="file" accept=".doc,.docx">
+          <p class="m-hint">Допустимые форматы: .doc, .docx. Не более 10 МБ, один файл. CV можно добавить и позже — в столбце «Файлы».</p>
+          <div class="m-actions">
+            <button class="btn-sec">Отмена</button>
+            <button class="btn">Сохранить</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 </div>
 

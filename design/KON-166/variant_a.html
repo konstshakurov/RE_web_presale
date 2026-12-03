@@ -1,6 +1,13 @@
 <!doctype html>
 <!--
-  KON-166 (Pre.UX-16) · Вариант A — «Потребности», раунд 7 (Figma-правки владельца 30.11.2026).
+  KON-166 (Pre.UX-16) · Вариант A — «Потребности», раунд 8 (Pre.UX-19: унификация 14px/1.35
+  по мандату владельца 03.12.2026 — прототип становится эталоном для фронтенда).
+  Раунд 8: тексты таблицы/чипов/кнопок/меню/поиска/дат/штампа — 14px; обоснование,
+  «Чего не хватает до 100%», заметка, подсказки и пейджер — 13px; line-height 1.35
+  во всех столбцах таблицы, карточках кандидатов, подсказках и строках вне карточки;
+  база body остаётся 14px/1.16. Раскладка раунда 7 не менялась (кебаб у правого края,
+  «Назначить/Резюме» к левому краю колонки, поле поиска — эталонные паддинги).
+  Раунд 7 (Figma-правки владельца 30.11.2026):
   Шапка — из нашего прототипа (тёмная, логотип KON-135), НЕ из Figma-макета.
   Раунд 7: «Обновить» — компактная иконка-кнопка 71×34; штамп «24.11.2026, 17:27» без иконки;
   активный чип группы — заливка #d8e6fb + контур #1a66d9; «Изменить» под облачком убрано —
@@ -18,7 +25,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KON-166 · Вариант A — Потребности (раунд 7, Figma-правки)</title>
+<title>KON-166 · Вариант A — Потребности (раунд 8, унификация 14px/1.35)</title>
 <style>
   /* ===== Токены: тёмная = «как сейчас» (FR-038: тёмная тема не меняется) ===== */
   :root {
@@ -115,7 +122,7 @@
     display:inline-flex; align-items:center;
     background:var(--chip-bg); color:var(--chip-fg);
     border:1px solid var(--chip-border); border-radius:999px;
-    padding:7px 15px; font-size:13.5px; font-weight:450; cursor:pointer;
+    padding:7px 15px; font-size:14px; font-weight:450; cursor:pointer;
   }
   .chip .cnt { opacity:.6; font-weight:400; margin-left:7px; }
   .chip:hover { border-color:var(--n-blue); }
@@ -155,21 +162,21 @@
   .f-dates:focus-within { border-color:var(--n-blue); }
   .f-dates .f-date {
     border:0; background:transparent; color:var(--text); font:inherit;
-    font-size:13.5px; padding:0; width:10ch; /* ровно под гггг-мм-дд */
+    font-size:14px; padding:0; width:10ch; /* ровно под гггг-мм-дд (Pre.UX-19: 14px) */
   }
   .f-dates .f-date:focus { outline:none; }
   .f-quick { display:flex; gap:8px; flex:none; }
   .qbtn {
     height:40px; padding:0 14px; border:1px solid var(--qbtn-border); border-radius:8px;
     background:var(--qbtn-bg); color:var(--n-blue);
-    font-size:13.5px; font-weight:450; cursor:pointer;
+    font-size:14px; font-weight:450; cursor:pointer;
   }
   .qbtn:hover { border:1px solid var(--n-blue); }
   .qbtn.on { background:var(--n-tint-strong); border:1px solid var(--n-blue); font-weight:600; }
   .qbtn:disabled { color:var(--muted); cursor:default; }
   .qbtn:disabled:hover { border-color:var(--qbtn-border); }
   .qbtn:focus-visible, .qbtn:focus { outline:2px solid var(--n-blue); outline-offset:2px; }
-  .jql { margin:6px 4px 14px; font-size:12.5px; color:var(--muted); }
+  .jql { margin:6px 4px 14px; font-size:13px; color:var(--muted); line-height:1.35; }
   .jql b { font-weight:600; color:var(--muted); }
 
   /* ===== Таблица ===== */
@@ -188,7 +195,8 @@
   thead th:first-child { border-top-left-radius:12px; }
   thead th:last-child { border-top-right-radius:12px; }
   thead th .hint-i { color:var(--muted); display:inline-flex; vertical-align:-2px; margin-left:4px; }
-  tbody td { padding:10px 12px; border-top:1px solid var(--border); vertical-align:top; font-size:13px; }
+  tbody td { padding:10px 12px; border-top:1px solid var(--border); vertical-align:top;
+    font-size:14px; line-height:1.35; } /* Pre.UX-19: строки 14px/1.35 */
   tbody tr:first-child td { border-top:0; }
   tbody tr:hover td { background:var(--row-hover); }
   tbody tr.is-selected td { background:var(--row-sel); }
@@ -205,7 +213,7 @@
      Пастельные прежние цвета, круглое (pill), вес 450, высота ≈25px */
   .status {
     display:inline-block; border-radius:999px; padding:5px 10px;
-    font-size:13px; font-weight:450; white-space:nowrap;
+    font-size:14px; font-weight:450; white-space:nowrap;
     background:#eaedf2; color:#44546a;
   }
   [data-theme="dark"] .status { background:var(--panel-2); color:#34c38f; }
@@ -236,7 +244,7 @@
   .menu button {
     display:flex; align-items:center; gap:10px; width:100%;
     padding:8px 10px; border:0; border-radius:6px; background:none;
-    color:var(--text); font-size:13.5px; text-align:left; cursor:pointer;
+    color:var(--text); font-size:14px; text-align:left; cursor:pointer;
   }
   .menu button:hover { background:var(--row-hover); }
   .menu button:focus-visible { outline:2px solid var(--n-blue); outline-offset:-2px; }
@@ -286,7 +294,7 @@
   .rules { padding:4px 6px 14px; font-size:13px; }
   .rules-head { display:flex; align-items:center; gap:12px; margin:8px 0 8px; }
   .rules-head h3 { margin:0; font-size:15px; line-height:1.16; }
-  .rules-stamp { font-size:12px; color:var(--muted); }
+  .rules-stamp { font-size:14px; color:var(--muted); } /* Pre.UX-19: штамп 14px */
   .rules-x {
     margin-left:auto; width:26px; height:26px; border:0; border-radius:6px;
     background:none; color:var(--muted); cursor:pointer;
@@ -310,7 +318,7 @@
   .cands { padding:2px 6px 16px; font-size:13px; }
   .cands-head { display:flex; align-items:center; gap:12px; margin:8px 0 2px; flex-wrap:wrap; }
   .cands-head h3 { margin:0; font-size:15px; display:flex; align-items:center; gap:6px; line-height:1.16; }
-  .cands-head .calc { font-size:12.5px; color:var(--muted); }
+  .cands-head .calc { font-size:13px; color:var(--muted); line-height:1.35; }
   .calc .stale { color:var(--warn,#8f5c10); font-weight:600; }
   .cands-head .ctl { margin-left:auto; display:flex; gap:8px; align-items:center; }
   /* Селект «LLM по умолчанию»: высота 34px как у иконка-кнопок (раунд 7); шеврон с отступом от края */
@@ -327,7 +335,7 @@
   .cand-card {
     display:grid; grid-template-columns:180px 220px 1fr auto; gap:14px; align-items:start;
     background:var(--panel); border:1px solid var(--border); border-radius:8px;
-    padding:10px 14px; margin-top:8px; font-size:12.5px;
+    padding:10px 14px; margin-top:8px; font-size:13px; line-height:1.35; /* Pre.UX-19: карточка 13px/1.35 */
   }
   .cand-name { font-weight:600; }
   .cand-chip { margin-top:4px; display:inline-block; }
@@ -339,9 +347,9 @@
   .pct.mid { background:#fbeabc; color:#7a4f00; }
   .cand-skills { color:var(--muted); margin-top:5px; }
   .cand-why { margin-top:6px; }
-  .cand-why .why-t { font-weight:600; font-size:12.5px; }
+  .cand-why .why-t { font-weight:600; font-size:13px; }
   .cand-why ul { margin:2px 0 0; padding-left:16px; }
-  .cand-note { margin-top:5px; color:var(--muted); font-size:12px; display:flex; gap:5px; align-items:center; }
+  .cand-note { margin-top:5px; color:var(--muted); font-size:13px; display:flex; gap:5px; align-items:center; }
   .cand-acts { display:flex; flex-direction:column; gap:6px; justify-content:flex-start; }
   /* «Резюме» — серая (neutral): серый контур/текст, иконка документа (раунд 7) */
   /* «Резюме» — в точности как .act в разделе «Резюме» продукта (styles.css .act):
@@ -349,7 +357,7 @@
   .btn-sec {
     display:inline-flex; align-items:center; gap:6px;
     background:transparent; border:0; padding:0;
-    color:var(--muted); font-size:12.5px; font-weight:450; cursor:pointer; white-space:nowrap;
+    color:var(--muted); font-size:14px; font-weight:450; cursor:pointer; white-space:nowrap;
   }
   .btn-sec:hover { color:var(--text); }
   /* «Назначить» — «текст, не кнопка»: синий жирный текст + ЗАКРАШЕННАЯ чекбокс-иконка,
@@ -357,13 +365,13 @@
   .btn-assign {
     display:inline-flex; align-items:center; gap:6px;
     background:transparent; border:0; padding:0;
-    color:var(--n-blue); font-size:12.5px; font-weight:700; cursor:pointer; white-space:nowrap;
+    color:var(--n-blue); font-size:14px; font-weight:700; cursor:pointer; white-space:nowrap;
   }
   .btn-assign:hover { text-decoration:underline; text-underline-offset:2px; }
   .btn-sec svg, .btn-assign svg { display:block; }
 
-  /* ===== Пагинация — как сейчас (вне скоупа CR-022) ===== */
-  .pager { display:flex; align-items:center; gap:12px; margin-top:12px; font-size:13px; color:var(--muted); }
+  /* Пагинация — как сейчас (вне скоупа CR-022); Pre.UX-19: 13px/1.35 (второстепенная строка) */
+  .pager { display:flex; align-items:center; gap:12px; margin-top:12px; font-size:13px; color:var(--muted); line-height:1.35; }
   .pager .pg-btns { margin-left:auto; display:flex; gap:8px; }
   .pager button {
     background:var(--panel); color:var(--text); border:1px solid var(--border);
@@ -384,7 +392,7 @@
 <!-- Служебная панель прототипа — не часть интерфейса -->
 <div class="proto">
   <b>KON-166 · Прототип · Вариант A</b>
-  <span class="dim">раунд 7 — Figma-правки владельца 30.11.2026; шапка — из прототипа</span>
+  <span class="dim">раунд 8 — унификация 14px/1.35 по мандату владельца 03.12.2026 (Pre.UX-19)</span>
   <span style="flex:1"></span>
   <label>Тема <select id="themeSel"><option value="light">светлая (А2)</option><option value="dark">тёмная</option></select></label>
   <label>Ширина <select id="wSel"><option value="1280">1280</option><option value="1024">1024</option></select></label>

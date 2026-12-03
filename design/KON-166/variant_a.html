@@ -88,7 +88,9 @@
     display:flex; align-items:center; padding:0 16px; text-decoration:none;
     color:#fff; font-size:14px; font-weight:450; /* вес 450, цвет белый */
   }
-  .topnav a.active { background:var(--bg); color:var(--text); border-radius:8px 8px 0 0; font-weight:500; }
+  /* Правка владельца 03.12 (вечер): зазор сверху — активная плашка «висит» внутри шапки
+     (низ — как было, до нижней границы шапки) */
+  .topnav a.active { background:var(--bg); color:var(--text); border-radius:8px 8px 0 0; font-weight:500; margin-top:8px; }
   [data-theme="light"] .topnav a.active { background:#f7f8fa; color:#1e293b; }
   .topbar .spacer { flex:1; }
   .topuser { display:flex; align-items:center; gap:10px; color:#fff; font-size:14px; font-weight:450; }
@@ -360,12 +362,12 @@
     color:var(--muted); font-size:14px; font-weight:450; cursor:pointer; white-space:nowrap;
   }
   .btn-sec:hover { color:var(--text); }
-  /* «Назначить» — «текст, не кнопка»: синий жирный текст + ЗАКРАШЕННАЯ чекбокс-иконка,
-     без рамки/фона; hover — подчёркивание (раунд 8) */
+  /* «Назначить» — «текст, не кнопка»: синий текст + ЗАКРАШЕННАЯ чекбокс-иконка,
+     без рамки/фона; hover — подчёркивание (раунд 8); вес 450 — правка владельца 03.12 (вечер) */
   .btn-assign {
     display:inline-flex; align-items:center; gap:6px;
     background:transparent; border:0; padding:0;
-    color:var(--n-blue); font-size:14px; font-weight:700; cursor:pointer; white-space:nowrap;
+    color:var(--n-blue); font-size:14px; font-weight:450; cursor:pointer; white-space:nowrap;
   }
   .btn-assign:hover { text-decoration:underline; text-underline-offset:2px; }
   .btn-sec svg, .btn-assign svg { display:block; }

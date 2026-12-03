@@ -77,7 +77,9 @@
     display:flex; align-items:center; padding:0 16px; text-decoration:none;
     color:#fff; font-size:14px; font-weight:450;
   }
-  .topnav a.active { background:var(--bg); color:var(--text); border-radius:8px 8px 0 0; font-weight:500; }
+  /* Правка владельца 03.12 (вечер): зазор сверху — активная плашка «висит» внутри шапки
+     (низ — как было, до нижней границы шапки) */
+  .topnav a.active { background:var(--bg); color:var(--text); border-radius:8px 8px 0 0; font-weight:500; margin-top:8px; }
   [data-theme="light"] .topnav a.active { background:#f7f8fa; color:#1e293b; }
   .topbar .spacer { flex:1; }
   .topuser { display:flex; align-items:center; gap:10px; color:#fff; font-size:14px; font-weight:450; }

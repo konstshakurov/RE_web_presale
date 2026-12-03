@@ -62,7 +62,9 @@
   .brand__word { display:block; height:15px; width:auto; }
   .topnav { display:flex; align-items:stretch; gap:4px; }
   .topnav a { display:flex; align-items:center; padding:0 16px; text-decoration:none; color:#fff; font-size:14px; font-weight:450; }
-  .topnav a.active { background:var(--bg); color:var(--text); border-radius:8px 8px 0 0; font-weight:500; }
+  /* Правка владельца 03.12 (вечер): зазор сверху — активная плашка «висит» внутри шапки
+     (низ — как было, до нижней границы шапки) */
+  .topnav a.active { background:var(--bg); color:var(--text); border-radius:8px 8px 0 0; font-weight:500; margin-top:8px; }
   [data-theme="light"] .topnav a.active { background:#f7f8fa; color:#1e293b; }
   .topbar .spacer { flex:1; }
   .topuser { display:flex; align-items:center; gap:10px; color:#fff; font-size:14px; font-weight:450; }
@@ -81,11 +83,12 @@
   }
   .btn-icon:hover { background:var(--n-tint); border-color:var(--n-blue); }
   .btn-icon svg { display:block; }
-  /* Раунд 4: «+ Добавить CV» на строке итогов — текстовая ссылка-кнопка без контура/фона */
+  /* «+ Добавить CV» — текстовая ссылка-кнопка без контура/фона; вес 450 — правка
+     владельца 03.12 (вечер) — как «+ Добавить» в столбце «Файлы» */
   .btn-addcv {
     display:inline-flex; align-items:center; gap:5px;
     background:none; border:0; padding:0;
-    color:var(--n-blue); font-size:14px; font-weight:700; cursor:pointer; white-space:nowrap;
+    color:var(--n-blue); font-size:14px; font-weight:450; cursor:pointer; white-space:nowrap;
   }
   .btn-addcv:hover { text-decoration:underline; text-underline-offset:2px; }
   .btn-addcv svg { display:block; }
@@ -154,8 +157,11 @@
 
   .count-line { display:flex; align-items:center; gap:12px; margin:2px 2px 10px; font-size:13px; color:var(--muted); line-height:1.35; }
   .count-line b { font-weight:600; color:var(--text); }
-  /* Раунд 3: «+ CV» — на строке итогов, справа над правым краем таблицы */
-  .count-line .btn-addcv { margin-left:auto; }
+  /* Правка владельца 03.12 (вечер): «+ Добавить CV» — в строке заголовков таблицы,
+     у правого края (строка «Сотрудник/Файлы/Описание/Заметка»); absolute — чтобы кнопка
+     не влияла на ширину узкого столбца действий */
+  thead th { position:relative; }
+  .thead-addcv { position:absolute; right:12px; top:50%; transform:translateY(-50%); }
 
   /* ===== Таблица резюме ===== */
   .tablewrap {
@@ -225,11 +231,12 @@
   .archive-link:hover { text-decoration:underline; text-underline-offset:2px; }
 
   /* Заметка */
-  /* Заметка (раунд 4): «Изменить» — синяя; при наличии заметки — на строке под ней */
+  /* Заметка (раунд 4): «Изменить» — синяя; при наличии заметки — на строке под ней;
+     14px — правка владельца 03.12 (вечер) */
   .act {
     display:inline-flex; align-items:center; gap:6px;
     background:transparent; border:0; padding:0;
-    color:var(--n-blue); font-size:12.5px; cursor:pointer;
+    color:var(--n-blue); font-size:14px; cursor:pointer;
   }
   .act:hover { text-decoration:underline; text-underline-offset:2px; }
   .act--block { display:flex; margin-top:4px; }
@@ -452,9 +459,7 @@
       </div>
     </section>
 
-    <p class="count-line">Сотрудников: <b>256</b>, с основным CV: <b>32</b>, показано: <b>4</b>
-      <button class="btn-addcv" aria-label="Добавить CV"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11"/></svg>Добавить CV</button>
-    </p>
+    <p class="count-line">Сотрудников: <b>256</b>, с основным CV: <b>32</b>, показано: <b>4</b></p>
 <!-- Таблица резюме -->
     <div class="tablewrap">
       <table>
@@ -464,7 +469,9 @@
             <th style="width:23%">Файлы</th>
             <th style="width:30%">Описание</th>
             <th style="width:21%">Заметка</th>
-            <th class="c-acts"><span class="sr-only">Действия</span></th>
+            <th class="c-acts"><span class="sr-only">Действия</span>
+              <button class="btn-addcv thead-addcv" aria-label="Добавить CV"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11"/></svg>Добавить CV</button>
+            </th>
           </tr>
         </thead>
         <tbody>

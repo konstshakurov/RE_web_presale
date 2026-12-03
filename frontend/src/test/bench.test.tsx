@@ -210,6 +210,9 @@ describe("«Резюме»: кнопка «+ Добавить CV» (FR-042)", ()
     );
     await user.click(await screen.findByRole("button", { name: "Добавить CV" }));
     const dlg = await screen.findByRole("dialog", { name: "Добавить кандидата внешнего бэнча" });
+    // Pre.Dev-70: тексты окна без ID требований — пользователь их не видит
+    expect(within(dlg).getByText("Кандидат получит статус «Внешн. бэнч» и участвует в сопоставлении")).toBeInTheDocument();
+    expect(within(dlg).getByText("Если РО не указан, у кандидата будет «Без РО»")).toBeInTheDocument();
     const save = within(dlg).getByRole("button", { name: "Сохранить" });
     expect(save).toBeDisabled(); // Имя обязательно (FR-042 AC-1)
 

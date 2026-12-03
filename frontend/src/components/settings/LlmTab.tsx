@@ -89,12 +89,15 @@ function ProvidersSection() {
                 <td>{p.timeout_sec}</td>
                 <td>{p.has_key ? "задан" : "нет"}</td>
                 <td>
-                  <button type="button" className="link" onClick={() => setEdit(p)}>
-                    Изменить
-                  </button>
-                  <button type="button" className="link link--danger" onClick={() => setDel(p)}>
-                    Удалить
-                  </button>
+                  {/* Действия в одну строку, как в прототипе KON-168 (.tlink + .tlink, 12px) */}
+                  <span className="prov-acts">
+                    <button type="button" className="link" onClick={() => setEdit(p)}>
+                      Изменить
+                    </button>
+                    <button type="button" className="link link--danger" onClick={() => setDel(p)}>
+                      Удалить
+                    </button>
+                  </span>
                 </td>
               </tr>
             ))}

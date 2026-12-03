@@ -126,7 +126,7 @@ export default function BenchDialog({ mode, emp, isAdmin, hasMainCv, limits, dep
   const title = mode === "create" ? "Добавить кандидата внешнего бэнча" : `Редактировать: ${emp!.full_name}`;
   const meta =
     mode === "create"
-      ? "Кандидат получит статус «Внешн. бэнч» и участвует в сопоставлении (FR-047)"
+      ? "Кандидат получит статус «Внешн. бэнч» и участвует в сопоставлении"
       : bench
         ? benchEditable
           ? "Кандидат внешнего бэнча"
@@ -206,7 +206,7 @@ export default function BenchDialog({ mode, emp, isAdmin, hasMainCv, limits, dep
           {dhState === "ready" || !bench
             ? bench && !benchEditable
               ? "Редактирование кандидата доступно Админу"
-              : "Если РО не указан, у кандидата будет «Без РО» (FR-002)"
+              : "Если РО не указан, у кандидата будет «Без РО»"
             : dhState === "loading"
               ? "Загружаем список РО…"
               : "Список РО недоступен, повторите позже"}

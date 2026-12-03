@@ -125,6 +125,27 @@ describe("«Резюме» (Pre.Dev-69)", () => {
   });
 });
 
+describe("Pre.Dev-70 (REW-71): правки UI по прод-скринам владельца", () => {
+  it("провайдеры LLM: «Изменить»/«Удалить» в одну строку, как .tlink прототипа KON-168", () => {
+    expect(rule(".prov-acts {")).toContain("display: flex");
+    expect(rule(".prov-acts {")).toContain("gap: 12px");
+    expect(rule(".prov-acts button.link {")).toContain("display: inline");
+    expect(rule(".prov-acts button.link {")).toContain("padding: 0");
+    expect(rule(".prov-acts button.link {")).toContain("font-size: 13px");
+  });
+
+  it("карточка дублей: обе части 13px/1.35 (левая как правая)", () => {
+    expect(rule(".dup-key {")).toContain("font-size: 13px");
+    expect(rule(".dup-key {")).toContain("line-height: 1.35");
+    expect(rule(".dup-title {")).toContain("font-size: 13px");
+    expect(rule(".dup-title {")).toContain("line-height: 1.35");
+  });
+
+  it("кебаб строки «Резюме» прижат к правому краю колонки", () => {
+    expect(rule(".needs.resumes td.cell-acts {")).toContain("text-align: right");
+  });
+});
+
 describe("Выпадающий календарь (Pre.Dev-69)", () => {
   const ME = { login: "test.user", role: "user", jira_status: { state: "ok" }, sections: [], csrf_token: "FAKE_csrf" };
   const GROUPS = { groups: [{ key: "all", id: null, name: "Все статусы", count: 0 }], statuses: [], sync: null };

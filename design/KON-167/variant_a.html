@@ -388,13 +388,18 @@
   .matchsel { padding:0 30px 0 8px; }
   .pager select { padding:5px 30px 5px 8px; }
   .modal .sel { padding:0 30px 0 10px; }
+  /* Правка владельца 04.12 (вечер): нативный popup (раскрытый список опций) селекта
+     рендерится браузером, а не стилем закрытого поля, — опции рендерились 16px вместо 14px.
+     Шрифт опций задан явно; эталон для Dev. optgroup в прототипе не используется.
+     Финальная проверка вида popup — вручную в браузере владельца (headless popup не рендерит). */
+  select option { font-size:14px; font-family:inherit; }
 </style>
 </head>
 <body>
 <!-- Служебная панель прототипа — не часть интерфейса -->
 <div class="proto">
   <b>KON-167 · Прототип · Раздел «Резюме»</b>
-  <span class="dim">раунд 10 — выпадающие списки/меню 14px (правка владельца 04.12)</span>
+  <span class="dim">раунд 11 — popup списков селектов 14px (правка владельца 04.12)</span>
   <span style="flex:1"></span>
   <label>Тема <select id="themeSel"><option value="light">светлая (А2)</option><option value="dark">тёмная</option></select></label>
   <label>Ширина <select id="wSel"><option value="1280">1280</option><option value="1024">1024</option></select></label>

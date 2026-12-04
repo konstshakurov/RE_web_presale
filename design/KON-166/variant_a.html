@@ -423,6 +423,11 @@
   [data-theme="dark"] .pager select {
     background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12' fill='none' stroke='%239aa5b1' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 4.5 2.5 3 2.5-3'/%3E%3C/svg%3E");
   }
+  /* Правка владельца 04.12 (вечер): нативный popup (раскрытый список опций) селекта
+     рендерится браузером, а не стилем закрытого поля, — опции рендерились 16px вместо 14px.
+     Шрифт опций задан явно; эталон для Dev. optgroup в прототипе не используется.
+     Финальная проверка вида popup — вручную в браузере владельца (headless popup не рендерит). */
+  select option { font-size:14px; font-family:inherit; }
 
   .chev { display:inline-flex; }
 </style>
@@ -432,7 +437,7 @@
 <!-- Служебная панель прототипа — не часть интерфейса -->
 <div class="proto">
   <b>KON-166 · Прототип · Вариант A</b>
-  <span class="dim">раунд 12 — выпадающие списки/меню 14px (правка владельца 04.12)</span>
+  <span class="dim">раунд 13 — popup списков селектов 14px (правка владельца 04.12)</span>
   <span style="flex:1"></span>
   <label>Тема <select id="themeSel"><option value="light">светлая (А2)</option><option value="dark">тёмная</option></select></label>
   <label>Ширина <select id="wSel"><option value="1280">1280</option><option value="1024">1024</option></select></label>

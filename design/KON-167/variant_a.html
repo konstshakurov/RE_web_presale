@@ -1,6 +1,12 @@
 <!doctype html>
 <!--
-  KON-167 (Pre.UX-17) · Раздел «Резюме» — раунд 9 (решения владельца 03.12.2026, группа Б —
+  KON-167 (Pre.UX-17) · Раздел «Резюме» — раунд 10 (правка владельца 04.12.2026, sweep
+  выпадающих списков/меню — все 14px): селект пейджера «На странице» 13px → 14px.
+  Сверены без правок (уже 14px): «РО» и «Условие» блока фильтров, «LLM по умолчанию»
+  семантического поиска, «РО» модалки bench, кебаб-меню строк. Модалки «Добавить файл»
+  и «Изменить» (диалог с типом файла) в прототипе отсутствуют — не добавлялись.
+  Служебная панель прототипа (12px) — не часть интерфейса, не тронута.
+  Предыдущий раунд 9 (решения владельца 03.12.2026, группа Б —
   сверка конфликтов эталонов): поля «Резюме» — высота 36px (как в прототипе), но
   font-size 14px — поиск, «РО», «Условие», «LLM по умолчанию» (ширина по содержимому
   ~151px), строка «показать» у тумблера, кнопка «Сбросить» (фон --panel-2), кнопка «Найти»
@@ -28,7 +34,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KON-167 · Раздел «Резюме» (раунд 9, группа Б: поля 14px)</title>
+<title>KON-167 · Раздел «Резюме» (раунд 10, выпадающие списки 14px)</title>
 <style>
   /* ===== Токены: тёмная = «как сейчас» (тёмная тема не меняется) ===== */
   :root {
@@ -292,7 +298,10 @@
   .pager button { background:var(--panel); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:6px 12px; font-size:13px; cursor:pointer; }
   .pager button:disabled { opacity:.5; cursor:default; }
   .pager label { display:flex; gap:8px; align-items:center; }
-  .pager select { border:1px solid var(--border); border-radius:8px; background:var(--field-bg); color:var(--text); font-size:13px; padding:5px 8px; }
+  /* Правка владельца 04.12: шрифт селекта «На странице» — 14px (sweep всех выпадающих
+     списков; было 13px). Остальные селекты («РО», «Условие», «LLM по умолчанию»,
+     «РО» модалки bench) уже 14px — без правок */
+  .pager select { border:1px solid var(--border); border-radius:8px; background:var(--field-bg); color:var(--text); font-size:14px; padding:5px 30px 5px 8px; }
 
   /* ===== Кнопки модалки (единый стиль системы; Pre.UX-19: высота 34px) ===== */
   .btn {
@@ -385,7 +394,7 @@
 <!-- Служебная панель прототипа — не часть интерфейса -->
 <div class="proto">
   <b>KON-167 · Прототип · Раздел «Резюме»</b>
-  <span class="dim">раунд 9 — поля «Резюме» 14px (решения владельца 03.12, группа Б)</span>
+  <span class="dim">раунд 10 — выпадающие списки/меню 14px (правка владельца 04.12)</span>
   <span style="flex:1"></span>
   <label>Тема <select id="themeSel"><option value="light">светлая (А2)</option><option value="dark">тёмная</option></select></label>
   <label>Ширина <select id="wSel"><option value="1280">1280</option><option value="1024">1024</option></select></label>

@@ -1,6 +1,11 @@
 <!doctype html>
 <!--
-  KON-166 (Pre.UX-16) · Вариант A — «Потребности», раунд 11 (решения владельца 03.12.2026,
+  KON-166 (Pre.UX-16) · Вариант A — «Потребности», раунд 12 (правка владельца 04.12.2026,
+  sweep выпадающих списков/меню — все 14px): селект «LLM по умолчанию» блока кандидатов
+  12.5px → 14px; селект пейджера «На странице» 13px → 14px. Меню статусов и кебаб-меню
+  уже 14px — без правок (сверено). Служебная панель прототипа (12px) — не часть
+  интерфейса, не тронута.
+  Предыдущий раунд 11 (решения владельца 03.12.2026,
   группа Б — сверка конфликтов эталонов): строка «JQL: …» под фильтрами УДАЛЕНА из эталона
   (владелец: «как на стенде» — JQL в UI не показывается; JQL остаётся только в бэклоге
   настроек). Б-1/Б-2/Б-4 сверены посимвольно без правок: заголовки таблицы 13px/600 muted
@@ -42,7 +47,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KON-166 · Вариант A — Потребности (раунд 11, группа Б: JQL-строка удалена)</title>
+<title>KON-166 · Вариант A — Потребности (раунд 12, выпадающие списки 14px)</title>
 <style>
   /* ===== Токены: тёмная = «как сейчас» (FR-038: тёмная тема не меняется) ===== */
   :root {
@@ -346,10 +351,11 @@
   .calc .stale { color:var(--warn,#8f5c10); font-weight:600; }
   .cands-head .ctl { margin-left:auto; display:flex; gap:8px; align-items:center; }
   /* Селект «LLM по умолчанию»: высота 34px как у иконка-кнопок (раунд 7); шеврон с отступом
-     ~12px от края (правка владельца 03.12, день; было 8px), padding-right 30px */
+     ~12px от края (правка владельца 03.12, день; было 8px), padding-right 30px.
+     Правка владельца 04.12: шрифт селекта — 14px (sweep всех выпадающих списков; было 12.5px) */
   .cands select {
     appearance:none; height:34px; border:1px solid var(--border); border-radius:8px;
-    background:var(--field-bg); color:var(--text); font-size:12.5px; padding:0 30px 0 8px;
+    background:var(--field-bg); color:var(--text); font-size:14px; padding:0 30px 0 8px;
     background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12' fill='none' stroke='%235a6a7f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 4.5 2.5 3 2.5-3'/%3E%3C/svg%3E");
     background-repeat:no-repeat; background-position:right 12px center;
   }
@@ -405,11 +411,12 @@
   .pager button:disabled { opacity:.5; cursor:default; }
   .pager label { display:flex; gap:8px; align-items:center; }
   /* Правка владельца 03.12 (день): «На странице» переведён на кастомный шеврон
-     с отступом ~12px от правого края (эталон — поле «РО» фильтров KON-167) */
+     с отступом ~12px от правого края (эталон — поле «РО» фильтров KON-167).
+     Правка владельца 04.12: шрифт селекта — 14px (sweep всех выпадающих списков; было 13px) */
   .pager select {
     appearance:none; -webkit-appearance:none; cursor:pointer;
     border:1px solid var(--border); border-radius:8px; background:var(--field-bg);
-    color:var(--text); font-size:13px; padding:5px 30px 5px 8px;
+    color:var(--text); font-size:14px; padding:5px 30px 5px 8px;
     background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12' fill='none' stroke='%235a6a7f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 4.5 2.5 3 2.5-3'/%3E%3C/svg%3E");
     background-repeat:no-repeat; background-position:right 12px center;
   }
@@ -425,7 +432,7 @@
 <!-- Служебная панель прототипа — не часть интерфейса -->
 <div class="proto">
   <b>KON-166 · Прототип · Вариант A</b>
-  <span class="dim">раунд 11 — JQL-строка удалена (решение владельца 03.12, группа Б)</span>
+  <span class="dim">раунд 12 — выпадающие списки/меню 14px (правка владельца 04.12)</span>
   <span style="flex:1"></span>
   <label>Тема <select id="themeSel"><option value="light">светлая (А2)</option><option value="dark">тёмная</option></select></label>
   <label>Ширина <select id="wSel"><option value="1280">1280</option><option value="1024">1024</option></select></label>

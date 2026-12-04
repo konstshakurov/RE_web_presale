@@ -1,7 +1,28 @@
 <!doctype html>
 <!--
   KON-168 (Pre.UX-18) · Экран «Настройки» в ЕДИНОМ стиле системы.
-  Раунд 3 (правка владельца 03.12.2026, день): шеврон ВСЕХ селектов — с отступом ~12px
+  Раунд 4 (правка владельца 04.12.2026, унификация типографики по схеме
+  KON-166/167 Pre.UX-19: основной текст/кнопки/строки таблиц/поля — 14px;
+  второстепенные (подсказки, примечания, бейджи-счётчики) — 13px; переносящиеся
+  текстовые блоки — line-height 1.35):
+  · вкладки 13.5px → 14px (решено по аналогии с навигацией KON-166/167);
+  · кнопки 34px (.btn/.btn-sec) 13px → 14px, как в KON-167;
+  · малые кнопки 28px (.btn-sm) 12.5px → 13px — служебные мелкие второстепенные
+    (решено по аналогии, отмечено в README);
+  · текстовые действия в таблицах (.tlink) 13px → 14px (решено по аналогии с .act KON-167);
+  · строки таблиц 13px → 14px + 1.35; второстепенные ячейки — даты «Добавлен/Изменён»,
+    «задан/нет» — 13px (.td-sec, владелец перечислил их второстепенными);
+  · поля/textarea/селекты 13px → 14px (селекты — также правка №1 «все выпадающие 14px»);
+  · чипы статусов (.schip) 13px → 14px (по аналогии с чипами KON-166/167);
+  · бейдж «по умолчанию»/счётчики групп (.badge-def) 11.5px → 13px;
+  · текст модалки-подтверждения (.m-text) 13px → 14px; текст чекбоксов (.check) 13px → 14px;
+  · подсказка «Последнего администратора…» 12.5px → 13px;
+  · БЕЗ ПРАВОК (владелец): статус-пилюли «Допущен/Отозван» — 12px; подписи полей
+    12.5px серые (.field label, .flabel-inline) — по аналогии с KON-166/167;
+  · line-height 1.35 — notes, err-line, stub, check, m-text, td.
+  Решение по пункту открытого вопроса decision_addendum_predev19.md: унификация
+  выполнена (подтверждающее решение владельца 04.12).
+  Предыдущий раунд 3 (правка владельца 03.12.2026, день): шеврон ВСЕХ селектов — с отступом ~12px
   от правого края (эталон — поле «РО» блока фильтров KON-167); отступ увеличен 8px → 12px,
   padding-right 26px → 30px (.sel: «Выберите статус» × 4 в «Группах статусов», «Роль»
   в модалке «Добавить пользователя»). Модалка bench «РО» — физически в KON-167, обновлена там.
@@ -10,18 +31,13 @@
   реализации (SettingsPage.tsx, AccessTab/LlmTab/StatusGroupsTab/RosTab):
   Доступ · Группы статусов · LLM · JQL (заглушка) · НДС (заглушка) · Лимит файла (заглушка) · ROS.
   Ничего не удалено и не придумано; модалки — демо в едином стиле (состав полей по коду).
-  Pre.UX-19 (мандат владельца 03.12.2026): сверка без правок CSS — (1) вкладки все в одну
-  линию, не переносятся; (2) LLM «Изменить/Удалить» в одну строку, зазор 12px, на линии
-  содержимого строки; расстояние «описание → таблица» сохранено; (3) шапка: неактивные
-  разделы белые, активный раздел — по стилю прототипа. Унификация 14px/1.35 в мандат
-  для этого экрана не входила — типографика раундов 1–2 сохранена как есть.
   Данные вымышленные. Ширина/тема: ?w=1280|1024&theme=light|dark или селекторы служебной панели.
 -->
 <html lang="ru" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KON-168 · Настройки — единый стиль системы</title>
+<title>KON-168 · Настройки — единый стиль системы (раунд 4, унификация 14/13px)</title>
 <style>
   /* ===== Токены: тёмная = «как сейчас» (FR-038: тёмная тема не меняется) ===== */
   :root {
@@ -99,12 +115,15 @@
   .page-head { display:flex; align-items:center; justify-content:space-between; margin:22px 0 14px; }
   h1 { margin:0; font-size:30px; font-weight:700; letter-spacing:-.01em; line-height:1.16; }
 
-  /* ===== Вкладки (структура KON-78 сохранена; стиль единой системы) ===== */
+  /* ===== Вкладки (структура KON-78 сохранена; стиль единой системы).
+     Правка владельца 04.12 (унификация по схеме KON-166/167 Pre.UX-19): основной
+     текст — 14px; вкладки приведены 13.5px → 14px (решено по аналогии с навигацией
+     KON-166/167 — 14px) */
   .tabs { display:flex; flex-wrap:wrap; gap:4px; border-bottom:1px solid var(--border); margin:0 0 16px; }
   .tab {
     background:none; border:0; cursor:pointer;
     padding:10px 14px; margin-bottom:-1px;
-    color:var(--muted); font-size:13.5px; font-weight:450;
+    color:var(--muted); font-size:14px; font-weight:450;
     border-bottom:2px solid transparent; border-radius:0;
   }
   .tab:hover { color:var(--text); }
@@ -119,16 +138,21 @@
   .panel-head { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
   .panel-head h3 { margin:0; font-size:15px; line-height:1.16; }
   .panel-head .spacer { flex:1; }
-  .panel > .note { margin:8px 0 0; font-size:13px; color:var(--muted); max-width:980px; }
+  .panel > .note { margin:8px 0 0; font-size:13px; color:var(--muted); max-width:980px; line-height:1.35; } /* правка 04.12: второстепенное 13px (как было) + 1.35 */
   .panel .note + .note { margin-top:4px; }
 
-  /* ===== Кнопки ===== */
+  /* ===== Кнопки =====
+     Правка владельца 04.12 (унификация по схеме KON-166/167 Pre.UX-19): основные
+     действия — текст 14px (первичная/вторичная 34px, как в KON-167 .btn/.btn-sec);
+     малые служебные 28px — 13px второстепенные (решено по аналогии с пейджером
+     KON-166/167 — служебные строки 13px); текстовые действия в таблицах — 14px
+     (решено по аналогии с .act KON-167 — 14px). */
   /* Первичная: заливка --primary, радиус 8, высота 34 */
   .btn {
     height:34px; padding:0 16px; flex:none;
     background:var(--primary); color:#fff;
     border:1px solid var(--primary); border-radius:8px;
-    font-size:13px; font-weight:500; cursor:pointer; white-space:nowrap;
+    font-size:14px; font-weight:500; cursor:pointer; white-space:nowrap;
   }
   .btn:hover:not(:disabled) { background:var(--primary-hover); border-color:var(--primary-hover); }
   .btn:disabled { opacity:.5; cursor:default; }
@@ -138,18 +162,19 @@
     height:34px; padding:0 14px; flex:none;
     background:var(--panel); color:var(--text);
     border:1px solid var(--border); border-radius:8px;
-    font-size:13px; font-weight:450; cursor:pointer; white-space:nowrap;
+    font-size:14px; font-weight:450; cursor:pointer; white-space:nowrap;
   }
   .btn-sec:hover:not(:disabled) { border-color:var(--n-blue); color:var(--n-blue); }
   .btn-sec:disabled { color:var(--muted); cursor:default; }
   .btn-sec:disabled:hover { border-color:var(--border); color:var(--muted); }
   .btn-sec:focus-visible { outline:2px solid var(--n-blue); outline-offset:2px; }
-  /* Малые нейтральные кнопки в шапках карточек (Переименовать / Удалить / ↑ / ↓) */
+  /* Малые нейтральные кнопки в шапках карточек (Переименовать / Удалить / ↑ / ↓) —
+     13px: служебные мелкие (решение 04.12 по аналогии, отмечено в README) */
   .btn-sm {
     height:28px; padding:0 10px; flex:none;
     background:var(--panel); color:var(--text);
     border:1px solid var(--border); border-radius:8px;
-    font-size:12.5px; font-weight:450; cursor:pointer; white-space:nowrap;
+    font-size:13px; font-weight:450; cursor:pointer; white-space:nowrap;
   }
   .btn-sm:hover:not(:disabled) { border-color:var(--n-blue); color:var(--n-blue); }
   .btn-sm:disabled { color:var(--muted); cursor:default; }
@@ -158,17 +183,22 @@
   .btn-sm--danger { color:var(--err); }
   .btn-sm--danger:hover:not(:disabled) { border-color:var(--err); color:var(--err); }
   .btn-sm:focus-visible { outline:2px solid var(--n-blue); outline-offset:2px; }
-  /* Текстовые действия в таблицах: синие, hover — подчёркивание; деструктив — красные */
+  /* Текстовые действия в таблицах: синие, hover — подчёркивание; деструктив — красные.
+     Правка 04.12: 13px → 14px (основное действие строки; решено по аналогии с KON-167 .act) */
   .tlink {
     display:inline; background:none; border:0; padding:0;
-    color:var(--n-blue); font-size:13px; cursor:pointer; white-space:nowrap;
+    color:var(--n-blue); font-size:14px; cursor:pointer; white-space:nowrap;
   }
   .tlink:hover { text-decoration:underline; text-underline-offset:2px; }
   .tlink--danger { color:var(--err); }
   .tlink + .tlink { margin-left:12px; }
   .tlink:focus-visible { outline:2px solid var(--n-blue); outline-offset:2px; border-radius:2px; }
 
-  /* ===== Таблицы (как в KON-166/167) ===== */
+  /* ===== Таблицы (как в KON-166/167).
+     Правка владельца 04.12 (унификация по схеме Pre.UX-19): строки таблиц — 14px
+     (было 13px) + line-height 1.35, как в KON-166/167; второстепенные ячейки
+     (даты «Добавлен/Изменён», «задан|нет») — 13px, класс .td-sec (владелец 04.12
+     перечислил их второстепенными; решено по аналогии с .rate-sub KON-166) */
   .tablewrap {
     background:var(--panel); border:1px solid var(--border); border-radius:12px;
     box-shadow:var(--contour); overflow-x:auto; margin:10px 0;
@@ -183,16 +213,19 @@
   }
   thead th:first-child { border-top-left-radius:12px; }
   thead th:last-child { border-top-right-radius:12px; }
-  tbody td { padding:10px 12px; border-top:1px solid var(--border); vertical-align:top; font-size:13px; }
+  tbody td { padding:10px 12px; border-top:1px solid var(--border); vertical-align:top; font-size:14px; line-height:1.35; }
   tbody tr:first-child td { border-top:0; }
   tbody tr:hover td { background:var(--row-hover); }
   tbody tr { --row-hover:var(--panel-2); }
   [data-theme="light"] tbody tr { --row-hover:#f1f4f9; }
   .t-min td { white-space:nowrap; }
-  td .sub { display:block; font-size:12px; color:var(--muted); margin-top:2px; }
+  td .sub { display:block; font-size:13px; color:var(--muted); margin-top:2px; } /* правка 04.12: второстепенное 12px → 13px */
+  td.td-sec { font-size:13px; } /* второстепенная ячейка: даты, «задан|нет» (правка 04.12) */
   th.c-url { min-width:230px; }
 
-  /* ===== Статус-облачка: круглые pill, пастель (statusTone), вес 450 ===== */
+  /* ===== Статус-облачка: круглые pill, пастель (statusTone), вес 450.
+     Правка владельца 04.12: размер 12px ОСТАВЛЕН — владелец утверждал нейтральный тон
+     и не менял размер (решение отмечено в README) ===== */
   .status {
     display:inline-block; border-radius:999px; padding:3px 10px;
     font-size:12px; font-weight:450; white-space:nowrap;
@@ -202,20 +235,22 @@
   [data-theme="light"] .status--ok { background:#dcf4e7; color:#12633f; }
   [data-theme="light"] .status--info { background:#e0ebfb; color:#1c4f9e; }
   [data-theme="light"] .status--err { background:#fce3e8; color:#9d1f38; }
-  /* Бейдж «по умолчанию» у провайдера */
+  /* Бейдж «по умолчанию» у провайдера + счётчики групп в шапках карточек.
+     Правка 04.12: второстепенные бейджи/счётчики — 13px (было 11.5px) */
   .badge-def {
     display:inline-block; border-radius:999px; padding:2px 9px; margin-left:6px;
     background:var(--n-tint-strong); color:var(--n-blue);
-    font-size:11.5px; font-weight:600; white-space:nowrap;
+    font-size:13px; font-weight:600; white-space:nowrap;
   }
 
-  /* ===== Чипы статусов с удалением (Группы статусов, Технологии) ===== */
+  /* ===== Чипы статусов с удалением (Группы статусов, Технологии).
+     Правка 04.12: чипы — 14px по аналогии с чипами KON-166/167 (было 13px) ===== */
   .chips { display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:10px 0 0; padding:0; }
   .schip {
     display:inline-flex; align-items:center; gap:4px;
     background:var(--chip-bg); color:var(--text);
     border:1px solid var(--chip-border); border-radius:999px;
-    padding:4px 6px 4px 12px; font-size:13px; font-weight:450;
+    padding:4px 6px 4px 12px; font-size:14px; font-weight:450;
   }
   .schip .cnt { opacity:.6; font-weight:400; margin-left:2px; }
   .schip .x {
@@ -226,13 +261,16 @@
   }
   .schip .x:hover { background:var(--panel-2); color:var(--text); }
   .schip .x:focus-visible { outline:2px solid var(--n-blue); outline-offset:1px; }
-  .chips-empty { margin:10px 0 0; font-size:13px; color:var(--muted); }
+  .chips-empty { margin:10px 0 0; font-size:13px; color:var(--muted); line-height:1.35; } /* второстепенное 13px (без правок) */
 
-  /* ===== Поля ввода: контур --border, радиус 8, высота 34; фокус синий ===== */
+  /* ===== Поля ввода: контур --border, радиус 8, высота 34; фокус синий.
+     Правка владельца 04.12: текст полей/textarea/селектов — 14px (было 13px) ===== */
   .field { display:flex; flex-direction:column; gap:5px; min-width:0; }
+  /* Подписи полей 12.5px серые — ОСТАВЛЕНЫ (по аналогии с подписями полей
+     KON-166/167 — 12.5px muted; решение отмечено в README) */
   .field > label, .field .flabel { font-size:12.5px; color:var(--muted); }
   .inp, .sel, .tarea {
-    font:inherit; font-size:13px; color:var(--text);
+    font:inherit; font-size:14px; color:var(--text);
     background:var(--field-bg); border:1px solid var(--border); border-radius:8px;
   }
   .inp, .sel { height:34px; padding:0 10px; }
@@ -251,15 +289,17 @@
   [data-theme="dark"] .sel {
     background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12' fill='none' stroke='%239aa5b1' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 4.5 2.5 3 2.5-3'/%3E%3C/svg%3E");
   }
-  /* Чекбоксы: акцент --primary (цвет не несёт смысл сам по себе — текст рядом) */
-  .check { display:flex; align-items:flex-start; gap:8px; font-size:13px; cursor:pointer; }
+  /* Чекбоксы: акцент --primary (цвет не несёт смысл сам по себе — текст рядом).
+     Правка 04.12: текст чекбокса — 14px (решено по аналогии: строки-контролы полей
+     KON-167, например «показать» у тумблера, — 14px) + 1.35 */
+  .check { display:flex; align-items:flex-start; gap:8px; font-size:14px; line-height:1.35; cursor:pointer; }
   .check input { width:15px; height:15px; margin:1px 0 0; accent-color:var(--primary); flex:none; cursor:pointer; }
   /* Панель-тулбар (Добавить / Новая группа) */
   .toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:end; }
   .toolbar .inp { width:280px; }
   .actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:12px; }
-  .saved { font-size:13px; color:var(--muted); }
-  .err-line { margin:8px 0 0; font-size:13px; color:var(--err); }
+  .saved { font-size:13px; color:var(--muted); } /* второстепенное 13px (без правок) */
+  .err-line { margin:8px 0 0; font-size:13px; color:var(--err); line-height:1.35; } /* второстепенное 13px (без правок) */
 
   /* ===== Сетки форм ===== */
   .grid2 { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px 16px; margin-top:10px; }
@@ -268,13 +308,13 @@
   .addrow .sel { min-width:220px; }
 
   /* ===== Карточки групп статусов (FR-035) ===== */
-  .gcard .panel-head .flabel-inline { font-size:12.5px; color:var(--muted); display:inline-flex; gap:6px; align-items:center; }
+  .gcard .panel-head .flabel-inline { font-size:12.5px; color:var(--muted); display:inline-flex; gap:6px; align-items:center; } /* 12.5px оставлен — по аналогии с подписями полей KON-166/167 (решение 04.12, отмечено в README) */
   .gcard + .gcard { margin-top:10px; }
   .gcard .chips { margin-top:10px; }
 
   /* ===== Заглушки вкладок ===== */
   .stub { background:var(--panel); border:1px solid var(--border); border-radius:12px; box-shadow:var(--contour); padding:20px 16px; }
-  .stub p { margin:0; font-size:13px; color:var(--muted); }
+  .stub p { margin:0; font-size:13px; color:var(--muted); line-height:1.35; } /* заглушка — второстепенный текст 13px (без правок), 1.35 */
 
   /* ===== Модалки (демо): состав полей по коду, стиль единой системы ===== */
   .backdrop {
@@ -291,7 +331,7 @@
   [data-theme="dark"] .modal { box-shadow:0 10px 30px rgba(0,0,0,.5); }
   .modal h2 { margin:0 0 14px; font-size:16px; line-height:1.3; }
   .modal .m-form { display:flex; flex-direction:column; gap:12px; }
-  .modal p.m-text { margin:0; font-size:13px; }
+  .modal p.m-text { margin:0; font-size:14px; line-height:1.35; } /* правка 04.12: основной текст модалки 13px → 14px (решено по аналогии: текст модалки bench в KON-167 — основной контент, второстепенна там только m-meta 13px) */
   .m-actions { display:flex; gap:8px; justify-content:flex-end; margin-top:16px; }
 
   /* Служебная ширина 1024: сетки форм — в одну колонку */
@@ -305,7 +345,7 @@
 <!-- Служебная панель прототипа — не часть интерфейса -->
 <div class="proto">
   <b>KON-168 · Прототип · Настройки</b>
-  <span class="dim">раунд 3 — шеврон селектов 12px (правка владельца 03.12) · единый стиль KON-166/167</span>
+  <span class="dim">раунд 4 — унификация 14px/13px по схеме KON-166/167 (правка владельца 04.12)</span>
   <span style="flex:1"></span>
   <label>Тема <select id="themeSel"><option value="light">светлая (А2)</option><option value="dark">тёмная</option></select></label>
   <label>Ширина <select id="wSel"><option value="1280">1280</option><option value="1024">1024</option></select></label>
@@ -364,30 +404,30 @@
               <td>a.ivanova</td>
               <td>Администратор</td>
               <td><span class="status status--ok">Допущен</span></td>
-              <td>02.10.2026, 10:00</td>
-              <td>02.10.2026, 10:00</td>
+              <td class="td-sec">02.10.2026, 10:00</td>
+              <td class="td-sec">02.10.2026, 10:00</td>
               <td><button class="tlink" data-open="#dlg-confirm">Отозвать</button></td>
             </tr>
             <tr>
               <td>d.petrov</td>
               <td>Пользователь</td>
               <td><span class="status status--ok">Допущен</span></td>
-              <td>05.10.2026, 14:20</td>
-              <td>05.10.2026, 14:20</td>
+              <td class="td-sec">05.10.2026, 14:20</td>
+              <td class="td-sec">05.10.2026, 14:20</td>
               <td><button class="tlink" data-open="#dlg-confirm">Отозвать</button></td>
             </tr>
             <tr>
               <td>e.sidorova</td>
               <td>Пользователь</td>
               <td><span class="status">Отозван</span></td>
-              <td>05.10.2026, 14:25</td>
-              <td>09.10.2026, 09:00</td>
+              <td class="td-sec">05.10.2026, 14:25</td>
+              <td class="td-sec">09.10.2026, 09:00</td>
               <td><button class="tlink">Вернуть доступ</button></td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="muted" style="font-size:12.5px; margin:4px 4px 0;">Последнего администратора отозвать нельзя — сервер откажет с пояснением.</p>
+      <p class="muted" style="font-size:13px; line-height:1.35; margin:4px 4px 0;">Последнего администратора отозвать нельзя — сервер откажет с пояснением.</p>
     </section>
     <!-- ===== Вкладка «Группы статусов» (FR-035): состав меняет админ без правки кода ===== -->
     <section role="tabpanel" aria-labelledby="tabbtn-groups" data-panel="groups" hidden>
@@ -528,7 +568,7 @@
                 <td>https://qwen.internal.local/v1</td>
                 <td>qwen/qwen3.6-35b-a3b</td>
                 <td>120</td>
-                <td>задан</td>
+                <td class="td-sec">задан</td>
                 <td class="t-min"><button class="tlink">Изменить</button><button class="tlink tlink--danger" data-open="#dlg-confirm">Удалить</button></td>
               </tr>
               <tr>
@@ -537,7 +577,7 @@
                 <td>https://api.llm-cloud.example/v1</td>
                 <td><span class="muted">—</span></td>
                 <td>60</td>
-                <td>нет</td>
+                <td class="td-sec">нет</td>
                 <td class="t-min"><button class="tlink">Изменить</button><button class="tlink tlink--danger" data-open="#dlg-confirm">Удалить</button></td>
               </tr>
             </tbody>

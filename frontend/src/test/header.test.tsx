@@ -62,29 +62,32 @@ describe("шапка: стили (KON-135)", () => {
     return css.slice(start, css.indexOf("}", start));
   };
 
-  it("высота 64, scroll-padding 64, без компенсаций", () => {
-    expect(rule(".topbar")).toContain("height: 64px");
-    expect(css).toContain("scroll-padding-top: 64px");
+  it("высота 56 (R-01, эталон Б-4, переопределяет CR-013), scroll-padding 56", () => {
+    expect(rule(".topbar")).toContain("height: 56px");
+    expect(rule(".topbar")).toContain("gap: 28px");
+    expect(css).toContain("scroll-padding-top: 56px");
     const bar = css.split("\n").filter((l) => l.startsWith(".topbar"));
     for (const l of bar) {
-      expect(l).not.toMatch(/margin-top|margin-bottom|transform|margin: -/);
+      expect(l).not.toMatch(/margin-bottom|transform|margin: -/);
     }
   });
 
   it("box-sizing: border-box для шапки и всех её элементов, как в прототипе", () => {
     const l = css.split("\n").find((x) => x.startsWith(".topbar, .topbar *")) ?? "";
     for (const t of [".topbar *", ".topbar *::before", ".topbar *::after", "box-sizing: border-box"]) expect(l).toContain(t);
-    // высота вкладки и wordbox 56 вместе с padding-bottom 8 - только при border-box
-    expect(rule(".topbar__nav a")).toContain("height: calc(64px - 8px)");
-    expect(rule(".topbar__wordbox")).toContain("padding-bottom: 8px");
+    // активная плашка «висит» с воздухом сверху: margin-top 8px (эталон .topnav a.active)
+    expect(rule(".topbar__nav a.active")).toContain("margin-top: 8px");
   });
 
-  it("активная вкладка --bg, вес 450 (KON-166 кр. 14); чип #3D94FF 22/11; без @font-face", () => {
+  it("пункты #fff (R-02), активный вес 500 (R-03); чип 11.5/600 padding 3px 10px (R-04); «Выйти» #fff (R-05); без @font-face", () => {
     expect(rule(".topbar__nav a.active")).toContain("background: var(--bg)");
+    expect(rule(".topbar__nav a.active")).toContain("font-weight: 500");
     expect(rule(".topbar__nav a")).toContain("font-weight: 450");
+    expect(rule(".topbar__nav a")).toContain("color: #fff");
     expect(rule(".topbar__name")).toContain("font-weight: 450");
     const b = rule(".topbar__badge");
-    for (const t of ["#3D94FF", "height: 22px", "border-radius: 11px", "color: #fff"]) expect(b).toContain(t);
+    for (const t of ["#3D94FF", "font-size: 11.5px", "font-weight: 600", "padding: 3px 10px", "border-radius: 999px", "color: #fff"]) expect(b).toContain(t);
+    expect(rule(".topbar__out")).toContain("color: #fff");
     expect(css).not.toContain("@font-face");
   });
 });

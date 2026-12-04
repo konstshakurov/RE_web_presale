@@ -5,6 +5,7 @@ import type { BenchEmployeeOut, CvLimits, DeptHead, EmployeeOut, RoleOut } from 
 import { sortDeptHeads } from "../../lib/employeeFilters";
 import { validateUpload } from "../../lib/employees";
 import type { DeptHeadsState } from "../../lib/useDeptHeads";
+import DropdownSelect from "../DropdownSelect";
 import Modal from "../Modal";
 
 export interface BenchDialogProps {
@@ -180,27 +181,40 @@ export default function BenchDialog({ mode, emp, isAdmin, hasMainCv, limits, dep
 
         <label htmlFor="bench-dept">РО</label>
         {bench ? (
-          <select
+          <DropdownSelect
             id="bench-dept"
+            ariaLabel="РО"
             value={dhState === "ready" ? deptHead : ""}
             disabled={busy || dhState !== "ready" || !benchEditable}
-            aria-describedby="bench-dept-hint"
-            onChange={(e) => {
-              setDeptHead(e.target.value);
+            describedBy="bench-dept-hint"
+            size="34"
+            width="100%"
+            options={[
+              { value: "", label: "Без РО" },
+              ...sortDeptHeads(deptHeads).map((d) => ({ value: d.login, label: d.display_name })),
+            ]}
+            onChange={(v) => {
+              setDeptHead(v);
               setError("");
             }}
-          >
-            <option value="">Без РО</option>
-            {sortDeptHeads(deptHeads).map((d) => (
-              <option key={d.login} value={d.login}>
-                {d.display_name}
-              </option>
-            ))}
-          </select>
+          />
         ) : (
-          <select id="bench-dept" value={emp?.dept_head_login ?? ""} disabled aria-describedby="bench-dept-hint">
-            <option value="">{emp?.dept_head_display_name || (emp?.dept_head_login ? emp.dept_head_login : "Без РО")}</option>
-          </select>
+          <DropdownSelect
+            id="bench-dept"
+            ariaLabel="РО"
+            value=""
+            disabled
+            describedBy="bench-dept-hint"
+            size="34"
+            width="100%"
+            options={[
+              {
+                value: "",
+                label: emp?.dept_head_display_name || (emp?.dept_head_login ? emp.dept_head_login : "Без РО"),
+              },
+            ]}
+            onChange={() => undefined}
+          />
         )}
         <p id="bench-dept-hint" className="hint">
           {dhState === "ready" || !bench

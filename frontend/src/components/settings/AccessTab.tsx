@@ -4,6 +4,7 @@ import type { FormEvent } from "react";
 import { ApiError, api } from "../../api/client";
 import type { AdminUser } from "../../api/types";
 import { formatDateTime } from "../../lib/needs";
+import DropdownSelect from "../DropdownSelect";
 import Modal from "../Modal";
 
 function errText(e: unknown): string {
@@ -48,7 +49,7 @@ export default function AccessTab() {
       )}
       {users === null && !error && <p className="muted">Загрузка…</p>}
       {users && (
-        <table className="needs">
+        <table className="needs needs--access">
           <thead>
             <tr>
               <th>Логин</th>
@@ -125,19 +126,27 @@ function AddUserDialog({ onClose, onDone }: { onClose: () => void; onDone: () =>
   }
 
   return (
-    <Modal title="Добавить пользователя" onClose={onClose}>
+    <Modal title="Добавить пользователя" size="adduser" onClose={onClose}>
       <form className="modal__form" onSubmit={(e) => void onSubmit(e)}>
-        <label>
-          Логин
-          <input value={login} maxLength={128} required onChange={(e) => setLogin(e.target.value)} />
-        </label>
-        <label>
-          Роль
-          <select value={role} onChange={(e) => setRole(e.target.value as "user" | "admin")}>
-            <option value="user">Пользователь</option>
-            <option value="admin">Администратор</option>
-          </select>
-        </label>
+        <div className="field">
+          <label htmlFor="au-login">Логин</label>
+          <input id="au-login" value={login} maxLength={128} required onChange={(e) => setLogin(e.target.value)} />
+        </div>
+        <div className="field">
+          <label htmlFor="au-role">Роль</label>
+          <DropdownSelect
+            id="au-role"
+            ariaLabel="Роль"
+            value={role}
+            size="34"
+            width="100%"
+            options={[
+              { value: "user", label: "Пользователь" },
+              { value: "admin", label: "Администратор" },
+            ]}
+            onChange={(v) => setRole(v as "user" | "admin")}
+          />
+        </div>
         {error && (
           <p className="error" role="alert">
             {error}

@@ -166,7 +166,7 @@ export default function SemanticSearch({ filters }: { filters: SearchFilters }) 
             placeholder="Например: аналитик с опытом интеграций 1С и REST, работал в банковской сфере"
             onChange={(e) => setDraft(e.target.value)}
           />
-          <ProviderSelect providers={providers} value={providerId} onChange={setProviderId} disabled={busy || running} />
+          <ProviderSelect providers={providers} value={providerId} onChange={setProviderId} disabled={busy || running} size="36" />
           <button
             type="submit"
             className="primary"

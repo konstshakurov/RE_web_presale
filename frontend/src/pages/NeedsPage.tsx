@@ -4,6 +4,7 @@ import type { FormEvent } from "react";
 import { ApiError, api } from "../api/client";
 import type { NeedSort, NeedsPage as NeedsData, SortOrder, StatusGroup, SyncStamp } from "../api/types";
 import NeedsTable from "../components/NeedsTable";
+import DropdownSelect from "../components/DropdownSelect";
 import ActIcon from "../components/ActIcon";
 import EmployeeSyncBar from "../components/EmployeeSyncBar";
 import IconClose from "../components/IconClose";
@@ -359,22 +360,19 @@ export default function NeedsPage() {
                 Вперёд
               </button>
             </span>
-            <label>
-              На странице
-              <select
-                value={limit}
-                onChange={(e) => {
-                  setLimit(Number(e.target.value));
+            <div className="pager-perpage">
+              <span id="needs-perpage-label">На странице</span>
+              <DropdownSelect
+                labelledBy="needs-perpage-label"
+                value={String(limit)}
+                size="pg"
+                options={LIMITS.map((l) => ({ value: String(l), label: String(l) }))}
+                onChange={(v) => {
+                  setLimit(Number(v));
                   setOffset(0);
                 }}
-              >
-                {LIMITS.map((l) => (
-                  <option key={l} value={l}>
-                    {l}
-                  </option>
-                ))}
-              </select>
-            </label>
+              />
+            </div>
           </div>
         </>
       )}

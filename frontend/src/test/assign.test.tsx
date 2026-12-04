@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import App from "../App";
+import { dropdownValue, pickDropdown } from "./helpers/dropdown";
 import { parseRate, rateRequired, resumeOptions, statusButtons } from "../lib/assign";
 import { createLimiter } from "../lib/limiter";
 
@@ -265,14 +266,14 @@ describe("Столбец «Статус»: меню переходов по об
     const dlg = screen.getByRole("dialog", { name: "Кандидатов нет" });    await userEvent.click(within(dlg).getByRole("button", { name: "Перевести в «Кандидатов нет»" }));
     expect(within(dlg).getByRole("alert")).toHaveTextContent(/Заполните: Причина/);
     expect(posts("/status")).toHaveLength(0);
-    await userEvent.selectOptions(within(dlg).getByLabelText(/Причина/), "r1");
+    await pickDropdown(userEvent, within(dlg).getByLabelText(/Причина/), "Низкая ставка");
     await userEvent.click(within(dlg).getByRole("button", { name: "Перевести в «Кандидатов нет»" }));
     expect(within(dlg).getByRole("alert")).toHaveTextContent("Укажите комментарий");
     await userEvent.type(within(dlg).getByLabelText(/Комментарий/), "Нет аналитиков");
     await userEvent.click(within(dlg).getByRole("button", { name: "Перевести в «Кандидатов нет»" }));
     expect(await within(dlg).findByText("Transition is not valid")).toBeInTheDocument();
     expect(within(dlg).getByLabelText(/Комментарий/)).toHaveValue("Нет аналитиков");
-    expect(within(dlg).getByLabelText(/Причина/)).toHaveValue("r1");
+    expect(dropdownValue(within(dlg).getByLabelText(/Причина/))).toBe("Низкая ставка");
     await userEvent.click(within(dlg).getByRole("button", { name: "Повторить" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(posts("/status")[1].body).toEqual({ action: "no_candidates", comment: "Нет аналитиков", fields: { customfield_16100: "r1" } });
@@ -290,7 +291,7 @@ describe("Столбец «Статус»: меню переходов по об
     await openMenu("Поиск кандидата, AN-5919");
     await userEvent.click(screen.getByRole("menuitem", { name: "Найм, AN-5919" }));
     const dlg = screen.getByRole("dialog", { name: "Найм" });
-    expect(within(dlg).getByLabelText(/Включает НДС/)).toHaveValue("v1");
+    expect(dropdownValue(within(dlg).getByLabelText(/Включает НДС/))).toBe("Да");
     expect(within(dlg).getByText("Предзаполнено из потребности. Обязательно в Jira.")).toBeInTheDocument();
     await userEvent.click(within(dlg).getByRole("button", { name: "Перевести в «Найм»" }));
     await waitFor(() => expect(posts("/status")).toHaveLength(1));
@@ -336,7 +337,7 @@ describe("Окно «Назначить»", () => {
   it("UC-001: форма -> подтверждение с пояснением про статус -> отправка; список перечитан", async () => {
     post = (url) => (url.endsWith("/assign") ? json(OK) : undefined);
     const dlg = await openAssign();
-    expect(within(dlg).getByLabelText("Резюме")).toHaveValue("main");
+    expect(dropdownValue(within(dlg).getByLabelText("Резюме"))).toContain("Main.docx");
     await userEvent.type(within(dlg).getByLabelText(/Ставка/), "3 800");
     await userEvent.type(within(dlg).getByLabelText(/Комментарий/), "Рекомендую");
     await userEvent.click(await within(dlg).findByRole("checkbox", { name: /Works\.pdf/ }));

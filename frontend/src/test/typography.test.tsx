@@ -36,11 +36,13 @@ describe("База типографики (Pre.Dev-69)", () => {
 });
 
 describe("«Потребности» (Pre.Dev-69)", () => {
-  it("основная таблица: td 14px/1.35 во всех столбцах, th 14px/600", () => {
+  it("основная таблица: td 14px/1.35 во всех столбцах, th 13px/600 muted + граница (R-10, Б-1)", () => {
     expect(rule(".needs td {")).toContain("font-size: 14px");
     expect(rule(".needs td {")).toContain("line-height: 1.35");
-    expect(rule(".needs th {")).toContain("font-size: 14px");
+    expect(rule(".needs th {")).toContain("font-size: 13px");
     expect(rule(".needs th {")).toContain("font-weight: 600");
+    expect(rule(".needs th {")).toContain("color: var(--muted)");
+    expect(rule(".needs th {")).toContain("border-bottom: 1px solid var(--border)");
   });
 
   it("чипы групп статусов 14px", () => {
@@ -111,11 +113,11 @@ describe("«Резюме» (Pre.Dev-69)", () => {
     expect(rule(".emp-roles {")).toContain("display: block");
   });
 
-  it("карточка CV: имя файла 14px, метка 12px, мета/действия 13px", () => {
-    expect(rule(".file__name {")).toContain("font-size: 14px");
+  it("карточка CV: имя файла 13px, метка 12px, мета/ссылки 12.5px (R-25, эталон KON-167)", () => {
+    expect(rule(".file__name {")).toContain("font-size: 13px");
     expect(rule(".file__kind {")).toContain("font-size: 12px");
     expect(rule(".file__meta {")).toContain("font-size: 13px");
-    expect(rule(".file__actions a, .file__actions .link {")).toContain("font-size: 13px");
+    expect(rule(".file__actions a, .file__actions .link {")).toContain("font-size: 12.5px");
   });
 
   it("«+ Добавить»/«+ Добавить CV» 14px, «Архив основного CV» 13px", () => {
@@ -159,13 +161,13 @@ describe("Pre.Dev-71 (Pre.UX-19): правки владельца 03.12 — ше
     expect(css).not.toContain("right 8px center");
   });
 
-  it("пейджер «На странице»: кастомный шеврон 12px, padding 5px 30px 5px 8px (нативной стрелки нет)", () => {
-    expect(rule(".pager--page select {")).not.toContain("appearance: auto");
-    expect(rule(".pager--page select {")).toContain("padding: 5px 30px 5px 8px");
+  it("пейджер «На странице»: dropdown (Pre.UX-21), padding 5px 30px 5px 8px (нативной стрелки нет)", () => {
+    expect(rule(".dd-pg .dd-btn {")).toContain("padding: 5px 30px 5px 8px");
   });
 
-  it("bench-модалка «РО»: padding 0 30px 0 10px (эталон .modal .sel KON-167)", () => {
-    expect(rule(".bench-dlg select {")).toContain("padding: 0 30px 0 10px");
+  it("bench-модалка «РО»: dropdown 34px, padding 0 30px 0 10px (эталон .modal .sel KON-167)", () => {
+    expect(rule(".dd-34 .dd-btn {")).toContain("height: 34px");
+    expect(rule(".dd-34 .dd-btn {")).toContain("padding: 0 30px 0 10px");
   });
 
   it("«Создана ▼»: th.c-created nowrap — не переносится ни на одной ширине (эталон KON-166 раунд 10)", () => {

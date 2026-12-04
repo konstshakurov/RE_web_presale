@@ -8,7 +8,7 @@ interface Props {
   title: string;
   children: ReactNode;
   wide?: boolean; // широкая модалка: шапка и футер закреплены, прокручивается только тело (UX-1 п. 9)
-  size?: "profile" | "note"; // 720px (п. 8) / 560px (окно заметки) вместо 960px
+  size?: "profile" | "note" | "adduser"; // 720px (п. 8) / 560px (окно заметки) / 440px (KON-168 R-33)
   meta?: ReactNode; // строка под заголовком в шапке (статус «Профиля»)
   footer?: ReactNode; // футер широкой модалки
   onClose?: () => void; // Esc (и × в широкой модалке)
@@ -45,7 +45,7 @@ export default function Modal({ title, children, wide, size, meta, footer, onClo
   if (!wide) {
     return (
       <div className="modal-backdrop">
-        <div className="modal" role="dialog" aria-modal="true" aria-label={title}>
+        <div className={size ? `modal modal--${size}` : "modal"} role="dialog" aria-modal="true" aria-label={title}>
           <h2>{title}</h2>
           {children}
         </div>

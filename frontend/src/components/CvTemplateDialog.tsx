@@ -4,6 +4,7 @@ import { ApiError, api } from "../api/client";
 import type { CvTplContext, CvTplResult, LlmTask, ProviderPublic } from "../api/types";
 import { useJiraOp } from "../lib/useJiraOp";
 import JiraFailure from "./JiraFailure";
+import DropdownSelect from "./DropdownSelect";
 import Modal from "./Modal";
 
 interface Props {
@@ -353,16 +354,19 @@ export default function CvTemplateDialog({ needKey, employeeKey, employeeName, o
           )}
           <div className="cvtpl__row">
             <span className="footnote">Модель:</span>
-            <select
-              value={providerId ?? ""}
-              onChange={(e) => setProviderId(e.target.value === "" ? null : Number(e.target.value))}
-            >
-              {providers.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.name}{p.is_external ? " (внешняя, с обезличиванием)" : ""}
-                </option>
-              ))}
-            </select>
+            <DropdownSelect
+              ariaLabel="Модель"
+              value={providerId === null ? "" : String(providerId)}
+              size="34"
+              options={[
+                { value: "", label: "LLM по умолчанию" },
+                ...providers.map((p) => ({
+                  value: String(p.id),
+                  label: `${p.name}${p.is_external ? " (внешняя, с обезличиванием)" : ""}`,
+                })),
+              ]}
+              onChange={(v) => setProviderId(v === "" ? null : Number(v))}
+            />
           </div>
         </>
       )}

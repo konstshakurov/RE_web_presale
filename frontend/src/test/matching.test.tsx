@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import App from "../App";
 import type { MatchItem, MatchState, MatchTask, RunOut, SearchItem, SearchState } from "../api/types";
+import { dropdownValue, pickDropdown } from "./helpers/dropdown";
 
 // Быстрый опрос: проверки не ждут реальные 2,5 с
 vi.mock("../lib/matching", async (orig) => ({ ...(await orig<typeof import("../lib/matching")>()), POLL_MS: 15 }));
@@ -631,9 +632,8 @@ describe("Резюме: поиск по смыслу и технологии", (
     await userEvent.type(input, "rest{Enter}");
     expect(screen.getByRole("button", { name: "Убрать 1c" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Убрать rest" })).toBeInTheDocument();
-    // «Условие» - селект правой группы панели (KON-167 раунд 2); по умолчанию «Все слова»
-    const match = screen.getByLabelText("Условие совпадения технологий") as HTMLSelectElement;
-    expect(match).toHaveValue("all");
+    // «Условие» - dropdown правой группы панели (KON-167 раунд 2, Pre.UX-21); по умолчанию «Все слова»
+    expect(dropdownValue(screen.getByLabelText("Условие совпадения технологий"))).toBe("Все слова");
     await waitFor(() => {
       const last = calls.filter((c) => c.url.includes("/resume/employees?")).pop()!;
       expect(last.url).toContain("technology=1c");
@@ -651,7 +651,7 @@ describe("Резюме: поиск по смыслу и технологии", (
     const input = await screen.findByLabelText("Технологии");
     await userEvent.type(input, "1c{Enter}");
     await userEvent.type(input, "rest{Enter}");
-    await userEvent.selectOptions(screen.getByLabelText("Условие совпадения технологий"), "any");
+    await pickDropdown(userEvent, screen.getByLabelText("Условие совпадения технологий"), "Любое слово");
     await waitFor(() => {
       const last = calls.filter((c) => c.url.includes("/resume/employees?")).pop()!;
       expect(last.url).toContain("match=any");

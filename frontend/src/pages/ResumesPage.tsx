@@ -5,6 +5,7 @@ import { ApiError, api } from "../api/client";
 import type { CvLimits, EmployeeOut, FileOut, ResumeItem, Technology } from "../api/types";
 import { useAuth } from "../auth/AuthContext";
 import DeptHeadSelect, { DeptHeadHint } from "../components/DeptHeadSelect";
+import DropdownSelect from "../components/DropdownSelect";
 import StatusChips from "../components/StatusChips";
 import CvViewer from "../components/CvViewer";
 import ActIcon from "../components/ActIcon";
@@ -261,15 +262,17 @@ export default function ResumesPage() {
           <div className="fgroup">
             <div className="field field--match">
               <label htmlFor="resume-match">Условие</label>
-              <select
+              <DropdownSelect
                 id="resume-match"
-                aria-label="Условие совпадения технологий"
+                ariaLabel="Условие совпадения технологий"
                 value={applied.match}
-                onChange={(e) => patch({ match: e.target.value === "any" ? "any" : "all" })}
-              >
-                <option value="all">Все слова</option>
-                <option value="any">Любое слово</option>
-              </select>
+                size="36"
+                options={[
+                  { value: "all", label: "Все слова" },
+                  { value: "any", label: "Любое слово" },
+                ]}
+                onChange={(v) => patch({ match: v === "any" ? "any" : "all" })}
+              />
             </div>
             <div className="field">
               <label htmlFor="resume-fired">Уволенные</label>
@@ -329,13 +332,6 @@ export default function ResumesPage() {
             <span aria-live="polite">
               Сотрудников: <b>{emps.items.length}</b>, с основным CV: <b>{mainCount}</b>, показано: <b>{rows.length}</b>
             </span>
-            {/* «+ Добавить CV» (FR-042, design/KON-167 раунд 4): добавление кандидата - право Админа */}
-            {isAdmin && (
-              <button type="button" className="btn-addcv" onClick={() => setBenchFor({ mode: "create" })}>
-                <ActIcon name="plus" size={13} />
-                Добавить CV
-              </button>
-            )}
           </p>
           {rows.length === 0 ? (
             anyFilter ? (
@@ -369,6 +365,14 @@ export default function ResumesPage() {
                   <th>Заметка</th>
                   <th className="c-acts">
                     <span className="sr-only">Действия</span>
+                    {/* «+ Добавить CV» (FR-042): в строке заголовков таблицы у правого края
+                        (эталон KON-167, правка владельца 03.12 вечер, R-24); добавление кандидата - право Админа */}
+                    {isAdmin && (
+                      <button type="button" className="btn-addcv thead-addcv" onClick={() => setBenchFor({ mode: "create" })}>
+                        <ActIcon name="plus" size={13} />
+                        Добавить CV
+                      </button>
+                    )}
                   </th>
                 </tr>
               </thead>

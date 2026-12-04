@@ -3,6 +3,7 @@ import type { FormEvent } from "react";
 
 import { ApiError, api } from "../../api/client";
 import type { GroupOut, StatusGroupsData } from "../../api/types";
+import DropdownSelect from "../DropdownSelect";
 import Modal from "../Modal";
 
 function errText(e: unknown): string {
@@ -226,14 +227,15 @@ function GroupCard({ group, choices, first, last, onMove, onRename, onDelete, on
           if (pick) void onAdd(pick).then((ok) => ok && setPick(""));
         }}
       >
-        <select aria-label={`Статус для группы «${group.name}»`} value={pick} onChange={(e) => setPick(e.target.value)}>
-          <option value="">Выберите статус</option>
-          {choices.map((s) => (
-            <option key={s} value={s}>
-              {s}
-            </option>
-          ))}
-        </select>
+        <DropdownSelect
+          ariaLabel={`Статус для группы «${group.name}»`}
+          value={pick}
+          placeholder="Выберите статус"
+          size="34"
+          width="100%"
+          options={choices.map((s) => ({ value: s, label: s }))}
+          onChange={(v) => setPick(v)}
+        />
         <button type="submit" disabled={!pick}>
           Добавить статус
         </button>

@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import App from "../App";
 import type { GroupOut, StatusGroupsData } from "../api/types";
+import { pickDropdown } from "./helpers/dropdown";
 
 const ME = {
   login: "boss",
@@ -129,7 +130,7 @@ describe("Настройки: группы статусов", () => {
   it("добавление статуса: статус уходит из «Прочих» в группу", async () => {
     await openTab();
     const group = screen.getByRole("region", { name: "Без кандидата" });
-    await userEvent.selectOptions(within(group).getByLabelText(/Статус для группы/), "Отложено");
+    await pickDropdown(userEvent, within(group).getByLabelText(/Статус для группы/), "Отложено");
     await userEvent.click(within(group).getByRole("button", { name: "Добавить статус" }));
     await waitFor(() =>
       expect(within(screen.getByRole("region", { name: "Без кандидата" })).getByText("Отложено")).toBeInTheDocument(),

@@ -35,7 +35,9 @@ export default function SettingsPage() {
 
   return (
     <section>
-      <h1>Настройки</h1>
+      <div className="page-head">
+        <h1>Настройки</h1>
+      </div>
       <div className="tabs" role="tablist" aria-label="Настройки">
         {TABS.map((t) => (
           <button

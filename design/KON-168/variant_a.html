@@ -294,6 +294,52 @@
      Шрифт опций задан явно; эталон для Dev. optgroup в прототипе не используется.
      Финальная проверка вида popup — вручную в браузере владельца (headless popup не рендерит). */
   select option { font-size:14px; font-family:inherit; }
+
+  /* ===== Кастомный dropdown (REW-89, решение владельца 03.12, вариант А):
+     нативный popup рендерится браузером (~16px, не управляется CSS) — заменён списком,
+     рендеримым страницей. Кнопка = вид закрытого селекта (высота 34px, шрифт 14px,
+     шеврон 12px от края, фон --field-bg, контур --border, фокус синий); список: фон
+     --panel, тень контура, радиус 8, отступ 4px от поля; опции 14px, высота ~34px;
+     выбранная — ✓ + #d8e6fb/#1a66d9 (токены tint); hover — tint. Плейсхолдер («Выберите
+     статус») — не опция списка, а приглушённый текст кнопки (data-empty). Клавиатура:
+     ↑/↓, Enter — выбор, Esc — закрыть (фокус возвращается), Tab — закрыть.
+     Клик мимо — закрытие. aria-haspopup="listbox" / aria-expanded,
+     role="listbox"/"option", aria-selected. ===== */
+  .dd { position:relative; display:inline-block; }
+  .dd-btn {
+    display:inline-flex; align-items:center; justify-content:space-between; gap:8px;
+    border:1px solid var(--border); border-radius:8px;
+    background:var(--field-bg); color:var(--text);
+    font-size:14px; cursor:pointer; white-space:nowrap; text-align:left;
+  }
+  .dd-btn .chev { color:var(--muted); flex:none; }
+  .dd-btn .chev svg { display:block; transition:transform .12s; }
+  .dd-btn[aria-expanded="true"] .chev svg { transform:rotate(180deg); }
+  .dd-btn:focus { outline:none; border-color:var(--n-blue); }
+  .dd-btn:focus-visible { outline:2px solid var(--n-blue); outline-offset:1px; }
+  .dd-34 .dd-btn { height:34px; padding:0 30px 0 10px; }
+  .dd-btn[data-empty="true"] .dd-val { color:var(--muted); }
+  .dd-list {
+    position:absolute; top:calc(100% + 4px); left:0; z-index:90;
+    min-width:100%; width:max-content; max-width:300px;
+    margin:0; padding:4px; list-style:none;
+    background:var(--panel); border:1px solid var(--border); border-radius:8px;
+    box-shadow:0 10px 30px rgba(16,24,40,.16);
+  }
+  [data-theme="dark"] .dd-list { box-shadow:0 10px 30px rgba(0,0,0,.5); }
+  .dd-list[hidden] { display:none; }
+  .dd-opt {
+    display:flex; align-items:center; gap:8px;
+    min-height:34px; padding:6px 10px; border-radius:6px;
+    font-size:14px; color:var(--text); cursor:pointer; white-space:nowrap;
+  }
+  .dd-opt::before { content:""; flex:none; width:14px; }
+  .dd-opt[aria-selected="true"]::before { content:"✓"; font-weight:600; color:var(--n-blue); }
+  .dd-opt:hover { background:var(--n-tint); }
+  [data-theme="dark"] .dd-opt:hover { background:var(--row-hover); }
+  .dd-opt[aria-selected="true"] { background:var(--n-tint-strong); color:var(--n-blue); }
+  .dd-opt:focus-visible { outline:2px solid var(--n-blue); outline-offset:-2px; }
+
   /* Чекбоксы: акцент --primary (цвет не несёт смысл сам по себе — текст рядом).
      Правка 04.12: текст чекбокса — 14px (решено по аналогии: строки-контролы полей
      KON-167, например «показать» у тумблера, — 14px) + 1.35 */
@@ -350,7 +396,7 @@
 <!-- Служебная панель прототипа — не часть интерфейса -->
 <div class="proto">
   <b>KON-168 · Прототип · Настройки</b>
-  <span class="dim">раунд 5 — popup списков селектов 14px (правка владельца 04.12)</span>
+  <span class="dim">раунд 6 — кастомный dropdown во всех селектах (REW-89, вариант А; решение 03.12)</span>
   <span style="flex:1"></span>
   <label>Тема <select id="themeSel"><option value="light">светлая (А2)</option><option value="dark">тёмная</option></select></label>
   <label>Ширина <select id="wSel"><option value="1280">1280</option><option value="1024">1024</option></select></label>
@@ -465,10 +511,18 @@
           <li class="schip">Отказ по кандидату <button class="x" aria-label="Убрать статус «Отказ по кандидату»" data-rm>×</button></li>
         </ul>
         <div class="addrow">
-          <select class="sel" aria-label="Статус для группы «Без кандидата»">
-            <option value="">Выберите статус</option>
-            <option>Найм</option><option>Оффер</option><option>Интервью назначено</option>
-          </select>
+          <!-- Кастомный dropdown (REW-89, вариант А) — демо ОТКРЫТ; плейсхолдер — не опция списка -->
+          <div class="dd dd-34" style="min-width:220px">
+            <button type="button" class="dd-btn" style="width:100%" data-empty="true" aria-haspopup="listbox" aria-expanded="true" aria-label="Статус для группы «Без кандидата»">
+              <span class="dd-val">Выберите статус</span>
+              <span class="chev"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 4.5 2.5 3 2.5-3"/></svg></span>
+            </button>
+            <ul class="dd-list" role="listbox" aria-label="Статус для группы «Без кандидата»">
+              <li class="dd-opt" role="option" tabindex="-1" aria-selected="false">Найм</li>
+              <li class="dd-opt" role="option" tabindex="-1" aria-selected="false">Оффер</li>
+              <li class="dd-opt" role="option" tabindex="-1" aria-selected="false">Интервью назначено</li>
+            </ul>
+          </div>
           <button class="btn-sec" disabled>Добавить статус</button>
         </div>
       </div>
@@ -486,10 +540,18 @@
           <li class="schip">Кандидат назначен <button class="x" aria-label="Убрать статус «Кандидат назначен»" data-rm>×</button></li>
         </ul>
         <div class="addrow">
-          <select class="sel" aria-label="Статус для группы «Кандидат назначен»">
-            <option value="">Выберите статус</option>
-            <option>Найм</option><option>Оффер</option><option>Интервью назначено</option>
-          </select>
+          <!-- Кастомный dropdown (REW-89, вариант А) -->
+          <div class="dd dd-34" style="min-width:220px">
+            <button type="button" class="dd-btn" style="width:100%" data-empty="true" aria-haspopup="listbox" aria-expanded="false" aria-label="Статус для группы «Кандидат назначен»">
+              <span class="dd-val">Выберите статус</span>
+              <span class="chev"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 4.5 2.5 3 2.5-3"/></svg></span>
+            </button>
+            <ul class="dd-list" role="listbox" aria-label="Статус для группы «Кандидат назначен»" hidden>
+              <li class="dd-opt" role="option" tabindex="-1" aria-selected="false">Найм</li>
+              <li class="dd-opt" role="option" tabindex="-1" aria-selected="false">Оффер</li>
+              <li class="dd-opt" role="option" tabindex="-1" aria-selected="false">Интервью назначено</li>
+            </ul>
+          </div>
           <button class="btn-sec" disabled>Добавить статус</button>
         </div>
       </div>
@@ -509,10 +571,17 @@
           <li class="schip">Оффер <button class="x" data-rm aria-label="Убрать статус «Оффер»">×</button></li>
         </ul>
         <div class="addrow">
-          <select class="sel" aria-label="Статус для группы «Интервью»">
-            <option value="">Выберите статус</option>
-            <option>Найм</option><option>Субподряд</option>
-          </select>
+          <!-- Кастомный dropdown (REW-89, вариант А) -->
+          <div class="dd dd-34" style="min-width:220px">
+            <button type="button" class="dd-btn" style="width:100%" data-empty="true" aria-haspopup="listbox" aria-expanded="false" aria-label="Статус для группы «Интервью»">
+              <span class="dd-val">Выберите статус</span>
+              <span class="chev"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 4.5 2.5 3 2.5-3"/></svg></span>
+            </button>
+            <ul class="dd-list" role="listbox" aria-label="Статус для группы «Интервью»" hidden>
+              <li class="dd-opt" role="option" tabindex="-1" aria-selected="false">Найм</li>
+              <li class="dd-opt" role="option" tabindex="-1" aria-selected="false">Субподряд</li>
+            </ul>
+          </div>
           <button class="btn-sec" disabled>Добавить статус</button>
         </div>
       </div>
@@ -530,10 +599,17 @@
           <li class="schip">Закреплён <button class="x" data-rm aria-label="Убрать статус «Закреплён»">×</button></li>
         </ul>
         <div class="addrow">
-          <select class="sel" aria-label="Статус для группы «Закреплён»">
-            <option value="">Выберите статус</option>
-            <option>Найм</option><option>Оффер</option>
-          </select>
+          <!-- Кастомный dropdown (REW-89, вариант А) -->
+          <div class="dd dd-34" style="min-width:220px">
+            <button type="button" class="dd-btn" style="width:100%" data-empty="true" aria-haspopup="listbox" aria-expanded="false" aria-label="Статус для группы «Закреплён»">
+              <span class="dd-val">Выберите статус</span>
+              <span class="chev"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 4.5 2.5 3 2.5-3"/></svg></span>
+            </button>
+            <ul class="dd-list" role="listbox" aria-label="Статус для группы «Закреплён»" hidden>
+              <li class="dd-opt" role="option" tabindex="-1" aria-selected="false">Найм</li>
+              <li class="dd-opt" role="option" tabindex="-1" aria-selected="false">Оффер</li>
+            </ul>
+          </div>
           <button class="btn-sec" disabled>Добавить статус</button>
         </div>
       </div>
@@ -705,7 +781,17 @@
       </div>
       <div class="field">
         <label for="au-role">Роль</label>
-        <select class="sel" id="au-role"><option>Пользователь</option><option>Администратор</option></select>
+        <!-- Кастомный dropdown (REW-89, вариант А) -->
+        <div class="dd dd-34" style="width:100%">
+          <button type="button" class="dd-btn" id="au-role" style="width:100%" aria-haspopup="listbox" aria-expanded="false" aria-label="Роль">
+            <span class="dd-val">Пользователь</span>
+            <span class="chev"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 4.5 2.5 3 2.5-3"/></svg></span>
+          </button>
+          <ul class="dd-list" role="listbox" aria-label="Роль" hidden>
+            <li class="dd-opt" role="option" tabindex="-1" aria-selected="true">Пользователь</li>
+            <li class="dd-opt" role="option" tabindex="-1" aria-selected="false">Администратор</li>
+          </ul>
+        </div>
       </div>
       <div class="m-actions">
         <button class="btn" type="submit">Добавить</button>
@@ -837,10 +923,72 @@
     var x = e.target.closest("[data-rm]");
     if (x) { var li = x.closest("li"); if (li) li.remove(); }
   });
+  // «Добавить статус»: кнопка разблокируется, когда в dropdown выбран статус (REW-89)
   document.querySelectorAll(".addrow").forEach(function (row) {
-    var sel = row.querySelector(".sel"), btn = row.querySelector(".btn-sec");
-    if (!sel || !btn) return;
-    sel.addEventListener("change", function () { btn.disabled = !sel.value; });
+    var dd = row.querySelector(".dd"), btn = row.querySelector(".btn-sec");
+    if (!dd || !btn) return;
+    dd.addEventListener("click", function (e) {
+      var o = e.target.closest(".dd-opt");
+      if (o) btn.disabled = false;
+    });
+  });
+
+  /* ===== Кастомный dropdown (REW-89, вариант А): список рендерится страницей =====
+     Кнопка открывает/закрывает; выбор — клик или Enter на опции; стрелки ↑/↓ двигают
+     фокус по опциям; Esc закрывает с возвратом фокуса на кнопку; Tab закрывает;
+     клик мимо — закрывает (как у кебаб-меню). */
+  document.querySelectorAll(".dd").forEach(function (dd) {
+    var btn = dd.querySelector(".dd-btn");
+    var list = dd.querySelector(".dd-list");
+    var val = dd.querySelector(".dd-val");
+    function opts() { return Array.prototype.slice.call(list.querySelectorAll(".dd-opt")); }
+    function setOpen(open, refocus) {
+      btn.setAttribute("aria-expanded", String(open));
+      list.hidden = !open;
+      if (open) {
+        var cur = list.querySelector('.dd-opt[aria-selected="true"]') || list.querySelector(".dd-opt");
+        if (cur) cur.focus();
+      } else if (refocus) {
+        btn.focus();
+      }
+    }
+    btn.addEventListener("click", function () {
+      setOpen(btn.getAttribute("aria-expanded") !== "true", false);
+    });
+    list.addEventListener("click", function (e) {
+      var o = e.target.closest(".dd-opt");
+      if (!o) return;
+      opts().forEach(function (x) { x.setAttribute("aria-selected", String(x === o)); });
+      if (val) val.textContent = o.textContent.trim();
+      btn.removeAttribute("data-empty");
+      setOpen(false, true);
+    });
+    dd.addEventListener("keydown", function (e) {
+      var os = opts();
+      var i = os.indexOf(document.activeElement);
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        if (list.hidden) { setOpen(true); }
+        else if (i >= 0) { os[(i + (e.key === "ArrowDown" ? 1 : os.length - 1)) % os.length].focus(); }
+      } else if ((e.key === "Enter" || e.key === " ") && !list.hidden &&
+                 document.activeElement.classList.contains("dd-opt")) {
+        e.preventDefault();
+        document.activeElement.click();
+      } else if (e.key === "Escape" && !list.hidden) {
+        e.stopPropagation(); setOpen(false, true);
+      } else if (e.key === "Tab" && !list.hidden) {
+        setOpen(false, false);
+      }
+    });
+  });
+  document.addEventListener("click", function (e) {
+    document.querySelectorAll(".dd").forEach(function (dd) {
+      if (dd.contains(e.target)) return;
+      var b = dd.querySelector(".dd-btn"), l = dd.querySelector(".dd-list");
+      if (b && b.getAttribute("aria-expanded") === "true") {
+        b.setAttribute("aria-expanded", "false"); l.hidden = true;
+      }
+    });
   });
 </script>
 </body>

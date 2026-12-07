@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KON-134 вариант A: чипы-переключатели + РО в панели</title><style>
+<!doctype html><html lang="ru" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><!-- Pre.UX-23 (решение владельца 07.12, «как в Резюме»): геометрия панели и счётчика по паттерну KON-167 — панель padding 14px/радиус 12px/margin-bottom 10px; счётчик «Показано…» внутри карточки панели (13px/1.35 muted), единый нижний паддинг; зазор панель↔карточки 10px. Остальное (мультивыбор статусов, РО, состояния) — без изменений (decision.md KON-134, вариант A). Спека — decision_preux23.md --><title>KON-134 вариант A: чипы-переключатели + РО в панели (Pre.UX-23: геометрия панели/счётчика по KON-167)</title><style>
 :root{--bg:#12171d;--panel:#1b222b;--panel-2:#232c37;--text:#e4e7eb;--muted:#9aa5b1;--border:#323f4b;--accent:#3e8ef7;--nav:#0f1b33;--err:#ff8a80;--ok:#34c38f;--warn:#f5b041;--primary:#2870d4;--primary-hover:#235fc0;--nav-text:#cbd2d9;color-scheme:dark}
 :root[data-theme=light]{--bg:#f4f6f8;--panel:#fff;--panel-2:#eef1f4;--text:#1f2933;--muted:#616e7c;--border:#cbd2d9;--accent:#1b66c9;--nav:#1f2933;--err:#b42318;--ok:#1a7f5a;--warn:#b7791f;--primary:#1f6fd6;--primary-hover:#1a5bb8;color-scheme:light}
 *{box-sizing:border-box}
@@ -28,7 +28,10 @@ a{color:var(--accent)}
 .filter__item[aria-pressed=true]{background:var(--primary);color:#fff;border-color:var(--primary)}
 .filter__item[aria-pressed=true]::before{content:"\2713\00a0"}
 .filter__count{opacity:.8;margin-left:4px}
-.toolbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:12px 16px;margin-bottom:8px}
+/* Pre.UX-23 (решение владельца 07.12, «как в Резюме»): геометрия панели по паттерну
+   KON-167 (.panel): padding 14px единый, радиус 12px (как на стенде и в KON-167;
+   в эталоне было 6px), margin-bottom 10px — зазор панель↔карточки как в KON-167 */
+.toolbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:10px}
 .fld{display:flex;flex-direction:column;gap:4px;min-width:0}
 .fld>span{font-size:13px;color:var(--muted)}
 .fld input,.fld select{height:36px;background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:4px;padding:0 10px;font:inherit}
@@ -46,7 +49,11 @@ label.switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-
 .linkbtn:disabled{opacity:.5;cursor:default}
 .rohint{flex-basis:100%;margin:0;font-size:13px;color:var(--muted)}
 .rohint.err{color:var(--err)}
-.fsum{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0 0 16px;font-size:14px;color:var(--muted);min-height:28px}
+/* Pre.UX-23: счётчик перенесён ВНУТРЬ карточки панели (решение владельца 07.12,
+   «как в Резюме», KON-167): строка на всю ширину под полями, 13px/1.35 muted
+   (как count-line в KON-167), b — 600; отступ от полей 10px, снизу 0 —
+   единый нижний паддинг панели 14px; вне панели счётчика больше нет */
+.fsum{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;flex-basis:100%;margin:10px 0 0;font-size:13px;color:var(--muted);line-height:1.35}
 .fsum b{color:var(--text);font-weight:600}
 .fsum .linkbtn{height:auto;padding:2px 4px}
 /* --- B: мультивыбор --- */
@@ -192,8 +199,9 @@ function render(){
   tb+=roField();
   tb+='<div class="switchbox"><label class="switch"><input type="checkbox" id="fired" '+(state.fired?'checked':'')+'><span>Уволенные</span></label></div>';
   tb+=rohint();
+  tb+=summary(); /* Pre.UX-23: счётчик внутри карточки панели (решение владельца 07.12, «как в Резюме») */
   tb+='</div>';
-  var html=bar+(V==='b'?'':chipsRowA())+tb+(V==='b'?chipsB():'')+summary()+cards();
+  var html=bar+(V==='b'?'':chipsRowA())+tb+(V==='b'?chipsB():'')+cards();
   document.getElementById('app').innerHTML=html;
   bind();
 }

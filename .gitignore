@@ -82,3 +82,7 @@ qa/shots_predev72/
 qa/shots_qa_predev72/
 .opencode/
 frontend/tsconfig.tsbuildinfo
+
+qa/predev86_shots/
+qa/predev86_api_dump.txt
+qa/predev86_cv_test.docx

@@ -1,0 +1,43 @@
+// Pre.QA-72: триаж — тень панели Резюме, опции LLM-dropdown, подписи кнопок
+import { chromium } from "./e2e/node_modules/playwright-core/index.mjs";
+const EXE = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
+const BASE = "http://127.0.0.1:18080";
+const browser = await chromium.launch({ executablePath: EXE });
+const page = await browser.newPage({ viewport: { width: 1280, height: 1000 }, colorScheme: "light", locale: "ru-RU" });
+await page.goto(BASE + "/login");
+await page.getByLabel("Логин").fill("qa-admin");
+await page.getByLabel("Пароль").fill("S5O2BexUQ5o4ENWU");
+await page.getByRole("button", { name: "Войти" }).click();
+await page.waitForURL((u) => !u.pathname.includes("/login"), { timeout: 90000 });
+await page.goto(BASE + "/needs");
+await page.locator("table.needs tbody tr").first().waitFor();
+await page.waitForTimeout(600);
+await page.locator('.qbtn:has-text("30 дней")').click();
+await page.waitForTimeout(300);
+await page.locator("#needs-q").fill("аналитик");
+await page.waitForTimeout(700);
+const cc = page.locator("table.needs > tbody > tr:not(.needs__details) button.cand-count").first();
+if ((await cc.count()) > 0) await cc.click();
+else await page.locator('table.needs > tbody > tr:not(.needs__details) button.btn-icon[title="Сопоставить"]').first().click();
+await page.locator(".candidates-block").first().waitFor({ timeout: 60000 });
+await page.waitForTimeout(500);
+const dd = page.locator(".candidates-block .dd").first();
+await dd.locator(".dd-btn").click();
+await page.waitForTimeout(250);
+const r = await page.evaluate(() => {
+  const btn = document.querySelector(".candidates-block .dd-btn");
+  const opts = [...document.querySelectorAll(".candidates-block .dd-opt")].map((o) => o.textContent.trim().slice(0, 40));
+  return { btnText: btn.textContent.trim().slice(0, 50), optCount: opts.length, opts };
+});
+console.log("llm dd:", JSON.stringify(r, null, 1));
+await page.keyboard.press("Escape");
+await page.goto(BASE + "/resumes");
+await page.locator(".resume-panel").waitFor();
+await page.waitForTimeout(400);
+const rp = await page.evaluate(() => {
+  const el = document.querySelector(".resume-panel");
+  const c = getComputedStyle(el);
+  return { shadow: c.boxShadow, radius: c.borderRadius, border: c.border };
+});
+console.log("resume-panel:", JSON.stringify(rp, null, 1));
+await browser.close();

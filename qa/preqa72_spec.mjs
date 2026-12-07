@@ -47,6 +47,12 @@ export const DD_OPEN = [
   P("dd_opt", ".dd-opt", ["fontSize", "minHeight", "padding", "borderRadius", "color", "whiteSpace"]),
   P("dd_opt_sel", '.dd-opt[aria-selected="true"]', ["backgroundColor", "color", "fontWeight"]),
 ];
+// Pre.Dev-90: геометрия шеврона dropdown (эталон Pre.UX-21: chev 11px прижат справа,
+// gap 8px, justify space-between). dd_btn_chev: размер chev; sel-строки proto/stand
+// различаются намеренно, чтобы diff сверял rect (w/h) шеврона.
+export const DD_CHEV = [
+  P("dd_btn_chev", ".dd-btn .chev", ["width", "height", "display", "flex"]),
+];
 export const DD_BTN = (props) => [
   P("dd_btn", ".dd-btn", ["fontSize", "height", "padding", "borderRadius", "backgroundColor", "borderColor", "color"]),
   ...DD_OPEN,
@@ -88,10 +94,11 @@ export const NEEDS_PROTO = [
   P("pager", ".pager", ["fontSize", "color", "marginTop", "gap", "lineHeight"]),
   P("pager_btn", ".pager .pg-btns button", ["padding", "fontSize", "borderRadius", "backgroundColor", "borderColor", "color", "height"]),
   P("pager_label", ".pager label", ["fontSize", "color"]),
-  P("pager_sel", ".pager .dd-btn", ["fontSize", "padding", "borderRadius", "backgroundColor", "borderColor"]),
+  P("pager_sel", ".pager .dd-btn", ["fontSize", "padding", "borderRadius", "backgroundColor", "borderColor", "justifyContent", "gap"]),
+  P("dd_btn_chev", ".pager .dd-btn .chev", ["width", "height"]), // Pre.Dev-90: шеврон 11px
   P("cands", ".cands", ["fontSize", "padding", "lineHeight"]),  P("cands_h3", ".cands-head h3", ["fontSize", "fontWeight", "margin", "lineHeight"]),
   P("cands_calc", ".cands-head .calc", ["fontSize", "color", "lineHeight"]),
-  P("cands_sel", ".cands .dd-btn", ["fontSize", "height", "padding", "borderRadius", "backgroundColor", "borderColor"]),
+  P("cands_sel", ".cands .dd-btn", ["fontSize", "height", "padding", "borderRadius", "backgroundColor", "borderColor", "justifyContent", "gap"]),
   P("cands_dd_list", ".cands .dd-list", ["minWidth", "padding", "borderRadius", "background", "borderColor", "boxShadow"]),
   P("cands_dd_opt", ".cands .dd-opt", ["fontSize", "minHeight", "padding", "color"]),
   P("cands_dd_opt_sel", '.cands .dd-opt[aria-selected="true"]', ["backgroundColor", "color", "fontWeight"]),
@@ -151,7 +158,8 @@ export const NEEDS_STAND = [
   P("pager", ".pager--page", ["fontSize", "color", "marginTop", "gap", "lineHeight"]),
   P("pager_btn", ".pager--page .pg-btns button", ["padding", "fontSize", "borderRadius", "backgroundColor", "borderColor", "color", "height"]),
   P("pager_label", ".pager-perpage", ["fontSize", "color"]),
-  P("pager_sel", ".pager-perpage .dd-btn", ["fontSize", "padding", "borderRadius", "backgroundColor", "borderColor"]),
+  P("pager_sel", ".pager-perpage .dd-btn", ["fontSize", "padding", "borderRadius", "backgroundColor", "borderColor", "justifyContent", "gap"]),
+  P("dd_btn_chev", ".pager-perpage .dd .dd-btn .chev", ["width", "height"]), // Pre.Dev-90: шеврон 11px
   P("cands", ".candidates-block", ["fontSize", "padding", "lineHeight"]),
   P("cands_h3", ".candidates-block__head strong", ["fontSize", "fontWeight", "margin", "lineHeight"]),
   P("cands_h3_strong", ".candidates-block__head strong", ["fontSize", "fontWeight"]),
@@ -187,7 +195,8 @@ export const RESUMES_PROTO = [
   P("panel", ".panel", ["padding", "borderRadius", "borderColor", "background", "boxShadow"]),  P("panel_mb", ".panel", ["marginBottom"]),
   P("flabel", ".field label, .field .flabel", ["fontSize", "color", "marginBottom", "lineHeight"]),
   P("search_input", ".field input[type=search]", ["height", "width", "fontSize", "padding", "borderRadius", "backgroundColor", "borderColor"]),
-  P("ro_sel", ".panel .dd-btn", ["height", "fontSize", "padding", "borderRadius", "backgroundColor", "borderColor", "color"]),
+  P("ro_sel", ".panel .dd-btn", ["height", "fontSize", "padding", "borderRadius", "backgroundColor", "borderColor", "color", "justifyContent", "gap"]),
+  P("ro_btn_chev", ".panel .dd-btn .chev", ["width", "height"]), // Pre.Dev-90: шеврон 11px
   P("ro_dd", ".panel .dd", ["width"]),
   P("ro_dd_list", ".panel .dd-list", ["minWidth", "padding", "borderRadius", "background", "borderColor", "boxShadow"]),
   P("ro_dd_opt", ".panel .dd-opt", ["fontSize", "minHeight", "padding", "color"]),
@@ -238,6 +247,7 @@ export const RESUMES_PROTO = [
   P("modal_label", ".modal label, .modal .m-legend", ["fontSize", "color", "margin"]),
   P("modal_inp", ".modal .inp", ["height", "fontSize", "padding", "borderRadius", "backgroundColor", "borderColor"]),
   P("modal_sel", ".modal .dd-btn", ["height", "fontSize", "padding", "borderRadius", "backgroundColor", "borderColor"]),
+  P("modal_dd_btn_chev", ".demo-backdrop .dd-btn .chev", ["width", "height"]), // Pre.Dev-90: шеврон 11px
   P("modal_hint", ".m-hint", ["fontSize", "color", "margin", "lineHeight"]),
   P("rolechips", ".rolechips", ["gap", "margin"]),
   P("rolchip", ".rolchip", ["fontSize", "fontWeight", "padding", "borderRadius", "background", "borderColor", "color"]),
@@ -258,10 +268,11 @@ export const RESUMES_STAND = [
   P("panel_mb", ".resume-panel", ["marginBottom"]),
   P("flabel", ".resume-filters.ga .field > label", ["fontSize", "color", "marginBottom", "lineHeight"]),
   P("search_input", ".resume-filters .field--search input", ["height", "width", "fontSize", "padding", "borderRadius", "backgroundColor", "borderColor"]),
-  P("ro_sel", ".resume-filters .field--ro .dd-btn", ["height", "fontSize", "padding", "borderRadius", "backgroundColor", "borderColor", "color"]),
+  P("ro_sel", ".resume-filters .field--ro .dd-btn", ["height", "fontSize", "padding", "borderRadius", "backgroundColor", "borderColor", "color", "justifyContent", "gap"]),
+  P("ro_btn_chev", ".resume-filters .field--ro .dd .dd-btn .chev", ["width", "height"]), // Pre.Dev-90: шеврон 11px
   P("ro_dd", ".resume-filters .field--ro .dd", ["width"]),
   P("tech_input", ".resume-filters .field--tech input", ["height", "fontSize", "padding", "borderRadius", "backgroundColor", "borderColor"]),
-  P("matchsel", ".resume-filters .field--match .dd-btn", ["height", "fontSize", "padding", "borderRadius", "backgroundColor", "borderColor"]),
+  P("matchsel", ".resume-filters .field--match .dd-btn", ["height", "fontSize", "padding", "borderRadius", "backgroundColor", "borderColor", "justifyContent", "gap"]),
   P("switchrow", ".resume-filters .ctl", ["fontSize", "height", "gap", "color"]),
   P("sw", ".switch input", ["width", "height", "borderRadius", "background", "borderColor"]),
   P("btn_reset", ".resume-filters__actions button.reset-btn", ["height", "padding", "fontSize", "backgroundColor", "color", "borderColor", "borderRadius"]),
@@ -269,7 +280,7 @@ export const RESUMES_STAND = [
   P("sem_row_mb", ".resume-panel > .semantic .sa__row", ["marginTop"]), // QA-ADAPT: строка↔строка (контейнер .semantic содержит подсказку и счётчик)
   P("sem_lab", ".semantic .sa__row .hint-label", ["fontSize", "color"]), // QA-ADAPT: подпись в одном ряду с полем (эталон .semantic-row .lab)
   P("sem_input", ".semantic .sem-in", ["height", "fontSize", "padding", "borderRadius", "backgroundColor", "borderColor"]),
-  P("sem_sel", ".semantic .provider-select .dd-btn", ["height", "fontSize", "padding", "width"]),
+  P("sem_sel", ".semantic .provider-select .dd-btn", ["height", "fontSize", "padding", "width", "justifyContent", "gap"]),
   P("btn_find", ".semantic .sa__row button.primary", ["height", "padding", "fontSize", "fontWeight", "backgroundColor", "color", "borderRadius", "border"]),
   P("sem_hint", ".semantic .foot", ["fontSize", "color", "marginTop", "justifyContent", "lineHeight"]),
   P("sem_counter", ".semantic .counter", ["fontSize", "color", "marginTop"]),
@@ -304,7 +315,8 @@ export const RESUMES_STAND = [
   P("modal_meta", ".modal--bench .modal__meta", ["fontSize", "color", "margin", "lineHeight"]), // QA-ADAPT
   P("modal_label", ".bench-dlg label", ["fontSize", "color", "margin", "fontWeight"]),
   P("modal_inp", ".bench-dlg input[type=text]", ["height", "fontSize", "padding", "borderRadius", "backgroundColor", "borderColor"]),
-  P("modal_sel", ".bench-dlg .dd-btn", ["height", "fontSize", "padding", "borderRadius", "backgroundColor", "borderColor"]),
+  P("modal_sel", ".bench-dlg .dd-btn", ["height", "fontSize", "padding", "borderRadius", "backgroundColor", "borderColor", "justifyContent", "gap"]),
+  P("modal_dd_btn_chev", ".bench-dlg .dd-btn .chev", ["width", "height"]), // Pre.Dev-90: шеврон 11px
   P("modal_hint", ".bench-dlg .hint", ["fontSize", "color", "margin", "lineHeight"]),
   P("rolechips", ".bench-roles__list", ["gap", "margin", "maxHeight"]),
   P("rolchip", ".bench-roles .filter__item", ["fontSize", "fontWeight", "padding", "borderRadius", "background", "borderColor", "color"]),
@@ -364,7 +376,8 @@ export const SETTINGS_PROTO = [
   P("modal_h2", ".modal h2", ["fontSize", "margin", "lineHeight"]),
   P("modal_label", ".modal .field > label", ["fontSize", "color"]),
   P("modal_actions", ".m-actions", ["gap", "justifyContent", "marginTop"]),
-  P("modal_sel", "#dlg-adduser .dd-btn", ["height", "fontSize", "padding", "borderRadius", "backgroundColor", "borderColor"]),
+  P("modal_sel", "#dlg-adduser .dd-btn", ["height", "fontSize", "padding", "borderRadius", "backgroundColor", "borderColor", "justifyContent", "gap"]),
+  P("modal_dd_btn_chev", "#dlg-adduser .dd-btn .chev", ["width", "height"]), // Pre.Dev-90: шеврон 11px
 ];
 
 export const SETTINGS_STAND = [
@@ -389,7 +402,9 @@ export const SETTINGS_STAND = [
   P("status_ok", ".status--ok", ["backgroundColor", "color"]),
   P("badge_def", ".badge-def", ["fontSize", "fontWeight", "padding", "borderRadius", "background", "color", "marginLeft"]),
   P("inp", ".group-card input", ["height", "fontSize", "padding", "borderRadius", "backgroundColor", "borderColor", "color"]),
-  P("sel", ".group-card__add .dd-btn", ["height", "fontSize", "padding", "borderRadius", "backgroundColor", "borderColor", "color"]),
+  P("sel", ".group-card__add .dd-btn", ["height", "fontSize", "padding", "borderRadius", "backgroundColor", "borderColor", "color", "justifyContent", "gap"]),
+  P("sel_btn_chev", ".group-card__add .dd .dd-btn .chev", ["width", "height"]), // Pre.Dev-90: шеврон 11px
+  P("sel_btn_chev", ".addrow .dd-btn .chev", ["width", "height"]), // Pre.Dev-90: шеврон 11px
   P("sel_dd", ".group-card__add .dd", ["width"]),
   P("check", ".modal .check", ["fontSize", "gap", "color"]),
   P("chips", ".group-card ul.chips", ["gap", "margin"]),
@@ -414,4 +429,5 @@ export const SETTINGS_STAND = [
   P("modal_label", ".modal--adduser .field > label", ["fontSize", "color"]),
   P("modal_actions", ".modal__actions", ["gap", "justifyContent", "marginTop"]),
   P("modal_sel", ".modal--adduser .dd-btn", ["height", "fontSize", "padding", "borderRadius", "backgroundColor", "borderColor"]),
+  P("modal_dd_btn_chev", ".modal--adduser .dd .dd-btn .chev", ["width", "height"]), // Pre.Dev-90: шеврон 11px
 ];

@@ -822,6 +822,32 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 .sr-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* «Сотрудники»: панель фильтров с подписанными полями, строка итогов (design/KON-134, вариант A) */
+/* Панель фильтров Сотрудников (Pre.Dev-89, эталон KON-169 .panel): единая карточка
+   (radius 12, contour, padding 14, mb 10), .filters — flex gap 12 16, align end */
+.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--contour); padding: 14px; margin-bottom: 10px; }
+.panel .filters { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; }
+/* Метка поля: 12.5px muted, зазор до поля 5px (эталон .field label) */
+.panel .field { display: flex; flex-direction: column; min-width: 0; }
+.panel .field label, .panel .field .flabel { display: flex; gap: 5px; align-items: center; font-size: 12.5px; color: var(--muted); margin-bottom: 5px; }
+.panel .field input[type="search"] { height: 36px; box-sizing: border-box; width: 240px; max-width: 100%; border: 1px solid var(--border); border-radius: 8px; background: var(--field-bg); color: var(--text); font: inherit; font-size: 14px; padding: 0 10px; cursor: text; }
+.panel .switchbox { height: 36px; display: flex; align-items: center; }
+/* Счётчик (эталон .count-line KON-167 1:1): 13px/1.35, margin 2px по бокам / 10px снизу */
+.count-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 2px 2px 10px; font-size: 13px; color: var(--muted); line-height: 1.35; }
+.count-line b { font-weight: 600; color: var(--text); }
+.count-line .linkbtn { background: none; border: 0; color: var(--accent); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; padding: 0; }
+/* Карточки Сотрудников (эталон .card KON-169): контейнер-запросы для кнопок */
+.cards .card { container-type: inline-size; min-width: 0; font-size: 14px; line-height: 1.35; }
+.cards .card__title { font-weight: 700; line-height: 1.16; }
+.cards .card__title a { text-decoration: underline; }
+.cards .emp-roles { line-height: 1.16; }
+.cards .card__row strong { font-weight: 600; }
+.cards .card__actions { flex-wrap: nowrap; gap: 0; margin-left: -8px; }
+.cards .card__actions .act { display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px; line-height: 1.2; background: transparent; border: 0; border-radius: 4px; color: var(--muted); font-size: 14px; white-space: nowrap; cursor: pointer; text-decoration: none; }
+.cards .card__actions .act:hover { color: var(--text); }
+.cards .card__actions .act:focus-visible { outline: 2px solid var(--n-blue); outline-offset: 2px; }
+.cards .card__actions .act svg { flex: none; }
+@container (max-width: 20em) { .cards .card__actions .act { padding: 6px 6px; gap: 4px; } }
+@container (max-width: 17em) { .cards .card__actions .act svg { display: none; } }
 .toolbar--fields { align-items: flex-end; gap: 12px 16px; margin-bottom: 8px; }
 .fld { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .fld > span { font-size: 13px; color: var(--muted); }

@@ -827,9 +827,10 @@ describe("Единый стиль «Резюме» (KON-167, Pre.Dev-67)", () =>
     expect(css).toContain(".filter--multi .filter__item[aria-pressed=\"true\"]::before { content: \"\\2713\\00a0\"; }");
   });
 
-  it("строки таблицы «Резюме» 14px/1.35 и строка итогов «Сотрудников» 13px (Pre.Dev-69)", () => {
+  it("строки таблицы «Резюме» 14px/1.35 и счётчик «Сотрудников» 13px (Pre.Dev-89: count-line по эталону KON-169)", () => {
     expect(css).toContain(".needs.resumes td { font-size: 14px; line-height: 1.35; }");
-    expect(rule(".fsum {")).toContain("font-size: 13px");
+    expect(rule(".count-line {")).toContain("font-size: 13px");
+    expect(rule(".count-line {")).toContain("margin: 2px 2px 10px");
   });
 
   // Pre.Dev-67 (правки по скриншотам продакшена, KON-166/167/168)

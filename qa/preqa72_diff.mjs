@@ -39,6 +39,7 @@ const SKIP_RECT = new Set([
   "td", "tablewrap", "cands", "cand_card", "panel", "sem_row", "chips", "toolbar",
   "grid2", "status", "pager_label", "cv_card", "note", "emp_status", "cv_links",
   "topbar", "main", "page", "filters_gap", "datebox", "date_input",
+  "main_pad", "llm_table", // Pre.Dev-87: rect зависит от данных страниц (высоты списков/таблиц)
 ]);
 // сливаем отдельные дампы стенда (модалка/меню) в базовые группы тега
 for (const sKey of Object.keys(stand)) {

@@ -90,7 +90,8 @@ a { color: var(--n-blue); text-underline-offset: 2px; }
 .topbar__out { flex: none; display: inline-flex; align-items: center; justify-content: center; padding: 1px 6px; background: transparent; border: 0; border-radius: 4px; color: #fff; cursor: pointer; }
 .topbar__out:hover { color: #fff; }
 /* На ширинах 1024+ шапка эталона не меняется (media-запросов в KON-166/167/168 нет) */
-.content { padding: 24px; }
+/* Эталон main KON-166/167/168: padding 0 24px 32px — заголовок страницы сразу под шапкой */
+.content { padding: 0 24px 32px; }
 .login { display: flex; flex-direction: column; gap: 12px; max-width: 320px; margin: 48px auto; background: var(--panel); padding: 24px; border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--contour); }
 .login h1 { text-align: center; margin: 0 0 8px; }
 .login label { display: flex; flex-direction: column; gap: 4px; }
@@ -389,8 +390,10 @@ a { color: var(--n-blue); text-underline-offset: 2px; }
    margin-left:auto), прижатой к правой границе блока; на 1024 правая группа переносится единым блоком */
 /* Панель фильтров «Резюме» (эталон KON-167 .panel): padding 14px, margin-bottom 10px;
    семпоиск — продолжение той же панели (радиус/границы половин) */
-.resume-panel { container-type: inline-size; margin-bottom: 10px; border-radius: 12px; box-shadow: var(--contour); }
-.resume-filters { background: var(--panel); border: 1px solid var(--border); border-bottom: 0 solid var(--border); border-radius: 12px 12px 0 0; padding: 14px 14px 0; box-shadow: none; }
+/* Единая карточка панели «Резюме» (эталон KON-167 .panel): рамка/фон/тень/паддинг 14px на карточке,
+   у фильтров и сем-блока собственных рамок и паддингов нет (разделителя нет, зазор сем-строки 12px) */
+.resume-panel { container-type: inline-size; margin-bottom: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--contour); padding: 14px; }
+.resume-filters { background: var(--panel); border: 0 solid var(--border); border-radius: 0; padding: 0; box-shadow: none; }
 .resume-filters.ga { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; }
 .resume-filters.ga > .field--search input { width: 240px; }
 /* РО «Резюме» — dropdown 230px (эталон KON-167) */
@@ -565,7 +568,7 @@ a { color: var(--n-blue); text-underline-offset: 2px; }
 /* Поиск по смыслу (KON-78 п. 7): продолжение панели фильтров — эталонная semantic-row:
    подпись + поле + селект + «Найти» в одном ряду, зазор сверху 12px — как margin-top
    эталонной .semantic-row (вычисленный margin совпадает с эталоном) */
-.resume-panel > .semantic { border-top-color: var(--border); border-radius: 0 0 12px 12px; margin-bottom: 0; padding: 0 14px 14px; box-shadow: none; }
+.resume-panel > .semantic { border: 0 solid var(--border); border-radius: 0; margin-bottom: 0; padding: 0; box-shadow: none; background: transparent; }
 .resume-panel > .semantic .sa__row { margin-top: 12px; }
 .semantic .muted { font-size: 13px; }
 .sa { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
@@ -615,6 +618,13 @@ a { color: var(--n-blue); text-underline-offset: 2px; }
 .llm-settings .group-card .prov-acts button.link--danger { color: var(--err); } /* эталон .tlink--danger (0,4,1 перебивает строку выше) */
 /* Описание вкладки LLM (эталон .panel .note): 13px, max-width 980px, 1.35 */
 .llm-settings .group-card > p.muted { font-size: 13px; margin: 8px 0 0; max-width: 980px; line-height: 1.35; }
+/* Отступы вкладки LLM по эталону KON-168: заголовки карточек вне .group-card__head — 15px,
+   margin 0 (карточка→заголовок 10px через margin-bottom панели); описание → таблица 10px
+   (.tablewrap margin-top); описания → колонки 10px (.grid2/.ros-grid margin-top) */
+.llm-settings .group-card > h3 { margin: 0; font-size: 15px; line-height: 1.16; }
+.llm-settings .needs-scroll { margin-top: 10px; }
+.llm-settings .dictionary { margin-top: 10px; }
+.llm-settings .match-settings { margin-top: 10px; }
 /* Словарь обезличивания и сопоставление: 2 колонки, на 1024 - одна (KON-168) */
 .dictionary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
 .dictionary label, .match-settings label { display: flex; flex-direction: column; gap: 4px; }

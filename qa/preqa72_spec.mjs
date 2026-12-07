@@ -7,6 +7,7 @@ const P = (key, sel, props) => ({ key, sel, props: props || null });
 
 // ===== Общий каркас (все экраны) =====
 export const COMMON_PROTO = [
+  P("main_pad", "main", ["padding"]),
   P("topbar", ".topbar", ["height", "background", "padding", "gap", "display", "alignItems"]),
   P("brand_head", ".brand__head", ["height", "width"]),
   P("brand_word", ".brand__word", ["height", "width"]),
@@ -23,6 +24,7 @@ export const COMMON_PROTO = [
 ];
 
 export const COMMON_STAND = [
+  P("main_pad", ".content", ["padding"]),
   P("topbar", ".topbar", ["height", "background", "padding", "gap", "display", "alignItems"]),
   P("brand_head", ".topbar__head", ["height", "width"]),
   P("brand_word", ".topbar__word", ["height", "width"]),
@@ -182,8 +184,7 @@ export const RESUMES_PROTO = [
   P("chip", ".chip:not(.on)", ["fontSize", "fontWeight", "padding", "borderRadius", "background", "borderColor", "color", "height"]),
   P("chip_on", ".chip.on", ["background", "borderColor", "color"]),
   P("chip_cnt", ".chip .cnt", ["opacity", "fontWeight", "marginLeft"]),
-  P("panel", ".panel", ["padding", "borderRadius", "borderColor", "background", "boxShadow"]),
-  P("panel_mb", ".panel", ["marginBottom"]),
+  P("panel", ".panel", ["padding", "borderRadius", "borderColor", "background", "boxShadow"]),  P("panel_mb", ".panel", ["marginBottom"]),
   P("flabel", ".field label, .field .flabel", ["fontSize", "color", "marginBottom", "lineHeight"]),
   P("search_input", ".field input[type=search]", ["height", "width", "fontSize", "padding", "borderRadius", "backgroundColor", "borderColor"]),
   P("ro_sel", ".panel .dd-btn", ["height", "fontSize", "padding", "borderRadius", "backgroundColor", "borderColor", "color"]),
@@ -253,7 +254,7 @@ export const RESUMES_STAND = [
   P("chip", ".filter__item[aria-pressed=false]", ["fontSize", "fontWeight", "padding", "borderRadius", "background", "borderColor", "color", "height"]),
   P("chip_on", '.filter__item[aria-pressed=true]', ["background", "borderColor", "color"]),
   P("chip_cnt", ".filter__count", ["opacity", "fontWeight", "marginLeft"]),
-  P("panel", ".resume-filters", ["padding", "borderRadius", "borderColor", "background", "boxShadow"]),
+  P("panel", ".resume-panel", ["padding", "borderRadius", "borderColor", "background", "boxShadow"]), // Pre.Dev-87: единая карточка (эталон .panel)
   P("panel_mb", ".resume-panel", ["marginBottom"]),
   P("flabel", ".resume-filters.ga .field > label", ["fontSize", "color", "marginBottom", "lineHeight"]),
   P("search_input", ".resume-filters .field--search input", ["height", "width", "fontSize", "padding", "borderRadius", "backgroundColor", "borderColor"]),
@@ -347,7 +348,7 @@ export const SETTINGS_PROTO = [
   P("schip_x", ".schip .x", ["width", "height", "borderRadius", "fontSize", "color"]),
   P("stub", ".stub", ["padding", "borderRadius", "borderColor", "background"]),
   P("stub_p", ".stub p", ["fontSize", "color"]),
-  P("grid2", ".grid2", ["gridTemplateColumns", "gap", "maxWidth"]),
+  P("grid2", ".grid2", ["gridTemplateColumns", "gap", "maxWidth", "marginTop"]),
   P("ros_grid", ".ros-grid", ["gridTemplateColumns", "gap", "maxWidth", "marginTop"]),
   P("ros_label", ".ros-grid .field label, .field > label", ["fontSize", "color"]),
   P("toolbar", ".toolbar", ["gap", "alignItems", "flexWrap"]),
@@ -356,7 +357,8 @@ export const SETTINGS_PROTO = [
   P("saved", ".saved", ["fontSize", "color"]),
   P("access_note", ".muted[style]", ["fontSize", "color", "margin"]),
   P("err_line", ".err-line", ["fontSize", "color", "margin"]),
-  P("gcard_h3", ".gcard .panel-head h3", ["fontSize"]),
+  P("gcard_h3", '[data-panel="llm"] .panel > h3', ["fontSize", "margin", "lineHeight"]), // Pre.Dev-87: заголовок карточки вне panel-head (эталон)
+  P("llm_table", '[data-panel="llm"] .tablewrap', ["marginTop"]), // Pre.Dev-87: описание → таблица 10px
   P("addrow", ".addrow", ["gap", "marginTop", "alignItems"]),
   P("modal", ".modal", ["width", "padding", "borderRadius", "background", "borderColor", "boxShadow"]),
   P("modal_h2", ".modal h2", ["fontSize", "margin", "lineHeight"]),
@@ -395,7 +397,7 @@ export const SETTINGS_STAND = [
   P("schip_x", ".group-card .chip button", ["width", "height", "borderRadius", "fontSize", "color"]),
   P("stub", ".stub", ["padding", "borderRadius", "borderColor", "background"]),
   P("stub_p", ".stub p", ["fontSize", "color"]),
-  P("grid2", ".dictionary", ["gridTemplateColumns", "gap", "maxWidth"]),
+  P("grid2", ".dictionary", ["gridTemplateColumns", "gap", "maxWidth", "marginTop"]),
   P("ros_grid", ".ros-grid", ["gridTemplateColumns", "gap", "maxWidth", "marginTop"]),
   P("ros_label", ".ros-grid .field label", ["fontSize", "color"]),
   P("toolbar", ".groups-form", ["gap", "alignItems", "flexWrap"]),
@@ -404,7 +406,8 @@ export const SETTINGS_STAND = [
   P("saved", ".saved", ["fontSize", "color"]),
   P("access_note", ".access-note", ["fontSize", "color", "margin"]),
   P("err_line", ".group-card p.error", ["fontSize", "color", "margin"]),
-  P("gcard_h3", ".group-card__head h3", ["fontSize"]),
+  P("gcard_h3", ".llm-settings .group-card > h3", ["fontSize", "margin", "lineHeight"]), // Pre.Dev-87: первый direct-child h3 — «Словарь обезличивания»
+  P("llm_table", ".llm-settings .needs-scroll", ["marginTop"]), // Pre.Dev-87: описание → таблица 10px
   P("addrow", ".group-card__add", ["gap", "marginTop", "alignItems"]),
   P("modal", ".modal", ["width", "padding", "borderRadius", "background", "borderColor", "boxShadow"]),
   P("modal_h2", ".modal h2", ["fontSize", "margin", "lineHeight"]),

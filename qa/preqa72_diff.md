@@ -2,7 +2,7 @@
 
 
 
-Всего расхождений свойств: **142**
+Всего расхождений свойств: **121**
 
 
 
@@ -91,10 +91,8 @@
 
 
 ### resumes_light_1280
-- **panel** (proto: `.panel` · stand: `.resume-filters`)
-  - `box-shadow`: прототип = `rgba(16, 24, 40, 0.08) 0px 1px 3px 0px`, стенд = `none`
 - **panel_mb** (proto: `.panel` · stand: `.resume-panel`)
-  - `высота,px`: прототип = `157`, стенд = `192.6`
+  - `высота,px`: прототип = `157`, стенд = `191.6`
 - **ro_dd_list** (proto: `.panel .dd-list` · stand: `.resume-filters .field--match .dd-list`)
   - `высота,px`: прототип = `180`, стенд = `78`
   - `ширина,px`: прототип = `230`, стенд = `137.9`
@@ -102,8 +100,6 @@
   - `ширина,px`: прототип = `220`, стенд = `127.9`
 - **ro_dd_opt_sel** (proto: `.panel .dd-opt[aria-selected="true"]` · stand: `.resume-filters .field--match .dd-opt[aria-selected="true"]`)
   - `ширина,px`: прототип = `220`, стенд = `127.9`
-- **sem_lab** (proto: `.semantic-row .lab` · stand: `.semantic .sa__row .hint-label`)
-  - `высота,px`: прототип = `14.5`, стенд = `18`
 - **status** (proto: `.status` · stand: `.needs.resumes .status`)
   - `background-color`: прототип = `rgb(224, 235, 251)`, стенд = `rgb(253, 239, 207)`
   - `color`: прототип = `rgb(28, 79, 158)`, стенд = `rgb(118, 74, 0)`
@@ -114,8 +110,6 @@
   - `border-color`: прототип = `rgb(26, 102, 217)`, стенд = `rgb(221, 227, 234)`
 - **modal_file** (proto: `.m-file` · stand: `.bench-dlg input[type=file]`)
   - `высота,px`: прототип = `37`, стенд = `34`
-- **btn** (proto: `.btn` · stand: `.modal--bench .modal__foot button.primary`)
-  - `font-weight`: прототип = `500`, стенд = `450`
 
 
 ### resumes_modal_light_1280
@@ -124,15 +118,11 @@
   - `border-color`: прототип = `rgb(26, 102, 217)`, стенд = `rgb(221, 227, 234)`
 - **modal_file** (proto: `.m-file` · stand: `.bench-dlg input[type=file]`)
   - `высота,px`: прототип = `37`, стенд = `34`
-- **btn** (proto: `.btn` · stand: `.modal--bench .modal__foot button.primary`)
-  - `font-weight`: прототип = `500`, стенд = `450`
 
 
 ### resumes_light_1024
-- **panel** (proto: `.panel` · stand: `.resume-filters`)
-  - `box-shadow`: прототип = `rgba(16, 24, 40, 0.08) 0px 1px 3px 0px`, стенд = `none`
 - **panel_mb** (proto: `.panel` · stand: `.resume-panel`)
-  - `высота,px`: прототип = `228.5`, стенд = `260.6`
+  - `высота,px`: прототип = `228.5`, стенд = `259.6`
 - **ro_dd_list** (proto: `.panel .dd-list` · stand: `.resume-filters .field--match .dd-list`)
   - `высота,px`: прототип = `180`, стенд = `78`
   - `ширина,px`: прототип = `230`, стенд = `137.9`
@@ -140,8 +130,6 @@
   - `ширина,px`: прототип = `220`, стенд = `127.9`
 - **ro_dd_opt_sel** (proto: `.panel .dd-opt[aria-selected="true"]` · stand: `.resume-filters .field--match .dd-opt[aria-selected="true"]`)
   - `ширина,px`: прототип = `220`, стенд = `127.9`
-- **sem_lab** (proto: `.semantic-row .lab` · stand: `.semantic .sa__row .hint-label`)
-  - `высота,px`: прототип = `14.5`, стенд = `18`
 - **status** (proto: `.status` · stand: `.needs.resumes .status`)
   - `background-color`: прототип = `rgb(224, 235, 251)`, стенд = `rgb(253, 239, 207)`
   - `color`: прототип = `rgb(28, 79, 158)`, стенд = `rgb(118, 74, 0)`
@@ -154,8 +142,6 @@
   - `border-color`: прототип = `rgb(26, 102, 217)`, стенд = `rgb(221, 227, 234)`
 - **modal_file** (proto: `.m-file` · stand: `.bench-dlg input[type=file]`)
   - `высота,px`: прототип = `37`, стенд = `34`
-- **btn** (proto: `.btn` · stand: `.modal--bench .modal__foot button.primary`)
-  - `font-weight`: прототип = `500`, стенд = `450`
 
 
 ### resumes_modal_light_1024
@@ -164,15 +150,11 @@
   - `border-color`: прототип = `rgb(26, 102, 217)`, стенд = `rgb(221, 227, 234)`
 - **modal_file** (proto: `.m-file` · stand: `.bench-dlg input[type=file]`)
   - `высота,px`: прототип = `37`, стенд = `34`
-- **btn** (proto: `.btn` · stand: `.modal--bench .modal__foot button.primary`)
-  - `font-weight`: прототип = `500`, стенд = `450`
 
 
 ### resumes_light_1920
-- **panel** (proto: `.panel` · stand: `.resume-filters`)
-  - `box-shadow`: прототип = `rgba(16, 24, 40, 0.08) 0px 1px 3px 0px`, стенд = `none`
 - **panel_mb** (proto: `.panel` · stand: `.resume-panel`)
-  - `высота,px`: прототип = `157`, стенд = `192.6`
+  - `высота,px`: прототип = `157`, стенд = `191.6`
 - **ro_dd_list** (proto: `.panel .dd-list` · stand: `.resume-filters .field--match .dd-list`)
   - `высота,px`: прототип = `180`, стенд = `78`
   - `ширина,px`: прототип = `230`, стенд = `137.9`
@@ -180,8 +162,6 @@
   - `ширина,px`: прототип = `220`, стенд = `127.9`
 - **ro_dd_opt_sel** (proto: `.panel .dd-opt[aria-selected="true"]` · stand: `.resume-filters .field--match .dd-opt[aria-selected="true"]`)
   - `ширина,px`: прототип = `220`, стенд = `127.9`
-- **sem_lab** (proto: `.semantic-row .lab` · stand: `.semantic .sa__row .hint-label`)
-  - `высота,px`: прототип = `14.5`, стенд = `18`
 - **status** (proto: `.status` · stand: `.needs.resumes .status`)
   - `background-color`: прототип = `rgb(224, 235, 251)`, стенд = `rgb(253, 239, 207)`
   - `color`: прототип = `rgb(28, 79, 158)`, стенд = `rgb(118, 74, 0)`
@@ -192,8 +172,6 @@
   - `border-color`: прототип = `rgb(26, 102, 217)`, стенд = `rgb(221, 227, 234)`
 - **modal_file** (proto: `.m-file` · stand: `.bench-dlg input[type=file]`)
   - `высота,px`: прототип = `37`, стенд = `34`
-- **btn** (proto: `.btn` · stand: `.modal--bench .modal__foot button.primary`)
-  - `font-weight`: прототип = `500`, стенд = `450`
 
 
 ### resumes_modal_light_1920
@@ -202,13 +180,11 @@
   - `border-color`: прототип = `rgb(26, 102, 217)`, стенд = `rgb(221, 227, 234)`
 - **modal_file** (proto: `.m-file` · stand: `.bench-dlg input[type=file]`)
   - `высота,px`: прототип = `37`, стенд = `34`
-- **btn** (proto: `.btn` · stand: `.modal--bench .modal__foot button.primary`)
-  - `font-weight`: прототип = `500`, стенд = `450`
 
 
 ### resumes_dark_1280
 - **panel_mb** (proto: `.panel` · stand: `.resume-panel`)
-  - `высота,px`: прототип = `157`, стенд = `192.6`
+  - `высота,px`: прототип = `157`, стенд = `191.6`
 - **ro_dd_list** (proto: `.panel .dd-list` · stand: `.resume-filters .field--match .dd-list`)
   - `высота,px`: прототип = `180`, стенд = `78`
   - `ширина,px`: прототип = `230`, стенд = `137.9`
@@ -216,8 +192,6 @@
   - `ширина,px`: прототип = `220`, стенд = `127.9`
 - **ro_dd_opt_sel** (proto: `.panel .dd-opt[aria-selected="true"]` · stand: `.resume-filters .field--match .dd-opt[aria-selected="true"]`)
   - `ширина,px`: прототип = `220`, стенд = `127.9`
-- **sem_lab** (proto: `.semantic-row .lab` · stand: `.semantic .sa__row .hint-label`)
-  - `высота,px`: прототип = `14.5`, стенд = `18`
 - **menu_item** (proto: `.menu button` · stand: `.menu .menu__item`)
   - `color`: прототип = `rgb(255, 138, 128)`, стенд = `rgb(228, 231, 235)`
 - **rolchip** (proto: `.rolchip` · stand: `.bench-roles .filter__item`)
@@ -225,8 +199,6 @@
   - `border-color`: прототип = `rgb(62, 142, 247)`, стенд = `rgb(50, 63, 75)`
 - **modal_file** (proto: `.m-file` · stand: `.bench-dlg input[type=file]`)
   - `высота,px`: прототип = `37`, стенд = `34`
-- **btn** (proto: `.btn` · stand: `.modal--bench .modal__foot button.primary`)
-  - `font-weight`: прототип = `500`, стенд = `450`
 
 
 ### resumes_modal_dark_1280
@@ -235,13 +207,11 @@
   - `border-color`: прототип = `rgb(62, 142, 247)`, стенд = `rgb(50, 63, 75)`
 - **modal_file** (proto: `.m-file` · stand: `.bench-dlg input[type=file]`)
   - `высота,px`: прототип = `37`, стенд = `34`
-- **btn** (proto: `.btn` · stand: `.modal--bench .modal__foot button.primary`)
-  - `font-weight`: прототип = `500`, стенд = `450`
 
 
 ### resumes_dark_1024
 - **panel_mb** (proto: `.panel` · stand: `.resume-panel`)
-  - `высота,px`: прототип = `228.5`, стенд = `260.6`
+  - `высота,px`: прототип = `228.5`, стенд = `259.6`
 - **ro_dd_list** (proto: `.panel .dd-list` · stand: `.resume-filters .field--match .dd-list`)
   - `высота,px`: прототип = `180`, стенд = `78`
   - `ширина,px`: прототип = `230`, стенд = `137.9`
@@ -249,8 +219,6 @@
   - `ширина,px`: прототип = `220`, стенд = `127.9`
 - **ro_dd_opt_sel** (proto: `.panel .dd-opt[aria-selected="true"]` · stand: `.resume-filters .field--match .dd-opt[aria-selected="true"]`)
   - `ширина,px`: прототип = `220`, стенд = `127.9`
-- **sem_lab** (proto: `.semantic-row .lab` · stand: `.semantic .sa__row .hint-label`)
-  - `высота,px`: прототип = `14.5`, стенд = `18`
 - **cv_name** (proto: `.cv-name` · stand: `.file__name`)
   - `высота,px`: прототип = `35.1`, стенд = `17.5`
 - **menu_item** (proto: `.menu button` · stand: `.menu .menu__item`)
@@ -260,8 +228,6 @@
   - `border-color`: прототип = `rgb(62, 142, 247)`, стенд = `rgb(50, 63, 75)`
 - **modal_file** (proto: `.m-file` · stand: `.bench-dlg input[type=file]`)
   - `высота,px`: прототип = `37`, стенд = `34`
-- **btn** (proto: `.btn` · stand: `.modal--bench .modal__foot button.primary`)
-  - `font-weight`: прототип = `500`, стенд = `450`
 
 
 ### resumes_modal_dark_1024
@@ -270,13 +236,11 @@
   - `border-color`: прототип = `rgb(62, 142, 247)`, стенд = `rgb(50, 63, 75)`
 - **modal_file** (proto: `.m-file` · stand: `.bench-dlg input[type=file]`)
   - `высота,px`: прототип = `37`, стенд = `34`
-- **btn** (proto: `.btn` · stand: `.modal--bench .modal__foot button.primary`)
-  - `font-weight`: прототип = `500`, стенд = `450`
 
 
 ### resumes_dark_1920
 - **panel_mb** (proto: `.panel` · stand: `.resume-panel`)
-  - `высота,px`: прототип = `157`, стенд = `192.6`
+  - `высота,px`: прототип = `157`, стенд = `191.6`
 - **ro_dd_list** (proto: `.panel .dd-list` · stand: `.resume-filters .field--match .dd-list`)
   - `высота,px`: прототип = `180`, стенд = `78`
   - `ширина,px`: прототип = `230`, стенд = `137.9`
@@ -284,8 +248,6 @@
   - `ширина,px`: прототип = `220`, стенд = `127.9`
 - **ro_dd_opt_sel** (proto: `.panel .dd-opt[aria-selected="true"]` · stand: `.resume-filters .field--match .dd-opt[aria-selected="true"]`)
   - `ширина,px`: прототип = `220`, стенд = `127.9`
-- **sem_lab** (proto: `.semantic-row .lab` · stand: `.semantic .sa__row .hint-label`)
-  - `высота,px`: прототип = `14.5`, стенд = `18`
 - **menu_item** (proto: `.menu button` · stand: `.menu .menu__item`)
   - `color`: прототип = `rgb(255, 138, 128)`, стенд = `rgb(228, 231, 235)`
 - **rolchip** (proto: `.rolchip` · stand: `.bench-roles .filter__item`)
@@ -293,8 +255,6 @@
   - `border-color`: прототип = `rgb(62, 142, 247)`, стенд = `rgb(50, 63, 75)`
 - **modal_file** (proto: `.m-file` · stand: `.bench-dlg input[type=file]`)
   - `высота,px`: прототип = `37`, стенд = `34`
-- **btn** (proto: `.btn` · stand: `.modal--bench .modal__foot button.primary`)
-  - `font-weight`: прототип = `500`, стенд = `450`
 
 
 ### resumes_modal_dark_1920
@@ -303,8 +263,6 @@
   - `border-color`: прототип = `rgb(62, 142, 247)`, стенд = `rgb(50, 63, 75)`
 - **modal_file** (proto: `.m-file` · stand: `.bench-dlg input[type=file]`)
   - `высота,px`: прототип = `37`, стенд = `34`
-- **btn** (proto: `.btn` · stand: `.modal--bench .modal__foot button.primary`)
-  - `font-weight`: прототип = `500`, стенд = `450`
 
 
 ### settings_llm_light_1024
@@ -440,13 +398,11 @@
 - settings_llm_light_1280 :: ros_label — не найден/невидим на стенде (stand sel: .ros-grid .field label)
 - settings_llm_light_1280 :: saved — не найден/невидим на стенде (stand sel: .saved)
 - settings_llm_light_1280 :: err_line — не найден/невидим на стенде (stand sel: .group-card p.error)
-- settings_llm_light_1280 :: gcard_h3 — элемента нет на СТЕНДЕ (proto sel: .gcard .panel-head h3)
 - settings_llm_light_1280 :: modal_actions — элемента нет на СТЕНДЕ (proto sel: .m-actions)
 - settings_ros_light_1280 :: panel_note — не найден/невидим на стенде (stand sel: .group-card p.muted, .llm-settings .group-card > p.muted)
 - settings_ros_light_1280 :: btn — не найден/невидим на стенде (stand sel: .access-add .primary)
 - settings_ros_light_1280 :: ros_label — не найден/невидим на стенде (stand sel: .ros-grid .field label)
 - settings_ros_light_1280 :: actions — не найден/невидим на стенде (stand sel: .modal__actions)
-- settings_ros_light_1280 :: gcard_h3 — элемента нет на СТЕНДЕ (proto sel: .gcard .panel-head h3)
 - settings_access_light_1024 :: tlink — не найден/невидим на стенде (stand sel: .prov-acts button.link)
 - settings_groups_light_1024 :: btn — не найден/невидим на стенде (stand sel: .access-add .primary)
 - settings_groups_light_1024 :: sel_dd_list — элемента нет на СТЕНДЕ (proto sel: .addrow .dd-list)
@@ -460,13 +416,11 @@
 - settings_llm_light_1024 :: ros_label — не найден/невидим на стенде (stand sel: .ros-grid .field label)
 - settings_llm_light_1024 :: saved — не найден/невидим на стенде (stand sel: .saved)
 - settings_llm_light_1024 :: err_line — не найден/невидим на стенде (stand sel: .group-card p.error)
-- settings_llm_light_1024 :: gcard_h3 — элемента нет на СТЕНДЕ (proto sel: .gcard .panel-head h3)
 - settings_llm_light_1024 :: modal_actions — элемента нет на СТЕНДЕ (proto sel: .m-actions)
 - settings_ros_light_1024 :: panel_note — не найден/невидим на стенде (stand sel: .group-card p.muted, .llm-settings .group-card > p.muted)
 - settings_ros_light_1024 :: btn — не найден/невидим на стенде (stand sel: .access-add .primary)
 - settings_ros_light_1024 :: ros_label — не найден/невидим на стенде (stand sel: .ros-grid .field label)
 - settings_ros_light_1024 :: actions — не найден/невидим на стенде (stand sel: .modal__actions)
-- settings_ros_light_1024 :: gcard_h3 — элемента нет на СТЕНДЕ (proto sel: .gcard .panel-head h3)
 - settings_access_light_1920 :: tlink — не найден/невидим на стенде (stand sel: .prov-acts button.link)
 - settings_groups_light_1920 :: btn — не найден/невидим на стенде (stand sel: .access-add .primary)
 - settings_groups_light_1920 :: sel_dd_list — элемента нет на СТЕНДЕ (proto sel: .addrow .dd-list)
@@ -480,13 +434,11 @@
 - settings_llm_light_1920 :: ros_label — не найден/невидим на стенде (stand sel: .ros-grid .field label)
 - settings_llm_light_1920 :: saved — не найден/невидим на стенде (stand sel: .saved)
 - settings_llm_light_1920 :: err_line — не найден/невидим на стенде (stand sel: .group-card p.error)
-- settings_llm_light_1920 :: gcard_h3 — элемента нет на СТЕНДЕ (proto sel: .gcard .panel-head h3)
 - settings_llm_light_1920 :: modal_actions — элемента нет на СТЕНДЕ (proto sel: .m-actions)
 - settings_ros_light_1920 :: panel_note — не найден/невидим на стенде (stand sel: .group-card p.muted, .llm-settings .group-card > p.muted)
 - settings_ros_light_1920 :: btn — не найден/невидим на стенде (stand sel: .access-add .primary)
 - settings_ros_light_1920 :: ros_label — не найден/невидим на стенде (stand sel: .ros-grid .field label)
 - settings_ros_light_1920 :: actions — не найден/невидим на стенде (stand sel: .modal__actions)
-- settings_ros_light_1920 :: gcard_h3 — элемента нет на СТЕНДЕ (proto sel: .gcard .panel-head h3)
 - settings_access_dark_1280 :: tlink — не найден/невидим на стенде (stand sel: .prov-acts button.link)
 - settings_groups_dark_1280 :: btn — не найден/невидим на стенде (stand sel: .access-add .primary)
 - settings_groups_dark_1280 :: sel_dd_list — элемента нет на СТЕНДЕ (proto sel: .addrow .dd-list)
@@ -500,13 +452,11 @@
 - settings_llm_dark_1280 :: ros_label — не найден/невидим на стенде (stand sel: .ros-grid .field label)
 - settings_llm_dark_1280 :: saved — не найден/невидим на стенде (stand sel: .saved)
 - settings_llm_dark_1280 :: err_line — не найден/невидим на стенде (stand sel: .group-card p.error)
-- settings_llm_dark_1280 :: gcard_h3 — элемента нет на СТЕНДЕ (proto sel: .gcard .panel-head h3)
 - settings_llm_dark_1280 :: modal_actions — элемента нет на СТЕНДЕ (proto sel: .m-actions)
 - settings_ros_dark_1280 :: panel_note — не найден/невидим на стенде (stand sel: .group-card p.muted, .llm-settings .group-card > p.muted)
 - settings_ros_dark_1280 :: btn — не найден/невидим на стенде (stand sel: .access-add .primary)
 - settings_ros_dark_1280 :: ros_label — не найден/невидим на стенде (stand sel: .ros-grid .field label)
 - settings_ros_dark_1280 :: actions — не найден/невидим на стенде (stand sel: .modal__actions)
-- settings_ros_dark_1280 :: gcard_h3 — элемента нет на СТЕНДЕ (proto sel: .gcard .panel-head h3)
 - settings_access_dark_1024 :: tlink — не найден/невидим на стенде (stand sel: .prov-acts button.link)
 - settings_groups_dark_1024 :: btn — не найден/невидим на стенде (stand sel: .access-add .primary)
 - settings_groups_dark_1024 :: sel_dd_list — элемента нет на СТЕНДЕ (proto sel: .addrow .dd-list)
@@ -520,13 +470,11 @@
 - settings_llm_dark_1024 :: ros_label — не найден/невидим на стенде (stand sel: .ros-grid .field label)
 - settings_llm_dark_1024 :: saved — не найден/невидим на стенде (stand sel: .saved)
 - settings_llm_dark_1024 :: err_line — не найден/невидим на стенде (stand sel: .group-card p.error)
-- settings_llm_dark_1024 :: gcard_h3 — элемента нет на СТЕНДЕ (proto sel: .gcard .panel-head h3)
 - settings_llm_dark_1024 :: modal_actions — элемента нет на СТЕНДЕ (proto sel: .m-actions)
 - settings_ros_dark_1024 :: panel_note — не найден/невидим на стенде (stand sel: .group-card p.muted, .llm-settings .group-card > p.muted)
 - settings_ros_dark_1024 :: btn — не найден/невидим на стенде (stand sel: .access-add .primary)
 - settings_ros_dark_1024 :: ros_label — не найден/невидим на стенде (stand sel: .ros-grid .field label)
 - settings_ros_dark_1024 :: actions — не найден/невидим на стенде (stand sel: .modal__actions)
-- settings_ros_dark_1024 :: gcard_h3 — элемента нет на СТЕНДЕ (proto sel: .gcard .panel-head h3)
 - settings_access_dark_1920 :: tlink — не найден/невидим на стенде (stand sel: .prov-acts button.link)
 - settings_groups_dark_1920 :: btn — не найден/невидим на стенде (stand sel: .access-add .primary)
 - settings_groups_dark_1920 :: sel_dd_list — элемента нет на СТЕНДЕ (proto sel: .addrow .dd-list)
@@ -540,10 +488,8 @@
 - settings_llm_dark_1920 :: ros_label — не найден/невидим на стенде (stand sel: .ros-grid .field label)
 - settings_llm_dark_1920 :: saved — не найден/невидим на стенде (stand sel: .saved)
 - settings_llm_dark_1920 :: err_line — не найден/невидим на стенде (stand sel: .group-card p.error)
-- settings_llm_dark_1920 :: gcard_h3 — элемента нет на СТЕНДЕ (proto sel: .gcard .panel-head h3)
 - settings_llm_dark_1920 :: modal_actions — элемента нет на СТЕНДЕ (proto sel: .m-actions)
 - settings_ros_dark_1920 :: panel_note — не найден/невидим на стенде (stand sel: .group-card p.muted, .llm-settings .group-card > p.muted)
 - settings_ros_dark_1920 :: btn — не найден/невидим на стенде (stand sel: .access-add .primary)
 - settings_ros_dark_1920 :: ros_label — не найден/невидим на стенде (stand sel: .ros-grid .field label)
 - settings_ros_dark_1920 :: actions — не найден/невидим на стенде (stand sel: .modal__actions)
-- settings_ros_dark_1920 :: gcard_h3 — элемента нет на СТЕНДЕ (proto sel: .gcard .panel-head h3)

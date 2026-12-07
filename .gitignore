@@ -86,3 +86,7 @@ frontend/tsconfig.tsbuildinfo
 qa/predev86_shots/
 qa/predev86_api_dump.txt
 qa/predev86_cv_test.docx
+
+qa/shots_predev87/
+
+qa/shots_predev90/

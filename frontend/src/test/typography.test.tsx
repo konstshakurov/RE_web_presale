@@ -161,13 +161,13 @@ describe("Pre.Dev-71 (Pre.UX-19): правки владельца 03.12 — ше
     expect(css).not.toContain("right 8px center");
   });
 
-  it("пейджер «На странице»: dropdown (Pre.UX-21), padding 5px 16px 5px 8px (Pre.Dev-91: решение владельца 07.12 — шеврон к краю)", () => {
-    expect(rule(".dd-pg .dd-btn {")).toContain("padding: 5px 16px 5px 8px");
+  it("пейджер «На странице»: dropdown (Pre.UX-21), padding 5px 12px 5px 8px (Pre.Dev-91: эталон Pre.UX-25 — шеврон 13px от края)", () => {
+    expect(rule(".dd-pg .dd-btn {")).toContain("padding: 5px 12px 5px 8px");
   });
 
-  it("bench-модалка «РО»: dropdown 34px, padding 0 16px 0 10px (Pre.Dev-91: решение владельца 07.12)", () => {
+  it("bench-модалка «РО»: dropdown 34px, padding 0 12px 0 10px (Pre.Dev-91: эталон Pre.UX-25)", () => {
     expect(rule(".dd-34 .dd-btn {")).toContain("height: 34px");
-    expect(rule(".dd-34 .dd-btn {")).toContain("padding: 0 16px 0 10px");
+    expect(rule(".dd-34 .dd-btn {")).toContain("padding: 0 12px 0 10px");
   });
 
   it("«Создана ▼»: th.c-created nowrap — не переносится ни на одной ширине (эталон KON-166 раунд 10)", () => {

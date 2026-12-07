@@ -571,6 +571,10 @@ a { color: var(--n-blue); text-underline-offset: 2px; }
 .sa { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
 .sa__row { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .sa__row .hint-label { flex: none; font-size: 12.5px; color: var(--muted); line-height: 1.16; } /* подпись 12.5px (R-22) */
+/* Подпись семпоиска (эталон .lab KON-167, зазор 5px): hint-иконка 13px — как .hint-i,
+   не поднимает строку 14.5px (0,4,1 перебивает .hint-label > button.hint-btn 0,3,1) */
+.semantic .sa__row .hint-label .hint-btn { width: 13px; height: 13px; margin: 0 0 0 5px; }
+.semantic .sa__row .hint-btn svg { width: 13px; height: 13px; }
 .sa__row button:not(.dd-btn) { height: 34px; padding: 0 16px; flex: none; white-space: nowrap; }
 /* «Найти» (R-22, эталон KON-167 Б-3): 14px/500, БЕЗ рамки, padding 0 18px, primary-цвет.
    Специфичность (0,5,1) — выше нейтрального правила кнопок блока (0,4,1) */
@@ -929,6 +933,7 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 .modal--bench .bench-dlg .hint { margin: 5px 0 0; line-height: 1.35; }
 .modal--bench .bench-dlg .error { margin: 5px 0 0; }
 .modal--bench .modal__foot { justify-content: flex-end; margin-top: 20px; padding: 0; border-top: 0; background: transparent; }
+.modal--bench .modal__foot button.primary { font-weight: 500; padding: 0 16px; } /* эталон .btn KON-167: 14px/500, padding 0 16px */
 /* Подтверждение удаления (FR-045) — узкое окно без модификатора */
 .bench-dlg { display: flex; flex-direction: column; gap: 10px; }
 .bench-dlg label { font-weight: 600; }

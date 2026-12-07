@@ -328,7 +328,10 @@
   .dd-btn[aria-expanded="true"] .chev svg { transform:rotate(180deg); }
   .dd-btn:focus { outline:none; border-color:var(--n-blue); }
   .dd-btn:focus-visible { outline:2px solid var(--n-blue); outline-offset:1px; }
-  .dd-34 .dd-btn { height:34px; padding:0 30px 0 10px; }
+  /* Pre.UX-25 (решение владельца 07.12, вечер; эпик REW-72): паддинг справа 30px → 12px —
+     шеврон 13px от края (12px зазор + 1px рамка); промежуточные 16px на стенде
+     скорректированы владельцем. Для вкладок и модалок — тот же .dd-btn. */
+  .dd-34 .dd-btn { height:34px; padding:0 12px 0 10px; }
   .dd-btn[data-empty="true"] .dd-val { color:var(--muted); }
   .dd-list {
     position:absolute; top:calc(100% + 4px); left:0; z-index:90;

@@ -169,11 +169,14 @@
      Кнопка = закрытое поле 36px; список — панель как .dd-list KON-167: фон --panel,
      граница --border, радиус 8, тень --modal-shadow, 4px от поля; опции 14px,
      выбранная — ✓ + tint-strong; hover — tint. Клавиатура: ↑/↓, Enter, Esc, Tab;
-     клик мимо — закрытие. ===== */
+     клик мимо — закрытие.
+     Pre.UX-25 (решение владельца 07.12, вечер; эпик REW-72): паддинг справа 30px → 12px —
+     шеврон 13px от края (12px зазор + 1px рамка); промежуточные 16px на стенде
+     скорректированы владельцем. ===== */
   .dd { position:relative; display:inline-block; }
   .dd-btn {
     display:inline-flex; align-items:center; justify-content:space-between; gap:8px;
-    height:36px; padding:0 30px 0 10px;
+    height:36px; padding:0 12px 0 10px;
     border:1px solid var(--border); border-radius:8px;
     background:var(--field-bg); color:var(--text);
     font-size:14px; cursor:pointer; white-space:nowrap; text-align:left;

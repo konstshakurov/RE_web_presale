@@ -517,9 +517,12 @@
   .dd-btn:focus { outline:none; border-color:var(--n-blue); }
   .dd-btn:focus-visible { outline:2px solid var(--n-blue); outline-offset:1px; }
   /* Вид кнопки = закрытый селект своего места: «LLM по умолчанию» 34px (паддинг 8px),
-     пейджер «На странице» — авто-высота (паддинг 5px) */
-  .dd-34 .dd-btn { height:34px; padding:0 30px 0 8px; }
-  .dd-pg  .dd-btn { padding:5px 30px 5px 8px; }
+     пейджер «На странице» — авто-высота (паддинг 5px)
+     Pre.UX-25 (решение владельца 07.12, вечер; эпик REW-72): паддинг справа 30px → 12px —
+     шеврон 13px от края (12px зазор + 1px рамка); промежуточные 16px на стенде
+     скорректированы владельцем */
+  .dd-34 .dd-btn { height:34px; padding:0 12px 0 8px; }
+  .dd-pg  .dd-btn { padding:5px 12px 5px 8px; }
   .dd-list {
     position:absolute; top:calc(100% + 4px); left:0; z-index:90;
     min-width:100%; width:max-content; max-width:300px;

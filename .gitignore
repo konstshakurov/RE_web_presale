@@ -79,5 +79,6 @@ qa/shots_predev68/
 qa/shots_predev69/
 qa/shots_predev70/
 qa/shots_predev72/
+qa/shots_qa_predev72/
 .opencode/
 frontend/tsconfig.tsbuildinfo

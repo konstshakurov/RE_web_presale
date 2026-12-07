@@ -1,6 +1,15 @@
 <!doctype html>
 <!--
-  KON-166 (Pre.UX-16) · Вариант A — «Потребности», раунд 12 (правка владельца 04.12.2026,
+  KON-166 (Pre.UX-16) · Вариант A — «Потребности», раунд 13 (решение владельца 07.12.2026,
+  Гейт 3.5 / Pre.UX-22):
+  · высота шапки возвращена к 64px (было 56px по группе Б 03.12 — переопределено; как было
+    в main и до итерации: .topbar { height:64px }); внутренние элементы шапки не растянуты —
+    эталонные шрифты/паддинги сохранены, высотные производные: активная вкладка по-прежнему
+    «висит» с зазором 8px сверху (плашка 56px — как calc(64px-8px) в CR-013/KON-135);
+  · календарный виджет поля дат «Создана» (KON-166): решение Pre.Dev-68 о нативном
+    input[type=date] ОТМЕНЕНО (UA рисует свои иконки) — по клику на поле открывается
+    popup-календарь (спека виджета — decision_preux22.md; демо в этом прототипе).
+  Предыдущий раунд 12 (правка владельца 04.12.2026,
   sweep выпадающих списков/меню — все 14px): селект «LLM по умолчанию» блока кандидатов
   12.5px → 14px; селект пейджера «На странице» 13px → 14px. Меню статусов и кебаб-меню
   уже 14px — без правок (сверено). Служебная панель прототипа (12px) — не часть
@@ -47,7 +56,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KON-166 · Вариант A — Потребности (раунд 12, выпадающие списки 14px)</title>
+<title>KON-166 · Вариант A — Потребности (раунд 13, шапка 64px, календарный пикер)</title>
 <style>
   /* ===== Токены: тёмная = «как сейчас» (FR-038: тёмная тема не меняется) ===== */
   :root {
@@ -59,6 +68,7 @@
     --chip-bg:transparent; --chip-fg:var(--accent); --chip-border:var(--border);
     --qbtn-bg:transparent; --qbtn-border:var(--border);
     --contour:none; --head-bg:var(--panel-2); --field-bg:var(--panel-2);
+    --modal-shadow:0 10px 30px rgba(0,0,0,.5); /* Pre.UX-22: тень popup-календаря (тёмная — как .menu/.dd-list) */
   }
   /* ===== Светлая тема: палитра А2 (KON-149) + синий акцент чипов по референсу (CR-022) ===== */
   [data-theme="light"] {
@@ -70,6 +80,7 @@
     --chip-bg:#f7f9fe; --chip-fg:var(--n-blue); --chip-border:var(--border);
     --qbtn-bg:#f7f9fe; --qbtn-border:var(--border);
     --contour:0 1px 3px rgba(16,24,40,.08); --head-bg:var(--panel-2); --field-bg:#ffffff;
+    --modal-shadow:0 10px 30px rgba(16,24,40,.16); /* Pre.UX-22: тень popup-календаря (светлая — как .menu/.dd-list) */
   }
   * { box-sizing:border-box; }
   html,body { margin:0; padding:0; }
@@ -96,10 +107,14 @@
   }
   .proto label { display:flex; gap:6px; align-items:center; }
 
-  /* ===== Каркас страницы (шапка — из прототипа, не из Figma) ===== */
+  /* ===== Каркас страницы (шапка — из прототипа, не из Figma) =====
+     Раунд 13 (решение владельца 07.12): высота шапки 64px — прежнее значение main
+     до итерации; группа Б 03.12 (56px) переопределена. Внутренние размеры (шрифты,
+     паддинги, лого 34px/15px, бейдж) — эталонные, не растянуты; активная вкладка —
+     зазор 8px сверху, плашка 56px (= calc(64px-8px), как в CR-013/KON-135). */
   .page { width:1280px; margin:0 auto; }
   .topbar {
-    display:flex; align-items:stretch; height:56px; padding:0 24px;
+    display:flex; align-items:stretch; height:64px; padding:0 24px;
     background:var(--nav); gap:28px;
   }
   .brand { display:flex; align-items:center; gap:8px; }
@@ -200,6 +215,58 @@
   .qbtn:disabled { color:var(--muted); cursor:default; }
   .qbtn:disabled:hover { border-color:var(--qbtn-border); }
   .qbtn:focus-visible, .qbtn:focus { outline:2px solid var(--n-blue); outline-offset:2px; }
+
+  /* ===== Календарный виджет поля дат (Pre.UX-22, решение владельца 07.12) =====
+     Нативный input[type=date] отменён (Pre.Dev-68): UA рисует свои иконки — по клику
+     на поле .f-dates открывается popup-календарь. Панель — как .dd-list/.menu: фон
+     --panel, граница --border, радиус 10px, тень var(--modal-shadow), отступ 4px от
+     поля; ширина 272px; под полем, по левому краю поля (quick-кнопки не перекрывает).
+     Типографика по схеме 03–04.12: дни 14px/450, подписи недели 13px, line-height 1.35.
+     Ховер/выбранное — токены tint (как .dd-opt). Обе темы — через переменные эталона. */
+  .cal-wrap { position:relative; display:inline-flex; flex:none; }
+  .cal-pop {
+    position:absolute; top:calc(100% + 4px); left:0; z-index:90;
+    width:272px; padding:10px;
+    background:var(--panel); border:1px solid var(--border); border-radius:10px;
+    box-shadow:var(--modal-shadow);
+  }
+  .cal-pop[hidden] { display:none; }
+  .cal-head { display:flex; align-items:center; gap:4px; padding:0 0 8px; }
+  .cal-title { flex:1; text-align:center; font-size:14px; font-weight:600; color:var(--text); }
+  .cal-nav {
+    width:28px; height:28px; flex:none; display:inline-flex;
+    align-items:center; justify-content:center;
+    background:none; border:0; border-radius:6px; color:var(--muted); cursor:pointer;
+  }
+  .cal-nav:hover { background:var(--panel-2); color:var(--text); }
+  .cal-nav:focus-visible { outline:2px solid var(--n-blue); outline-offset:-2px; }
+  .cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:2px; }
+  .cal-dow span {
+    height:24px; display:flex; align-items:center; justify-content:center;
+    font-size:13px; color:var(--muted); line-height:1.35;
+  }
+  .cal-grid button {
+    height:30px; border:0; padding:0; border-radius:6px;
+    background:none; color:var(--text); font:inherit;
+    font-size:14px; font-weight:450; line-height:1.35;
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+  }
+  .cal-grid button:hover { background:var(--n-tint); }
+  [data-theme="dark"] .cal-grid button:hover { background:var(--row-hover); }
+  /* Выходные (Сб/Вс) и дни соседних месяцев — приглушены */
+  .cal-grid button.we { color:var(--muted); }
+  .cal-grid button.out { color:var(--muted); opacity:.55; }
+  /* Текущая дата: синяя, 600 + контур 1px */
+  .cal-grid button.today { color:var(--n-blue); font-weight:600; box-shadow:inset 0 0 0 1px var(--n-blue); }
+  /* Дни выбранного диапазона: между — tint полосой (без скругления), края —
+     tint-strong + синий текст (как выделенный чип/.dd-opt) */
+  .cal-grid button.inrange { background:var(--n-tint); border-radius:0; }
+  [data-theme="dark"] .cal-grid button.inrange { background:var(--row-hover); }
+  .cal-grid button.sel {
+    background:var(--n-tint-strong); color:var(--n-blue);
+    font-weight:600; border-radius:6px;
+  }
+  .cal-grid button:focus-visible { outline:2px solid var(--n-blue); outline-offset:-2px; }
   /* Раунд 11 (Б-5, решение владельца 03.12): строка JQL удалена из эталона —
      JQL в UI раздела не показывается (остаётся только в бэклоге настроек). */
 
@@ -482,7 +549,7 @@
 <!-- Служебная панель прототипа — не часть интерфейса -->
 <div class="proto">
   <b>KON-166 · Прототип · Вариант A</b>
-  <span class="dim">раунд 14 — кастомный dropdown во всех селектах (REW-89, вариант А; решение 03.12)</span>
+  <span class="dim">раунд 13 — шапка 64px + календарный пикер поля дат (Pre.UX-22; решение 07.12)</span>
   <span style="flex:1"></span>
   <label>Тема <select id="themeSel"><option value="light">светлая (А2)</option><option value="dark">тёмная</option></select></label>
   <label>Ширина <select id="wSel"><option value="1280">1280</option><option value="1024">1024</option></select></label>
@@ -542,11 +609,30 @@
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>
         </button>
       </div>
-      <div class="f-dates" role="group" aria-label="Создана, диапазон дат">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="2.2" y="3.6" width="11.6" height="10" rx="1.5"/><path d="M2.2 7h11.6M5.6 1.8v3.2M10.4 1.8v3.2"/></svg>
-        <input class="f-date" type="text" value="2026-11-01" size="10" maxlength="10" aria-label="Создана с">
-        <span aria-hidden="true">—</span>
-        <input class="f-date" type="text" value="2026-11-30" size="10" maxlength="10" aria-label="Создана по">
+      <div class="cal-wrap" id="calWrap">
+        <div class="f-dates" id="calField" role="group" aria-label="Создана, диапазон дат" aria-haspopup="dialog" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="2.2" y="3.6" width="11.6" height="10" rx="1.5"/><path d="M2.2 7h11.6M5.6 1.8v3.2M10.4 1.8v3.2"/></svg>
+          <input class="f-date" type="text" value="2026-11-01" size="10" maxlength="10" aria-label="Создана с">
+          <span aria-hidden="true">—</span>
+          <input class="f-date" type="text" value="2026-11-30" size="10" maxlength="10" aria-label="Создана по">
+        </div>
+        <!-- Popup-календарь (Pre.UX-22): открывается кликом по полю; демо — сетка
+             рендерит JS. «Сегодня» в демо: 07.12.2026; выбран диапазон 2026-11-01…30 -->
+        <div class="cal-pop" id="calPop" role="dialog" aria-label="Выбор диапазона дат" hidden>
+          <div class="cal-head">
+            <button class="cal-nav" id="calPrev" type="button" aria-label="Предыдущий месяц">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 2.5-4 3.5 4 3.5"/></svg>
+            </button>
+            <span class="cal-title" id="calTitle">Ноябрь 2026</span>
+            <button class="cal-nav" id="calNext" type="button" aria-label="Следующий месяц">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 2.5 4 3.5-4 3.5"/></svg>
+            </button>
+          </div>
+          <div class="cal-grid cal-dow" aria-hidden="true">
+            <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
       </div>
       <div class="f-quick" role="group" aria-label="Быстрый выбор периода">
         <button class="qbtn">Сегодня</button>
@@ -1094,6 +1180,109 @@
         b.setAttribute("aria-expanded", "false"); l.hidden = true;
       }
     });
+  });
+
+  /* ===== Календарный виджет (Pre.UX-22): popup по клику на поле дат =====
+     Открытие — клик по .f-dates (или Enter на поле); закрытие — клик вне, Esc,
+     завершение выбора диапазона. Выбор: 1-й клик — дата «с», 2-й — «по»
+     (если раньше «с» — меняются местами); после полного выбора поля обновляются
+     (гггг-мм-дд), быстрые кнопки сбрасываются, popup закрывается. Стрелки шапки —
+     переключение месяца просмотра. Демо: «сегодня» = 07.12.2026, диапазон
+     2026-11-01…2026-11-30 (совпадает с активной кнопкой «30 дней»). */
+  var calField = document.getElementById("calField");
+  var calPop = document.getElementById("calPop");
+  var calTitle = document.getElementById("calTitle");
+  var calGrid = document.getElementById("calGrid");
+  var CAL_MONTHS = ["Январь","Февраль","Март","Апрель","Май","Июнь",
+                    "Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+  var CAL_TODAY = new Date(2026, 11, 7);          // демо-«сегодня»
+  var calFrom = new Date(2026, 10, 1);            // выбрано «с»
+  var calTo = new Date(2026, 10, 30);             // выбрано «по»
+  var calView = new Date(2026, 10, 1);            // просматриваемый месяц
+  function calFmt(d) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function calSame(a, b) {
+    return !!a && !!b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  }
+  function calRender() {
+    calTitle.textContent = CAL_MONTHS[calView.getMonth()] + " " + calView.getFullYear();
+    calGrid.innerHTML = "";
+    var first = new Date(calView.getFullYear(), calView.getMonth(), 1);
+    var start = new Date(first);
+    start.setDate(first.getDate() - (first.getDay() + 6) % 7); // сетка с понедельника
+    for (var i = 0; i < 42; i++) {
+      (function () {
+        var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = String(d.getDate());
+        b.setAttribute("aria-label", calFmt(d));
+        if ((d.getDay() + 6) % 7 >= 5) b.classList.add("we");
+        if (d.getMonth() !== calView.getMonth()) b.classList.add("out");
+        if (calSame(d, CAL_TODAY)) b.classList.add("today");
+        if (calSame(d, calFrom) || calSame(d, calTo)) b.classList.add("sel");
+        else if (calFrom && calTo && d > calFrom && d < calTo) b.classList.add("inrange");
+        b.addEventListener("click", function () { calPick(d); });
+        calGrid.appendChild(b);
+      })();
+    }
+  }
+  function calOpen() {
+    calPop.hidden = false;
+    calField.setAttribute("aria-expanded", "true");
+    calRender();
+    var sel = calGrid.querySelector(".sel");
+    if (sel) sel.focus();
+  }
+  function calClose(refocus) {
+    if (calPop.hidden) return;
+    calPop.hidden = true;
+    calField.setAttribute("aria-expanded", "false");
+    if (refocus) calField.querySelector(".f-date").focus();
+  }
+  function calPick(d) {
+    if (!calFrom || (calFrom && calTo)) { calFrom = d; calTo = null; }
+    else if (d < calFrom) { calTo = calFrom; calFrom = d; }
+    else { calTo = d; }
+    var inputs = calField.querySelectorAll(".f-date");
+    inputs[0].value = calFmt(calFrom);
+    if (calTo) {
+      inputs[1].value = calFmt(calTo);
+      document.querySelectorAll(".f-quick .qbtn").forEach(function (b) {
+        b.classList.remove("on"); b.removeAttribute("aria-pressed");
+      });
+      calClose(true); // выбор завершён — закрываем
+    } else {
+      inputs[1].value = "";
+      calRender();
+    }
+  }
+  calField.addEventListener("click", function () {
+    if (calPop.hidden) calOpen(); else calClose(false);
+  });
+  calField.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && calPop.hidden) { e.preventDefault(); calOpen(); }
+    if (e.key === "Escape" && !calPop.hidden) { e.stopPropagation(); calClose(true); }
+  });
+  calPop.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { e.stopPropagation(); calClose(true); }
+  });
+  document.addEventListener("click", function (e) {
+    if (calPop.hidden) return;
+    /* Цель клика (кнопка дня) может быть уже отсоединена от DOM перерендером сетки —
+       closest() по ней не сработает; проверяем snapshot пути события (composedPath). */
+    var inWrap = (e.composedPath && e.composedPath().some(function (n) {
+      return n.classList && n.classList.contains("cal-wrap");
+    })) || document.getElementById("calWrap").contains(e.target);
+    if (inWrap) return;
+    calClose(false);
+  });
+  document.getElementById("calPrev").addEventListener("click", function () {
+    calView = new Date(calView.getFullYear(), calView.getMonth() - 1, 1); calRender();
+  });
+  document.getElementById("calNext").addEventListener("click", function () {
+    calView = new Date(calView.getFullYear(), calView.getMonth() + 1, 1); calRender();
   });
 </script>
 </body>

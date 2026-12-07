@@ -1,6 +1,12 @@
 <!doctype html>
 <!--
-  KON-167 (Pre.UX-17) · Раздел «Резюме» — раунд 10 (правка владельца 04.12.2026, sweep
+  KON-167 (Pre.UX-17) · Раздел «Резюме» — раунд 11 (решение владельца 07.12.2026,
+  Гейт 3.5 / Pre.UX-22): высота шапки возвращена к 64px (было 56px по группе Б 03.12 —
+  переопределено; как было в main до итерации). Внутренние элементы шапки не растянуты —
+  эталонные шрифты/паддинги сохранены; активная вкладка — зазор 8px сверху (плашка 56px,
+  = calc(64px-8px), как в CR-013/KON-135). Календарный виджет в этом экране не задействован
+  (спека — design/KON-166/decision_preux22.md).
+  Предыдущий раунд 10 (правка владельца 04.12.2026, sweep
   выпадающих списков/меню — все 14px): селект пейджера «На странице» 13px → 14px.
   Сверены без правок (уже 14px): «РО» и «Условие» блока фильтров, «LLM по умолчанию»
   семантического поиска, «РО» модалки bench, кебаб-меню строк. Модалки «Добавить файл»
@@ -34,7 +40,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KON-167 · Раздел «Резюме» (раунд 10, выпадающие списки 14px)</title>
+<title>KON-167 · Раздел «Резюме» (раунд 11, шапка 64px)</title>
 <style>
   /* ===== Токены: тёмная = «как сейчас» (тёмная тема не меняется) ===== */
   :root {
@@ -71,9 +77,11 @@
   .proto select { font-size:12px; background:#1b222b; color:#e4e7eb; border:1px solid #323f4b; border-radius:4px; padding:2px 6px; }
   .proto label { display:flex; gap:6px; align-items:center; }
 
-  /* ===== Каркас (шапка — единая с KON-166) ===== */
+  /* ===== Каркас (шапка — единая с KON-166) =====
+     Раунд 11 (решение владельца 07.12): высота шапки 64px — прежнее значение main
+     до итерации; группа Б 03.12 (56px) переопределена. Внутренние размеры — эталонные. */
   .page { width:1280px; margin:0 auto; }
-  .topbar { display:flex; align-items:stretch; height:56px; padding:0 24px; background:var(--nav); gap:28px; }
+  .topbar { display:flex; align-items:stretch; height:64px; padding:0 24px; background:var(--nav); gap:28px; }
   .brand { display:flex; align-items:center; gap:8px; }
   .brand__head { display:block; height:34px; width:auto; }
   .brand__word { display:block; height:15px; width:auto; }
@@ -446,7 +454,7 @@
 <!-- Служебная панель прототипа — не часть интерфейса -->
 <div class="proto">
   <b>KON-167 · Прототип · Раздел «Резюме»</b>
-  <span class="dim">раунд 12 — кастомный dropdown во всех селектах (REW-89, вариант А; решение 03.12)</span>
+  <span class="dim">раунд 11 — шапка 64px (Pre.UX-22; решение 07.12)</span>
   <span style="flex:1"></span>
   <label>Тема <select id="themeSel"><option value="light">светлая (А2)</option><option value="dark">тёмная</option></select></label>
   <label>Ширина <select id="wSel"><option value="1280">1280</option><option value="1024">1024</option></select></label>

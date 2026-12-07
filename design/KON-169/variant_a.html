@@ -1,0 +1,625 @@
+<!doctype html>
+<!--
+  KON-169 (Pre.UX-24) · Эталон страницы «Сотрудники» в актуальной согласованной
+  стилевой системе (раунд 1, 07.12.2026).
+  Основание: решение владельца 07.12 — содержимое страницы /employees на стенде
+  устраивает, кроме ритма «панель фильтров — счётчик — список»; эталон KON-134
+  отклонён (стили старого прототипа расходятся с согласованной системой
+  Потребности/Настройки/Резюме). Эталон = то же содержимое, что на стенде
+  (снято 07.12: чипы статусов с мультивыбором, панель Поиск + РО + «Уволенные»,
+  счётчик «Показано N из M», сетка карточек), переоформленное в системе
+  KON-166/167/168 (первичные источники — design/KON-166/, design/KON-167/,
+  design/KON-168/variant_a.html на базе pre-ux-22, design/tokens.md).
+  Ключевое: шапка 64px; чипы как в KON-166/167 (pill 999, невыделенные
+  --chip-bg/--border, выделенные tint-strong + синий контур + ✓, мультивыбор CR-012);
+  панель = .panel KON-167 (border 1px, radius 12, тень --contour, padding 14px);
+  «РО» — кастомный dropdown Pre.UX-21 (dd-btn/dd-list, 14px, НЕ нативный select);
+  поля панели 36px (Б-3, KON-167); тумблер «Уволенные» — .sw KON-167;
+  счётчик — геометрия count-line KON-167 1:1 (вне панели, 13px/1.35, margin 2px
+  сверху / 10px снизу, панель mb 10px — интервал панель↔карточки как панель↔таблица
+  в «Резюме»; решение владельца 07.12, замеры в decision_preux24.md);
+  карточки — радиус 12 + тень контура (как панель), статус-пилюли пастельные тоны
+  (KON-149/KON-150 + bench BF-13), кнопки .act «текст + иконка» в одну строку
+  (KON-124: nowrap + container-пороги); типографика 14px база / 13px вторичные,
+  1.16 база / 1.35 карточки, числа-счётчики 600.
+  Состояния: default / filtered / empty / loading / error / longro + состояния
+  списка РО (loading/fail/none) — как в KON-134 README (README.md KON-169).
+  Данные вымышленные обезличенные. Ширина/тема: ?w=1280|1024|1920&theme=light|dark
+  или селекторы служебной панели. Спека для Dev — decision_preux24.md (proposed).
+-->
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KON-169 · Сотрудники (раунд 1 — эталон в системе KON-166/167/168)</title>
+<style>
+  /* ===== Токены (единый блок KON-166/167/168; тёмная = «как сейчас») ===== */
+  :root {
+    --bg:#12171d; --panel:#1b222b; --panel-2:#232c37; --text:#e4e7eb; --muted:#9aa5b1;
+    --border:#323f4b; --accent:#3e8ef7; --primary:#2870d4; --nav:#0f1b33;
+    --row-hover:#232c37; --row-sel:#232c37; --err:#ff8a80; --warn:#f5b041; --ok:#34c38f;
+    --n-blue:#3e8ef7; --n-blue-hover:#5ea4f8; --n-tint:transparent; --n-tint-strong:#232c37;
+    --chip-bg:transparent; --chip-fg:var(--accent); --chip-border:var(--border);
+    --qbtn-bg:transparent; --qbtn-border:var(--border);
+    --contour:none; --head-bg:var(--panel-2); --field-bg:var(--panel-2);
+    --modal-shadow:0 10px 30px rgba(0,0,0,.5);
+    /* статус-пилюли (KON-149/KON-150; bench — BF-13): тёмная = «как сейчас» */
+    --st-ok-bg:var(--panel-2); --st-ok-fg:var(--ok);
+    --st-info-bg:var(--panel-2); --st-info-fg:var(--ok);
+    --st-err-bg:var(--panel-2); --st-err-fg:var(--ok);
+    --st-warn-bg:var(--panel-2); --st-warn-fg:var(--ok);
+    --st-neu-bg:var(--panel-2); --st-neu-fg:var(--ok);
+    --st-bench-bg:var(--panel-2); --st-bench-fg:#c7bdf2;
+  }
+  [data-theme="light"] {
+    --bg:#f7f8fa; --panel:#ffffff; --panel-2:#eef1f5; --text:#1e293b; --muted:#5a6a7f;
+    --border:#dde3ea; --accent:#2368b8; --primary:#2470c8; --primary-hover:#1e5fad; --nav:#202b36;
+    --row-hover:#f1f4f9; --row-sel:#e9eefc; --err:#b42318; --warn:#8f5c10; --ok:#1a7f5a;
+    --n-blue:#1a66d9; --n-blue-hover:#1554b8; --n-tint:#e8f0fd; --n-tint-strong:#d8e6fb;
+    --chip-bg:#f7f9fe; --chip-fg:var(--n-blue); --chip-border:var(--border);
+    --qbtn-bg:#f7f9fe; --qbtn-border:var(--border);
+    --contour:0 1px 3px rgba(16,24,40,.08); --head-bg:var(--panel-2); --field-bg:#ffffff;
+    --modal-shadow:0 10px 30px rgba(16,24,40,.16);
+    --st-ok-bg:#dcf4e7; --st-ok-fg:#12633f;
+    --st-info-bg:#e0ebfb; --st-info-fg:#1c4f9e;
+    --st-err-bg:#fce3e8; --st-err-fg:#9d1f38;
+    --st-warn-bg:#fdefcf; --st-warn-fg:#764a00;
+    --st-neu-bg:#eaedf2; --st-neu-fg:#44546a;
+    --st-bench-bg:#ece9fb; --st-bench-fg:#4f3d8f;
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; padding:0; }
+  body {
+    background:var(--bg); color:var(--text);
+    font:14px/1.16 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-weight:450;
+  }
+  button { font:inherit; }
+  a { color:var(--n-blue); text-underline-offset:2px; }
+  .muted { color:var(--muted); }
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+  /* ===== Служебная панель прототипа (не часть интерфейса) ===== */
+  .proto { display:flex; gap:18px; align-items:center; padding:6px 14px; background:#10161c; color:#c9d3dd; font-size:12px; border-bottom:1px solid #2a3540; }
+  .proto b { color:#fff; font-weight:600; }
+  .proto .dim { opacity:.65; }
+  .proto select { font-size:12px; background:#1b222b; color:#e4e7eb; border:1px solid #323f4b; border-radius:4px; padding:2px 6px; }
+  .proto label { display:flex; gap:6px; align-items:center; }
+
+  /* ===== Каркас (шапка 64px — единая с KON-166/167/168, решение владельца 07.12) ===== */
+  .page { width:1280px; margin:0 auto; }
+  .topbar { display:flex; align-items:stretch; height:64px; padding:0 24px; background:var(--nav); gap:28px; }
+  .brand { display:flex; align-items:center; gap:8px; }
+  .brand__head { display:block; height:34px; width:auto; }
+  .brand__word { display:block; height:15px; width:auto; }
+  .topnav { display:flex; align-items:stretch; gap:4px; }
+  .topnav a { display:flex; align-items:center; padding:0 16px; text-decoration:none; color:#fff; font-size:14px; font-weight:450; }
+  .topnav a.active { background:var(--bg); color:var(--text); border-radius:8px 8px 0 0; font-weight:500; margin-top:8px; }
+  [data-theme="light"] .topnav a.active { background:#f7f8fa; color:#1e293b; }
+  .topbar .spacer { flex:1; }
+  .topuser { display:flex; align-items:center; gap:10px; color:#fff; font-size:14px; font-weight:450; }
+  .badge-admin { background:#3d94ff; color:#fff; font-size:11.5px; font-weight:600; border-radius:999px; padding:3px 10px; }
+  .iconbtn { background:none; border:0; color:#fff; cursor:pointer; display:flex; }
+  main { padding:0 24px 32px; }
+
+  /* ===== Заголовок страницы и синхронизация (как KON-166/167, FR-028) ===== */
+  .page-head { display:flex; align-items:center; justify-content:space-between; margin:22px 0 14px; }
+  h1 { margin:0; font-size:30px; font-weight:700; letter-spacing:-.01em; line-height:1.16; }
+  .sync { display:flex; align-items:center; gap:12px; color:var(--muted); font-size:14px; }
+  .head-msg { margin:0 0 8px; font-size:14px; }
+  .btn-icon {
+    display:inline-flex; align-items:center; justify-content:center;
+    width:71px; height:34px; flex:none;
+    background:var(--panel); color:var(--n-blue);
+    border:1px solid var(--border); border-radius:8px; cursor:pointer;
+  }
+  .btn-icon:hover { background:var(--n-tint); border-color:var(--n-blue); }
+  .btn-icon:disabled { opacity:.5; cursor:default; }
+  .btn-icon svg { display:block; }
+
+  /* ===== Чипы статусов: мультивыбор CR-012, стиль KON-166/167 =====
+     невыделенные --chip-bg + --chip-border; выделенные — ✓ + tint-strong + синий контур
+     (галочка через ::before — выбор не только цветом, KON-134 решение); pill 999px;
+     «Все N» нажат, когда ничего не выбрано; счётчики — с учётом РО и «Уволенные» */
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; }
+  .chip {
+    display:inline-flex; align-items:center;
+    background:var(--chip-bg); color:var(--chip-fg);
+    border:1px solid var(--chip-border); border-radius:999px;
+    padding:6px 14px; font-size:14px; font-weight:450; cursor:pointer;
+  }
+  .chip .cnt { opacity:.6; font-weight:400; margin-left:6px; }
+  .chip:hover { border-color:var(--n-blue); }
+  .chip.on { background:var(--n-tint-strong); border-color:var(--n-blue); }
+  .chip.on .cnt { opacity:.85; }
+  .chip.on::before { content:"✓\00a0"; font-weight:600; color:var(--n-blue); }
+  .chip:focus-visible { outline:2px solid var(--n-blue); outline-offset:2px; }
+
+  /* ===== Панель фильтров: .panel KON-167 (border, radius 12, тень контура, padding 14)
+     Геометрия интервала (решение владельца 07.12, «как в Резюме»): margin-bottom 10px;
+     счётчик — ВНЕ панели, между панелью и карточками, как count-line KON-167 ===== */
+  .panel {
+    background:var(--panel); border:1px solid var(--border); border-radius:12px;
+    box-shadow:var(--contour); padding:14px; margin-bottom:10px;
+  }
+  .filters { display:flex; flex-wrap:wrap; gap:12px 16px; align-items:end; }
+  .field label, .field .flabel { display:flex; gap:5px; align-items:center; font-size:12.5px; color:var(--muted); margin-bottom:5px; }
+  .field input[type="search"] {
+    height:36px; border:1px solid var(--border); border-radius:8px;
+    background:var(--field-bg); color:var(--text); font:inherit; font-size:14px; padding:0 10px;
+    width:240px; max-width:100%;
+  }
+  .field input::placeholder { color:var(--muted); }
+  /* Тумблер «Уволенные»: строка высотой поля 36px (KON-167 .switchrow/.sw) */
+  .switchbox { height:36px; display:flex; align-items:center; }
+  .switch { display:inline-flex; align-items:center; gap:8px; cursor:pointer; user-select:none; font-size:14px; }
+  .sw { width:34px; height:20px; border-radius:999px; background:var(--panel-2); border:1px solid var(--border); position:relative; display:inline-block; }
+  .sw::after { content:""; position:absolute; top:1px; left:1px; width:16px; height:16px; border-radius:50%; background:var(--muted); }
+  .switch input { appearance:none; -webkit-appearance:none; margin:0; position:absolute; opacity:0; width:34px; height:20px; cursor:pointer; }
+  .switch input:checked + .sw { background:var(--primary); border-color:var(--primary); }
+  .switch input:checked + .sw::after { transform:translateX(14px); background:#fff; }
+  .switch input:focus-visible + .sw { outline:2px solid var(--n-blue); outline-offset:2px; }
+  /* Подсказка РО — внутри панели, на всю ширину (как на стенде) */
+  .rohint { flex-basis:100%; margin:0; font-size:13px; color:var(--muted); line-height:1.35; }
+  .rohint.err { color:var(--err); }
+  .spinner { display:inline-block; width:12px; height:12px; border:2px solid var(--border); border-top-color:var(--accent); border-radius:50%; animation:spin .9s linear infinite; vertical-align:middle; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+
+  /* ===== Кастомный dropdown «РО» (Pre.UX-21, REW-89 вариант А): НЕ нативный select.
+     Кнопка = закрытое поле 36px; список — панель как .dd-list KON-167: фон --panel,
+     граница --border, радиус 8, тень --modal-shadow, 4px от поля; опции 14px,
+     выбранная — ✓ + tint-strong; hover — tint. Клавиатура: ↑/↓, Enter, Esc, Tab;
+     клик мимо — закрытие. ===== */
+  .dd { position:relative; display:inline-block; }
+  .dd-btn {
+    display:inline-flex; align-items:center; justify-content:space-between; gap:8px;
+    height:36px; padding:0 30px 0 10px;
+    border:1px solid var(--border); border-radius:8px;
+    background:var(--field-bg); color:var(--text);
+    font-size:14px; cursor:pointer; white-space:nowrap; text-align:left;
+    width:230px; max-width:100%;
+  }
+  .dd-btn:disabled { opacity:.6; cursor:default; }
+  .dd-btn .chev { color:var(--muted); flex:none; }
+  .dd-btn .chev svg { display:block; transition:transform .12s; }
+  .dd-btn[aria-expanded="true"] .chev svg { transform:rotate(180deg); }
+  .dd-btn:focus { outline:none; border-color:var(--n-blue); }
+  .dd-btn:focus-visible { outline:2px solid var(--n-blue); outline-offset:1px; }
+  .dd-btn[data-empty="true"] .dd-val { color:var(--muted); }
+  .dd-list {
+    position:absolute; top:calc(100% + 4px); left:0; z-index:90;
+    min-width:100%; width:max-content; max-width:300px;
+    margin:0; padding:4px; list-style:none;
+    background:var(--panel); border:1px solid var(--border); border-radius:8px;
+    box-shadow:var(--modal-shadow);
+  }
+  .dd-list[hidden] { display:none; }
+  .dd-opt {
+    display:flex; align-items:center; gap:8px;
+    min-height:34px; padding:6px 10px; border-radius:6px;
+    font-size:14px; color:var(--text); cursor:pointer; white-space:nowrap;
+  }
+  .dd-opt::before { content:""; flex:none; width:14px; }
+  .dd-opt[aria-selected="true"]::before { content:"✓"; font-weight:600; color:var(--n-blue); }
+  .dd-opt:hover { background:var(--n-tint); }
+  [data-theme="dark"] .dd-opt:hover { background:var(--row-hover); }
+  .dd-opt[aria-selected="true"] { background:var(--n-tint-strong); color:var(--n-blue); }
+  .dd-opt:focus-visible { outline:2px solid var(--n-blue); outline-offset:-2px; }
+
+  /* ===== Счётчик списка: геометрия count-line KON-167 1:1 (замер стенда «Резюме»):
+     вне панели; 13px / line-height 1.35; margin 2px 2px 10px; b — 600.
+     Панель (mb 10px) → счётчик → карточки (10px) — единый ритм с «Резюме» ===== */
+  .count-line { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; margin:2px 2px 10px; font-size:13px; color:var(--muted); line-height:1.35; }
+  .count-line b { font-weight:600; color:var(--text); }
+  .linkbtn { background:none; border:0; color:var(--accent); font:inherit; font-size:13px; cursor:pointer; padding:2px 4px; }
+  .linkbtn:hover { color:var(--n-blue); text-decoration:underline; text-underline-offset:2px; }
+  .linkbtn:focus-visible { outline:2px solid var(--n-blue); outline-offset:2px; border-radius:4px; }
+
+  /* ===== Состояния списка ===== */
+  .error { color:var(--err); }
+  .empty {
+    background:var(--panel); border:1px solid var(--border); border-radius:12px;
+    box-shadow:var(--contour); padding:16px;
+  }
+  .empty p { margin:0 0 8px; }
+  .btn-secondary {
+    height:34px; box-sizing:border-box; padding:0 14px;
+    background:var(--qbtn-bg); color:var(--n-blue);
+    border:1px solid var(--qbtn-border); border-radius:8px; font:inherit; cursor:pointer; white-space:nowrap;
+  }
+  .btn-secondary:hover { border-color:var(--n-blue); }
+
+  /* ===== Карточки сотрудников: радиус 12 + тень контура (как .panel), 14px/1.35.
+     Кнопки .act — «текст + иконка», серые, БЕЗ контуров (KON-167), В ОДНУ СТРОКУ
+     (KON-124: nowrap, пороги в em контейнера карточки) ===== */
+  .cards { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; }
+  .card {
+    background:var(--panel); border:1px solid var(--border); border-radius:12px;
+    box-shadow:var(--contour); padding:12px 16px;
+    display:flex; flex-direction:column; gap:6px;
+    container-type:inline-size; min-width:0;
+    font-size:14px; line-height:1.35;
+  }
+  .card__title { margin:0; font-size:16px; font-weight:700; line-height:1.16; overflow-wrap:anywhere; }
+  .card__title a { text-decoration:underline; }
+  /* Роли под именем (FR-043 v1.2): серый текст через «·», одна строка с многоточием */
+  .emp-roles { color:var(--muted); font-size:12px; line-height:1.16; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  /* Статус-пилюля: пастельные тоны KON-149/KON-150 (light) / нейтральные (dark) */
+  .status { display:inline-block; border-radius:999px; padding:3px 10px; font-size:14px; font-weight:450; white-space:nowrap; }
+  .st--ok { background:var(--st-ok-bg); color:var(--st-ok-fg); }
+  .st--info { background:var(--st-info-bg); color:var(--st-info-fg); }
+  .st--err { background:var(--st-err-bg); color:var(--st-err-fg); }
+  .st--warn { background:var(--st-warn-bg); color:var(--st-warn-fg); }
+  .st--neu { background:var(--st-neu-bg); color:var(--st-neu-fg); }
+  .st--bench { background:var(--st-bench-bg); color:var(--st-bench-fg); }
+  .card__row strong { font-weight:600; }
+  .card__desc { color:var(--muted); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  /* KON-124: три действия всегда в одну строку; выравнивание по левому краю карточки */
+  .card__actions { display:flex; flex-wrap:nowrap; gap:0; align-items:center; margin-top:auto; margin-left:-8px; }
+  .act {
+    display:inline-flex; align-items:center; gap:6px; padding:6px 8px; line-height:1.2;
+    background:transparent; border:0; border-radius:4px; color:var(--muted);
+    font-size:14px; white-space:nowrap; cursor:pointer; text-decoration:none;
+  }
+  .act:hover { color:var(--text); }
+  .act:focus-visible { outline:2px solid var(--n-blue); outline-offset:2px; }
+  .act svg { flex:none; }
+  @container (max-width:20em) { .act { padding:6px 6px; gap:4px; } }
+  @container (max-width:17em) { .act svg { display:none; } }
+</style>
+</head>
+<body>
+<!-- Служебная панель прототипа — не часть интерфейса -->
+<div class="proto">
+  <b>KON-169 · Прототип · Сотрудники</b>
+  <span class="dim">раунд 1 — эталон в системе KON-166/167/168 (Pre.UX-24; решение 07.12)</span>
+  <span style="flex:1"></span>
+  <label>Тема <select id="themeSel"><option value="light">светлая (А2)</option><option value="dark">тёмная</option></select></label>
+  <label>Ширина <select id="wSel"><option value="1280">1280</option><option value="1024">1024</option><option value="1920">1920</option></select></label>
+  <span class="dim">данные вымышленные</span>
+</div>
+
+<div class="page" id="page">
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand__head" src="logo_head.svg" alt="">
+      <img class="brand__word" src="logo_wordmark.svg" alt="regoose">
+    </div>
+    <nav class="topnav">
+      <a href="#">Потребности</a>
+      <a class="active" href="#">Сотрудники</a>
+      <a href="#">Резюме</a>
+      <a href="#">Настройки</a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="topuser">
+      Анна Смирнова
+      <span class="badge-admin">Админ</span>
+      <button class="iconbtn" title="Выйти" aria-label="Выйти">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H4.5A1.5 1.5 0 0 0 3 4.5v7A1.5 1.5 0 0 0 4.5 13H9"/><path d="m10.5 5.5 3 2.5-3 2.5M13.5 8H7"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <h1>Сотрудники</h1>
+      <div class="sync">
+        <span class="stamp">04.12.2026, 14:53</span>
+        <button class="btn-icon" id="refreshBtn" title="Обновить" aria-label="Обновить">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.6 8A5.6 5.6 0 1 1 11.9 4"/><path d="M13.6 2.6v3h-3"/></svg>
+        </button>
+      </div>
+    </div>
+    <p class="error head-msg" id="listError" role="alert" hidden>Не удалось загрузить сотрудников. Проверьте соединение и обновите страницу.</p>
+
+    <!-- Чипы статусов (CR-012, мультивыбор): рендерит JS из демо-данных -->
+    <nav class="chips" id="chips" aria-label="Статусы сотрудников (можно выбрать несколько)"></nav>
+
+    <!-- Панель фильтров: .panel KON-167; счётчик — ВНЕ панели (ниже) -->
+    <section class="panel" aria-label="Фильтры">
+      <div class="filters" role="search">
+        <div class="field">
+          <label for="q">Поиск</label>
+          <input id="q" type="search" placeholder="ФИО или ключ" maxlength="200" aria-label="Поиск по ФИО и ключу">
+        </div>
+        <div class="field">
+          <span class="flabel" id="ro-label">РО</span>
+          <!-- Кастомный dropdown (Pre.UX-21) — «Все», имена по алфавиту, «Без РО» последним -->
+          <div class="dd" id="roDD">
+            <button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ro-label roVal" aria-describedby="rohint">
+              <span class="dd-val" id="roVal">Все</span>
+              <span class="chev"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 4.5 2.5 3 2.5-3"/></svg></span>
+            </button>
+            <ul class="dd-list" role="listbox" aria-label="Руководитель отдела" id="roList" hidden></ul>
+          </div>
+        </div>
+        <div class="switchbox">
+          <label class="switch"><input type="checkbox" id="fired"><span class="sw" aria-hidden="true"></span>Уволенные</label>
+        </div>
+        <p class="rohint" id="rohint"></p>
+      </div>
+    </section>
+
+    <!-- Счётчик списка: геометрия count-line KON-167 1:1 (вне панели, 13px/1.35,
+         margin 2px сверху / 10px снизу) — интервал панель↔карточки как в «Резюме» -->
+    <p class="count-line" id="countLine"></p>
+
+    <!-- Список: карточки / пусто / загрузка -->
+    <div id="listArea"></div>
+  </main>
+</div>
+
+<script>
+  /* ===== Служебные параметры прототипа ===== */
+  var usp = new URLSearchParams(location.search);
+  var w = usp.get("w") || "1280";
+  var th = usp.get("theme") || "light";
+  document.documentElement.dataset.theme = th;
+  document.getElementById("page").style.width = w + "px";
+  document.getElementById("wSel").value = w;
+  document.getElementById("themeSel").value = th;
+  document.getElementById("wSel").onchange = function () { usp.set("w", this.value); location.search = usp.toString(); };
+  document.getElementById("themeSel").onchange = function () { usp.set("theme", this.value); location.search = usp.toString(); };
+
+  /* ===== Демо-данные (вымышленные обезличенные). Состав статусов и счётчики —
+     как на стенде /employees (снято 07.12): Все 21 + 10 статусов + «Внешн. бэнч».
+     [ФИО, статус, назначаем, отпуска, описание, роли, РО(индекс|-1)] ===== */
+  var RO = ["Евгения Синицына", "Павел Орлов", "Мария Кузнецова-Белозёрская",
+            "Александр Константинович Вознесенский-Заречный"];
+  var N = [
+    ["Абрамова Ирина Сергеевна", "Внутренний проект", 1, "Планируется в ближайшие 3 месяца", "Стаж 5 лет; Опыт: Госсектор, CRM, ETL", "БА · СА", 0],
+    ["Аверин Максим Аркадьевич", "Свободен", 1, "В ближайшие 3 месяца не планируется", "Стаж 8 лет; Опыт: Финтех, E-commerce", "БА", 1],
+    ["Агеева Дарья Андреевна", "Выход новичка", 1, "Планируется в ближайшие 3 месяца", "Стаж 4 года; Опыт: Ритейл, Страхование", "БА", 1],
+    ["Алексеев Денис Олегович", "Свободен", 1, "В ближайшие 3 месяца не планируется", "Опыт: Kafka, Kubernetes, Docker, Keycloak (OAuth 2.0), Банковский сектор, логистика", "СА", -1],
+    ["Андреева Тамара Витальевна", "Скоро освобождается", 1, "Планируется в ближайшие 3 месяца", "Стаж 15 лет; Опыт: ИТ и разработка ПО, Энергетика", "БА · СА", 1],
+    ["Беленькая Маргарита Романовна", "Коммерческий проект", 0, "Планируется в ближайшие 3 месяца", "Опыт: ОПК, Производство", "БА", 2],
+    ["Блохин Владимир Игоревич", "Внешн. бэнч", 0, "Не указаны", "Опыт: Телеком, EMS", "БА · СА", -1],
+    ["Буданова Ольга Николаевна", "Свободен", 1, "В ближайшие 3 месяца не планируется", "Стаж 8 лет; Опыт: Производство, Финтех", "СА", 1],
+    ["Букина Валерия Аркадьевна", "Недоступен для подключения", 0, "Не указаны", "Стаж 6 лет", "СА", 2],
+    ["Власова Анна Борисовна", "Программа обучения", 1, "Планируется в ближайшие 3 месяца", "Государственный сектор (Госзаказ), Финтех", "БА", 3],
+    ["Гаврилов Руслан Эдуардович", "Внешн. бэнч", 0, "Не указаны", "Опыт: Интеграции, BPMN", "СА", -1],
+    ["Герасимова Елена Павловна", "Выход новичка", 1, "Не указаны", "", "БА", 3],
+    ["Дьячков Артём Леонидович", "Декрет", 0, "Не указаны", "", "", 3],
+    ["Ермолаева Светлана Дмитриевна", "Программа обучения", 1, "Планируется в ближайшие 3 месяца", "Опыт: HR-Tech, Банковский сектор", "БА · СА", 3],
+    ["Жуков Георгий Вячеславович", "Свободен", 1, "Скоро освобождается", "Опыт: Телеком", "СА", 3],
+    ["Зайцев Кирилл Антонович", "Внешн. бэнч", 0, "Не указаны", "Опыт: SQL, отчетность", "БА", -1],
+    ["Иванов Пётр Сергеевич", "Внутренний проект", 1, "В ближайшие 3 месяца не планируется", "Стаж 3 года; Опыт: E-commerce", "БА", 1],
+    ["Ким Дарья Алексеевна", "Ожидает подключения", 1, "Планируется в ближайшие 3 месяца", "Стаж 14 лет; Опыт: Госсектор, интеграции", "БА · СА", 2],
+    ["Кузнецова Мария Андреевна", "Внешн. бэнч", 0, "Не указаны", "Опыт: CRM, интеграции", "СА", -1],
+    ["Лебедев Тимур Русланович", "Внешн. бэнч", 0, "Не указаны", "Опыт: BPMN, UML", "БА", -1],
+    ["Мельник Вера Станиславовна", "Внешн. бэнч", 0, "Не указаны", "Опыт: Финтех, ДБО", "БА · СА", -1]
+  ];
+  var ST = ["Выход новичка", "Программа обучения", "Внутренний проект", "Свободен",
+            "Коммерческий проект", "Ожидает подключения", "Скоро освобождается",
+            "Недоступен для подключения", "Декрет", "Внешн. бэнч"];
+  var TONE = { "свободен":"ok", "скоро освобождается":"warn", "ожидает подключения":"warn",
+               "коммерческий проект":"info", "внутренний проект":"info", "выход новичка":"info",
+               "программа обучения":"info", "недоступен для подключения":"err",
+               "уволен":"neu", "декрет":"neu", "внешн. бэнч":"bench" };
+  function tone(s) {
+    var k = s.trim().toLowerCase().replace(/\s+/g, " ");
+    for (var key in TONE) if (key === k) return TONE[key];
+    return "neu";
+  }
+
+  /* ===== Состояния (URL): state=ok|loading|error; romode=ok|loading|fail|none ===== */
+  var state = { st: (usp.get("st") || "").split("|").filter(Boolean), ro: usp.get("ro") || "",
+                q: usp.get("q") || "", fired: usp.get("fired") === "1" };
+  var mode = usp.get("state") || "ok";
+  var romode = usp.get("romode") || "ok";
+  var roOpen = false;
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]; }); }
+  function norm(s) { return (s || "").trim().toLowerCase(); }
+
+  /* base — после РО и «Уволенные» (счётчики чипов, без поиска); shown — итог */
+  function base() {
+    return N.filter(function (e) {
+      return (state.fired || e[1] !== "Уволен") &&
+             (!state.ro || (state.ro === "__none" ? e[6] === -1 : RO[e[6]] === state.ro));
+    });
+  }
+  function shown() {
+    return base().filter(function (e) {
+      return (!state.st.length || state.st.indexOf(e[1]) > -1) && (!norm(state.q) || norm(e[0]).indexOf(norm(state.q)) > -1);
+    });
+  }
+  function cnt(s) { return base().filter(function (e) { return e[1] === s; }).length; }
+  function active() { return state.st.length || state.ro || norm(state.q) || state.fired; }
+
+  /* ===== Чипы статусов ===== */
+  function chipsHtml() {
+    var b = base();
+    var h = '<button type="button" class="chip' + (!state.st.length ? " on" : "") + '" aria-pressed="' + (!state.st.length) + '" id="chipAll">Все <span class="cnt">' + b.length + '</span></button>';
+    h += ST.map(function (s) {
+      var on = state.st.indexOf(s) > -1;
+      return '<button type="button" class="chip' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-st="' + esc(s) + '">' + esc(s) + ' <span class="cnt">' + cnt(s) + '</span></button>';
+    }).join("");
+    return h;
+  }
+
+  /* ===== Поле «РО» (кастомный dropdown, Pre.UX-21) ===== */
+  function roDisabledStub() {
+    return romode === "loading" ? "Загрузка…" : romode === "fail" ? "Список недоступен" : "Нет данных";
+  }
+  function roLabel(v) { return v === "__none" ? "Без РО" : (RO[v] || v); }
+  function renderRO() {
+    var btn = document.querySelector("#roDD .dd-btn");
+    var val = document.getElementById("roVal");
+    var list = document.getElementById("roList");
+    if (romode !== "ok") {
+      btn.disabled = true;
+      btn.setAttribute("aria-expanded", "false");
+      btn.dataset.empty = "true";
+      val.textContent = roDisabledStub();
+      list.hidden = true;
+      return;
+    }
+    btn.disabled = false;
+    delete btn.dataset.empty;
+    val.textContent = state.ro ? roLabel(state.ro) : "Все";
+    var opts = [{ v: "", t: "Все" }].concat(
+      RO.slice().sort(function (a, b) { return a.localeCompare(b, "ru"); }).map(function (r) { return { v: r, t: r }; }),
+      [{ v: "__none", t: "Без РО" }]);
+    list.innerHTML = opts.map(function (o) {
+      var sel = (o.v || "") === state.ro;
+      return '<li class="dd-opt" role="option" tabindex="-1" data-v="' + esc(o.v) + '" aria-selected="' + sel + '">' + esc(o.t) + '</li>';
+    }).join("");
+  }
+
+  /* ===== Подсказка РО (внутри панели) ===== */
+  function rohintHtml() {
+    if (romode === "fail") return '<span class="err" style="color:var(--err)">Не удалось загрузить список РО. Остальные фильтры работают.</span> <button type="button" class="linkbtn" id="roRetry">Повторить</button>';
+    if (romode === "none") return "В карточках сотрудников не указан руководитель отдела — фильтр недоступен.";
+    if (romode === "loading") return '<span class="spinner" aria-hidden="true"></span> Загружаем список РО…';
+    return "";
+  }
+
+  /* ===== Счётчик: геометрия count-line KON-167 (вне панели) ===== */
+  function summaryHtml() {
+    var s = shown().length;
+    var total = N.filter(function (e) { return state.fired || e[1] !== "Уволен"; }).length;
+    var parts = [];
+    if (state.st.length) parts.push("статус: <b>" + state.st.map(esc).join(", ") + "</b>");
+    if (state.ro) parts.push("РО: <b>" + esc(state.ro === "__none" ? "Без РО" : state.ro) + "</b>");
+    if (norm(state.q)) parts.push("поиск: <b>«" + esc(state.q.trim()) + "»</b>");
+    if (state.fired) parts.push("<b>включая уволенных</b>");
+    var h = '<span aria-live="polite">Показано <b>' + s + "</b> из " + total + "</span>";
+    if (parts.length) h += "<span>" + parts.join(' <span aria-hidden="true">·</span> ') + ' <span class="muted">(все условия сразу)</span></span><button type="button" class="linkbtn" id="reset">Сбросить фильтры</button>';
+    return h;
+  }
+
+  /* ===== Карточки / состояния списка ===== */
+  var ICON = {
+    user: '<path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/>',
+    doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
+    folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'
+  };
+  function ico(n) {
+    return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[n] + "</svg>";
+  }
+  function card(e) {
+    var vac = e[3] && e[3] !== "Не указаны" ? esc(e[3]) : '<span class="muted">не указаны</span>';
+    return '<li class="card" aria-label="' + esc(e[0]) + '">' +
+      '<h2 class="card__title"><a href="#">' + esc(e[0]) + "</a></h2>" +
+      (e[5] ? '<div class="emp-roles">' + esc(e[5]) + "</div>" : "") +
+      '<div><span class="status st--' + tone(e[1]) + '">' + esc(e[1]) + "</span>" + (e[2] ? "" : ' <span class="muted">не назначается</span>') + "</div>" +
+      '<div class="card__row"><strong>Отпуска:</strong> ' + vac + "</div>" +
+      (e[4] ? '<div class="card__desc">' + esc(e[4]) + "</div>" : "") +
+      '<div class="card__actions">' +
+      '<button type="button" class="act" aria-label="Профиль: ' + esc(e[0]) + '">' + ico("user") + "<span>Профиль</span></button>" +
+      '<button type="button" class="act" aria-label="Резюме: ' + esc(e[0]) + '">' + ico("doc") + "<span>Резюме</span></button>" +
+      '<a href="#" class="act" aria-label="Файлы: ' + esc(e[0]) + '">' + ico("folder") + "<span>Файлы</span></a></div></li>";
+  }
+  function listHtml() {
+    if (mode === "loading") return '<p class="muted" role="status" style="margin:8px 0"><span class="spinner" aria-hidden="true"></span> Загрузка…</p>';
+    if (mode === "error") return "";
+    var s = shown();
+    if (!s.length) {
+      return active()
+        ? '<div class="empty"><p>По выбранным фильтрам сотрудников нет.</p><button type="button" class="btn-secondary" id="reset2">Сбросить фильтры</button></div>'
+        : '<div class="empty"><p>Нет данных</p></div>';
+    }
+    return '<ul class="cards">' + s.map(card).join("") + "</ul>";
+  }
+
+  /* ===== Рендер ===== */
+  function render() {
+    document.getElementById("chips").innerHTML = chipsHtml();
+    renderRO();
+    document.getElementById("rohint").innerHTML = rohintHtml();
+    document.getElementById("rohint").hidden = !romode || romode === "ok";
+    document.getElementById("countLine").innerHTML = mode === "ok" ? summaryHtml() : "";
+    document.getElementById("countLine").hidden = mode !== "ok";
+    document.getElementById("listError").hidden = mode !== "error";
+    document.getElementById("listArea").innerHTML = listHtml();
+    bind();
+  }
+
+  function bind() {
+    var $ = function (s) { return document.querySelector(s); };
+    document.querySelectorAll("[data-st]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var s = b.dataset.st, i = state.st.indexOf(s);
+        if (i > -1) state.st.splice(i, 1); else state.st.push(s);
+        render();
+      });
+    });
+    var all = $("#chipAll"); if (all) all.addEventListener("click", function () { state.st = []; render(); });
+    var f = $("#fired"); if (f) { f.checked = state.fired; f.addEventListener("change", function () { state.fired = f.checked; render(); }); }
+    var qq = $("#q"); if (qq) {
+      qq.value = state.q;
+      qq.addEventListener("input", function () {
+        state.q = qq.value; var p = qq.selectionStart; render();
+        var n = $("#q"); n.focus(); n.setSelectionRange(p, p);
+      });
+    }
+    ["#reset", "#reset2"].forEach(function (s2) {
+      var x = $(s2); if (x) x.addEventListener("click", function () { state.st = []; state.ro = ""; state.q = ""; state.fired = false; render(); });
+    });
+    var rry = $("#roRetry"); if (rry) rry.addEventListener("click", function () { romode = "ok"; render(); });
+    bindDD();
+  }
+
+  /* ===== Dropdown «РО»: клик/клавиатура (по образцу .dd KON-167/REW-89) ===== */
+  function bindDD() {
+    var dd = document.getElementById("roDD");
+    var btn = dd.querySelector(".dd-btn");
+    var list = document.getElementById("roList");
+    if (btn.disabled) return;
+    function setOpen(open, refocus) {
+      roOpen = open;
+      btn.setAttribute("aria-expanded", String(open));
+      list.hidden = !open;
+      if (open) {
+        var cur = list.querySelector('.dd-opt[aria-selected="true"]') || list.querySelector(".dd-opt");
+        if (cur) cur.focus();
+      } else if (refocus) btn.focus();
+    }
+    btn.addEventListener("click", function () { setOpen(btn.getAttribute("aria-expanded") !== "true", false); });
+    list.addEventListener("click", function (e) {
+      var o = e.target.closest(".dd-opt");
+      if (!o) return;
+      state.ro = o.dataset.v;
+      render();
+      btn.focus();
+    });
+    dd.addEventListener("keydown", function (e) {
+      var os = Array.prototype.slice.call(list.querySelectorAll(".dd-opt"));
+      var i = os.indexOf(document.activeElement);
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        if (list.hidden) setOpen(true);
+        else if (i >= 0) os[(i + (e.key === "ArrowDown" ? 1 : os.length - 1)) % os.length].focus();
+      } else if ((e.key === "Enter" || e.key === " ") && !list.hidden && document.activeElement.classList.contains("dd-opt")) {
+        e.preventDefault(); document.activeElement.click();
+      } else if (e.key === "Escape" && !list.hidden) {
+        e.stopPropagation(); setOpen(false, true);
+      } else if (e.key === "Tab" && !list.hidden) {
+        setOpen(false, false);
+      }
+    });
+    if (roOpen) setOpen(true, false);
+  }
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".dd")) {
+      var btn = document.querySelector("#roDD .dd-btn"), list = document.getElementById("roList");
+      if (btn && btn.getAttribute("aria-expanded") === "true") { btn.setAttribute("aria-expanded", "false"); list.hidden = true; roOpen = false; }
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !document.getElementById("roList").hidden) {
+      var btn = document.querySelector("#roDD .dd-btn");
+      document.getElementById("roList").hidden = true;
+      btn.setAttribute("aria-expanded", "false");
+      btn.focus(); roOpen = false;
+    }
+  });
+  var rb = document.getElementById("refreshBtn");
+  rb.addEventListener("click", function () { /* демо: опрос по кнопке (FR-028) */ });
+
+  render();
+</script>
+</body>
+</html>

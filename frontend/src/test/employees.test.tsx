@@ -848,16 +848,18 @@ describe("Единый стиль «Резюме» (KON-167, Pre.Dev-67)", () =>
     expect(css).toContain("background-color: var(--field-bg); color: var(--text);"); // глобальный select (KON-168)
   });
 
-  it("модалка bench: роли - чипы в ряд с переносом, как мультивыбор статусов (Pre.Dev-68)", () => {
+  it("модалка bench: роли - чипы в ряд с переносом, как мультивыбор статусов (эталон KON-167 .rolechips)", () => {
     expect(rule(".bench-roles__list {")).toContain("flex-wrap: wrap");
-    expect(rule(".bench-roles__list {")).toContain("max-height: 220px");
+    expect(rule(".bench-roles__list {")).toContain("margin: 2px 0 0");
     expect(rule(".bench-roles .filter {")).toContain("margin: 0");
   });
 
-  it("модалка bench: невыделенные чипы ролей не перебиваются .modal button - фон --chip-bg (Pre.Dev-68, замечание QA)", () => {
-    // специфичность 0,2,0 против 0,1,1 у .modal button
-    expect(rule(".bench-roles .filter__item {")).toContain("background: var(--chip-bg)");
-    expect(rule(".bench-roles .filter__item {")).toContain("color: var(--chip-fg)");
+  it("модалка bench: невыделенные чипы ролей не перебиваются .modal button - фон --chip-bg (эталон .rolchip: padding 6px 14px, высота по строке)", () => {
+    // специфичность 0,2,1 (позже в файле) против .modal button:not(.dd-btn) 0,2,1
+    expect(rule(".bench-roles button.filter__item {")).toContain("background: var(--chip-bg)");
+    expect(rule(".bench-roles button.filter__item {")).toContain("color: var(--chip-fg)");
+    expect(rule(".bench-roles button.filter__item {")).toContain("padding: 6px 14px");
+    expect(rule(".bench-roles button.filter__item {")).toContain("height: auto");
     // hover и выбранное состояние не затронуты
     expect(rule(".filter__item:hover {")).toContain("border-color: var(--n-blue)");
     expect(rule(".filter--multi .filter__item[aria-pressed=\"true\"] {")).toContain("background: var(--n-tint-strong)");

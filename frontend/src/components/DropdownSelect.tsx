@@ -27,6 +27,8 @@ interface Props {
   size?: "34" | "36" | "pg";
   /** Ширина кнопки: например «100%» или «230px» (по умолчанию — по содержимому) */
   width?: string;
+  /** Растянуть кнопку на всю ширину контейнера (когда ширина задаёт CSS, а не проп) */
+  fill?: boolean;
 }
 
 // Шеврон dropdown — 11px, как в эталоне Pre.UX-21 (/dd, dd-btn .chev svg).
@@ -64,6 +66,7 @@ export default function DropdownSelect({
   title,
   size = "34",
   width,
+  fill = false,
 }: Props) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -149,7 +152,7 @@ export default function DropdownSelect({
 
   return (
     <div
-      className={`dd${size === "34" ? " dd-34" : size === "36" ? " dd-36" : " dd-pg"}`}
+      className={`dd${size === "34" ? " dd-34" : size === "36" ? " dd-36" : " dd-pg"}${fill || width ? " dd-full" : ""}`}
       ref={rootRef}
       style={width ? { width } : undefined}
     >

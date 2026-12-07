@@ -153,7 +153,7 @@ export default function BenchDialog({ mode, emp, isAdmin, hasMainCv, limits, dep
   );
 
   return (
-    <Modal title={title} wide size="note" meta={meta} footer={footer} closeLabel="Закрыть" closeDisabled={busy} onClose={() => !busy && onClose()}>
+    <Modal title={title} size="bench" meta={meta} footer={footer} onClose={() => !busy && onClose()}>
       <form className="bench-dlg" onSubmit={(e) => { e.preventDefault(); void doSave(); }}>
         <label htmlFor="bench-name">Имя</label>
         <input

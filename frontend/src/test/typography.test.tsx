@@ -68,8 +68,8 @@ describe("«Потребности» (Pre.Dev-69)", () => {
 });
 
 describe("Карточки кандидатов (Pre.Dev-69)", () => {
-  it("карточка: основной текст 14px/1.35", () => {
-    expect(rule(".cand-card {")).toContain("font-size: 14px");
+  it("карточка: основной текст 13px/1.35 (эталон KON-166 Pre.UX-19, обновление 04.12)", () => {
+    expect(rule(".cand-card {")).toContain("font-size: 13px");
     expect(rule(".cand-card {")).toContain("line-height: 1.35");
   });
 
@@ -133,13 +133,13 @@ describe("«Резюме» (Pre.Dev-69)", () => {
 });
 
 describe("Pre.Dev-70 (REW-71): правки UI по прод-скринам владельца", () => {
-  it("провайдеры LLM: «Изменить»/«Удалить» в одну строку, как .tlink прототипа KON-168", () => {
-    // Селектор усилен (0,4,1), чтобы перебить .llm-settings .group-card button.link (0,3,1) — QA Pre.Dev-70 1.1
-    expect(rule(".prov-acts {")).toContain("display: flex");
-    expect(rule(".prov-acts {")).toContain("gap: 12px");
+  it("провайдеры LLM: «Изменить»/«Удалить» в одну строку, как .tlink прототипа KON-168 (inline, 14px)", () => {
+    // Эталон .tlink KON-168: inline, padding 0, 14px, зазор 12px; без flex (иначе высота кнопки 34px вместо строки текста)
+    expect(rule(".prov-acts {")).toContain("white-space: nowrap");
+    expect(rule(".prov-acts button.link + button.link {")).toContain("margin-left: 12px");
     expect(rule(".llm-settings .group-card .prov-acts button.link {")).toContain("display: inline");
     expect(rule(".llm-settings .group-card .prov-acts button.link {")).toContain("padding: 0");
-    expect(rule(".llm-settings .group-card .prov-acts button.link {")).toContain("font-size: 13px");
+    expect(rule(".llm-settings .group-card .prov-acts button.link {")).toContain("font-size: 14px");
   });
 
   it("карточка дублей: обе части 13px/1.35 (левая как правая)", () => {

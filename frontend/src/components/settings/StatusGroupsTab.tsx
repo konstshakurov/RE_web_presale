@@ -232,7 +232,7 @@ function GroupCard({ group, choices, first, last, onMove, onRename, onDelete, on
           value={pick}
           placeholder="Выберите статус"
           size="34"
-          width="100%"
+          fill
           options={choices.map((s) => ({ value: s, label: s }))}
           onChange={(v) => setPick(v)}
         />

@@ -148,13 +148,11 @@ export default function SemanticSearch({ filters }: { filters: SearchFilters }) 
   return (
     <div className="semantic">
       <form className="semantic__form sa" onSubmit={onSubmit}>
-        <div className="sa__h">
+        <div className="sa__row">
           <HintLabel>
             <span id="semantic-q-label">Поиск по смыслу (LLM)</span>
             <MatchingInfo />
           </HintLabel>
-        </div>
-        <div className="sa__row">
           <input
             type="text"
             className="sem-in"

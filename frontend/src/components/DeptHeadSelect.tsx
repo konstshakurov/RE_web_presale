@@ -54,6 +54,7 @@ export default function DeptHeadSelect({ value, onChange, list, state, id = "dep
         title={disabled ? stub : deptHeadLabel(value, list)}
         size={field ? "36" : "34"}
         width={field ? undefined : "230px"}
+        fill={field}
         onChange={onChange}
       />
     </div>

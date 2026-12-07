@@ -1,7 +1,12 @@
 <!doctype html>
 <!--
   KON-168 (Pre.UX-18) · Экран «Настройки» в ЕДИНОМ стиле системы.
-  Раунд 4 (правка владельца 04.12.2026, унификация типографики по схеме
+  Раунд 5 (решение владельца 07.12.2026, Гейт 3.5 / Pre.UX-22): высота шапки возвращена
+  к 64px (было 56px по группе Б 03.12 — переопределено; как было в main до итерации).
+  Внутренние элементы шапки не растянуты — эталонные шрифты/паддинги сохранены; активная
+  вкладка — зазор 8px сверху (плашка 56px, = calc(64px-8px), как в CR-013/KON-135).
+  Календарный виджет в этом экране не задействован (спека — design/KON-166/decision_preux22.md).
+  Предыдущий раунд 4 (правка владельца 04.12.2026, унификация типографики по схеме
   KON-166/167 Pre.UX-19: основной текст/кнопки/строки таблиц/поля — 14px;
   второстепенные (подсказки, примечания, бейджи-счётчики) — 13px; переносящиеся
   текстовые блоки — line-height 1.35):
@@ -38,7 +43,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KON-168 · Настройки — единый стиль системы (раунд 7 — содержимое строк таблиц 14px, уточнение 03.12 вечер)</title>
+<title>KON-168 · Настройки — единый стиль системы (раунд 5 — шапка 64px, Pre.UX-22)</title>
 <style>
   /* ===== Токены: тёмная = «как сейчас» (FR-038: тёмная тема не меняется) ===== */
   :root {
@@ -84,10 +89,12 @@
   }
   .proto label { display:flex; gap:6px; align-items:center; }
 
-  /* ===== Каркас страницы (шапка — единая с KON-166/167) ===== */
+  /* ===== Каркас страницы (шапка — единая с KON-166/167) =====
+     Раунд 5 (решение владельца 07.12): высота шапки 64px — прежнее значение main
+     до итерации; группа Б 03.12 (56px) переопределена. Внутренние размеры — эталонные. */
   .page { width:1280px; margin:0 auto; }
   .topbar {
-    display:flex; align-items:stretch; height:56px; padding:0 24px;
+    display:flex; align-items:stretch; height:64px; padding:0 24px;
     background:var(--nav); gap:28px;
   }
   .brand { display:flex; align-items:center; gap:8px; }
@@ -321,7 +328,10 @@
   .dd-btn[aria-expanded="true"] .chev svg { transform:rotate(180deg); }
   .dd-btn:focus { outline:none; border-color:var(--n-blue); }
   .dd-btn:focus-visible { outline:2px solid var(--n-blue); outline-offset:1px; }
-  .dd-34 .dd-btn { height:34px; padding:0 30px 0 10px; }
+  /* Pre.UX-25 (решение владельца 07.12, вечер; эпик REW-72): паддинг справа 30px → 12px —
+     шеврон 13px от края (12px зазор + 1px рамка); промежуточные 16px на стенде
+     скорректированы владельцем. Для вкладок и модалок — тот же .dd-btn. */
+  .dd-34 .dd-btn { height:34px; padding:0 12px 0 10px; }
   .dd-btn[data-empty="true"] .dd-val { color:var(--muted); }
   .dd-list {
     position:absolute; top:calc(100% + 4px); left:0; z-index:90;
@@ -400,7 +410,7 @@
 <!-- Служебная панель прототипа — не часть интерфейса -->
 <div class="proto">
   <b>KON-168 · Прототип · Настройки</b>
-  <span class="dim">раунд 7 — содержимое строк таблиц 14px (уточнение 03.12 вечер)</span>
+  <span class="dim">раунд 5 — шапка 64px (Pre.UX-22; решение 07.12)</span>
   <span style="flex:1"></span>
   <label>Тема <select id="themeSel"><option value="light">светлая (А2)</option><option value="dark">тёмная</option></select></label>
   <label>Ширина <select id="wSel"><option value="1280">1280</option><option value="1024">1024</option></select></label>

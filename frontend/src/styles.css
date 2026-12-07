@@ -539,7 +539,7 @@ a { color: var(--n-blue); text-underline-offset: 2px; }
 .candidate-note { margin-top: 5px; white-space: pre-wrap; font-size: 13px; }
 /* Селект «LLM по умолчанию» блока кандидатов (эталон KON-166 .cands select): 14px,
    паддинг слева 8px (KON-166 .dd-34 — 8px, в отличие от 10px в KON-167/168) */
-.candidates-block .dd-34 .dd-btn { font-size: 14px; padding: 0 30px 0 8px; }
+.candidates-block .dd-34 .dd-btn { font-size: 14px; padding: 0 16px 0 8px; } /* Pre.Dev-91: padding-right 30→16 (решение владельца) */
 /* Кнопка «Резюме» в карточке кандидата (эталон .btn-sec): padding 0, высота ~19px */
 .needs .cand-card button.act { padding: 0; font-size: 14px; }
 .pct--none { background: var(--panel-2); color: var(--muted); border: 1px solid var(--border); }
@@ -990,9 +990,9 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 .dd-full > .dd-btn { width: 100%; }
 /* Вид кнопки = закрытый селект своего места (эталон): поля 34px (модалки, «Настройки»,
    паддинг 10px), поля фильтров «Резюме» 36px, пейджер — авто-высота (паддинг 5px) */
-.dd-34 .dd-btn { height: 34px; padding: 0 30px 0 10px; }
-.dd-36 .dd-btn { height: 36px; padding: 0 30px 0 10px; }
-.dd-pg .dd-btn { padding: 5px 30px 5px 8px; }
+.dd-34 .dd-btn { height: 34px; padding: 0 16px 0 10px; } /* Pre.Dev-91: шеврон прижат к краю (решение владельца 07.12: padding-right 30→16) */
+.dd-36 .dd-btn { height: 36px; padding: 0 16px 0 10px; } /* Pre.Dev-91: то же */
+.dd-pg .dd-btn { padding: 5px 16px 5px 8px; } /* Pre.Dev-91: то же */
 /* Плейсхолдер («Выберите статус» и пр.) — приглушённый текст кнопки, не опция списка */
 .dd-btn[data-empty="true"] .dd-val { color: var(--muted); }
 .dd-list { position: absolute; top: calc(100% + 4px); left: 0; z-index: 90; min-width: 100%; width: max-content; max-width: 300px; margin: 0; padding: 4px; list-style: none; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--modal-shadow); }

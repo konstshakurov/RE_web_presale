@@ -62,10 +62,10 @@ describe("шапка: стили (KON-135)", () => {
     return css.slice(start, css.indexOf("}", start));
   };
 
-  it("высота 56 (R-01, эталон Б-4, переопределяет CR-013), scroll-padding 56", () => {
-    expect(rule(".topbar")).toContain("height: 56px");
+  it("высота 64 (Pre.Dev-88, эталон Pre.UX-22; плашка активной вкладки 56px, зазор 8px), scroll-padding 64", () => {
+    expect(rule(".topbar")).toContain("height: 64px");
     expect(rule(".topbar")).toContain("gap: 28px");
-    expect(css).toContain("scroll-padding-top: 56px");
+    expect(css).toContain("scroll-padding-top: 64px");
     const bar = css.split("\n").filter((l) => l.startsWith(".topbar"));
     for (const l of bar) {
       expect(l).not.toMatch(/margin-bottom|transform|margin: -/);

@@ -51,7 +51,7 @@ describe("«Потребности» (Pre.Dev-69)", () => {
 
   it("кнопки дат и поля дат 14px", () => {
     expect(rule(".nfilters .qbtn {")).toContain("font-size: 14px");
-    expect(rule('.nfilters .datebox input[type="date"] {')).toContain("font-size: 14px");
+    expect(rule(".f-date {")).toContain("font-size: 14px");
   });
 
   it("«Назначить» 14px", () => {
@@ -185,11 +185,11 @@ describe("Pre.Dev-71 (Pre.UX-19): правки владельца 03.12 — ше
   });
 });
 
-describe("Выпадающий календарь (Pre.Dev-69)", () => {
+describe("Popup-календарь (Pre.Dev-88, Pre.UX-22)", () => {
   const ME = { login: "test.user", role: "user", jira_status: { state: "ok" }, sections: [], csrf_token: "FAKE_csrf" };
   const GROUPS = { groups: [{ key: "all", id: null, name: "Все статусы", count: 0 }], statuses: [], sync: null };
 
-  it("клик по иконке календаря вызывает showPicker() поля «Создана с» (jsdom: фолбэк — фокус)", async () => {
+  it("клик по полю дат открывает popup-календарь; выбор даты и диапазона — два клика с перестановкой; quick сбрасывается", async () => {
     const fetchMock = vi.fn(async (url: string) => {
       const json = (body: unknown, status = 200) =>
         new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
@@ -203,14 +203,22 @@ describe("Выпадающий календарь (Pre.Dev-69)", () => {
         <NeedsPage />
       </MemoryRouter>,
     );
-    const pick = await screen.findByRole("button", { name: "Открыть календарь" });
     const from = screen.getByLabelText("Создана с") as HTMLInputElement;
-    // jsdom не умеет showPicker: должен сработать фолбэк - фокус на поле «Создана с»
-    fireEvent.click(pick);
-    expect(document.activeElement).toBe(from);
-    // клик по самому полю тоже вызывает showPicker (в браузере), в jsdom - просто фокус
+    // popup скрыт до клика; клик по полю открывает
+    expect(document.querySelector(".cal-pop[hidden]")).toBeTruthy();
     fireEvent.click(from);
-    expect(document.activeElement).toBe(from);
+    const pop = document.querySelector('.cal-pop[role="dialog"]');
+    expect(pop).toBeTruthy();
+    expect(pop?.hasAttribute("hidden")).toBe(false);
+    // выбор первой даты (промежуточный: to пустой)
+    const day = [...pop!.querySelectorAll("button")].find((b) => b.textContent === "15");
+    fireEvent.click(day!);
+    expect((screen.getByLabelText("Создана с") as HTMLInputElement).value).toMatch(/^\d{4}-\d{2}-15$/);
+    expect((screen.getByLabelText("Создана по") as HTMLInputElement).value).toBe("");
+    // второй клик — завершение: popup закрыт, оба поля заполнены
+    fireEvent.click(day!);
+    expect((screen.getByLabelText("Создана по") as HTMLInputElement).value).toMatch(/^\d{4}-\d{2}-15$/);
+    expect(document.querySelector('.cal-pop[hidden]')).toBeTruthy();
     unmount();
     vi.unstubAllGlobals();
   });

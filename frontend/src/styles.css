@@ -540,6 +540,7 @@ a { color: var(--n-blue); text-underline-offset: 2px; }
 /* Селект «LLM по умолчанию» блока кандидатов (эталон KON-166 .cands select): 14px,
    паддинг слева 8px (KON-166 .dd-34 — 8px, в отличие от 10px в KON-167/168) */
 .candidates-block .dd-34 .dd-btn { font-size: 14px; padding: 0 12px 0 8px; } /* Pre.Dev-91: padding-right 30→16→12 (эталон Pre.UX-25) */
+.candidates-block button:not(.act):not(.btn-assign):not(.hint-btn).dd-btn { padding: 0 12px 0 8px; } /* эталон .cands .dd-btn (0 12px 0 8px): перебивает общее правило кнопок (строка 523) */
 /* Кнопка «Резюме» в карточке кандидата (эталон .btn-sec): padding 0, высота ~19px */
 .needs .cand-card button.act { padding: 0; font-size: 14px; }
 .pct--none { background: var(--panel-2); color: var(--muted); border: 1px solid var(--border); }
@@ -735,7 +736,7 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 .nsearch .clr:hover { color: var(--text); background: var(--panel-2); }
 .nsearch .clr:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* Блок фильтров «Потребности» (Pre.Dev-68): строка фильтров по эталону KON-166 раунд 9 — все поля 40px */
-.nfilters .nsearch input { height: 40px; font-size: 14px; padding: 0 36px; }
+.nfilters .nsearch input { height: 40px; box-sizing: border-box; font-size: 14px; padding: 0 36px; } /* border-box: эталон * {box-sizing} — иначе контейнер 68px вместо 66 */
 .nfilters .nsearch .lead { left: 12px; top: 12px; }
 .nfilters .nsearch .clr { right: 8px; top: 8px; }
 .nfilters .qbtn { height: 40px; font-size: 14px; }
@@ -754,7 +755,7 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
    поля (10ch, 14px) + разделитель; нативный date убран (отмена Pre.Dev-68), календарь — popup */
 .f-dates {
   display: inline-flex; align-items: center; gap: 8px; flex: none; cursor: pointer;
-  height: 40px; border: 1px solid var(--border); border-radius: 8px;
+  height: 40px; box-sizing: border-box; border: 1px solid var(--border); border-radius: 8px; /* border-box: эталон * {box-sizing} */
   background: var(--field-bg); padding: 0 12px; color: var(--muted);
 }
 .f-dates:focus-within { border-color: var(--n-blue); }
@@ -765,7 +766,7 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 .cal-wrap { position: relative; display: inline-flex; flex: none; }
 .cal-pop {
   position: absolute; top: calc(100% + 4px); left: 0; z-index: 90;
-  width: 272px; padding: 10px;
+  width: 272px; padding: 10px; box-sizing: border-box; /* border-box: эталон * {box-sizing} — иначе 294px вместо 272 */
   background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
   box-shadow: var(--modal-shadow);
 }
@@ -780,7 +781,6 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 .cal-nav:hover { background: var(--panel-2); color: var(--text); }
 .cal-nav:focus-visible { outline: 2px solid var(--n-blue); outline-offset: -2px; }
 .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
-.cal-grid .cal-dow { display: contents; }
 .cal-dow span {
   height: 24px; display: flex; align-items: center; justify-content: center;
   font-size: 13px; color: var(--muted); line-height: 1.35;

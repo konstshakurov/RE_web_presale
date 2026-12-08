@@ -1,4 +1,4 @@
-// Pre.Dev-91: проверка dd-btn padding-right 16px — шеврон от правого края 17px (16+1 бордер)
+// Pre.Dev-91: проверка dd-btn padding-right 12px — шеврон от правого края 13px (12+1 бордер)
 import { chromium } from "./e2e/node_modules/playwright-core/index.mjs";
 const EXE = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
 const BASE = "http://127.0.0.1:18080";
@@ -60,7 +60,7 @@ await page.screenshot({ path: `${OUT}/bench_modal_pad16.png` });
 console.log(JSON.stringify(rows, null, 1));
 let ok = true;
 for (const r of rows) {
-  const good = /\d+px 16px \d+px/.test(r.padding) && Math.abs(r.rightGap - 17) < 1.2 && r.chevW === 11 && r.chevCount === 1 && r.svgCount === 1;
+  const good = /\d+px 12px \d+px/.test(r.padding) && Math.abs(r.rightGap - 13) < 1.2 && r.chevW === 11 && r.chevCount === 1 && r.svgCount === 1;
   if (!good) { ok = false; console.log("MISMATCH", r.label, r.padding, r.rightGap); }
 }
 console.log(ok ? "PAD16 OK на всех кнопках" : "ЕСТЬ MISMATCH");

@@ -59,6 +59,59 @@ export const DD_BTN = (props) => [
 ];
 
 // ===== Потребности (KON-166 ↔ NeedsPage/NeedsTable) =====
+
+// ===== Сотрудники (KON-169 ↔ EmployeesPage, Pre.Dev-89) =====
+export const EMPLOYEES_PROTO = [
+  ...COMMON_PROTO,
+  P("panel", ".panel", ["padding", "borderRadius", "borderColor", "background", "boxShadow", "marginBottom"]),
+  P("filters_gap", ".filters", ["gap", "alignItems", "flexWrap"]),
+  P("flabel", ".field .flabel", ["fontSize", "color", "marginBottom", "lineHeight"]),
+  P("search_input", ".field input[type=search]", ["height", "width", "fontSize", "padding", "borderRadius", "backgroundColor", "borderColor"]),
+  P("ro_sel", ".field .dd-btn", ["height", "fontSize", "padding", "borderRadius", "backgroundColor", "borderColor", "justifyContent", "gap"]),
+  P("ro_dd_list", ".field .dd-list", ["minWidth", "padding", "borderRadius", "background", "borderColor", "boxShadow"]),
+  P("switchbox", ".switchbox", ["height", "alignItems"]),
+  P("count_line", ".count-line", ["fontSize", "color", "margin", "gap", "lineHeight"]),
+  P("cards", ".cards", ["gap", "gridTemplateColumns"]),
+  P("card", ".card", ["padding", "borderRadius", "background", "borderColor", "boxShadow", "fontSize", "lineHeight", "gap"]),
+  P("card_title", ".card__title", ["fontSize", "fontWeight", "lineHeight"]),
+  P("emp_roles", ".emp-roles", ["fontSize", "color", "lineHeight", "whiteSpace"]),
+  P("card_row_strong", ".card__row strong", ["fontWeight"]),
+  P("card_desc", ".card__desc", ["color", "webkitLineClamp"]),
+  P("card_actions", ".card__actions", ["flexWrap", "gap", "marginLeft"]),
+  P("act", ".card__actions .act", ["fontSize", "padding", "color", "gap", "lineHeight"]),
+];
+export const EMPLOYEES_STAND = [
+  ...COMMON_STAND,
+  P("panel", ".panel", ["padding", "borderRadius", "borderColor", "background", "boxShadow", "marginBottom"]),
+  P("filters_gap", ".filters", ["gap", "alignItems", "flexWrap"]),
+  P("flabel", ".field .flabel", ["fontSize", "color", "marginBottom", "lineHeight"]),
+  P("search_input", ".field input[type=search]", ["height", "width", "fontSize", "padding", "borderRadius", "backgroundColor", "borderColor"]),
+  P("ro_sel", ".field .dd-btn", ["height", "fontSize", "padding", "borderRadius", "backgroundColor", "borderColor", "justifyContent", "gap"]),
+  P("ro_dd_list", ".field .dd-list", ["minWidth", "padding", "borderRadius", "background", "borderColor", "boxShadow"]),
+  P("switchbox", ".switchbox", ["height", "alignItems"]),
+  P("count_line", ".count-line", ["fontSize", "color", "margin", "gap", "lineHeight"]),
+  P("cards", ".cards", ["gap", "gridTemplateColumns"]),
+  P("card", ".card", ["padding", "borderRadius", "background", "borderColor", "boxShadow", "fontSize", "lineHeight", "gap"]),
+  P("card_title", ".card__title", ["fontSize", "fontWeight", "lineHeight"]),
+  P("emp_roles", ".emp-roles", ["fontSize", "color", "lineHeight", "whiteSpace"]),
+  P("card_row_strong", ".card__row strong", ["fontWeight"]),
+  P("card_desc", ".card__desc", ["color", "webkitLineClamp"]),
+  P("card_actions", ".card__actions", ["flexWrap", "gap", "marginLeft"]),
+  P("act", ".card__actions .act", ["fontSize", "padding", "color", "gap", "lineHeight"]),
+];
+
+// ===== Popup-календарь дат Потребностей (Pre.Dev-88 ↔ KON-166 .cal-*) =====
+export const CAL_KEYS = [
+  P("fdates", ".f-dates", ["height", "padding", "gap", "borderRadius", "backgroundColor", "borderColor", "fontSize"]),
+  P("cal_pop", ".cal-pop", ["width", "padding", "borderRadius", "background", "borderColor", "boxShadow"]),
+  P("cal_title", ".cal-title", ["fontSize", "fontWeight"]),
+  P("cal_nav", ".cal-nav", ["width", "height", "borderRadius", "color"]),
+  P("cal_dow", ".cal-dow span", ["fontSize", "color", "height"]),
+  P("cal_day", ".cal-grid button:not(.out):not(.today):not(.sel)", ["height", "fontSize", "fontWeight", "borderRadius"]),
+  P("cal_today", ".cal-grid button.today", ["color", "fontWeight"]),
+  P("cal_sel", ".cal-grid button.sel", ["backgroundColor", "color", "fontWeight", "borderRadius"]),
+];
+
 export const NEEDS_PROTO = [
   ...COMMON_PROTO,
   P("chips", ".chips", ["gap", "margin"]),
@@ -133,9 +186,8 @@ export const NEEDS_STAND = [
   P("search_input", ".nfilters .nsearch input", ["height", "fontSize", "padding", "borderRadius", "backgroundColor", "borderColor", "color"]),
   P("search_lead", ".nfilters .nsearch .lead", ["left", "top", "color"]),
   P("search_clr", ".nfilters .nsearch .clr", ["right", "top", "width", "height", "color"]),
-  P("datebox", ".datebox", ["height", "padding", "gap", "borderRadius", "backgroundColor", "borderColor", "color"]),
-  P("date_pick", ".datebox .datebox__pick", ["width", "height", "color"]),
-  P("date_input", ".nfilters .datebox input[type=date]", ["fontSize", "width", "height", "backgroundColor", "padding"]),
+  P("datebox", ".f-dates", ["height", "padding", "gap", "borderRadius", "backgroundColor", "borderColor", "color"]), // Pre.Dev-88: эталон .f-dates
+  P("date_input", ".f-dates .f-date", ["fontSize", "width", "height", "backgroundColor", "padding"]), // Pre.Dev-88: текстовые поля
   P("quick", ".f-quick", ["gap"]),
   P("qbtn", ".qbtn", ["height", "padding", "fontSize", "fontWeight", "backgroundColor", "borderColor", "borderRadius", "color"]),
   P("qbtn_on", ".qbtn.on", ["background", "borderColor", "fontWeight", "color"]),

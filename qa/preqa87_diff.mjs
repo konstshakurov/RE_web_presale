@@ -3,20 +3,20 @@
 // элемента + rect-высоты/ширины контролей. Итог — qa/preqa72_diff.md. Не коммитится до приёмки.
 // Запуск из корня: node qa/preqa72_diff.mjs
 import { readFileSync, writeFileSync } from "node:fs";
-import { NEEDS_PROTO, NEEDS_STAND, RESUMES_PROTO, RESUMES_STAND, SETTINGS_PROTO, SETTINGS_STAND } from "./preqa72_spec.mjs";
+import { NEEDS_PROTO, NEEDS_STAND, RESUMES_PROTO, RESUMES_STAND, SETTINGS_PROTO, SETTINGS_STAND, EMPLOYEES_PROTO, EMPLOYEES_STAND, CAL_KEYS } from "./preqa72_spec.mjs";
 
 const proto = JSON.parse(readFileSync("qa/shots_qa_predev87/computed_proto.json", "utf8"));
 const stand = JSON.parse(readFileSync("qa/shots_qa_predev87/computed_stand.json", "utf8"));
 
 // карта: экран → ключ → список свойств (proto/stand спеки объединяются)
 const SPECMAP = {};
-for (const [screen, sp] of [["needs", [NEEDS_PROTO, NEEDS_STAND]], ["resumes", [RESUMES_PROTO, RESUMES_STAND]], ["settings", [SETTINGS_PROTO, SETTINGS_STAND]]]) {
+for (const [screen, sp] of [["needs", [NEEDS_PROTO, NEEDS_STAND, CAL_KEYS]], ["resumes", [RESUMES_PROTO, RESUMES_STAND]], ["settings", [SETTINGS_PROTO, SETTINGS_STAND]], ["employees", [EMPLOYEES_PROTO, EMPLOYEES_STAND]]]) {
   SPECMAP[screen] = {};
   for (const arr of sp) for (const item of arr) {
     SPECMAP[screen][item.key] = [...new Set([...(SPECMAP[screen][item.key] || []), ...(item.props || [])])];
   }
 }
-const screenOf = (dumpKey) => (dumpKey.startsWith("needs") ? "needs" : dumpKey.startsWith("resumes") ? "resumes" : "settings");
+const screenOf = (dumpKey) => (dumpKey.startsWith("needs") ? "needs" : dumpKey.startsWith("resumes") ? "resumes" : dumpKey.startsWith("employees") ? "employees" : "settings");
 
 const numLike = (v) => typeof v === "string" && /^-?\d/.test(v) && /px$/.test(v);
 const px = (v) => parseFloat(v);

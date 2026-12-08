@@ -9,7 +9,7 @@ import { chromium } from "./e2e/node_modules/playwright-core/index.mjs";
 import { mkdirSync, writeFileSync, existsSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
-import { NEEDS_PROTO, NEEDS_STAND, RESUMES_PROTO, RESUMES_STAND, SETTINGS_PROTO, SETTINGS_STAND } from "./preqa72_spec.mjs";
+import { NEEDS_PROTO, NEEDS_STAND, RESUMES_PROTO, RESUMES_STAND, SETTINGS_PROTO, SETTINGS_STAND, EMPLOYEES_PROTO, EMPLOYEES_STAND, CAL_KEYS } from "./preqa72_spec.mjs";
 
 const BASE = "http://127.0.0.1:18080";
 const OUT = "qa/shots_qa_predev87";
@@ -22,6 +22,7 @@ const SPECS = {
   needs: { proto: NEEDS_PROTO, stand: NEEDS_STAND },
   resumes: { proto: RESUMES_PROTO, stand: RESUMES_STAND },
   settings: { proto: SETTINGS_PROTO, stand: SETTINGS_STAND },
+  employees: { proto: EMPLOYEES_PROTO, stand: EMPLOYEES_STAND },
 };
 
 const THEMES = (process.env.P72_THEMES ?? "light,dark").split(",");
@@ -102,6 +103,7 @@ const PROTOS = [
   { id: "needs", kon: "KON-166" },
   { id: "resumes", kon: "KON-167" },
   { id: "settings", kon: "KON-168" },
+  { id: "employees", kon: "KON-169" },
 ];
 const SETTINGS_TABS = [["access", "Доступ"], ["groups", "Группы статусов"], ["llm", "LLM"], ["ros", "ROS"]];
 
@@ -142,6 +144,26 @@ for (const { id, kon } of PROTOS) {
           await page.screenshot({ path: `${OUT}/proto_${id}_${tag}.png`, fullPage: true });
           const d = await measure(page, SPECS[id].proto);
           protoDump[`${id}_${theme}_${w}`] = d;
+          if (id === "employees" && theme === "light" && w === 1280) {
+            // демо: открытый dropdown РО (как на стенде)
+            const dd = page.locator(".field .dd").first();
+            if ((await dd.count()) > 0) {
+              await dd.locator(".dd-btn").click();
+              await sleep(250);
+              await shotEl(page, dd, `${OUT}/proto_dd_employees_${tag}.png`);
+            }
+          }
+          if (id === "needs" && w === 1280) {
+            // Pre.Dev-88: открытый popup-календарь (эталон: cal-pop демо) — вливается в дамп тега
+            const cal = page.locator(".cal-pop");
+            if ((await cal.count()) > 0) {
+              const field = page.locator(".f-dates").first();
+              await field.click();
+              await sleep(250);
+              protoDump[`needs_${theme}_${w}`] = Object.assign(protoDump[`needs_${theme}_${w}`], await measure(page, CAL_KEYS));
+              await shotEl(page, page.locator(".cal-wrap").first(), `${OUT}/proto_cal_${tag}.png`);
+            }
+          }
           if (w === 1280 && theme === "light") {
             // демо: открытый dropdown эталона — скриншот пары
             const dd = page.locator(".dd").first();
@@ -214,6 +236,40 @@ for (const theme of THEMES) {
       await sleep(400);
       await page.screenshot({ path: `${OUT}/stand_needs_${tag}.png`, fullPage: true });
       standDump[`needs_${theme}_${w}`] = await measure(page, SPECS.needs.stand);
+      // Pre.Dev-88: открытый popup-календарь (клик по полю дат) — вливается в дамп тега
+      {
+        const safe = async (label, fn) => {
+          try {
+            await fn();
+          } catch (e) {
+            console.log("step fail:", label, String(e).slice(0, 140));
+            await page.keyboard.press("Escape").catch(() => {});
+            await sleep(300);
+          }
+        };
+        await safe("cal", async () => {
+          const field = page.locator(".f-dates").first();
+          await field.click();
+          await page.locator(".cal-pop[role=dialog]").waitFor({ timeout: 5000 });
+          // выбрать диапазон двумя кликами: первый не-out день и последний не-out день
+          // (в эталоне демо: 1–30 ноября — между кнопками tint/inrange, края sel)
+          const days = page.locator(".cal-grid:not(.cal-dow) button:not(.out)");
+          const n = await days.count();
+          if (n >= 2) {
+            await days.first().click();
+            await sleep(200);
+            await days.last().click();
+            await sleep(300);
+          }
+          // переоткрыть календарь с выбранным диапазоном (sel/tint/inrange видны)
+          await field.click();
+          await page.locator(".cal-pop[role=dialog]").waitFor({ timeout: 5000 });
+          standDump[`needs_${theme}_${w}`] = Object.assign(standDump[`needs_${theme}_${w}`], await measure(page, CAL_KEYS));
+          await shotEl(page, page.locator(".cal-wrap").first(), `${OUT}/stand_cal_${tag}.png`);
+          await page.keyboard.press("Escape");
+          await sleep(300);
+        });
+      }
       {
         // Устойчивые интерактивные шаги: сбой одного не валит тег, открытые меню закрываются
         const safe = async (label, fn) => {
@@ -333,6 +389,30 @@ for (const theme of THEMES) {
           });
         }
       }
+
+      // ===== Сотрудники (Pre.Dev-89, KON-169) =====
+      await page.goto(BASE + "/employees");
+      await page.locator(".cards .card").first().waitFor({ timeout: 30000 });
+      await sleep(600);
+      await page.screenshot({ path: `${OUT}/stand_employees_${tag}.png`, fullPage: true });
+      standDump[`employees_${theme}_${w}`] = await measure(page, SPECS.employees.stand);
+      const safeEmp = async (label, fn) => {
+        try {
+          await fn();
+        } catch (e) {
+          console.log("step fail:", label, String(e).slice(0, 140));
+          await page.keyboard.press("Escape").catch(() => {});
+          await sleep(300);
+        }
+      };
+      await safeEmp("emp-dd", async () => {
+        await page.locator(".field .dd").first().locator(".dd-btn").click();
+        await sleep(250);
+        standDump[`employees_${theme}_${w}`] = Object.assign(standDump[`employees_${theme}_${w}`], await measure(page, [{ key: "ro_dd_list", sel: ".field .dd-list", props: ["minWidth", "padding", "borderRadius", "background", "borderColor", "boxShadow"] }]));
+        await shotEl(page, page.locator(".field .dd").first(), `${OUT}/stand_dd_employees_${tag}.png`);
+        await page.keyboard.press("Escape");
+        await sleep(300);
+      });
 
       // ===== Настройки: вкладки по очереди =====
       await page.goto(BASE + "/settings");

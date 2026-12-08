@@ -54,12 +54,6 @@ export default function DateRangeCalendar({ from, to, onPick, onFrom }: Props) {
   useEffect(() => {
     if (to !== lastTo.current) { setDraftTo(to); lastTo.current = to; }
   }, [to]);
-  const emit = (f: string, t: string) => {
-    const vf = /^\d{4}-\d{2}-\d{2}$/.test(f) ? f : "";
-    const vt = /^\d{4}-\d{2}-\d{2}$/.test(t) ? t : "";
-    onFrom(vf);
-    onPick(vf, vt);
-  };
   const wrapRef = useRef<HTMLDivElement>(null);
   const fieldRef = useRef<HTMLDivElement>(null);
 
@@ -212,10 +206,10 @@ export default function DateRangeCalendar({ from, to, onPick, onFrom }: Props) {
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m4.5 3 3.5 3-3.5 3" /></svg>
           </button>
         </div>
-        <div className="cal-grid">
-          {WEEKDAYS.map((w) => <span key={w} className="cal-dow">{w}</span>)}
-          {cells}
+        <div className="cal-grid cal-dow" aria-hidden="true">
+          {WEEKDAYS.map((w) => <span key={w}>{w}</span>)}
         </div>
+        <div className="cal-grid">{cells}</div>
       </div>
     </div>
   );

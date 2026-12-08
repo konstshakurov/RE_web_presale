@@ -855,6 +855,7 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 .fld select { height: 34px; font: inherit; }
 .toolbar .fld input[type="search"] { width: 220px; max-width: 100%; padding: 0 10px; cursor: text; }
 .fld .dd { width: 230px; max-width: 100%; }
+.panel .field .dd { width: 230px; max-width: 100%; } /* РО «Сотрудники» (KON-169: .dd-btn width 230); .panel — только их панель фильтров */
 .fld select:disabled { opacity: 0.6; }
 .fld input:focus-visible, .fld select:focus-visible, .linkbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .switchbox { height: 34px; display: flex; align-items: center; }

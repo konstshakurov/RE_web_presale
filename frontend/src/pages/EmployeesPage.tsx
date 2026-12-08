@@ -77,7 +77,7 @@ export default function EmployeesPage() {
               onChange={(e) => patchFilters({ search: e.target.value })}
             />
           </label>
-          <DeptHeadSelect value={filters.deptHead} onChange={(deptHead) => patchFilters({ deptHead })} list={dh.list} state={dh.state} />
+          <DeptHeadSelect value={filters.deptHead} onChange={(deptHead) => patchFilters({ deptHead })} list={dh.list} state={dh.state} field />
           <div className="switchbox">
             <Switch label="Уволенные" checked={filters.showFired} onChange={(e) => patchFilters({ showFired: e.target.checked })} />
           </div>

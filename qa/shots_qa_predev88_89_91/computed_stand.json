@@ -2223,119 +2223,11 @@
   },
   "menu": {
    "sel": ".menu",
-   "found": true,
-   "rect": {
-    "w": 172,
-    "h": 46.9
-   },
-   "css": {
-    "minWidth": "160px",
-    "padding": "5px",
-    "borderRadius": "10px",
-    "background": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
-    "borderColor": "rgb(221, 227, 234)",
-    "boxShadow": "rgba(16, 24, 40, 0.16) 0px 10px 30px 0px",
-    "fontSize": "14px",
-    "fontWeight": "450",
-    "lineHeight": "18.9px",
-    "color": "rgb(30, 41, 59)",
-    "backgroundColor": "rgb(255, 255, 255)",
-    "borderTopWidth": "1px",
-    "borderBottomWidth": "1px",
-    "margin": "0px",
-    "gap": "normal",
-    "display": "block",
-    "alignItems": "normal",
-    "justifyContent": "normal",
-    "letterSpacing": "normal",
-    "whiteSpace": "normal",
-    "textDecorationLine": "none",
-    "textUnderlineOffset": "auto",
-    "opacity": "1",
-    "gridTemplateColumns": "none",
-    "appearance": "none",
-    "backgroundPosition": "0% 0%",
-    "verticalAlign": "baseline",
-    "textAlign": "start",
-    "textOverflow": "clip",
-    "height": "34.8906px",
-    "width": "160px",
-    "marginTop": "0px",
-    "borderTopLeftRadius": "10px",
-    "left": "-144px",
-    "top": "32px",
-    "right": "0px",
-    "marginLeft": "0px",
-    "maxWidth": "none",
-    "flexWrap": "nowrap",
-    "rowGap": "normal",
-    "columnGap": "normal",
-    "paddingLeft": "5px",
-    "border": "1px solid rgb(221, 227, 234)",
-    "minHeight": "0px",
-    "borderStyle": "solid",
-    "maxHeight": "none",
-    "borderBottomColor": "rgb(221, 227, 234)"
-   },
-   "text": "ROS"
+   "found": false
   },
   "menu_item": {
    "sel": ".menu .menu__item",
-   "found": true,
-   "rect": {
-    "w": 160,
-    "h": 34.9
-   },
-   "css": {
-    "fontSize": "14px",
-    "padding": "8px 10px",
-    "borderRadius": "6px",
-    "color": "rgb(30, 41, 59)",
-    "gap": "10px",
-    "fontWeight": "450",
-    "lineHeight": "18.9px",
-    "backgroundColor": "rgba(0, 0, 0, 0)",
-    "borderColor": "rgb(30, 41, 59)",
-    "borderTopWidth": "0px",
-    "borderBottomWidth": "0px",
-    "margin": "0px",
-    "display": "flex",
-    "alignItems": "center",
-    "justifyContent": "normal",
-    "boxShadow": "none",
-    "letterSpacing": "normal",
-    "whiteSpace": "normal",
-    "textDecorationLine": "none",
-    "textUnderlineOffset": "auto",
-    "opacity": "1",
-    "gridTemplateColumns": "none",
-    "appearance": "auto",
-    "backgroundPosition": "0% 0%",
-    "verticalAlign": "baseline",
-    "textAlign": "left",
-    "textOverflow": "clip",
-    "height": "34.8906px",
-    "width": "160px",
-    "marginTop": "0px",
-    "borderTopLeftRadius": "6px",
-    "left": "auto",
-    "top": "auto",
-    "right": "auto",
-    "marginLeft": "0px",
-    "minWidth": "0px",
-    "maxWidth": "none",
-    "flexWrap": "nowrap",
-    "rowGap": "10px",
-    "columnGap": "10px",
-    "paddingLeft": "10px",
-    "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
-    "border": "0px none rgb(30, 41, 59)",
-    "minHeight": "0px",
-    "borderStyle": "none",
-    "maxHeight": "none",
-    "borderBottomColor": "rgb(30, 41, 59)"
-   },
-   "text": "ROS"
+   "found": false
   },
   "pager": {
    "sel": ".pager--page",
@@ -3589,7 +3481,7 @@
     "maxHeight": "none",
     "borderBottomColor": "rgb(221, 227, 234)"
    },
-   "text": "Ноябрь 2026ПнВтСрЧтПтСбВс26272829303112345678910111213141516"
+   "text": "Октябрь 2026ПнВтСрЧтПтСбВс2829301234567891011121314151617181"
   },
   "cal_title": {
    "sel": ".cal-title",
@@ -3647,7 +3539,7 @@
     "maxHeight": "none",
     "borderBottomColor": "rgb(30, 41, 59)"
    },
-   "text": "Ноябрь 2026"
+   "text": "Октябрь 2026"
   },
   "cal_nav": {
    "sel": ".cal-nav",
@@ -3776,10 +3668,10 @@
     "height": "30px",
     "fontSize": "14px",
     "fontWeight": "450",
-    "borderRadius": "0px",
+    "borderRadius": "6px",
     "lineHeight": "18.9px",
     "color": "rgb(30, 41, 59)",
-    "backgroundColor": "rgb(232, 240, 253)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
     "borderColor": "rgb(30, 41, 59)",
     "borderTopWidth": "0px",
     "borderBottomWidth": "0px",
@@ -3803,7 +3695,7 @@
     "textOverflow": "clip",
     "width": "34px",
     "marginTop": "0px",
-    "borderTopLeftRadius": "0px",
+    "borderTopLeftRadius": "6px",
     "left": "auto",
     "top": "auto",
     "right": "auto",
@@ -3814,14 +3706,14 @@
     "rowGap": "normal",
     "columnGap": "normal",
     "paddingLeft": "0px",
-    "background": "rgb(232, 240, 253) none repeat scroll 0% 0% / auto padding-box border-box",
+    "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
     "border": "0px none rgb(30, 41, 59)",
     "minHeight": "auto",
     "borderStyle": "none",
     "maxHeight": "none",
     "borderBottomColor": "rgb(30, 41, 59)"
    },
-   "text": "2"
+   "text": "1"
   },
   "cal_today": {
    "sel": ".cal-grid button.today",
@@ -3883,181 +3775,7 @@
     "maxHeight": "none",
     "borderBottomColor": "rgb(26, 102, 217)"
    },
-   "text": "1"
-  },
-  "cands_dd_list": {
-   "sel": ".candidates-block .dd-list",
-   "found": true,
-   "rect": {
-    "w": 191.5,
-    "h": 146
-   },
-   "css": {
-    "minWidth": "100%",
-    "padding": "4px",
-    "borderRadius": "8px",
-    "background": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
-    "borderColor": "rgb(221, 227, 234)",
-    "boxShadow": "rgba(16, 24, 40, 0.16) 0px 10px 30px 0px",
-    "fontSize": "13px",
-    "fontWeight": "450",
-    "lineHeight": "17.55px",
-    "color": "rgb(30, 41, 59)",
-    "backgroundColor": "rgb(255, 255, 255)",
-    "borderTopWidth": "1px",
-    "borderBottomWidth": "1px",
-    "margin": "0px",
-    "gap": "normal",
-    "display": "block",
-    "alignItems": "normal",
-    "justifyContent": "normal",
-    "letterSpacing": "normal",
-    "whiteSpace": "normal",
-    "textDecorationLine": "none",
-    "textUnderlineOffset": "auto",
-    "opacity": "1",
-    "gridTemplateColumns": "none",
-    "appearance": "none",
-    "backgroundPosition": "0% 0%",
-    "verticalAlign": "baseline",
-    "textAlign": "start",
-    "textOverflow": "clip",
-    "height": "146px",
-    "width": "191.484px",
-    "marginTop": "0px",
-    "borderTopLeftRadius": "8px",
-    "left": "0px",
-    "top": "38px",
-    "right": "-25.9531px",
-    "marginLeft": "0px",
-    "maxWidth": "300px",
-    "flexWrap": "nowrap",
-    "rowGap": "normal",
-    "columnGap": "normal",
-    "paddingLeft": "4px",
-    "border": "1px solid rgb(221, 227, 234)",
-    "minHeight": "0px",
-    "borderStyle": "solid",
-    "maxHeight": "none",
-    "borderBottomColor": "rgb(221, 227, 234)"
-   },
-   "text": "LLM по умолчаниюКорпоративная QwenQwen (внутренняя)fake-qwen"
-  },
-  "cands_dd_opt": {
-   "sel": ".candidates-block .dd-opt",
-   "found": true,
-   "rect": {
-    "w": 181.5,
-    "h": 34
-   },
-   "css": {
-    "fontSize": "14px",
-    "minHeight": "34px",
-    "padding": "6px 10px",
-    "color": "rgb(26, 102, 217)",
-    "fontWeight": "450",
-    "lineHeight": "18.9px",
-    "backgroundColor": "rgb(216, 230, 251)",
-    "borderColor": "rgb(26, 102, 217)",
-    "borderTopWidth": "0px",
-    "borderBottomWidth": "0px",
-    "borderRadius": "6px",
-    "margin": "0px",
-    "gap": "8px",
-    "display": "flex",
-    "alignItems": "center",
-    "justifyContent": "normal",
-    "boxShadow": "none",
-    "letterSpacing": "normal",
-    "whiteSpace": "nowrap",
-    "textDecorationLine": "none",
-    "textUnderlineOffset": "auto",
-    "opacity": "1",
-    "gridTemplateColumns": "none",
-    "appearance": "none",
-    "backgroundPosition": "0% 0%",
-    "verticalAlign": "baseline",
-    "textAlign": "start",
-    "textOverflow": "clip",
-    "height": "34px",
-    "width": "181.484px",
-    "marginTop": "0px",
-    "borderTopLeftRadius": "6px",
-    "left": "auto",
-    "top": "auto",
-    "right": "auto",
-    "marginLeft": "0px",
-    "minWidth": "0px",
-    "maxWidth": "none",
-    "flexWrap": "nowrap",
-    "rowGap": "8px",
-    "columnGap": "8px",
-    "paddingLeft": "10px",
-    "background": "rgb(216, 230, 251) none repeat scroll 0% 0% / auto padding-box border-box",
-    "border": "0px none rgb(26, 102, 217)",
-    "borderStyle": "none",
-    "maxHeight": "none",
-    "borderBottomColor": "rgb(26, 102, 217)"
-   },
-   "text": "LLM по умолчанию"
-  },
-  "cands_dd_opt_sel": {
-   "sel": ".candidates-block .dd-opt[aria-selected=\"true\"]",
-   "found": true,
-   "rect": {
-    "w": 181.5,
-    "h": 34
-   },
-   "css": {
-    "backgroundColor": "rgb(216, 230, 251)",
-    "color": "rgb(26, 102, 217)",
-    "fontWeight": "450",
-    "fontSize": "14px",
-    "lineHeight": "18.9px",
-    "borderColor": "rgb(26, 102, 217)",
-    "borderTopWidth": "0px",
-    "borderBottomWidth": "0px",
-    "borderRadius": "6px",
-    "padding": "6px 10px",
-    "margin": "0px",
-    "gap": "8px",
-    "display": "flex",
-    "alignItems": "center",
-    "justifyContent": "normal",
-    "boxShadow": "none",
-    "letterSpacing": "normal",
-    "whiteSpace": "nowrap",
-    "textDecorationLine": "none",
-    "textUnderlineOffset": "auto",
-    "opacity": "1",
-    "gridTemplateColumns": "none",
-    "appearance": "none",
-    "backgroundPosition": "0% 0%",
-    "verticalAlign": "baseline",
-    "textAlign": "start",
-    "textOverflow": "clip",
-    "height": "34px",
-    "width": "181.484px",
-    "marginTop": "0px",
-    "borderTopLeftRadius": "6px",
-    "left": "auto",
-    "top": "auto",
-    "right": "auto",
-    "marginLeft": "0px",
-    "minWidth": "0px",
-    "maxWidth": "none",
-    "flexWrap": "nowrap",
-    "rowGap": "8px",
-    "columnGap": "8px",
-    "paddingLeft": "10px",
-    "background": "rgb(216, 230, 251) none repeat scroll 0% 0% / auto padding-box border-box",
-    "border": "0px none rgb(26, 102, 217)",
-    "minHeight": "34px",
-    "borderStyle": "none",
-    "maxHeight": "none",
-    "borderBottomColor": "rgb(26, 102, 217)"
-   },
-   "text": "LLM по умолчанию"
+   "text": "27"
   }
  },
  "resumes_light_1280": {
@@ -8672,7 +8390,7 @@
    "found": true,
    "rect": {
     "w": 1280,
-    "h": 1607.9
+    "h": 1598.4
    },
    "css": {
     "padding": "0px 24px 32px",
@@ -8702,7 +8420,7 @@
     "verticalAlign": "baseline",
     "textAlign": "start",
     "textOverflow": "clip",
-    "height": "1575.91px",
+    "height": "1566.41px",
     "width": "1232px",
     "marginTop": "0px",
     "borderTopLeftRadius": "0px",
@@ -9484,7 +9202,7 @@
    "found": true,
    "rect": {
     "w": 1232,
-    "h": 122.1
+    "h": 112.6
    },
    "css": {
     "padding": "14px",
@@ -9516,7 +9234,7 @@
     "verticalAlign": "baseline",
     "textAlign": "start",
     "textOverflow": "clip",
-    "height": "92.0781px",
+    "height": "82.5781px",
     "width": "1202px",
     "marginTop": "0px",
     "borderTopLeftRadius": "12px",
@@ -9543,7 +9261,7 @@
    "found": true,
    "rect": {
     "w": 1202,
-    "h": 92.1
+    "h": 82.6
    },
    "css": {
     "gap": "12px 16px",
@@ -9574,7 +9292,7 @@
     "verticalAlign": "baseline",
     "textAlign": "start",
     "textOverflow": "clip",
-    "height": "92.0781px",
+    "height": "82.5781px",
     "width": "1202px",
     "marginTop": "0px",
     "borderTopLeftRadius": "0px",
@@ -9648,7 +9366,7 @@
     "paddingLeft": "0px",
     "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
     "border": "0px none rgb(90, 106, 127)",
-    "minHeight": "auto",
+    "minHeight": "0px",
     "borderStyle": "none",
     "maxHeight": "none",
     "borderBottomColor": "rgb(90, 106, 127)"
@@ -25986,7 +25704,7 @@
    "found": true,
    "rect": {
     "w": 1024,
-    "h": 1638.2
+    "h": 1617.3
    },
    "css": {
     "padding": "0px 24px 32px",
@@ -26016,7 +25734,7 @@
     "verticalAlign": "baseline",
     "textAlign": "start",
     "textOverflow": "clip",
-    "height": "1606.16px",
+    "height": "1585.3px",
     "width": "976px",
     "marginTop": "0px",
     "borderTopLeftRadius": "0px",
@@ -26566,7 +26284,7 @@
    "found": true,
    "rect": {
     "w": 976,
-    "h": 46.2
+    "h": 34.8
    },
    "css": {
     "margin": "22px 0px 14px",
@@ -26596,7 +26314,7 @@
     "verticalAlign": "baseline",
     "textAlign": "start",
     "textOverflow": "clip",
-    "height": "46.1562px",
+    "height": "34.7969px",
     "width": "976px",
     "marginTop": "22px",
     "borderTopLeftRadius": "0px",
@@ -26798,7 +26516,7 @@
    "found": true,
    "rect": {
     "w": 976,
-    "h": 122.1
+    "h": 112.6
    },
    "css": {
     "padding": "14px",
@@ -26830,7 +26548,7 @@
     "verticalAlign": "baseline",
     "textAlign": "start",
     "textOverflow": "clip",
-    "height": "92.0781px",
+    "height": "82.5781px",
     "width": "946px",
     "marginTop": "0px",
     "borderTopLeftRadius": "12px",
@@ -26857,7 +26575,7 @@
    "found": true,
    "rect": {
     "w": 946,
-    "h": 92.1
+    "h": 82.6
    },
    "css": {
     "gap": "12px 16px",
@@ -26888,7 +26606,7 @@
     "verticalAlign": "baseline",
     "textAlign": "start",
     "textOverflow": "clip",
-    "height": "92.0781px",
+    "height": "82.5781px",
     "width": "946px",
     "marginTop": "0px",
     "borderTopLeftRadius": "0px",
@@ -26962,7 +26680,7 @@
     "paddingLeft": "0px",
     "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
     "border": "0px none rgb(90, 106, 127)",
-    "minHeight": "auto",
+    "minHeight": "0px",
     "borderStyle": "none",
     "maxHeight": "none",
     "borderBottomColor": "rgb(90, 106, 127)"
@@ -43300,7 +43018,7 @@
    "found": true,
    "rect": {
     "w": 1920,
-    "h": 1060
+    "h": 1050.5
    },
    "css": {
     "padding": "0px 24px 32px",
@@ -43330,7 +43048,7 @@
     "verticalAlign": "baseline",
     "textAlign": "start",
     "textOverflow": "clip",
-    "height": "1027.98px",
+    "height": "1018.48px",
     "width": "1872px",
     "marginTop": "0px",
     "borderTopLeftRadius": "0px",
@@ -44112,7 +43830,7 @@
    "found": true,
    "rect": {
     "w": 1872,
-    "h": 122.1
+    "h": 112.6
    },
    "css": {
     "padding": "14px",
@@ -44144,7 +43862,7 @@
     "verticalAlign": "baseline",
     "textAlign": "start",
     "textOverflow": "clip",
-    "height": "92.0781px",
+    "height": "82.5781px",
     "width": "1842px",
     "marginTop": "0px",
     "borderTopLeftRadius": "12px",
@@ -44171,7 +43889,7 @@
    "found": true,
    "rect": {
     "w": 1842,
-    "h": 92.1
+    "h": 82.6
    },
    "css": {
     "gap": "12px 16px",
@@ -44202,7 +43920,7 @@
     "verticalAlign": "baseline",
     "textAlign": "start",
     "textOverflow": "clip",
-    "height": "92.0781px",
+    "height": "82.5781px",
     "width": "1842px",
     "marginTop": "0px",
     "borderTopLeftRadius": "0px",
@@ -44276,7 +43994,7 @@
     "paddingLeft": "0px",
     "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
     "border": "0px none rgb(90, 106, 127)",
-    "minHeight": "auto",
+    "minHeight": "0px",
     "borderStyle": "none",
     "maxHeight": "none",
     "borderBottomColor": "rgb(90, 106, 127)"
@@ -54165,11 +53883,119 @@
   },
   "menu": {
    "sel": ".menu",
-   "found": false
+   "found": true,
+   "rect": {
+    "w": 172,
+    "h": 46.9
+   },
+   "css": {
+    "minWidth": "160px",
+    "padding": "5px",
+    "borderRadius": "10px",
+    "background": "rgb(27, 34, 43) none repeat scroll 0% 0% / auto padding-box border-box",
+    "borderColor": "rgb(50, 63, 75)",
+    "boxShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+    "fontSize": "14px",
+    "fontWeight": "450",
+    "lineHeight": "18.9px",
+    "color": "rgb(228, 231, 235)",
+    "backgroundColor": "rgb(27, 34, 43)",
+    "borderTopWidth": "1px",
+    "borderBottomWidth": "1px",
+    "margin": "0px",
+    "gap": "normal",
+    "display": "block",
+    "alignItems": "normal",
+    "justifyContent": "normal",
+    "letterSpacing": "normal",
+    "whiteSpace": "normal",
+    "textDecorationLine": "none",
+    "textUnderlineOffset": "auto",
+    "opacity": "1",
+    "gridTemplateColumns": "none",
+    "appearance": "none",
+    "backgroundPosition": "0% 0%",
+    "verticalAlign": "baseline",
+    "textAlign": "start",
+    "textOverflow": "clip",
+    "height": "34.8906px",
+    "width": "160px",
+    "marginTop": "0px",
+    "borderTopLeftRadius": "10px",
+    "left": "-144px",
+    "top": "32px",
+    "right": "0px",
+    "marginLeft": "0px",
+    "maxWidth": "none",
+    "flexWrap": "nowrap",
+    "rowGap": "normal",
+    "columnGap": "normal",
+    "paddingLeft": "5px",
+    "border": "1px solid rgb(50, 63, 75)",
+    "minHeight": "0px",
+    "borderStyle": "solid",
+    "maxHeight": "none",
+    "borderBottomColor": "rgb(50, 63, 75)"
+   },
+   "text": "ROS"
   },
   "menu_item": {
    "sel": ".menu .menu__item",
-   "found": false
+   "found": true,
+   "rect": {
+    "w": 160,
+    "h": 34.9
+   },
+   "css": {
+    "fontSize": "14px",
+    "padding": "8px 10px",
+    "borderRadius": "6px",
+    "color": "rgb(228, 231, 235)",
+    "gap": "10px",
+    "fontWeight": "450",
+    "lineHeight": "18.9px",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderColor": "rgb(228, 231, 235)",
+    "borderTopWidth": "0px",
+    "borderBottomWidth": "0px",
+    "margin": "0px",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "normal",
+    "boxShadow": "none",
+    "letterSpacing": "normal",
+    "whiteSpace": "normal",
+    "textDecorationLine": "none",
+    "textUnderlineOffset": "auto",
+    "opacity": "1",
+    "gridTemplateColumns": "none",
+    "appearance": "auto",
+    "backgroundPosition": "0% 0%",
+    "verticalAlign": "baseline",
+    "textAlign": "left",
+    "textOverflow": "clip",
+    "height": "34.8906px",
+    "width": "160px",
+    "marginTop": "0px",
+    "borderTopLeftRadius": "6px",
+    "left": "auto",
+    "top": "auto",
+    "right": "auto",
+    "marginLeft": "0px",
+    "minWidth": "0px",
+    "maxWidth": "none",
+    "flexWrap": "nowrap",
+    "rowGap": "10px",
+    "columnGap": "10px",
+    "paddingLeft": "10px",
+    "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+    "border": "0px none rgb(228, 231, 235)",
+    "minHeight": "0px",
+    "borderStyle": "none",
+    "maxHeight": "none",
+    "borderBottomColor": "rgb(228, 231, 235)"
+   },
+   "text": "ROS"
   },
   "pager": {
    "sel": ".pager--page",
@@ -54705,7 +54531,7 @@
     "height": "34px",
     "padding": "0px 12px 0px 8px",
     "borderRadius": "8px",
-    "backgroundColor": "rgb(27, 34, 43)",
+    "backgroundColor": "rgb(35, 44, 55)",
     "borderColor": "rgb(50, 63, 75)",
     "fontWeight": "450",
     "lineHeight": "18.9px",
@@ -54742,7 +54568,7 @@
     "rowGap": "8px",
     "columnGap": "8px",
     "paddingLeft": "8px",
-    "background": "rgb(27, 34, 43) none repeat scroll 0% 0% / auto padding-box border-box",
+    "background": "rgb(35, 44, 55) none repeat scroll 0% 0% / auto padding-box border-box",
     "border": "1px solid rgb(50, 63, 75)",
     "minHeight": "0px",
     "borderStyle": "solid",
@@ -55423,7 +55249,7 @@
     "maxHeight": "none",
     "borderBottomColor": "rgb(50, 63, 75)"
    },
-   "text": "Октябрь 2026ПнВтСрЧтПтСбВс2829301234567891011121314151617181"
+   "text": "Ноябрь 2026ПнВтСрЧтПтСбВс26272829303112345678910111213141516"
   },
   "cal_title": {
    "sel": ".cal-title",
@@ -55481,7 +55307,7 @@
     "maxHeight": "none",
     "borderBottomColor": "rgb(228, 231, 235)"
    },
-   "text": "Октябрь 2026"
+   "text": "Ноябрь 2026"
   },
   "cal_nav": {
    "sel": ".cal-nav",
@@ -55610,7 +55436,7 @@
     "height": "30px",
     "fontSize": "14px",
     "fontWeight": "450",
-    "borderRadius": "6px",
+    "borderRadius": "0px",
     "lineHeight": "18.9px",
     "color": "rgb(228, 231, 235)",
     "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -55637,7 +55463,7 @@
     "textOverflow": "clip",
     "width": "34px",
     "marginTop": "0px",
-    "borderTopLeftRadius": "6px",
+    "borderTopLeftRadius": "0px",
     "left": "auto",
     "top": "auto",
     "right": "auto",
@@ -55655,7 +55481,7 @@
     "maxHeight": "none",
     "borderBottomColor": "rgb(228, 231, 235)"
    },
-   "text": "1"
+   "text": "2"
   },
   "cal_today": {
    "sel": ".cal-grid button.today",
@@ -55717,7 +55543,181 @@
     "maxHeight": "none",
     "borderBottomColor": "rgb(62, 142, 247)"
    },
-   "text": "27"
+   "text": "1"
+  },
+  "cands_dd_list": {
+   "sel": ".candidates-block .dd-list",
+   "found": true,
+   "rect": {
+    "w": 191.5,
+    "h": 146
+   },
+   "css": {
+    "minWidth": "100%",
+    "padding": "4px",
+    "borderRadius": "8px",
+    "background": "rgb(27, 34, 43) none repeat scroll 0% 0% / auto padding-box border-box",
+    "borderColor": "rgb(50, 63, 75)",
+    "boxShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+    "fontSize": "13px",
+    "fontWeight": "450",
+    "lineHeight": "17.55px",
+    "color": "rgb(228, 231, 235)",
+    "backgroundColor": "rgb(27, 34, 43)",
+    "borderTopWidth": "1px",
+    "borderBottomWidth": "1px",
+    "margin": "0px",
+    "gap": "normal",
+    "display": "block",
+    "alignItems": "normal",
+    "justifyContent": "normal",
+    "letterSpacing": "normal",
+    "whiteSpace": "normal",
+    "textDecorationLine": "none",
+    "textUnderlineOffset": "auto",
+    "opacity": "1",
+    "gridTemplateColumns": "none",
+    "appearance": "none",
+    "backgroundPosition": "0% 0%",
+    "verticalAlign": "baseline",
+    "textAlign": "start",
+    "textOverflow": "clip",
+    "height": "146px",
+    "width": "191.484px",
+    "marginTop": "0px",
+    "borderTopLeftRadius": "8px",
+    "left": "0px",
+    "top": "38px",
+    "right": "-25.9531px",
+    "marginLeft": "0px",
+    "maxWidth": "300px",
+    "flexWrap": "nowrap",
+    "rowGap": "normal",
+    "columnGap": "normal",
+    "paddingLeft": "4px",
+    "border": "1px solid rgb(50, 63, 75)",
+    "minHeight": "0px",
+    "borderStyle": "solid",
+    "maxHeight": "none",
+    "borderBottomColor": "rgb(50, 63, 75)"
+   },
+   "text": "LLM по умолчаниюКорпоративная QwenQwen (внутренняя)fake-qwen"
+  },
+  "cands_dd_opt": {
+   "sel": ".candidates-block .dd-opt",
+   "found": true,
+   "rect": {
+    "w": 181.5,
+    "h": 34
+   },
+   "css": {
+    "fontSize": "14px",
+    "minHeight": "34px",
+    "padding": "6px 10px",
+    "color": "rgb(62, 142, 247)",
+    "fontWeight": "450",
+    "lineHeight": "18.9px",
+    "backgroundColor": "rgb(35, 44, 55)",
+    "borderColor": "rgb(62, 142, 247)",
+    "borderTopWidth": "0px",
+    "borderBottomWidth": "0px",
+    "borderRadius": "6px",
+    "margin": "0px",
+    "gap": "8px",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "normal",
+    "boxShadow": "none",
+    "letterSpacing": "normal",
+    "whiteSpace": "nowrap",
+    "textDecorationLine": "none",
+    "textUnderlineOffset": "auto",
+    "opacity": "1",
+    "gridTemplateColumns": "none",
+    "appearance": "none",
+    "backgroundPosition": "0% 0%",
+    "verticalAlign": "baseline",
+    "textAlign": "start",
+    "textOverflow": "clip",
+    "height": "34px",
+    "width": "181.484px",
+    "marginTop": "0px",
+    "borderTopLeftRadius": "6px",
+    "left": "auto",
+    "top": "auto",
+    "right": "auto",
+    "marginLeft": "0px",
+    "minWidth": "0px",
+    "maxWidth": "none",
+    "flexWrap": "nowrap",
+    "rowGap": "8px",
+    "columnGap": "8px",
+    "paddingLeft": "10px",
+    "background": "rgb(35, 44, 55) none repeat scroll 0% 0% / auto padding-box border-box",
+    "border": "0px none rgb(62, 142, 247)",
+    "borderStyle": "none",
+    "maxHeight": "none",
+    "borderBottomColor": "rgb(62, 142, 247)"
+   },
+   "text": "LLM по умолчанию"
+  },
+  "cands_dd_opt_sel": {
+   "sel": ".candidates-block .dd-opt[aria-selected=\"true\"]",
+   "found": true,
+   "rect": {
+    "w": 181.5,
+    "h": 34
+   },
+   "css": {
+    "backgroundColor": "rgb(35, 44, 55)",
+    "color": "rgb(62, 142, 247)",
+    "fontWeight": "450",
+    "fontSize": "14px",
+    "lineHeight": "18.9px",
+    "borderColor": "rgb(62, 142, 247)",
+    "borderTopWidth": "0px",
+    "borderBottomWidth": "0px",
+    "borderRadius": "6px",
+    "padding": "6px 10px",
+    "margin": "0px",
+    "gap": "8px",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "normal",
+    "boxShadow": "none",
+    "letterSpacing": "normal",
+    "whiteSpace": "nowrap",
+    "textDecorationLine": "none",
+    "textUnderlineOffset": "auto",
+    "opacity": "1",
+    "gridTemplateColumns": "none",
+    "appearance": "none",
+    "backgroundPosition": "0% 0%",
+    "verticalAlign": "baseline",
+    "textAlign": "start",
+    "textOverflow": "clip",
+    "height": "34px",
+    "width": "181.484px",
+    "marginTop": "0px",
+    "borderTopLeftRadius": "6px",
+    "left": "auto",
+    "top": "auto",
+    "right": "auto",
+    "marginLeft": "0px",
+    "minWidth": "0px",
+    "maxWidth": "none",
+    "flexWrap": "nowrap",
+    "rowGap": "8px",
+    "columnGap": "8px",
+    "paddingLeft": "10px",
+    "background": "rgb(35, 44, 55) none repeat scroll 0% 0% / auto padding-box border-box",
+    "border": "0px none rgb(62, 142, 247)",
+    "minHeight": "34px",
+    "borderStyle": "none",
+    "maxHeight": "none",
+    "borderBottomColor": "rgb(62, 142, 247)"
+   },
+   "text": "LLM по умолчанию"
   }
  },
  "resumes_dark_1280": {
@@ -60332,7 +60332,7 @@
    "found": true,
    "rect": {
     "w": 1280,
-    "h": 1607.9
+    "h": 1598.4
    },
    "css": {
     "padding": "0px 24px 32px",
@@ -60362,7 +60362,7 @@
     "verticalAlign": "baseline",
     "textAlign": "start",
     "textOverflow": "clip",
-    "height": "1575.91px",
+    "height": "1566.41px",
     "width": "1232px",
     "marginTop": "0px",
     "borderTopLeftRadius": "0px",
@@ -61144,7 +61144,7 @@
    "found": true,
    "rect": {
     "w": 1232,
-    "h": 122.1
+    "h": 112.6
    },
    "css": {
     "padding": "14px",
@@ -61176,7 +61176,7 @@
     "verticalAlign": "baseline",
     "textAlign": "start",
     "textOverflow": "clip",
-    "height": "92.0781px",
+    "height": "82.5781px",
     "width": "1202px",
     "marginTop": "0px",
     "borderTopLeftRadius": "12px",
@@ -61203,7 +61203,7 @@
    "found": true,
    "rect": {
     "w": 1202,
-    "h": 92.1
+    "h": 82.6
    },
    "css": {
     "gap": "12px 16px",
@@ -61234,7 +61234,7 @@
     "verticalAlign": "baseline",
     "textAlign": "start",
     "textOverflow": "clip",
-    "height": "92.0781px",
+    "height": "82.5781px",
     "width": "1202px",
     "marginTop": "0px",
     "borderTopLeftRadius": "0px",
@@ -61308,7 +61308,7 @@
     "paddingLeft": "0px",
     "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
     "border": "0px none rgb(154, 165, 177)",
-    "minHeight": "auto",
+    "minHeight": "0px",
     "borderStyle": "none",
     "maxHeight": "none",
     "borderBottomColor": "rgb(154, 165, 177)"
@@ -71845,7 +71845,7 @@
     "height": "34px",
     "padding": "0px 12px 0px 8px",
     "borderRadius": "8px",
-    "backgroundColor": "rgb(27, 34, 43)",
+    "backgroundColor": "rgb(35, 44, 55)",
     "borderColor": "rgb(50, 63, 75)",
     "fontWeight": "450",
     "lineHeight": "18.9px",
@@ -71882,7 +71882,7 @@
     "rowGap": "8px",
     "columnGap": "8px",
     "paddingLeft": "8px",
-    "background": "rgb(27, 34, 43) none repeat scroll 0% 0% / auto padding-box border-box",
+    "background": "rgb(35, 44, 55) none repeat scroll 0% 0% / auto padding-box border-box",
     "border": "1px solid rgb(50, 63, 75)",
     "minHeight": "0px",
     "borderStyle": "solid",
@@ -77646,7 +77646,7 @@
    "found": true,
    "rect": {
     "w": 1024,
-    "h": 1626.8
+    "h": 1628.7
    },
    "css": {
     "padding": "0px 24px 32px",
@@ -77676,7 +77676,7 @@
     "verticalAlign": "baseline",
     "textAlign": "start",
     "textOverflow": "clip",
-    "height": "1594.8px",
+    "height": "1596.66px",
     "width": "976px",
     "marginTop": "0px",
     "borderTopLeftRadius": "0px",
@@ -78226,7 +78226,7 @@
    "found": true,
    "rect": {
     "w": 976,
-    "h": 34.8
+    "h": 46.2
    },
    "css": {
     "margin": "22px 0px 14px",
@@ -78256,7 +78256,7 @@
     "verticalAlign": "baseline",
     "textAlign": "start",
     "textOverflow": "clip",
-    "height": "34.7969px",
+    "height": "46.1562px",
     "width": "976px",
     "marginTop": "22px",
     "borderTopLeftRadius": "0px",
@@ -78458,7 +78458,7 @@
    "found": true,
    "rect": {
     "w": 976,
-    "h": 122.1
+    "h": 112.6
    },
    "css": {
     "padding": "14px",
@@ -78490,7 +78490,7 @@
     "verticalAlign": "baseline",
     "textAlign": "start",
     "textOverflow": "clip",
-    "height": "92.0781px",
+    "height": "82.5781px",
     "width": "946px",
     "marginTop": "0px",
     "borderTopLeftRadius": "12px",
@@ -78517,7 +78517,7 @@
    "found": true,
    "rect": {
     "w": 946,
-    "h": 92.1
+    "h": 82.6
    },
    "css": {
     "gap": "12px 16px",
@@ -78548,7 +78548,7 @@
     "verticalAlign": "baseline",
     "textAlign": "start",
     "textOverflow": "clip",
-    "height": "92.0781px",
+    "height": "82.5781px",
     "width": "946px",
     "marginTop": "0px",
     "borderTopLeftRadius": "0px",
@@ -78622,7 +78622,7 @@
     "paddingLeft": "0px",
     "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
     "border": "0px none rgb(154, 165, 177)",
-    "minHeight": "auto",
+    "minHeight": "0px",
     "borderStyle": "none",
     "maxHeight": "none",
     "borderBottomColor": "rgb(154, 165, 177)"
@@ -88511,11 +88511,119 @@
   },
   "menu": {
    "sel": ".menu",
-   "found": false
+   "found": true,
+   "rect": {
+    "w": 172,
+    "h": 46.9
+   },
+   "css": {
+    "minWidth": "160px",
+    "padding": "5px",
+    "borderRadius": "10px",
+    "background": "rgb(27, 34, 43) none repeat scroll 0% 0% / auto padding-box border-box",
+    "borderColor": "rgb(50, 63, 75)",
+    "boxShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+    "fontSize": "14px",
+    "fontWeight": "450",
+    "lineHeight": "18.9px",
+    "color": "rgb(228, 231, 235)",
+    "backgroundColor": "rgb(27, 34, 43)",
+    "borderTopWidth": "1px",
+    "borderBottomWidth": "1px",
+    "margin": "0px",
+    "gap": "normal",
+    "display": "block",
+    "alignItems": "normal",
+    "justifyContent": "normal",
+    "letterSpacing": "normal",
+    "whiteSpace": "normal",
+    "textDecorationLine": "none",
+    "textUnderlineOffset": "auto",
+    "opacity": "1",
+    "gridTemplateColumns": "none",
+    "appearance": "none",
+    "backgroundPosition": "0% 0%",
+    "verticalAlign": "baseline",
+    "textAlign": "start",
+    "textOverflow": "clip",
+    "height": "34.8906px",
+    "width": "160px",
+    "marginTop": "0px",
+    "borderTopLeftRadius": "10px",
+    "left": "-144px",
+    "top": "32px",
+    "right": "0px",
+    "marginLeft": "0px",
+    "maxWidth": "none",
+    "flexWrap": "nowrap",
+    "rowGap": "normal",
+    "columnGap": "normal",
+    "paddingLeft": "5px",
+    "border": "1px solid rgb(50, 63, 75)",
+    "minHeight": "0px",
+    "borderStyle": "solid",
+    "maxHeight": "none",
+    "borderBottomColor": "rgb(50, 63, 75)"
+   },
+   "text": "ROS"
   },
   "menu_item": {
    "sel": ".menu .menu__item",
-   "found": false
+   "found": true,
+   "rect": {
+    "w": 160,
+    "h": 34.9
+   },
+   "css": {
+    "fontSize": "14px",
+    "padding": "8px 10px",
+    "borderRadius": "6px",
+    "color": "rgb(228, 231, 235)",
+    "gap": "10px",
+    "fontWeight": "450",
+    "lineHeight": "18.9px",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderColor": "rgb(228, 231, 235)",
+    "borderTopWidth": "0px",
+    "borderBottomWidth": "0px",
+    "margin": "0px",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "normal",
+    "boxShadow": "none",
+    "letterSpacing": "normal",
+    "whiteSpace": "normal",
+    "textDecorationLine": "none",
+    "textUnderlineOffset": "auto",
+    "opacity": "1",
+    "gridTemplateColumns": "none",
+    "appearance": "auto",
+    "backgroundPosition": "0% 0%",
+    "verticalAlign": "baseline",
+    "textAlign": "left",
+    "textOverflow": "clip",
+    "height": "34.8906px",
+    "width": "160px",
+    "marginTop": "0px",
+    "borderTopLeftRadius": "6px",
+    "left": "auto",
+    "top": "auto",
+    "right": "auto",
+    "marginLeft": "0px",
+    "minWidth": "0px",
+    "maxWidth": "none",
+    "flexWrap": "nowrap",
+    "rowGap": "10px",
+    "columnGap": "10px",
+    "paddingLeft": "10px",
+    "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+    "border": "0px none rgb(228, 231, 235)",
+    "minHeight": "0px",
+    "borderStyle": "none",
+    "maxHeight": "none",
+    "borderBottomColor": "rgb(228, 231, 235)"
+   },
+   "text": "ROS"
   },
   "pager": {
    "sel": ".pager--page",
@@ -89051,7 +89159,7 @@
     "height": "34px",
     "padding": "0px 12px 0px 8px",
     "borderRadius": "8px",
-    "backgroundColor": "rgb(27, 34, 43)",
+    "backgroundColor": "rgb(35, 44, 55)",
     "borderColor": "rgb(50, 63, 75)",
     "fontWeight": "450",
     "lineHeight": "18.9px",
@@ -89088,7 +89196,7 @@
     "rowGap": "8px",
     "columnGap": "8px",
     "paddingLeft": "8px",
-    "background": "rgb(27, 34, 43) none repeat scroll 0% 0% / auto padding-box border-box",
+    "background": "rgb(35, 44, 55) none repeat scroll 0% 0% / auto padding-box border-box",
     "border": "1px solid rgb(50, 63, 75)",
     "minHeight": "0px",
     "borderStyle": "solid",
@@ -89769,7 +89877,7 @@
     "maxHeight": "none",
     "borderBottomColor": "rgb(50, 63, 75)"
    },
-   "text": "Октябрь 2026ПнВтСрЧтПтСбВс2829301234567891011121314151617181"
+   "text": "Ноябрь 2026ПнВтСрЧтПтСбВс26272829303112345678910111213141516"
   },
   "cal_title": {
    "sel": ".cal-title",
@@ -89827,7 +89935,7 @@
     "maxHeight": "none",
     "borderBottomColor": "rgb(228, 231, 235)"
    },
-   "text": "Октябрь 2026"
+   "text": "Ноябрь 2026"
   },
   "cal_nav": {
    "sel": ".cal-nav",
@@ -89956,7 +90064,7 @@
     "height": "30px",
     "fontSize": "14px",
     "fontWeight": "450",
-    "borderRadius": "6px",
+    "borderRadius": "0px",
     "lineHeight": "18.9px",
     "color": "rgb(228, 231, 235)",
     "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -89983,7 +90091,7 @@
     "textOverflow": "clip",
     "width": "34px",
     "marginTop": "0px",
-    "borderTopLeftRadius": "6px",
+    "borderTopLeftRadius": "0px",
     "left": "auto",
     "top": "auto",
     "right": "auto",
@@ -90001,7 +90109,7 @@
     "maxHeight": "none",
     "borderBottomColor": "rgb(228, 231, 235)"
    },
-   "text": "1"
+   "text": "2"
   },
   "cal_today": {
    "sel": ".cal-grid button.today",
@@ -90063,7 +90171,181 @@
     "maxHeight": "none",
     "borderBottomColor": "rgb(62, 142, 247)"
    },
-   "text": "27"
+   "text": "1"
+  },
+  "cands_dd_list": {
+   "sel": ".candidates-block .dd-list",
+   "found": true,
+   "rect": {
+    "w": 191.5,
+    "h": 146
+   },
+   "css": {
+    "minWidth": "100%",
+    "padding": "4px",
+    "borderRadius": "8px",
+    "background": "rgb(27, 34, 43) none repeat scroll 0% 0% / auto padding-box border-box",
+    "borderColor": "rgb(50, 63, 75)",
+    "boxShadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+    "fontSize": "13px",
+    "fontWeight": "450",
+    "lineHeight": "17.55px",
+    "color": "rgb(228, 231, 235)",
+    "backgroundColor": "rgb(27, 34, 43)",
+    "borderTopWidth": "1px",
+    "borderBottomWidth": "1px",
+    "margin": "0px",
+    "gap": "normal",
+    "display": "block",
+    "alignItems": "normal",
+    "justifyContent": "normal",
+    "letterSpacing": "normal",
+    "whiteSpace": "normal",
+    "textDecorationLine": "none",
+    "textUnderlineOffset": "auto",
+    "opacity": "1",
+    "gridTemplateColumns": "none",
+    "appearance": "none",
+    "backgroundPosition": "0% 0%",
+    "verticalAlign": "baseline",
+    "textAlign": "start",
+    "textOverflow": "clip",
+    "height": "146px",
+    "width": "191.484px",
+    "marginTop": "0px",
+    "borderTopLeftRadius": "8px",
+    "left": "0px",
+    "top": "38px",
+    "right": "-25.9531px",
+    "marginLeft": "0px",
+    "maxWidth": "300px",
+    "flexWrap": "nowrap",
+    "rowGap": "normal",
+    "columnGap": "normal",
+    "paddingLeft": "4px",
+    "border": "1px solid rgb(50, 63, 75)",
+    "minHeight": "0px",
+    "borderStyle": "solid",
+    "maxHeight": "none",
+    "borderBottomColor": "rgb(50, 63, 75)"
+   },
+   "text": "LLM по умолчаниюКорпоративная QwenQwen (внутренняя)fake-qwen"
+  },
+  "cands_dd_opt": {
+   "sel": ".candidates-block .dd-opt",
+   "found": true,
+   "rect": {
+    "w": 181.5,
+    "h": 34
+   },
+   "css": {
+    "fontSize": "14px",
+    "minHeight": "34px",
+    "padding": "6px 10px",
+    "color": "rgb(62, 142, 247)",
+    "fontWeight": "450",
+    "lineHeight": "18.9px",
+    "backgroundColor": "rgb(35, 44, 55)",
+    "borderColor": "rgb(62, 142, 247)",
+    "borderTopWidth": "0px",
+    "borderBottomWidth": "0px",
+    "borderRadius": "6px",
+    "margin": "0px",
+    "gap": "8px",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "normal",
+    "boxShadow": "none",
+    "letterSpacing": "normal",
+    "whiteSpace": "nowrap",
+    "textDecorationLine": "none",
+    "textUnderlineOffset": "auto",
+    "opacity": "1",
+    "gridTemplateColumns": "none",
+    "appearance": "none",
+    "backgroundPosition": "0% 0%",
+    "verticalAlign": "baseline",
+    "textAlign": "start",
+    "textOverflow": "clip",
+    "height": "34px",
+    "width": "181.484px",
+    "marginTop": "0px",
+    "borderTopLeftRadius": "6px",
+    "left": "auto",
+    "top": "auto",
+    "right": "auto",
+    "marginLeft": "0px",
+    "minWidth": "0px",
+    "maxWidth": "none",
+    "flexWrap": "nowrap",
+    "rowGap": "8px",
+    "columnGap": "8px",
+    "paddingLeft": "10px",
+    "background": "rgb(35, 44, 55) none repeat scroll 0% 0% / auto padding-box border-box",
+    "border": "0px none rgb(62, 142, 247)",
+    "borderStyle": "none",
+    "maxHeight": "none",
+    "borderBottomColor": "rgb(62, 142, 247)"
+   },
+   "text": "LLM по умолчанию"
+  },
+  "cands_dd_opt_sel": {
+   "sel": ".candidates-block .dd-opt[aria-selected=\"true\"]",
+   "found": true,
+   "rect": {
+    "w": 181.5,
+    "h": 34
+   },
+   "css": {
+    "backgroundColor": "rgb(35, 44, 55)",
+    "color": "rgb(62, 142, 247)",
+    "fontWeight": "450",
+    "fontSize": "14px",
+    "lineHeight": "18.9px",
+    "borderColor": "rgb(62, 142, 247)",
+    "borderTopWidth": "0px",
+    "borderBottomWidth": "0px",
+    "borderRadius": "6px",
+    "padding": "6px 10px",
+    "margin": "0px",
+    "gap": "8px",
+    "display": "flex",
+    "alignItems": "center",
+    "justifyContent": "normal",
+    "boxShadow": "none",
+    "letterSpacing": "normal",
+    "whiteSpace": "nowrap",
+    "textDecorationLine": "none",
+    "textUnderlineOffset": "auto",
+    "opacity": "1",
+    "gridTemplateColumns": "none",
+    "appearance": "none",
+    "backgroundPosition": "0% 0%",
+    "verticalAlign": "baseline",
+    "textAlign": "start",
+    "textOverflow": "clip",
+    "height": "34px",
+    "width": "181.484px",
+    "marginTop": "0px",
+    "borderTopLeftRadius": "6px",
+    "left": "auto",
+    "top": "auto",
+    "right": "auto",
+    "marginLeft": "0px",
+    "minWidth": "0px",
+    "maxWidth": "none",
+    "flexWrap": "nowrap",
+    "rowGap": "8px",
+    "columnGap": "8px",
+    "paddingLeft": "10px",
+    "background": "rgb(35, 44, 55) none repeat scroll 0% 0% / auto padding-box border-box",
+    "border": "0px none rgb(62, 142, 247)",
+    "minHeight": "34px",
+    "borderStyle": "none",
+    "maxHeight": "none",
+    "borderBottomColor": "rgb(62, 142, 247)"
+   },
+   "text": "LLM по умолчанию"
   }
  },
  "resumes_dark_1920": {
@@ -94678,7 +94960,7 @@
    "found": true,
    "rect": {
     "w": 1920,
-    "h": 1060
+    "h": 1050.5
    },
    "css": {
     "padding": "0px 24px 32px",
@@ -94708,7 +94990,7 @@
     "verticalAlign": "baseline",
     "textAlign": "start",
     "textOverflow": "clip",
-    "height": "1027.98px",
+    "height": "1018.48px",
     "width": "1872px",
     "marginTop": "0px",
     "borderTopLeftRadius": "0px",
@@ -95490,7 +95772,7 @@
    "found": true,
    "rect": {
     "w": 1872,
-    "h": 122.1
+    "h": 112.6
    },
    "css": {
     "padding": "14px",
@@ -95522,7 +95804,7 @@
     "verticalAlign": "baseline",
     "textAlign": "start",
     "textOverflow": "clip",
-    "height": "92.0781px",
+    "height": "82.5781px",
     "width": "1842px",
     "marginTop": "0px",
     "borderTopLeftRadius": "12px",
@@ -95549,7 +95831,7 @@
    "found": true,
    "rect": {
     "w": 1842,
-    "h": 92.1
+    "h": 82.6
    },
    "css": {
     "gap": "12px 16px",
@@ -95580,7 +95862,7 @@
     "verticalAlign": "baseline",
     "textAlign": "start",
     "textOverflow": "clip",
-    "height": "92.0781px",
+    "height": "82.5781px",
     "width": "1842px",
     "marginTop": "0px",
     "borderTopLeftRadius": "0px",
@@ -95654,7 +95936,7 @@
     "paddingLeft": "0px",
     "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
     "border": "0px none rgb(154, 165, 177)",
-    "minHeight": "auto",
+    "minHeight": "0px",
     "borderStyle": "none",
     "maxHeight": "none",
     "borderBottomColor": "rgb(154, 165, 177)"

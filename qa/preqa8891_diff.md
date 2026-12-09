@@ -2,7 +2,7 @@
 
 
 
-Всего расхождений свойств: **419**
+Всего расхождений свойств: **420**
 
 
 
@@ -26,17 +26,10 @@
   - `ширина,px`: прототип = `165.5`, стенд = `161.7`
 - **client** (proto: `.client-link` · stand: `.client-link`)
   - `ширина,px`: прототип = `67.3`, стенд = `103.4`
-- **menu** (proto: `.menu` · stand: `.menu`)
-  - `высота,px`: прототип = `81.8`, стенд = `46.9`
-  - `ширина,px`: прототип = `160`, стенд = `172`
-- **menu_item** (proto: `.menu button` · stand: `.menu .menu__item`)
-  - `ширина,px`: прототип = `148`, стенд = `160`
 - **cands_h3** (proto: `.cands-head h3` · stand: `.candidates-block__head strong`)
   - `ширина,px`: прототип = `161.1`, стенд = `228.5`
 - **cands_calc** (proto: `.cands-head .calc` · stand: `.candidates-block__calc`)
   - `ширина,px`: прототип = `466.8`, стенд = `382.6`
-- **cands_dd_list** (proto: `.cands .dd-list` · stand: `.candidates-block .dd-list`)
-  - `высота,px`: прототип = `112`, стенд = `146`
 - **pct** (proto: `.pct` · stand: `.pct`)
   - `background-color`: прототип = `rgb(201, 239, 220)`, стенд = `rgb(244, 199, 195)`
   - `color`: прототип = `rgb(11, 92, 62)`, стенд = `rgb(143, 29, 20)`
@@ -45,6 +38,8 @@
   - `ширина,px`: прототип = `86.4`, стенд = `70.9`
 - **rules_h3** (proto: `.rules-head h3` · stand: `.rules-head h3`)
   - `ширина,px`: прототип = `195.1`, стенд = `237.6`
+- **cal_day** (proto: `.cal-grid button:not(.out):not(.today):not(.sel)` · stand: `.cal-grid button:not(.out):not(.today):not(.sel)`)
+  - `border-radius`: прототип = `0px`, стенд = `6px`
 
 
 ### needs_light_1024
@@ -146,12 +141,17 @@
   - `ширина,px`: прототип = `165.5`, стенд = `161.7`
 - **client** (proto: `.client-link` · stand: `.client-link`)
   - `ширина,px`: прототип = `67.3`, стенд = `103.4`
+- **menu** (proto: `.menu` · stand: `.menu`)
+  - `высота,px`: прототип = `81.8`, стенд = `46.9`
+  - `ширина,px`: прототип = `160`, стенд = `172`
+- **menu_item** (proto: `.menu button` · stand: `.menu .menu__item`)
+  - `ширина,px`: прототип = `148`, стенд = `160`
 - **cands_h3** (proto: `.cands-head h3` · stand: `.candidates-block__head strong`)
   - `ширина,px`: прототип = `161.1`, стенд = `228.5`
 - **cands_calc** (proto: `.cands-head .calc` · stand: `.candidates-block__calc`)
   - `ширина,px`: прототип = `466.8`, стенд = `382.6`
-- **cands_sel** (proto: `.cands .dd-btn` · stand: `.candidates-block .dd-btn`)
-  - `background-color`: прототип = `rgb(35, 44, 55)`, стенд = `rgb(27, 34, 43)`
+- **cands_dd_list** (proto: `.cands .dd-list` · stand: `.candidates-block .dd-list`)
+  - `высота,px`: прототип = `112`, стенд = `146`
 - **pct** (proto: `.pct` · stand: `.pct`)
   - `background-color`: прототип = `rgb(201, 239, 220)`, стенд = `rgb(244, 199, 195)`
   - `color`: прототип = `rgb(11, 92, 62)`, стенд = `rgb(143, 29, 20)`
@@ -160,8 +160,6 @@
   - `ширина,px`: прототип = `86.4`, стенд = `70.9`
 - **rules_h3** (proto: `.rules-head h3` · stand: `.rules-head h3`)
   - `ширина,px`: прототип = `195.1`, стенд = `237.6`
-- **cal_day** (proto: `.cal-grid button:not(.out):not(.today):not(.sel)` · stand: `.cal-grid button:not(.out):not(.today):not(.sel)`)
-  - `border-radius`: прототип = `0px`, стенд = `6px`
 
 
 ### needs_dark_1024
@@ -190,8 +188,6 @@
   - `ширина,px`: прототип = `161.1`, стенд = `228.5`
 - **cands_calc** (proto: `.cands-head .calc` · stand: `.candidates-block__calc`)
   - `ширина,px`: прототип = `466.8`, стенд = `382.6`
-- **cands_sel** (proto: `.cands .dd-btn` · stand: `.candidates-block .dd-btn`)
-  - `background-color`: прототип = `rgb(35, 44, 55)`, стенд = `rgb(27, 34, 43)`
 - **cands_dd_list** (proto: `.cands .dd-list` · stand: `.candidates-block .dd-list`)
   - `высота,px`: прототип = `112`, стенд = `146`
 - **pct** (proto: `.pct` · stand: `.pct`)
@@ -221,12 +217,17 @@
   - `ширина,px`: прототип = `165.5`, стенд = `161.7`
 - **client** (proto: `.client-link` · stand: `.client-link`)
   - `ширина,px`: прототип = `67.3`, стенд = `103.4`
+- **menu** (proto: `.menu` · stand: `.menu`)
+  - `высота,px`: прототип = `81.8`, стенд = `46.9`
+  - `ширина,px`: прототип = `160`, стенд = `172`
+- **menu_item** (proto: `.menu button` · stand: `.menu .menu__item`)
+  - `ширина,px`: прототип = `148`, стенд = `160`
 - **cands_h3** (proto: `.cands-head h3` · stand: `.candidates-block__head strong`)
   - `ширина,px`: прототип = `161.1`, стенд = `228.5`
 - **cands_calc** (proto: `.cands-head .calc` · stand: `.candidates-block__calc`)
   - `ширина,px`: прототип = `466.8`, стенд = `382.6`
-- **cands_sel** (proto: `.cands .dd-btn` · stand: `.candidates-block .dd-btn`)
-  - `background-color`: прототип = `rgb(35, 44, 55)`, стенд = `rgb(27, 34, 43)`
+- **cands_dd_list** (proto: `.cands .dd-list` · stand: `.candidates-block .dd-list`)
+  - `высота,px`: прототип = `112`, стенд = `146`
 - **pct** (proto: `.pct` · stand: `.pct`)
   - `background-color`: прототип = `rgb(201, 239, 220)`, стенд = `rgb(244, 199, 195)`
   - `color`: прототип = `rgb(11, 92, 62)`, стенд = `rgb(143, 29, 20)`
@@ -848,8 +849,6 @@
   - `ширина,px`: прототип = `421.4`, стенд = `639.6`
 - **topuser** (proto: `.topuser` · stand: `.topbar__user`)
   - `ширина,px`: прототип = `208.9`, стенд = `170.8`
-- **page_head** (proto: `.page-head` · stand: `.page-head`)
-  - `высота,px`: прототип = `34.8`, стенд = `46.2`
 - **flabel** (proto: `.field .flabel` · stand: `.field .flabel`)
   - `ширина,px`: прототип = `230`, стенд = `240`
 - **cards** (proto: `.cards` · stand: `.cards`)
@@ -897,6 +896,8 @@
   - `ширина,px`: прототип = `421.4`, стенд = `639.6`
 - **topuser** (proto: `.topuser` · stand: `.topbar__user`)
   - `ширина,px`: прототип = `208.9`, стенд = `170.8`
+- **page_head** (proto: `.page-head` · stand: `.page-head`)
+  - `высота,px`: прототип = `34.8`, стенд = `46.2`
 - **flabel** (proto: `.field .flabel` · stand: `.field .flabel`)
   - `ширина,px`: прототип = `230`, стенд = `240`
 - **cards** (proto: `.cards` · stand: `.cards`)
@@ -930,6 +931,8 @@
 - needs_light_1280 :: status_err — не найден/невидим на стенде (stand sel: .needs .status--err)
 - needs_light_1280 :: rate_main — не найден/невидим на стенде (stand sel: .needs td.rate strong)
 - needs_light_1280 :: rate_sub — не найден/невидим на стенде (stand sel: .needs .rate__vat)
+- needs_light_1280 :: menu — не найден/невидим на стенде (stand sel: .menu)
+- needs_light_1280 :: menu_item — не найден/невидим на стенде (stand sel: .menu .menu__item)
 - needs_light_1280 :: pct_mid — не найден/невидим на стенде (stand sel: .pct--mid)
 - needs_light_1280 :: why_t — не найден/невидим на стенде (stand sel: .gaps__title)
 - needs_light_1280 :: gaps_list — не найден/невидим на стенде (stand sel: .gaps ul)
@@ -969,8 +972,6 @@
 - needs_dark_1280 :: status_err — не найден/невидим на стенде (stand sel: .needs .status--err)
 - needs_dark_1280 :: rate_main — не найден/невидим на стенде (stand sel: .needs td.rate strong)
 - needs_dark_1280 :: rate_sub — не найден/невидим на стенде (stand sel: .needs .rate__vat)
-- needs_dark_1280 :: menu — не найден/невидим на стенде (stand sel: .menu)
-- needs_dark_1280 :: menu_item — не найден/невидим на стенде (stand sel: .menu .menu__item)
 - needs_dark_1280 :: pct_mid — не найден/невидим на стенде (stand sel: .pct--mid)
 - needs_dark_1280 :: why_t — не найден/невидим на стенде (stand sel: .gaps__title)
 - needs_dark_1280 :: gaps_list — не найден/невидим на стенде (stand sel: .gaps ul)
@@ -997,8 +998,6 @@
 - needs_dark_1920 :: status_err — не найден/невидим на стенде (stand sel: .needs .status--err)
 - needs_dark_1920 :: rate_main — не найден/невидим на стенде (stand sel: .needs td.rate strong)
 - needs_dark_1920 :: rate_sub — не найден/невидим на стенде (stand sel: .needs .rate__vat)
-- needs_dark_1920 :: menu — не найден/невидим на стенде (stand sel: .menu)
-- needs_dark_1920 :: menu_item — не найден/невидим на стенде (stand sel: .menu .menu__item)
 - needs_dark_1920 :: pct_mid — не найден/невидим на стенде (stand sel: .pct--mid)
 - needs_dark_1920 :: why_t — не найден/невидим на стенде (stand sel: .gaps__title)
 - needs_dark_1920 :: gaps_list — не найден/невидим на стенде (stand sel: .gaps ul)

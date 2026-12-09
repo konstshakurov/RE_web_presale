@@ -540,7 +540,7 @@ a { color: var(--n-blue); text-underline-offset: 2px; }
 /* Селект «LLM по умолчанию» блока кандидатов (эталон KON-166 .cands select): 14px,
    паддинг слева 8px (KON-166 .dd-34 — 8px, в отличие от 10px в KON-167/168) */
 .candidates-block .dd-34 .dd-btn { font-size: 14px; padding: 0 12px 0 8px; } /* Pre.Dev-91: padding-right 30→16→12 (эталон Pre.UX-25) */
-.candidates-block button:not(.act):not(.btn-assign):not(.hint-btn).dd-btn { padding: 0 12px 0 8px; } /* эталон .cands .dd-btn (0 12px 0 8px): перебивает общее правило кнопок (строка 523) */
+.candidates-block button:not(.act):not(.btn-assign):not(.hint-btn).dd-btn { padding: 0 12px 0 8px; background: var(--field-bg); } /* эталон .cands .dd-btn (0 12px 0 8px, фон --field-bg): перебивает общее правило кнопок (строка 523) */
 /* Кнопка «Резюме» в карточке кандидата (эталон .btn-sec): padding 0, высота ~19px */
 .needs .cand-card button.act { padding: 0; font-size: 14px; }
 .pct--none { background: var(--panel-2); color: var(--muted); border: 1px solid var(--border); }

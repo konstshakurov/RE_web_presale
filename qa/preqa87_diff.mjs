@@ -66,10 +66,11 @@ for (const pKey of Object.keys(proto)) {
       if (a === undefined || b === undefined || a === "" || b === "") continue;
       if (!same(a, b)) diffs.push([norm, a, b]);
     }
-    if (pv.rect && sv.rect && pv.sel !== sv.sel && !SKIP_RECT.has(key)) {
+    // Габариты сравниваются ВСЕГДА (дыра гейта 08.12: при pv.sel === sv.sel rect не сравнивался —
+    // пропустили узкий РО и высоту панели на «Сотрудниках»); SKIP_RECT — только data-зависимые ключи.
+    if (pv.rect && sv.rect && !SKIP_RECT.has(key)) {
       if (Math.abs(pv.rect.h - sv.rect.h) > 1.5) diffs.push(["высота,px", pv.rect.h, sv.rect.h]);
-      if (/^(btn_icon|badge_admin|kebab|sw$|pct|search_clr|rules_x|schip_x|date_pick|logout|brand_head|brand_word|btn_sm_icon|cands_btn|dd_btn|pager_sel|cands_sel|ro_sel|matchsel|sem_sel|modal_sel|sel|ro_dd|sel_dd)/.test(key) && Math.abs(pv.rect.w - sv.rect.w) > 1.5)
-        diffs.push(["ширина,px", pv.rect.w, sv.rect.w]);
+      if (Math.abs(pv.rect.w - sv.rect.w) > 1.5) diffs.push(["ширина,px", pv.rect.w, sv.rect.w]);
     }
     if (diffs.length) {
       diffCount += diffs.length;

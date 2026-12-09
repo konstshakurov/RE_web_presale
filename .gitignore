@@ -78,5 +78,15 @@ qa/e2e/artifacts/test-results/
 qa/shots_predev68/
 qa/shots_predev69/
 qa/shots_predev70/
+qa/shots_predev72/
+qa/shots_qa_predev72/
 .opencode/
 frontend/tsconfig.tsbuildinfo
+
+qa/predev86_shots/
+qa/predev86_api_dump.txt
+qa/predev86_cv_test.docx
+
+qa/shots_predev87/
+
+qa/shots_predev90/

@@ -5,6 +5,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vite
 
 import App from "../App";
 import type { EmployeeOut, EmployeesPage, FileOut, SyncStamp } from "../api/types";
+import { dropdownValue, openDropdown, pickDropdown } from "./helpers/dropdown";
 
 const ME = { login: "test.user", role: "user", jira_status: { state: "ok" }, sections: [], csrf_token: "FAKE_csrf" };
 
@@ -351,13 +352,15 @@ describe("Резюме", () => {
     expect(screen.getByRole("dialog", { name: "Как подбираются кандидаты" })).toBeInTheDocument();
   });
 
-  it("«Условие» - селект правой группы панели; чип «Внешн. бэнч» в общей группе статусов (KON-167)", async () => {
+  it("«Условие» - dropdown правой группы панели; чип «Внешн. бэнч» в общей группе статусов (KON-167)", async () => {
     setup({ employees: [emp({ status: "Внешн. бэнч" })] }, "/resumes");
     // метка «Условие» видима над полем, значения - «Все слова»/«Любое слово» (KON-167 раунд 2)
     await screen.findByLabelText("Условие совпадения технологий");
     expect(screen.getByText("Условие")).toBeInTheDocument();
-    const match = screen.getByLabelText("Условие совпадения технологий") as HTMLSelectElement;
-    expect([...match.options].map((o) => o.text)).toEqual(["Все слова", "Любое слово"]);
+    // dropdown (Pre.UX-21): опции раскрываются кликом
+    const list = await openDropdown(userEvent, screen.getByLabelText("Условие совпадения технологий"));
+    expect(within(list).getAllByRole("option").map((o) => o.textContent)).toEqual(["Все слова", "Любое слово"]);
+    await userEvent.keyboard("{Escape}");
     // чип «Внешн. бэнч» - в общей группе, единый вид чипа фильтра (не пилюля статуса)
     const nav = screen.getByRole("navigation", { name: /^Статусы сотрудников/ });
     const bench = within(nav).getByRole("button", { name: /Внешн. бэнч/ });
@@ -464,7 +467,7 @@ describe("Резюме", () => {
 
     await user.upload(within(dlg).getByLabelText("Файл"), new File(["x"], "cv.pdf"));
     expect(submit).toBeDisabled(); // тип не выбран
-    await user.selectOptions(within(dlg).getByLabelText("Тип файла"), "main_cv");
+    await pickDropdown(user, within(dlg).getByLabelText("Тип файла"), "Основное CV");
     expect(within(dlg).getByText(/Допустимые форматы: \.doc, \.docx/)).toBeInTheDocument();
     expect(within(dlg).getByText(/Текущее основное CV будет заменено/)).toBeInTheDocument();
     await user.upload(within(dlg).getByLabelText("Файл"), new File(["x"], "cv.pdf"));
@@ -495,7 +498,7 @@ describe("Резюме", () => {
     await user.click(await screen.findByRole("button", { name: /^Добавить файл: / }));
     const dlg = await screen.findByRole("dialog");
     expect(within(dlg).getByLabelText("Файл")).not.toHaveAttribute("multiple");
-    await user.selectOptions(within(dlg).getByLabelText("Тип файла"), "extra_cv");
+    await pickDropdown(user, within(dlg).getByLabelText("Тип файла"), "Доп. CV");
     const f = new File(["abc"], "extra.docx");
     await user.upload(within(dlg).getByLabelText("Файл"), f);
     await user.click(within(dlg).getByRole("button", { name: "Загрузить" }));
@@ -520,7 +523,7 @@ describe("Резюме", () => {
     );
     await user.click(await screen.findByRole("button", { name: /^Добавить файл: / }));
     const dlg = await screen.findByRole("dialog");
-    await user.selectOptions(within(dlg).getByLabelText("Тип файла"), "materials");
+    await pickDropdown(user, within(dlg).getByLabelText("Тип файла"), "Материалы");
     await user.upload(within(dlg).getByLabelText("Файл"), new File(["abc"], "pic.png"));
     await user.click(within(dlg).getByRole("button", { name: "Загрузить" }));
     expect(await within(dlg).findByRole("alert")).toHaveTextContent("Содержимое файла не соответствует");
@@ -563,15 +566,14 @@ describe("Резюме", () => {
     setup({ employees: RWORLD, deptHeads: RHEADS }, "/resumes");
     await screen.findByText("Алексеев А");
     const ro = screen.getByLabelText("РО");
-    expect(within(ro).getAllByRole("option").map((o) => o.textContent)).toEqual(["Все", "Анна Яблокова", "Павел Орлов", "Без РО"]);
-    await userEvent.selectOptions(ro, "orlov");
+    await pickDropdown(userEvent, ro, "Павел Орлов");
     expect(shown("Васильев В")).not.toBeInTheDocument();
     expect(shown("Алексеев А")).toBeInTheDocument();
     expect(rchip(/^Все 2/)).toBeInTheDocument();
     await userEvent.click(rchip(/^Декрет/));
     expect(shown("Алексеев А")).not.toBeInTheDocument();
     expect(shown("Борисов Б")).toBeInTheDocument();
-    await userEvent.selectOptions(ro, "__none__");
+    await pickDropdown(userEvent, ro, "Без РО");
     expect(screen.getByText("По выбранным фильтрам резюме нет.")).toBeInTheDocument();
   });
 
@@ -595,12 +597,12 @@ describe("Резюме", () => {
     expect(reset).toBeDisabled();
     await userEvent.click(rchip(/^Декрет/));
     expect(reset).toBeDisabled();
-    await userEvent.selectOptions(screen.getByLabelText("РО"), "orlov");
+    await pickDropdown(userEvent, screen.getByLabelText("РО"), "Павел Орлов"); // orlov
     expect(reset).toBeEnabled();
     await userEvent.click(screen.getByRole("switch", { name: "Уволенные" }));
     await userEvent.type(screen.getByPlaceholderText("ФИО, ключ или имя файла"), "б");
     await userEvent.click(reset);
-    expect(screen.getByLabelText("РО")).toHaveValue("");
+    expect(dropdownValue(screen.getByLabelText("РО"))).toBe("Все");
     expect(screen.getByRole("switch", { name: "Уволенные" })).not.toBeChecked();
     expect(screen.getByPlaceholderText("ФИО, ключ или имя файла")).toHaveValue("");
     expect(screen.getByPlaceholderText("ФИО, ключ или имя файла")).toHaveFocus();
@@ -635,7 +637,7 @@ describe("Резюме", () => {
     await screen.findByText("Алексеев А");
     await userEvent.click(rchip(/^Свободен/));
     await userEvent.click(rchip(/^Декрет/));
-    await userEvent.selectOptions(screen.getByLabelText("РО"), "orlov");
+    await pickDropdown(userEvent, screen.getByLabelText("РО"), "Павел Орлов");
     expect(document.getElementById("semantic-q-hint")).toHaveTextContent("статусы: Свободен, Декрет · РО: Павел Орлов");
     expect(calls.filter((c) => c.url.includes("/resume/semantic-search") && c.init?.method === "POST")).toHaveLength(0);
     await userEvent.type(screen.getByLabelText("Поиск по смыслу (LLM)"), "аналитик 1С");
@@ -704,24 +706,24 @@ describe("Сотрудники: фильтры статусов и РО (CR-012)
 
   it("«РО»: по умолчанию «Все», имена по алфавиту, «Без РО» последним; счётчики учитывают РО", async () => {
     await open();
-    const select = screen.getByLabelText("РО") as HTMLSelectElement;
-    expect(select.value).toBe("");
-    expect([...select.options].map((o) => o.text)).toEqual(["Все", "Анна Яблокова", "Борис Белов", "Павел Орлов", "Без РО"]);
-
-    await userEvent.selectOptions(select, "orlov");
+    const ro = screen.getByLabelText("РО");
+    expect(dropdownValue(ro)).toBe("Все");
+    const list = await openDropdown(userEvent, ro);
+    expect(within(list).getAllByRole("option").map((o) => o.textContent)).toEqual(["Все", "Анна Яблокова", "Борис Белов", "Павел Орлов", "Без РО"]);
+    await userEvent.click(within(list).getByRole("option", { name: "Павел Орлов" }));
     expect(card("Алексеев А")).toBeInTheDocument();
     expect(card("Борисов Б")).toBeInTheDocument();
     expect(card("Васильев В")).not.toBeInTheDocument();
     expect(chip(/^Все/)).toHaveTextContent("2");
     expect(chip(/^Внутренний проект/)).toHaveTextContent("0");
 
-    await userEvent.selectOptions(select, "");
+    await pickDropdown(userEvent, ro, "Все");
     expect(card("Васильев В")).toBeInTheDocument();
   });
 
   it("«Без РО» и И-комбинации: статус, поиск, «Уволенные»; сброс возвращает всё", async () => {
     await open();
-    await userEvent.selectOptions(screen.getByLabelText("РО"), "__none__");
+    await pickDropdown(userEvent, screen.getByLabelText("РО"), "Без РО");
     expect(card("Григорьев Г")).toBeInTheDocument();
     expect(card("Алексеев А")).not.toBeInTheDocument();
     expect(card("Дмитриев Д")).not.toBeInTheDocument(); // уволенный скрыт
@@ -736,7 +738,7 @@ describe("Сотрудники: фильтры статусов и РО (CR-012)
     expect(sum).toHaveTextContent("статус: Внутренний проект · РО: Без РО · поиск: «нет такого» · включая уволенных");
 
     await userEvent.click(within(sum).getByRole("button", { name: "Сбросить фильтры" }));
-    expect((screen.getByLabelText("РО") as HTMLSelectElement).value).toBe("");
+    expect(dropdownValue(screen.getByLabelText("РО"))).toBe("Все");
     expect(screen.getByRole("switch", { name: "Уволенные" })).not.toBeChecked();
     expect(screen.getByLabelText("Поиск по ФИО и ключу")).toHaveValue("");
     expect(chip(/^Все/)).toHaveAttribute("aria-pressed", "true");
@@ -754,7 +756,7 @@ describe("Сотрудники: фильтры статусов и РО (CR-012)
     );
     await screen.findByRole("listitem", { name: "Алексеев А" });
     expect(screen.getByLabelText("РО")).toBeDisabled();
-    expect(screen.getByLabelText("РО")).toHaveDisplayValue("Загрузка…");
+    expect(dropdownValue(screen.getByLabelText("РО"))).toBe("Загрузка…");
     expect(screen.getByText(/Загружаем список РО/)).toBeInTheDocument();
     release(json(HEADS));
     await waitFor(() => expect(screen.getByLabelText("РО")).toBeEnabled());
@@ -764,7 +766,7 @@ describe("Сотрудники: фильтры статусов и РО (CR-012)
     await open({ deptHeads: "fail" });
     expect(await screen.findByRole("alert")).toHaveTextContent("Не удалось загрузить список РО. Остальные фильтры работают.");
     expect(screen.getByLabelText("РО")).toBeDisabled();
-    expect(screen.getByLabelText("РО")).toHaveDisplayValue("Список недоступен");
+    expect(dropdownValue(screen.getByLabelText("РО"))).toBe("Список недоступен");
     await userEvent.click(chip(/^Декрет/));
     expect(card("Борисов Б")).toBeInTheDocument();
     expect(card("Алексеев А")).not.toBeInTheDocument();
@@ -772,7 +774,7 @@ describe("Сотрудники: фильтры статусов и РО (CR-012)
 
   it("нет РО ни у кого: поле отключено, «Нет данных» и подсказка", async () => {
     await open({ deptHeads: [] });
-    await waitFor(() => expect(screen.getByLabelText("РО")).toHaveDisplayValue("Нет данных"));
+    await waitFor(() => expect(dropdownValue(screen.getByLabelText("РО"))).toBe("Нет данных"));
     expect(screen.getByLabelText("РО")).toBeDisabled();
     expect(screen.getByText(/фильтр недоступен/)).toBeInTheDocument();
   });
@@ -825,9 +827,10 @@ describe("Единый стиль «Резюме» (KON-167, Pre.Dev-67)", () =>
     expect(css).toContain(".filter--multi .filter__item[aria-pressed=\"true\"]::before { content: \"\\2713\\00a0\"; }");
   });
 
-  it("строки таблицы «Резюме» 14px/1.35 и строка итогов «Сотрудников» 13px (Pre.Dev-69)", () => {
+  it("строки таблицы «Резюме» 14px/1.35 и счётчик «Сотрудников» 13px (Pre.Dev-89: count-line по эталону KON-169)", () => {
     expect(css).toContain(".needs.resumes td { font-size: 14px; line-height: 1.35; }");
-    expect(rule(".fsum {")).toContain("font-size: 13px");
+    expect(rule(".count-line {")).toContain("font-size: 13px");
+    expect(rule(".count-line {")).toContain("margin: 2px 2px 10px");
   });
 
   // Pre.Dev-67 (правки по скриншотам продакшена, KON-166/167/168)
@@ -840,20 +843,24 @@ describe("Единый стиль «Резюме» (KON-167, Pre.Dev-67)", () =>
 
   it("поля фильтров и модалок - белая заливка --field-bg (светлая тема), не серо-заливные", () => {
     expect(rule(".field input:not([type=\"checkbox\"]) {")).toContain("background: var(--field-bg)");
-    expect(rule(".bench-dlg input[type=\"text\"], .bench-dlg select {")).toContain("background: var(--field-bg)");
+    expect(rule(".bench-dlg input[type=\"text\"] {")).toContain("background: var(--field-bg)");
+    // dropdown-кнопки (Pre.UX-21) — та же белая заливка полей
+    expect(rule(".dd-btn {")).toContain("background: var(--field-bg)");
     expect(css).toContain("background-color: var(--field-bg); color: var(--text);"); // глобальный select (KON-168)
   });
 
-  it("модалка bench: роли - чипы в ряд с переносом, как мультивыбор статусов (Pre.Dev-68)", () => {
+  it("модалка bench: роли - чипы в ряд с переносом, как мультивыбор статусов (эталон KON-167 .rolechips)", () => {
     expect(rule(".bench-roles__list {")).toContain("flex-wrap: wrap");
-    expect(rule(".bench-roles__list {")).toContain("max-height: 220px");
+    expect(rule(".bench-roles__list {")).toContain("margin: 2px 0 0");
     expect(rule(".bench-roles .filter {")).toContain("margin: 0");
   });
 
-  it("модалка bench: невыделенные чипы ролей не перебиваются .modal button - фон --chip-bg (Pre.Dev-68, замечание QA)", () => {
-    // специфичность 0,2,0 против 0,1,1 у .modal button
-    expect(rule(".bench-roles .filter__item {")).toContain("background: var(--chip-bg)");
-    expect(rule(".bench-roles .filter__item {")).toContain("color: var(--chip-fg)");
+  it("модалка bench: невыделенные чипы ролей не перебиваются .modal button - фон --chip-bg (эталон .rolchip: padding 6px 14px, высота по строке)", () => {
+    // специфичность 0,2,1 (позже в файле) против .modal button:not(.dd-btn) 0,2,1
+    expect(rule(".bench-roles button.filter__item {")).toContain("background: var(--chip-bg)");
+    expect(rule(".bench-roles button.filter__item {")).toContain("color: var(--chip-fg)");
+    expect(rule(".bench-roles button.filter__item {")).toContain("padding: 6px 14px");
+    expect(rule(".bench-roles button.filter__item {")).toContain("height: auto");
     // hover и выбранное состояние не затронуты
     expect(rule(".filter__item:hover {")).toContain("border-color: var(--n-blue)");
     expect(rule(".filter--multi .filter__item[aria-pressed=\"true\"] {")).toContain("background: var(--n-tint-strong)");

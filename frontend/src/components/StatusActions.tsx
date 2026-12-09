@@ -6,6 +6,7 @@ import { statusButtons } from "../lib/assign";
 import { statusClass } from "../lib/statusTone";
 import { useJiraOp } from "../lib/useJiraOp";
 import JiraFailure from "./JiraFailure";
+import DropdownSelect from "./DropdownSelect";
 import Modal from "./Modal";
 
 interface Props {
@@ -303,18 +304,16 @@ function StatusForm({
               {f.name}
               {required && <span className="error">&nbsp;*</span>}
             </label>
-            <select
+            <DropdownSelect
               id={`sf-${f.field_id}`}
+              ariaLabel={f.name}
               value={values[f.field_id] ?? ""}
-              onChange={(e) => setValues((v) => ({ ...v, [f.field_id]: e.target.value }))}
-            >
-              <option value="">Выберите…</option>
-              {f.options.map((o) => (
-                <option key={o.id} value={o.id}>
-                  {o.name}
-                </option>
-              ))}
-            </select>
+              placeholder="Выберите…"
+              size="34"
+              width="100%"
+              options={[{ value: "", label: "Выберите…" }, ...f.options.map((o) => ({ value: o.id, label: o.name }))]}
+              onChange={(v) => setValues((v_) => ({ ...v_, [f.field_id]: v }))}
+            />
           </div>
         );
       })}

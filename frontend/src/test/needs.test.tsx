@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import App from "../App";
 import type { DuplicateOut, NeedOut, NeedsPage, SyncStamp } from "../api/types";
+import { pickDropdown } from "./helpers/dropdown";
 import { ROS_DEFAULTS } from "../lib/ros";
 import { duplicatesLabel } from "../lib/matching";
 
@@ -187,7 +188,7 @@ describe("Потребности", () => {
     await screen.findByRole("cell", { name: "1" });
     await userEvent.type(screen.getByLabelText("Поиск по ключу и названию"), "abc{enter}");
     await waitFor(() => expect(urls[urls.length - 1]).toContain("q=abc"));
-    await userEvent.selectOptions(screen.getByLabelText("На странице"), "500");
+    await pickDropdown(userEvent, screen.getByLabelText("На странице"), "500");
     await waitFor(() => expect(urls[urls.length - 1]).toContain("limit=500"));
   });
 

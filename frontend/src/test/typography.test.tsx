@@ -36,11 +36,13 @@ describe("База типографики (Pre.Dev-69)", () => {
 });
 
 describe("«Потребности» (Pre.Dev-69)", () => {
-  it("основная таблица: td 14px/1.35 во всех столбцах, th 14px/600", () => {
+  it("основная таблица: td 14px/1.35 во всех столбцах, th 13px/600 muted + граница (R-10, Б-1)", () => {
     expect(rule(".needs td {")).toContain("font-size: 14px");
     expect(rule(".needs td {")).toContain("line-height: 1.35");
-    expect(rule(".needs th {")).toContain("font-size: 14px");
+    expect(rule(".needs th {")).toContain("font-size: 13px");
     expect(rule(".needs th {")).toContain("font-weight: 600");
+    expect(rule(".needs th {")).toContain("color: var(--muted)");
+    expect(rule(".needs th {")).toContain("border-bottom: 1px solid var(--border)");
   });
 
   it("чипы групп статусов 14px", () => {
@@ -49,7 +51,7 @@ describe("«Потребности» (Pre.Dev-69)", () => {
 
   it("кнопки дат и поля дат 14px", () => {
     expect(rule(".nfilters .qbtn {")).toContain("font-size: 14px");
-    expect(rule('.nfilters .datebox input[type="date"] {')).toContain("font-size: 14px");
+    expect(rule(".f-date {")).toContain("font-size: 14px");
   });
 
   it("«Назначить» 14px", () => {
@@ -66,8 +68,8 @@ describe("«Потребности» (Pre.Dev-69)", () => {
 });
 
 describe("Карточки кандидатов (Pre.Dev-69)", () => {
-  it("карточка: основной текст 14px/1.35", () => {
-    expect(rule(".cand-card {")).toContain("font-size: 14px");
+  it("карточка: основной текст 13px/1.35 (эталон KON-166 Pre.UX-19, обновление 04.12)", () => {
+    expect(rule(".cand-card {")).toContain("font-size: 13px");
     expect(rule(".cand-card {")).toContain("line-height: 1.35");
   });
 
@@ -111,11 +113,11 @@ describe("«Резюме» (Pre.Dev-69)", () => {
     expect(rule(".emp-roles {")).toContain("display: block");
   });
 
-  it("карточка CV: имя файла 14px, метка 12px, мета/действия 13px", () => {
-    expect(rule(".file__name {")).toContain("font-size: 14px");
+  it("карточка CV: имя файла 13px, метка 12px, мета/ссылки 12.5px (R-25, эталон KON-167)", () => {
+    expect(rule(".file__name {")).toContain("font-size: 13px");
     expect(rule(".file__kind {")).toContain("font-size: 12px");
     expect(rule(".file__meta {")).toContain("font-size: 13px");
-    expect(rule(".file__actions a, .file__actions .link {")).toContain("font-size: 13px");
+    expect(rule(".file__actions a, .file__actions .link {")).toContain("font-size: 12.5px");
   });
 
   it("«+ Добавить»/«+ Добавить CV» 14px, «Архив основного CV» 13px", () => {
@@ -131,13 +133,13 @@ describe("«Резюме» (Pre.Dev-69)", () => {
 });
 
 describe("Pre.Dev-70 (REW-71): правки UI по прод-скринам владельца", () => {
-  it("провайдеры LLM: «Изменить»/«Удалить» в одну строку, как .tlink прототипа KON-168", () => {
-    // Селектор усилен (0,4,1), чтобы перебить .llm-settings .group-card button.link (0,3,1) — QA Pre.Dev-70 1.1
-    expect(rule(".prov-acts {")).toContain("display: flex");
-    expect(rule(".prov-acts {")).toContain("gap: 12px");
+  it("провайдеры LLM: «Изменить»/«Удалить» в одну строку, как .tlink прототипа KON-168 (inline, 14px)", () => {
+    // Эталон .tlink KON-168: inline, padding 0, 14px, зазор 12px; без flex (иначе высота кнопки 34px вместо строки текста)
+    expect(rule(".prov-acts {")).toContain("white-space: nowrap");
+    expect(rule(".prov-acts button.link + button.link {")).toContain("margin-left: 12px");
     expect(rule(".llm-settings .group-card .prov-acts button.link {")).toContain("display: inline");
     expect(rule(".llm-settings .group-card .prov-acts button.link {")).toContain("padding: 0");
-    expect(rule(".llm-settings .group-card .prov-acts button.link {")).toContain("font-size: 13px");
+    expect(rule(".llm-settings .group-card .prov-acts button.link {")).toContain("font-size: 14px");
   });
 
   it("карточка дублей: обе части 13px/1.35 (левая как правая)", () => {
@@ -159,13 +161,13 @@ describe("Pre.Dev-71 (Pre.UX-19): правки владельца 03.12 — ше
     expect(css).not.toContain("right 8px center");
   });
 
-  it("пейджер «На странице»: кастомный шеврон 12px, padding 5px 30px 5px 8px (нативной стрелки нет)", () => {
-    expect(rule(".pager--page select {")).not.toContain("appearance: auto");
-    expect(rule(".pager--page select {")).toContain("padding: 5px 30px 5px 8px");
+  it("пейджер «На странице»: dropdown (Pre.UX-21), padding 5px 12px 5px 8px (Pre.Dev-91: эталон Pre.UX-25 — шеврон 13px от края)", () => {
+    expect(rule(".dd-pg .dd-btn {")).toContain("padding: 5px 12px 5px 8px");
   });
 
-  it("bench-модалка «РО»: padding 0 30px 0 10px (эталон .modal .sel KON-167)", () => {
-    expect(rule(".bench-dlg select {")).toContain("padding: 0 30px 0 10px");
+  it("bench-модалка «РО»: dropdown 34px, padding 0 12px 0 10px (Pre.Dev-91: эталон Pre.UX-25)", () => {
+    expect(rule(".dd-34 .dd-btn {")).toContain("height: 34px");
+    expect(rule(".dd-34 .dd-btn {")).toContain("padding: 0 12px 0 10px");
   });
 
   it("«Создана ▼»: th.c-created nowrap — не переносится ни на одной ширине (эталон KON-166 раунд 10)", () => {
@@ -183,11 +185,11 @@ describe("Pre.Dev-71 (Pre.UX-19): правки владельца 03.12 — ше
   });
 });
 
-describe("Выпадающий календарь (Pre.Dev-69)", () => {
+describe("Popup-календарь (Pre.Dev-88, Pre.UX-22)", () => {
   const ME = { login: "test.user", role: "user", jira_status: { state: "ok" }, sections: [], csrf_token: "FAKE_csrf" };
   const GROUPS = { groups: [{ key: "all", id: null, name: "Все статусы", count: 0 }], statuses: [], sync: null };
 
-  it("клик по иконке календаря вызывает showPicker() поля «Создана с» (jsdom: фолбэк — фокус)", async () => {
+  it("клик по полю дат открывает popup-календарь; выбор даты и диапазона — два клика с перестановкой; quick сбрасывается", async () => {
     const fetchMock = vi.fn(async (url: string) => {
       const json = (body: unknown, status = 200) =>
         new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
@@ -201,14 +203,22 @@ describe("Выпадающий календарь (Pre.Dev-69)", () => {
         <NeedsPage />
       </MemoryRouter>,
     );
-    const pick = await screen.findByRole("button", { name: "Открыть календарь" });
     const from = screen.getByLabelText("Создана с") as HTMLInputElement;
-    // jsdom не умеет showPicker: должен сработать фолбэк - фокус на поле «Создана с»
-    fireEvent.click(pick);
-    expect(document.activeElement).toBe(from);
-    // клик по самому полю тоже вызывает showPicker (в браузере), в jsdom - просто фокус
+    // popup скрыт до клика; клик по полю открывает
+    expect(document.querySelector(".cal-pop[hidden]")).toBeTruthy();
     fireEvent.click(from);
-    expect(document.activeElement).toBe(from);
+    const pop = document.querySelector('.cal-pop[role="dialog"]');
+    expect(pop).toBeTruthy();
+    expect(pop?.hasAttribute("hidden")).toBe(false);
+    // выбор первой даты (промежуточный: to пустой)
+    const day = [...pop!.querySelectorAll("button")].find((b) => b.textContent === "15");
+    fireEvent.click(day!);
+    expect((screen.getByLabelText("Создана с") as HTMLInputElement).value).toMatch(/^\d{4}-\d{2}-15$/);
+    expect((screen.getByLabelText("Создана по") as HTMLInputElement).value).toBe("");
+    // второй клик — завершение: popup закрыт, оба поля заполнены
+    fireEvent.click(day!);
+    expect((screen.getByLabelText("Создана по") as HTMLInputElement).value).toMatch(/^\d{4}-\d{2}-15$/);
+    expect(document.querySelector('.cal-pop[hidden]')).toBeTruthy();
     unmount();
     vi.unstubAllGlobals();
   });

@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import App from "../App";
 import type { AdminUser, JiraStatus, MeResponse } from "../api/types";
+import { pickDropdown } from "./helpers/dropdown";
 
 const FAKE_PASSWORD = "FAKE_jira_pw_for_tests";
 
@@ -131,7 +132,7 @@ describe("Настройки: допущенные", () => {
     await userEvent.click(screen.getByRole("button", { name: "Добавить" }));
     const dialog = screen.getByRole("dialog");
     await userEvent.type(within(dialog).getByLabelText("Логин"), "petr");
-    await userEvent.selectOptions(within(dialog).getByLabelText("Роль"), "admin");
+    await pickDropdown(userEvent, within(dialog).getByLabelText("Роль"), "Администратор");
     await userEvent.click(within(dialog).getByRole("button", { name: "Добавить" }));
 
     expect(await screen.findByText("petr")).toBeInTheDocument();

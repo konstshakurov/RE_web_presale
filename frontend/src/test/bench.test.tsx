@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../App";
 import CandidateList from "../components/matching/CandidateList";
 import type { EmployeeOut, EmployeesPage, FileOut, SyncStamp } from "../api/types";
+import { dropdownValue, openDropdown, pickDropdown } from "./helpers/dropdown";
 import { statusClass, statusTone } from "../lib/statusTone";
 
 const ME = { login: "test.user", role: "user", jira_status: { state: "ok" }, sections: [], csrf_token: "FAKE_csrf" };
@@ -218,10 +219,11 @@ describe("«Резюме»: кнопка «+ Добавить CV» (FR-042)", ()
 
     await user.type(within(dlg).getByLabelText("Имя"), "Кандидат Тест");
     expect(save).toBeEnabled();
-    // РО: «Без РО» по умолчанию, затем список по алфавиту
-    const ro = within(dlg).getByLabelText("РО") as HTMLSelectElement;
-    expect([...ro.options].map((o) => o.text)).toEqual(["Без РО", "Анна Яблокова", "Павел Орлов"]);
-    await user.selectOptions(ro, "orlov");
+    // РО: «Без РО» по умолчанию, затем список по алфавиту (кастомный dropdown, Pre.UX-21)
+    const ro = within(dlg).getByLabelText("РО");
+    const roList = await openDropdown(user, ro);
+    expect(within(roList).getAllByRole("option").map((o) => o.textContent)).toEqual(["Без РО", "Анна Яблокова", "Павел Орлов"]);
+    await user.click(within(roList).getByRole("option", { name: "Павел Орлов" }));
     // Роли - чипы-переключатели (Pre.Dev-68 п. 5), aria-pressed вместо checkbox
     await user.click(within(dlg).getByRole("button", { name: "СА" }));
     await user.click(within(dlg).getByRole("button", { name: "Data" }));
@@ -294,12 +296,12 @@ describe("«Резюме»: кебаб-меню строки (FR-045/FR-046)", (
     await user.click(within(menu).getByRole("menuitem", { name: "Редактировать" }));
     const dlg = await screen.findByRole("dialog", { name: "Редактировать: Кандидат Внешний" });
     expect(within(dlg).getByLabelText("Имя")).toHaveValue("Кандидат Внешний");
-    expect((within(dlg).getByLabelText("РО") as HTMLSelectElement).value).toBe(""); // «Без РО»
+    expect(dropdownValue(within(dlg).getByLabelText("РО"))).toBe("Без РО"); // «Без РО»
     expect(within(dlg).getByRole("button", { name: "СА" })).toHaveAttribute("aria-pressed", "true");
     expect(within(dlg).getByRole("button", { name: "Data" })).toHaveAttribute("aria-pressed", "true");
     expect(within(dlg).getByLabelText("Добавить основное CV")).toBeInTheDocument();
     await user.type(within(dlg).getByLabelText("Имя"), " (обновлён)");
-    await user.selectOptions(within(dlg).getByLabelText("РО"), "orlov");
+    await pickDropdown(user, within(dlg).getByLabelText("РО"), "Павел Орлов");
     await user.click(within(dlg).getByRole("button", { name: "БА" }));
     await user.click(within(dlg).getByRole("button", { name: "Сохранить" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
@@ -462,9 +464,9 @@ describe("Роли под именем и чип «Внешн. бэнч» (FR-04
     expect(screen.getByRole("listitem", { name: "Кандидат Внешний" })).toBeInTheDocument();
 
     // сочетание по И: у кандидата РО нет («Без РО»), с РО Орловом он исчезает
-    await userEvent.selectOptions(screen.getByLabelText("РО"), "orlov");
+    await pickDropdown(userEvent, screen.getByLabelText("РО"), "Павел Орлов");
     expect(screen.getByText("По выбранным фильтрам сотрудников нет.")).toBeInTheDocument();
-    await userEvent.selectOptions(screen.getByLabelText("РО"), "__none__");
+    await pickDropdown(userEvent, screen.getByLabelText("РО"), "Без РО");
     expect(screen.getByRole("listitem", { name: "Кандидат Внешний" })).toBeInTheDocument();
     // снятие чипа возвращает всех
     await userEvent.click(screen.getByRole("button", { name: /^Внешн\. бэнч/ }));

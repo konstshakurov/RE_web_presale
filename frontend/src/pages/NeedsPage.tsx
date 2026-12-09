@@ -4,7 +4,8 @@ import type { FormEvent } from "react";
 import { ApiError, api } from "../api/client";
 import type { NeedSort, NeedsPage as NeedsData, SortOrder, StatusGroup, SyncStamp } from "../api/types";
 import NeedsTable from "../components/NeedsTable";
-import ActIcon from "../components/ActIcon";
+import DropdownSelect from "../components/DropdownSelect";
+import DateRangeCalendar from "../components/DateRangeCalendar";
 import EmployeeSyncBar from "../components/EmployeeSyncBar";
 import IconClose from "../components/IconClose";
 import { refreshErrorText } from "../lib/needs";
@@ -40,16 +41,8 @@ function savedGroup(): string | null {
   }
 }
 
-// Выпадающий календарь (Pre.Dev-69, решение владельца 02.12): нативный индикатор webkit скрыт,
-// выпадение вызывается программно через showPicker(); Chrome/Edge — всплывающий календарь,
-// старые браузеры — просто фокус. Требует пользовательского жеста, ошибки глотаются.
-function openPicker(el: HTMLInputElement | null) {
-  try {
-    el?.showPicker();
-  } catch {
-    el?.focus();
-  }
-}
+// Выпадающий календарь (Pre.Dev-88, Pre.UX-22): popup-календарь заменяет нативный date
+// (отмена решения Pre.Dev-68). Компонент DateRangeCalendar; showPicker не используется.
 
 // Стартовая группа - «Без кандидата», если есть; иначе первая реальная, иначе «Все статусы».
 function startGroup(groups: StatusGroup[]): string {
@@ -77,8 +70,6 @@ export default function NeedsPage() {
   const [order, setOrder] = useState<SortOrder>("desc");
   const [limit, setLimit] = useState(100);
   const [offset, setOffset] = useState(0);
-  const fromRef = useRef<HTMLInputElement>(null);
-  const toRef = useRef<HTMLInputElement>(null);
   const seq = useRef(0);
 
   const loadGroups = useCallback(async (): Promise<StatusGroup[]> => {
@@ -100,12 +91,15 @@ export default function NeedsPage() {
 
   const loadNeeds = useCallback(async () => {
     if (group === null) return;
-    if (createdFrom && createdTo && createdFrom > createdTo) return; // диапазон неверен - не запрашиваем
+    // частичный/невалидный текст даты (type=text, Pre.Dev-88) не уходит в запрос — как пустой
+    const validFrom = /^\d{4}-\d{2}-\d{2}$/.test(createdFrom) ? createdFrom : "";
+    const validTo = /^\d{4}-\d{2}-\d{2}$/.test(createdTo) ? createdTo : "";
+    if (validFrom && validTo && validFrom > validTo) return; // диапазон неверен - не запрашиваем
     const id = ++seq.current;
     setLoading(true);
     setError("");
     try {
-      const page = await api.needs({ group, q: query, createdFrom, createdTo, sort, order, limit, offset });
+      const page = await api.needs({ group, q: query, createdFrom: validFrom, createdTo: validTo, sort, order, limit, offset });
       if (id !== seq.current) return;
       if (!Array.isArray(page?.items)) throw new Error("bad response");
       setData(page);
@@ -262,44 +256,20 @@ export default function NeedsPage() {
               </button>
             )}
           </div>
-          <div className="datebox" role="group" aria-label="Создана, диапазон дат">
-            <button
-              type="button"
-              className="datebox__pick"
-              title="Открыть календарь"
-              aria-label="Открыть календарь"
-              onClick={() => openPicker(fromRef.current)}
-            >
-              <ActIcon name="calendar" size={16} />
-            </button>
-            <input
-              ref={fromRef}
-              type="date"
-              aria-label="Создана с"
-              value={createdFrom}
-              max={createdTo || undefined}
-              onClick={(e) => openPicker(e.currentTarget)}
-              onChange={(e) => {
-                setOffset(0);
-                setCreatedFrom(e.target.value);
-              }}
-            />
-            <span className="datebox__dash" aria-hidden="true">
-              —
-            </span>
-            <input
-              ref={toRef}
-              type="date"
-              aria-label="Создана по"
-              value={createdTo}
-              min={createdFrom || undefined}
-              onClick={(e) => openPicker(e.currentTarget)}
-              onChange={(e) => {
-                setOffset(0);
-                setCreatedTo(e.target.value);
-              }}
-            />
-          </div>
+          <DateRangeCalendar
+            from={createdFrom}
+            to={createdTo}
+            onPick={(f, t) => {
+              setOffset(0);
+              setCreatedFrom(f);
+              setCreatedTo(t);
+            }}
+            onFrom={(f) => {
+              setOffset(0);
+              setCreatedFrom(f);
+              setCreatedTo("");
+            }}
+          />
           <div className="f-quick" role="group" aria-label="Быстрый выбор периода">
             {PRESETS.map((p) => (
               <button
@@ -359,22 +329,19 @@ export default function NeedsPage() {
                 Вперёд
               </button>
             </span>
-            <label>
-              На странице
-              <select
-                value={limit}
-                onChange={(e) => {
-                  setLimit(Number(e.target.value));
+            <div className="pager-perpage">
+              <span id="needs-perpage-label">На странице</span>
+              <DropdownSelect
+                labelledBy="needs-perpage-label"
+                value={String(limit)}
+                size="pg"
+                options={LIMITS.map((l) => ({ value: String(l), label: String(l) }))}
+                onChange={(v) => {
+                  setLimit(Number(v));
                   setOffset(0);
                 }}
-              >
-                {LIMITS.map((l) => (
-                  <option key={l} value={l}>
-                    {l}
-                  </option>
-                ))}
-              </select>
-            </label>
+              />
+            </div>
           </div>
         </>
       )}

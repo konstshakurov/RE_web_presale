@@ -1,3 +1,4 @@
+import DropdownSelect from "./DropdownSelect";
 import type { DeptHead } from "../api/types";
 import type { DeptHeadsState } from "../lib/useDeptHeads";
 import { NO_DEPT_HEAD, NO_DEPT_HEAD_LABEL, deptHeadLabel, sortDeptHeads } from "../lib/employeeFilters";
@@ -21,37 +22,42 @@ interface HintProps {
 
 // Поле «РО» (design/KON-134): «Все», имена по алфавиту, «Без РО» последним.
 // Подсказка под панелью (загрузка / ошибка / нет РО) - <DeptHeadHint> с тем же id.
+// Селект переведён на кастомный dropdown (Pre.UX-21, решение владельца: нативный popup
+// рендерится браузером и не управляется CSS).
 export default function DeptHeadSelect({ value, onChange, list, state, id = "dept-head", field = false, fieldClass }: SelectProps) {
   const none = state === "ready" && list.length === 0;
   const disabled = state !== "ready" || none;
   const stub = state === "loading" ? "Загрузка…" : state === "error" ? "Список недоступен" : "Нет данных";
-  const Wrap = field ? "div" : "label";
+  const options = disabled
+    ? []
+    : [
+        { value: "", label: "Все" },
+        ...sortDeptHeads(list).map((d) => ({ value: d.login, label: d.display_name })),
+        { value: NO_DEPT_HEAD, label: NO_DEPT_HEAD_LABEL },
+      ];
   return (
-    <Wrap className={field ? `field${fieldClass ? ` ${fieldClass}` : ""}` : "fld"}>
-      {field ? <label htmlFor={id}>РО</label> : <span>РО</span>}
-      <select
-        id={id}
+    <div className={field ? `field${fieldClass ? ` ${fieldClass}` : ""}` : "fld"}>
+      {field ? (
+        <label htmlFor={id}>РО</label>
+      ) : (
+        <span id={`${id}-label`}>РО</span>
+      )}
+      <DropdownSelect
+        id={field ? id : undefined}
+        labelledBy={field ? undefined : `${id}-label`}
         value={disabled ? "" : value}
         disabled={disabled}
-        aria-describedby={`${id}-hint`}
+        options={options}
+        placeholder={disabled ? stub : undefined}
+        ariaLabel={field ? undefined : "РО"}
+        describedBy={`${id}-hint`}
         title={disabled ? stub : deptHeadLabel(value, list)}
-        onChange={(e) => onChange(e.target.value)}
-      >
-        {disabled ? (
-          <option value="">{stub}</option>
-        ) : (
-          <>
-            <option value="">Все</option>
-            {sortDeptHeads(list).map((d) => (
-              <option key={d.login} value={d.login}>
-                {d.display_name}
-              </option>
-            ))}
-            <option value={NO_DEPT_HEAD}>{NO_DEPT_HEAD_LABEL}</option>
-          </>
-        )}
-      </select>
-    </Wrap>
+        size="36" // Pre.Dev-89: эталон KON-169 — РО 36px на Сотрудниках и Резюме
+        width={field ? undefined : "230px"}
+        fill={field}
+        onChange={onChange}
+      />
+    </div>
   );
 }
 

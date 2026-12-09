@@ -4,6 +4,7 @@ import type { FormEvent } from "react";
 import { ApiError, api } from "../../api/client";
 import type { CvLimits, UploadResult } from "../../api/types";
 import { allowedExtensions, uploadKinds, validateUpload } from "../../lib/employees";
+import DropdownSelect from "../DropdownSelect";
 import Modal from "../Modal";
 
 interface Props {
@@ -49,26 +50,26 @@ export default function UploadDialog({ employeeKey, employeeName, hasMainCv, lim
         <p className="muted">
           {employeeName} ({employeeKey})
         </p>
-        <label>
-          Тип файла
-          <select
+        <div className="field">
+          <label htmlFor="upload-kind">Тип файла</label>
+          <DropdownSelect
+            id="upload-kind"
+            ariaLabel="Тип файла"
             value={kind}
-            onChange={(e) => {
-              setKind(e.target.value);
+            placeholder="— выберите тип —"
+            size="34"
+            width="100%"
+            options={kinds.map((k) => ({ value: k.kind, label: k.title }))}
+            onChange={(v) => {
+              setKind(v);
               setError("");
             }}
-          >
-            <option value="">— выберите тип —</option>
-            {kinds.map((k) => (
-              <option key={k.kind} value={k.kind}>
-                {k.title}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Файл
+          />
+        </div>
+        <div className="field">
+          <label htmlFor="upload-file">Файл</label>
           <input
+            id="upload-file"
             type="file"
             accept={allowed.map((x) => `.${x}`).join(",") || undefined}
             onChange={(e) => {
@@ -76,7 +77,7 @@ export default function UploadDialog({ employeeKey, employeeName, hasMainCv, lim
               setError("");
             }}
           />
-        </label>
+        </div>
         <p className="muted">
           {allowed.length > 0 ? `Допустимые форматы: ${allowed.map((x) => `.${x}`).join(", ")}. ` : ""}
           Не более {limits.max_file_mb} МБ, один файл за раз.

@@ -18,6 +18,7 @@ import {
 import { formatDateTime, formatRate } from "../lib/needs";
 import { useJiraOp } from "../lib/useJiraOp";
 import JiraFailure from "./JiraFailure";
+import DropdownSelect from "./DropdownSelect";
 import Modal from "./Modal";
 import CvTemplateDialog from "./CvTemplateDialog";
 
@@ -277,14 +278,16 @@ export default function AssignDialog({ needKey, need, employeeKey, employeeName,
           )}
           <div className="field">
             <label htmlFor="assign-resume">Резюме</label>
-            <select id="assign-resume" value={resumeId} disabled={files === null || assigned} onChange={(e) => setResumeId(e.target.value)}>
-              <option value="main">{main ? fileLabel(main) : "Основное CV"}</option>
-              {extras.map((f) => (
-                <option key={f.id} value={f.id}>
-                  {fileLabel(f)}
-                </option>
-              ))}
-            </select>
+            <DropdownSelect
+              id="assign-resume"
+              ariaLabel="Резюме"
+              value={resumeId}
+              disabled={files === null || assigned}
+              size="34"
+              width="100%"
+              options={[{ value: "main", label: main ? fileLabel(main) : "Основное CV" }, ...extras.map((f) => ({ value: String(f.id), label: fileLabel(f) }))]}
+              onChange={(v) => setResumeId(v)}
+            />
             <button
               type="button"
               className="btn"

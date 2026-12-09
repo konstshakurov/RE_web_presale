@@ -1,0 +1,353 @@
+{
+ "rect": 361,
+ "cssItems": [
+  {
+   "tag": "needs_light_1280",
+   "key": "status",
+   "prop": "background-color",
+   "line": "- `background-color`: прототип = `rgb(220, 244, 231)`, стенд = `rgb(253, 239, 207)`"
+  },
+  {
+   "tag": "needs_light_1280",
+   "key": "status",
+   "prop": "color",
+   "line": "- `color`: прототип = `rgb(18, 99, 63)`, стенд = `rgb(118, 74, 0)`"
+  },
+  {
+   "tag": "needs_light_1280",
+   "key": "pct",
+   "prop": "background-color",
+   "line": "- `background-color`: прототип = `rgb(201, 239, 220)`, стенд = `rgb(244, 199, 195)`"
+  },
+  {
+   "tag": "needs_light_1280",
+   "key": "pct",
+   "prop": "color",
+   "line": "- `color`: прототип = `rgb(11, 92, 62)`, стенд = `rgb(143, 29, 20)`"
+  },
+  {
+   "tag": "needs_light_1024",
+   "key": "status",
+   "prop": "background-color",
+   "line": "- `background-color`: прототип = `rgb(220, 244, 231)`, стенд = `rgb(253, 239, 207)`"
+  },
+  {
+   "tag": "needs_light_1024",
+   "key": "status",
+   "prop": "color",
+   "line": "- `color`: прототип = `rgb(18, 99, 63)`, стенд = `rgb(118, 74, 0)`"
+  },
+  {
+   "tag": "needs_light_1024",
+   "key": "pct",
+   "prop": "background-color",
+   "line": "- `background-color`: прототип = `rgb(201, 239, 220)`, стенд = `rgb(244, 199, 195)`"
+  },
+  {
+   "tag": "needs_light_1024",
+   "key": "pct",
+   "prop": "color",
+   "line": "- `color`: прототип = `rgb(11, 92, 62)`, стенд = `rgb(143, 29, 20)`"
+  },
+  {
+   "tag": "needs_light_1920",
+   "key": "status",
+   "prop": "background-color",
+   "line": "- `background-color`: прототип = `rgb(220, 244, 231)`, стенд = `rgb(253, 239, 207)`"
+  },
+  {
+   "tag": "needs_light_1920",
+   "key": "status",
+   "prop": "color",
+   "line": "- `color`: прототип = `rgb(18, 99, 63)`, стенд = `rgb(118, 74, 0)`"
+  },
+  {
+   "tag": "needs_light_1920",
+   "key": "pct",
+   "prop": "background-color",
+   "line": "- `background-color`: прототип = `rgb(201, 239, 220)`, стенд = `rgb(244, 199, 195)`"
+  },
+  {
+   "tag": "needs_light_1920",
+   "key": "pct",
+   "prop": "color",
+   "line": "- `color`: прототип = `rgb(11, 92, 62)`, стенд = `rgb(143, 29, 20)`"
+  },
+  {
+   "tag": "needs_dark_1280",
+   "key": "cands_sel",
+   "prop": "background-color",
+   "line": "- `background-color`: прототип = `rgb(35, 44, 55)`, стенд = `rgb(27, 34, 43)`"
+  },
+  {
+   "tag": "needs_dark_1280",
+   "key": "pct",
+   "prop": "background-color",
+   "line": "- `background-color`: прототип = `rgb(201, 239, 220)`, стенд = `rgb(244, 199, 195)`"
+  },
+  {
+   "tag": "needs_dark_1280",
+   "key": "pct",
+   "prop": "color",
+   "line": "- `color`: прототип = `rgb(11, 92, 62)`, стенд = `rgb(143, 29, 20)`"
+  },
+  {
+   "tag": "needs_dark_1280",
+   "key": "cal_day",
+   "prop": "border-radius",
+   "line": "- `border-radius`: прототип = `0px`, стенд = `6px`"
+  },
+  {
+   "tag": "needs_dark_1024",
+   "key": "cands_sel",
+   "prop": "background-color",
+   "line": "- `background-color`: прототип = `rgb(35, 44, 55)`, стенд = `rgb(27, 34, 43)`"
+  },
+  {
+   "tag": "needs_dark_1024",
+   "key": "pct",
+   "prop": "background-color",
+   "line": "- `background-color`: прототип = `rgb(201, 239, 220)`, стенд = `rgb(244, 199, 195)`"
+  },
+  {
+   "tag": "needs_dark_1024",
+   "key": "pct",
+   "prop": "color",
+   "line": "- `color`: прототип = `rgb(11, 92, 62)`, стенд = `rgb(143, 29, 20)`"
+  },
+  {
+   "tag": "needs_dark_1920",
+   "key": "cands_sel",
+   "prop": "background-color",
+   "line": "- `background-color`: прототип = `rgb(35, 44, 55)`, стенд = `rgb(27, 34, 43)`"
+  },
+  {
+   "tag": "needs_dark_1920",
+   "key": "pct",
+   "prop": "background-color",
+   "line": "- `background-color`: прототип = `rgb(201, 239, 220)`, стенд = `rgb(244, 199, 195)`"
+  },
+  {
+   "tag": "needs_dark_1920",
+   "key": "pct",
+   "prop": "color",
+   "line": "- `color`: прототип = `rgb(11, 92, 62)`, стенд = `rgb(143, 29, 20)`"
+  },
+  {
+   "tag": "resumes_light_1280",
+   "key": "status",
+   "prop": "background-color",
+   "line": "- `background-color`: прототип = `rgb(224, 235, 251)`, стенд = `rgb(253, 239, 207)`"
+  },
+  {
+   "tag": "resumes_light_1280",
+   "key": "status",
+   "prop": "color",
+   "line": "- `color`: прототип = `rgb(28, 79, 158)`, стенд = `rgb(118, 74, 0)`"
+  },
+  {
+   "tag": "resumes_light_1280",
+   "key": "menu_item",
+   "prop": "color",
+   "line": "- `color`: прототип = `rgb(180, 35, 24)`, стенд = `rgb(30, 41, 59)`"
+  },
+  {
+   "tag": "resumes_light_1280",
+   "key": "rolchip",
+   "prop": "background",
+   "line": "- `background`: прототип = `rgb(216, 230, 251) none repeat scroll 0% 0% / auto padding-box border-box`, стенд = `rgb(247, 249, 254) none repeat scroll 0% 0% / auto padding-box border-box`"
+  },
+  {
+   "tag": "resumes_light_1280",
+   "key": "rolchip",
+   "prop": "border-color",
+   "line": "- `border-color`: прототип = `rgb(26, 102, 217)`, стенд = `rgb(221, 227, 234)`"
+  },
+  {
+   "tag": "resumes_modal_light_1280",
+   "key": "rolchip",
+   "prop": "background",
+   "line": "- `background`: прототип = `rgb(216, 230, 251) none repeat scroll 0% 0% / auto padding-box border-box`, стенд = `rgb(247, 249, 254) none repeat scroll 0% 0% / auto padding-box border-box`"
+  },
+  {
+   "tag": "resumes_modal_light_1280",
+   "key": "rolchip",
+   "prop": "border-color",
+   "line": "- `border-color`: прототип = `rgb(26, 102, 217)`, стенд = `rgb(221, 227, 234)`"
+  },
+  {
+   "tag": "resumes_light_1024",
+   "key": "status",
+   "prop": "background-color",
+   "line": "- `background-color`: прототип = `rgb(224, 235, 251)`, стенд = `rgb(253, 239, 207)`"
+  },
+  {
+   "tag": "resumes_light_1024",
+   "key": "status",
+   "prop": "color",
+   "line": "- `color`: прототип = `rgb(28, 79, 158)`, стенд = `rgb(118, 74, 0)`"
+  },
+  {
+   "tag": "resumes_light_1024",
+   "key": "menu_item",
+   "prop": "color",
+   "line": "- `color`: прототип = `rgb(180, 35, 24)`, стенд = `rgb(30, 41, 59)`"
+  },
+  {
+   "tag": "resumes_light_1024",
+   "key": "rolchip",
+   "prop": "background",
+   "line": "- `background`: прототип = `rgb(216, 230, 251) none repeat scroll 0% 0% / auto padding-box border-box`, стенд = `rgb(247, 249, 254) none repeat scroll 0% 0% / auto padding-box border-box`"
+  },
+  {
+   "tag": "resumes_light_1024",
+   "key": "rolchip",
+   "prop": "border-color",
+   "line": "- `border-color`: прототип = `rgb(26, 102, 217)`, стенд = `rgb(221, 227, 234)`"
+  },
+  {
+   "tag": "resumes_modal_light_1024",
+   "key": "rolchip",
+   "prop": "background",
+   "line": "- `background`: прототип = `rgb(216, 230, 251) none repeat scroll 0% 0% / auto padding-box border-box`, стенд = `rgb(247, 249, 254) none repeat scroll 0% 0% / auto padding-box border-box`"
+  },
+  {
+   "tag": "resumes_modal_light_1024",
+   "key": "rolchip",
+   "prop": "border-color",
+   "line": "- `border-color`: прототип = `rgb(26, 102, 217)`, стенд = `rgb(221, 227, 234)`"
+  },
+  {
+   "tag": "resumes_light_1920",
+   "key": "status",
+   "prop": "background-color",
+   "line": "- `background-color`: прототип = `rgb(224, 235, 251)`, стенд = `rgb(253, 239, 207)`"
+  },
+  {
+   "tag": "resumes_light_1920",
+   "key": "status",
+   "prop": "color",
+   "line": "- `color`: прототип = `rgb(28, 79, 158)`, стенд = `rgb(118, 74, 0)`"
+  },
+  {
+   "tag": "resumes_light_1920",
+   "key": "menu_item",
+   "prop": "color",
+   "line": "- `color`: прототип = `rgb(180, 35, 24)`, стенд = `rgb(30, 41, 59)`"
+  },
+  {
+   "tag": "resumes_light_1920",
+   "key": "rolchip",
+   "prop": "background",
+   "line": "- `background`: прототип = `rgb(216, 230, 251) none repeat scroll 0% 0% / auto padding-box border-box`, стенд = `rgb(247, 249, 254) none repeat scroll 0% 0% / auto padding-box border-box`"
+  },
+  {
+   "tag": "resumes_light_1920",
+   "key": "rolchip",
+   "prop": "border-color",
+   "line": "- `border-color`: прототип = `rgb(26, 102, 217)`, стенд = `rgb(221, 227, 234)`"
+  },
+  {
+   "tag": "resumes_modal_light_1920",
+   "key": "rolchip",
+   "prop": "background",
+   "line": "- `background`: прототип = `rgb(216, 230, 251) none repeat scroll 0% 0% / auto padding-box border-box`, стенд = `rgb(247, 249, 254) none repeat scroll 0% 0% / auto padding-box border-box`"
+  },
+  {
+   "tag": "resumes_modal_light_1920",
+   "key": "rolchip",
+   "prop": "border-color",
+   "line": "- `border-color`: прототип = `rgb(26, 102, 217)`, стенд = `rgb(221, 227, 234)`"
+  },
+  {
+   "tag": "resumes_dark_1280",
+   "key": "menu_item",
+   "prop": "color",
+   "line": "- `color`: прототип = `rgb(255, 138, 128)`, стенд = `rgb(228, 231, 235)`"
+  },
+  {
+   "tag": "resumes_dark_1280",
+   "key": "rolchip",
+   "prop": "background",
+   "line": "- `background`: прототип = `rgb(35, 44, 55) none repeat scroll 0% 0% / auto padding-box border-box`, стенд = `rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box`"
+  },
+  {
+   "tag": "resumes_dark_1280",
+   "key": "rolchip",
+   "prop": "border-color",
+   "line": "- `border-color`: прототип = `rgb(62, 142, 247)`, стенд = `rgb(50, 63, 75)`"
+  },
+  {
+   "tag": "resumes_modal_dark_1280",
+   "key": "rolchip",
+   "prop": "background",
+   "line": "- `background`: прототип = `rgb(35, 44, 55) none repeat scroll 0% 0% / auto padding-box border-box`, стенд = `rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box`"
+  },
+  {
+   "tag": "resumes_modal_dark_1280",
+   "key": "rolchip",
+   "prop": "border-color",
+   "line": "- `border-color`: прототип = `rgb(62, 142, 247)`, стенд = `rgb(50, 63, 75)`"
+  },
+  {
+   "tag": "resumes_dark_1024",
+   "key": "menu_item",
+   "prop": "color",
+   "line": "- `color`: прототип = `rgb(255, 138, 128)`, стенд = `rgb(228, 231, 235)`"
+  },
+  {
+   "tag": "resumes_dark_1024",
+   "key": "rolchip",
+   "prop": "background",
+   "line": "- `background`: прототип = `rgb(35, 44, 55) none repeat scroll 0% 0% / auto padding-box border-box`, стенд = `rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box`"
+  },
+  {
+   "tag": "resumes_dark_1024",
+   "key": "rolchip",
+   "prop": "border-color",
+   "line": "- `border-color`: прототип = `rgb(62, 142, 247)`, стенд = `rgb(50, 63, 75)`"
+  },
+  {
+   "tag": "resumes_modal_dark_1024",
+   "key": "rolchip",
+   "prop": "background",
+   "line": "- `background`: прототип = `rgb(35, 44, 55) none repeat scroll 0% 0% / auto padding-box border-box`, стенд = `rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box`"
+  },
+  {
+   "tag": "resumes_modal_dark_1024",
+   "key": "rolchip",
+   "prop": "border-color",
+   "line": "- `border-color`: прототип = `rgb(62, 142, 247)`, стенд = `rgb(50, 63, 75)`"
+  },
+  {
+   "tag": "resumes_dark_1920",
+   "key": "menu_item",
+   "prop": "color",
+   "line": "- `color`: прототип = `rgb(255, 138, 128)`, стенд = `rgb(228, 231, 235)`"
+  },
+  {
+   "tag": "resumes_dark_1920",
+   "key": "rolchip",
+   "prop": "background",
+   "line": "- `background`: прототип = `rgb(35, 44, 55) none repeat scroll 0% 0% / auto padding-box border-box`, стенд = `rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box`"
+  },
+  {
+   "tag": "resumes_dark_1920",
+   "key": "rolchip",
+   "prop": "border-color",
+   "line": "- `border-color`: прототип = `rgb(62, 142, 247)`, стенд = `rgb(50, 63, 75)`"
+  },
+  {
+   "tag": "resumes_modal_dark_1920",
+   "key": "rolchip",
+   "prop": "background",
+   "line": "- `background`: прототип = `rgb(35, 44, 55) none repeat scroll 0% 0% / auto padding-box border-box`, стенд = `rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box`"
+  },
+  {
+   "tag": "resumes_modal_dark_1920",
+   "key": "rolchip",
+   "prop": "border-color",
+   "line": "- `border-color`: прототип = `rgb(62, 142, 247)`, стенд = `rgb(50, 63, 75)`"
+  }
+ ]
+}

@@ -45,41 +45,53 @@ select {
   background-image: var(--sel-chev); background-repeat: no-repeat; background-position: right 12px center;
   font: inherit; cursor: pointer;
 }
-html { scroll-padding-top: 64px; }
+html { scroll-padding-top: 64px; } /* Pre.Dev-88: под шапку 64px (эталон Pre.UX-22) */
 body { margin: 0; font-family: system-ui, sans-serif; color: var(--text); background: var(--bg); font-weight: 450; }
 /* База типографики (Pre.Dev-69, решение владельца 02.12): основные тексты 14px,
    второстепенные 13px переопределяются точечно; межстрочный 1.16 базой, 1.35 - в таблицах и карточках */
 body { font-size: 14px; line-height: 1.16; }
+/* Контролы наследуют шрифт строки (как button { font: inherit } эталонов KON-166/167/168):
+   без этого UA-шрифт кнопок/полей (Arial 13.33px, line-height normal) ломает высоты
+   авто-высотных элементов — чипов, пилюль, кнопок пейджера, селектов dropdown */
+button, input, optgroup, select, textarea { font: inherit; }
 /* Первичные кнопки — 14px (Pre.Dev-69, фикс QA-дефекта 02.12): ресет кнопок (ниже) исключает
    .primary, а собственного font-size у .primary не было -> UA-дефолт 13.33px; font: inherit
    выравнивает и семейство с остальными кнопками (как у .btn-secondary) */
 .primary { font: inherit; font-size: 14px; }
 /* Заголовок страницы — единый стиль (KON-166/168): 30px/700 */
 h1 { font-size: 30px; font-weight: 700; line-height: 1.16; letter-spacing: -0.01em; }
-a { color: var(--accent); }
-.topbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 20px; padding: 0 24px; height: 64px; background: var(--nav); color: #fff; }
+/* Ссылки (R-25, эталон KON-167): синий --n-blue #1a66d9 (светлая), offset подчёркивания 2px */
+a { color: var(--n-blue); text-underline-offset: 2px; }
+/* Шапка (R-01…R-05, эталон KON-166/167/168 Б-4 — решение владельца 03.12, переопределяет CR-013):
+   высота 56px, зазор блоков 28px, выравнивание center/stretch по прототипу; пункты 48px
+   (active — margin-top 8px, плашка «висит» с воздухом сверху) */
+.topbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: stretch; gap: 28px; padding: 0 24px; height: 64px; background: var(--nav); color: #fff; } /* Pre.Dev-88: эталон Pre.UX-22 — шапка 64px, внутренние размеры без растяжения */
 .topbar, .topbar *, .topbar *::before, .topbar *::after { box-sizing: border-box; }
-.topbar__brand { --logo-h: 34px; align-self: stretch; display: flex; align-items: flex-end; flex: none; gap: calc(var(--logo-h) * 11.42 / 48); text-decoration: none; }
+.topbar__brand { --logo-h: 34px; align-self: stretch; display: flex; align-items: center; flex: none; gap: 8px; text-decoration: none; }
 .topbar__head { align-self: center; display: block; height: var(--logo-h); width: auto; }
-.topbar__wordbox { display: flex; align-items: center; height: calc(64px - 8px); padding-bottom: 8px; font-size: 16px; line-height: 1.2; color: #fff; }
+/* Словомарк: слот точного размера (21.5/48 от head), картинка заполняет слот целиком;
+   весь блок центрируется по вертикали, как в эталоне (.brand align-items:center) */
+.topbar__wordbox { display: flex; align-items: center; height: var(--logo-h); padding-bottom: 0; font-size: 16px; line-height: 1.2; color: #fff; }
 .topbar__wordline { display: block; }
-.topbar__wordslot { position: relative; display: inline-block; height: 0; width: calc(var(--logo-h) * 99.82 / 48); vertical-align: baseline; }
-.topbar__word { position: absolute; left: 0; bottom: calc(var(--logo-h) * -5.76 / 48); display: block; height: calc(var(--logo-h) * 21.5 / 48); width: auto; }
+.topbar__wordslot { position: relative; display: block; height: 15px; width: calc(15px * 99.82 / 21.5); }
+.topbar__word { position: absolute; left: 0; top: 0; display: block; height: 100%; width: auto; }
 .topbar__brand:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
-.topbar__nav { display: flex; align-self: stretch; align-items: flex-end; gap: 2px; flex: 1 0 auto; }
-/* Шапка (Pre.Dev-69): nav/имя пользователя 14px/450 по эталону KON-166 */
-.topbar__nav a { display: flex; align-items: center; height: calc(64px - 8px); padding: 0 16px 8px; border-radius: 8px 8px 0 0; color: var(--nav-text); text-decoration: none; font-size: 14px; font-weight: 450; line-height: 1.2; white-space: nowrap; }
+.topbar__nav { display: flex; align-self: stretch; align-items: stretch; gap: 4px; flex: 1 0 auto; }
+/* Пункты навигации: белые (R-02), вес 450; активный — 500 (R-03) с плашкой от верха 8px */
+.topbar__nav a { display: flex; align-items: center; padding: 0 16px; border-radius: 8px 8px 0 0; color: #fff; text-decoration: none; font-size: 14px; font-weight: 450; line-height: 1.2; white-space: nowrap; }
 .topbar__nav a:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
-.topbar__nav a.active { background: var(--bg); color: var(--text); }
+.topbar__nav a.active { margin-top: 8px; background: var(--bg); color: var(--text); font-weight: 500; }
 .topbar__nav a:focus-visible, .topbar__out:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 .topbar__user { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 0 1 auto; }
 .topbar__name { color: #fff; max-width: 280px; min-width: 0; font-size: 14px; font-weight: 450; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.topbar__badge { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px 0 6px; border-radius: 11px; background: #3D94FF; color: #fff; font-size: 12px; font-weight: 600; line-height: 1; }
-.topbar__badge svg { flex: none; }
-.topbar__out { flex: none; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; padding: 0; background: transparent; border: 0; border-radius: 4px; color: rgba(255, 255, 255, 0.75); cursor: pointer; }
+/* Бейдж «Админ» (R-04): 11.5px/600, padding 3px 10px, высота ~19px (текст, без иконки — эталон) */
+.topbar__badge { flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; background: #3D94FF; color: #fff; font-size: 11.5px; font-weight: 600; }
+/* «Выйти» (R-05): цвет #fff, иконка 18px; габарит по эталону .iconbtn (UA-паддинг кнопки) */
+.topbar__out { flex: none; display: inline-flex; align-items: center; justify-content: center; padding: 1px 6px; background: transparent; border: 0; border-radius: 4px; color: #fff; cursor: pointer; }
 .topbar__out:hover { color: #fff; }
-@media (max-width: 1100px) { .topbar { gap: 12px; } .topbar__nav a { padding: 0 12px 8px; } .topbar__user { gap: 8px; } }
-.content { padding: 24px; }
+/* На ширинах 1024+ шапка эталона не меняется (media-запросов в KON-166/167/168 нет) */
+/* Эталон main KON-166/167/168: padding 0 24px 32px — заголовок страницы сразу под шапкой */
+.content { padding: 0 24px 32px; }
 .login { display: flex; flex-direction: column; gap: 12px; max-width: 320px; margin: 48px auto; background: var(--panel); padding: 24px; border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--contour); }
 .login h1 { text-align: center; margin: 0 0 8px; }
 .login label { display: flex; flex-direction: column; gap: 4px; }
@@ -103,7 +115,8 @@ a { color: var(--accent); }
 .btn-icon svg { display: block; }
 
 /* Потребности */
-.filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
+/* Блок чипов групп (R-08, эталон KON-166): margin 0 0 14px */
+.filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
 /* Чипы фильтров — единый стиль (KON-166/167/168): невыделенные #f7f9fe + --border,
    выделенные #d8e6fb + контур 1px #1a66d9 (текст синий), pill 999px */
 /* Чипы групп статусов (Pre.Dev-69): 14px как основной текст */
@@ -112,6 +125,10 @@ a { color: var(--accent); }
 .filter__item:focus-visible { outline: 2px solid var(--n-blue); outline-offset: 2px; }
 .filter__item--active { background: var(--n-tint-strong); border-color: var(--n-blue); }
 .filter__count { opacity: 0.6; margin-left: 7px; font-weight: 400; }
+/* Чипы статусов «Резюме» и чипы ролей bench-модалки (R-17/R-18, эталон KON-167):
+   padding 6px 14px (~30px), счётчик с зазором 6px — чипы «Потребностей» остаются 7px 15px (Б-2) */
+.filter--multi .filter__item { padding: 6px 14px; }
+.filter--multi .filter__count { margin-left: 6px; }
 .filter--multi .filter__item[aria-pressed="true"] { background: var(--n-tint-strong); border-color: var(--n-blue); }
 .filter--multi .filter__item[aria-pressed="true"]::before { content: "\2713\00a0"; }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--contour); padding: 12px 16px; margin-bottom: 16px; }
@@ -128,10 +145,15 @@ a { color: var(--accent); }
 .badge--reauth, .badge--error { color: var(--err); }
 /* Таблица: радиус 12 + затемнение по контуру (KON-166/168); separate-границы, чтобы работал радиус */
 .needs { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--contour); }
-/* Заголовки таблиц (Pre.Dev-69): 14px/600 */
-.needs th { text-align: left; background: var(--panel-2); padding: 10px 12px; font-size: 14px; font-weight: 600; }
+/* Заголовки таблиц (R-10, эталон KON-166/167/168 Б-1): 13px/600, цвет --muted, граница снизу
+   1px --border; position:relative — для .thead-addcv (R-24); высота строки шапки 36px — по
+   эталону (line box шрифта Segoe UI Variable поднимает авто-высоту до 39px, эталон рендерит 36) */
+.needs th { text-align: left; background: var(--panel-2); color: var(--muted); padding: 10px 12px; font-size: 13px; font-weight: 600; border-bottom: 1px solid var(--border); position: relative; height: 36px; box-sizing: border-box; }
 .needs th:first-child { border-top-left-radius: 12px; }
 .needs th:last-child { border-top-right-radius: 12px; }
+/* Первая строка таблицы без верхней границы (эталон): th уже имеет border-bottom —
+   иначе под шапкой двойная линия */
+.needs tbody tr:first-child td { border-top: 0; }
 .needs tbody tr:last-child td:first-child { border-bottom-left-radius: 12px; }
 .needs tbody tr:last-child td:last-child { border-bottom-right-radius: 12px; }
 .needs th button.sort { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; cursor: pointer; color: inherit; }
@@ -144,12 +166,19 @@ a { color: var(--accent); }
 .needs__details td { background: var(--panel-2); }
 /* Статус-облачко (Pre.UX-19): 14px/450 — размер и вес как у чипов (эталон KON-166/167);
    pill 999px, пастель statusTone */
-.status { color: var(--chip-neu-fg); background: var(--chip-neu-bg); border-radius: 999px; padding: 3px 10px; font-size: 14px; font-weight: 450; white-space: nowrap; }
+/* Статус-облачко (Pre.UX-19): 14px/450 — размер и вес как у чипов (эталон KON-166/167);
+   pill 999px, пастель statusTone; inline-block (эталон) — вертикальный padding работает */
+.status { display: inline-block; color: var(--chip-neu-fg); background: var(--chip-neu-bg); border-radius: 999px; padding: 3px 10px; font-size: 14px; font-weight: 450; white-space: nowrap; }
 .status--ok { background: var(--chip-ok-bg); color: var(--chip-ok-fg); }
 .status--info { background: var(--chip-info-bg); color: var(--chip-info-fg); }
 .status--err { background: var(--chip-err-bg); color: var(--chip-err-fg); }
 .status--warn { background: var(--chip-warn-bg); color: var(--chip-warn-fg); }
 .status--bench { background: var(--chip-bench-bg); color: var(--chip-bench-fg); }
+/* Пилюля статуса «Потребностей» (R-11, эталон KON-166 Б-2): padding 5px 10px (~29px).
+   KON-167/168 остаются 3px 10px — сознательное решение владельца (разные размеры по экранам) */
+.needs:not(.resumes):not(.needs--access) .status { padding: 5px 10px; }
+/* Пилюли «Настроек» (R-31, эталон KON-168): 12px (~20px) */
+.needs--access .status { font-size: 12px; padding: 3px 10px; }
 /* Облачко статуса как меню переходов (KON-166 раунд 7): шеврон, поворот, фокус */
 .status-btn { border: 0; cursor: pointer; }
 .status-btn:hover { filter: brightness(0.97); }
@@ -157,7 +186,14 @@ a { color: var(--accent); }
 .status .chev svg { display: block; opacity: 0.9; transition: transform 0.12s; }
 .status[aria-expanded="true"] .chev svg { transform: rotate(180deg); }
 .status-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Кебаб-меню строки потребности (R-15, эталон KON-166): min-width 160px */
+.menu.acts-menu { min-width: 160px; }
 .statuscell { position: relative; }
+/* Иконка-подсказка в заголовках таблиц — как эталон .hint-i KON-166 (13px, inline-flex,
+   vertical-align -2px): не поднимает высоту строки шапки (иначе строка th 39px вместо 36px).
+   Специфичность (0,3,2) — перебивает .hint-label > button.hint-btn (0,3,1) */
+.needs th .hint-label > button.hint-btn { width: 13px; height: 13px; margin-left: 4px; vertical-align: -2px; }
+.needs th .hint-btn svg { width: 13px; height: 13px; }
 /* Меню переходов слева от облачка; кебаб-меню - справа (`.acts-menu`) */
 .status-menu { left: 0; right: auto; min-width: 225px; }
 .menu__note { display: block; padding: 8px 10px; color: var(--muted); font-size: 13px; }
@@ -166,7 +202,7 @@ a { color: var(--accent); }
 .needs tbody tr.is-selected { background: var(--row-sel); box-shadow: inset 3px 0 0 var(--primary); }
 .needs tbody tr.is-selected > td:first-child { box-shadow: inset 3px 0 0 var(--primary); }
 .needs tbody tr.is-selected.needs__details td { background: var(--row-sel); }
-.rate__vat { display: block; color: var(--muted); }
+.rate__vat { display: block; color: var(--muted); font-size: 13px; } /* R-12: подстрока ставки 13px (эталон .rate-sub) */
 .rate__proposer { display: block; color: var(--muted); white-space: nowrap; max-width: 96px; overflow: hidden; text-overflow: ellipsis; }
 .rate-none { color: var(--muted); }
 .needs td.rate strong { white-space: nowrap; }
@@ -216,7 +252,7 @@ a { color: var(--accent); }
 /* Блок правил (KON-166 раунд 7): заголовок со штампом «Jira <дата, время>» и крестиком закрытия */
 .rules-head { display: flex; align-items: center; gap: 12px; margin: 4px 0 8px; }
 .rules-head h3 { margin: 0; font-size: 15px; line-height: 1.16; }
-.rules-stamp { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.rules-stamp { font-size: 14px; color: var(--muted); white-space: nowrap; } /* R-16: штамп «Jira …» 14px (эталон Pre.UX-19) */
 .rules-x { margin-left: auto; flex: none; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; }
 .rules-x:hover { background: var(--panel); color: var(--text); }
 .rules-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -248,8 +284,8 @@ a { color: var(--accent); }
   .rules__layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 }
 .empty { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--contour); padding: 16px; }
-/* Пейджер — второстепенная строка 13px (Pre.Dev-69); кнопки наследуют шрифт */
-.pager { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: 13px; }
+/* Пейджер — второстепенная строка 13px (Pre.Dev-69); межстрочный 1.35 (R-13, эталон KON-166) */
+.pager { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: 13px; line-height: 1.35; }
 .pager label { margin-left: auto; display: flex; gap: 8px; align-items: center; }
 /* Пейджер списка потребностей (Pre.Dev-68 п. 6): посимвольно по эталону KON-166 —
    серый счётчик «1–N из M» слева; «Назад/Вперёд» (padding 6px 12px) и селект «На странице»
@@ -258,40 +294,56 @@ a { color: var(--accent); }
 .pager--page { font-size: 13px; color: var(--muted); }
 .pager--page .pg-btns { margin-left: auto; display: flex; gap: 8px; }
 .pager--page button { height: auto; padding: 6px 12px; font-size: 13px; }
-.pager--page label { margin-left: 0; }
-.pager--page select { height: auto; padding: 5px 30px 5px 8px; font-size: 13px; }
+.pager-perpage { margin-left: 0; display: flex; gap: 8px; align-items: center; }
 
 /* Настройки: вкладки, модальные окна, баннер Jira, группы статусов */
-/* Вкладки — единый стиль (KON-168): 13.5px, линия 2px снизу, hover — текст, фокус-кольцо внутри */
+/* Вкладки — единый стиль (KON-168, унификация 04.12): 14px, линия 2px снизу, hover — текст, фокус-кольцо внутри */
 .tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
-.tabs__item { background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; margin-bottom: -1px; padding: 10px 14px; color: var(--muted); font-size: 13.5px; font-weight: 450; cursor: pointer; }
+.tabs__item { background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; margin-bottom: -1px; padding: 10px 14px; color: var(--muted); font-size: 14px; font-weight: 450; cursor: pointer; }
 .tabs__item:hover { color: var(--text); }
 .tabs__item--active { color: var(--text); font-weight: 500; border-bottom-color: var(--n-blue); }
 .tabs__item:focus-visible { outline: 2px solid var(--n-blue); outline-offset: -2px; }
 .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); display: flex; align-items: center; justify-content: center; z-index: 10; }
 .modal { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--modal-shadow); padding: 24px; min-width: 340px; max-width: 520px; overflow-wrap: anywhere; }
 .modal h2 { margin-top: 0; }
+/* Модалка «Добавить пользователя» (R-33, эталон KON-168 #dlg-adduser): ширина 440px,
+   padding 20px 24px, заголовок 16px, блок кнопок с отступом 16px, метки 12.5px серые */
+.modal--adduser { width: 440px; max-width: 100%; min-width: 0; padding: 20px 24px; box-sizing: border-box; } /* border-box — эталон *: total 440, поле «Роль» 390px */
+.modal--adduser h2 { margin: 0 0 14px; font-size: 16px; line-height: 1.3; }
+.modal--adduser .field { gap: 5px; }
+.modal--adduser .field > label { font-size: 12.5px; color: var(--muted); min-height: 0; line-height: 1.16; }
+.modal--adduser .modal__actions { margin-top: 16px; justify-content: flex-end; }
+.modal--adduser input { background: var(--field-bg); }
 .modal__form { display: flex; flex-direction: column; gap: 12px; }
 .modal label, .groups label { display: flex; flex-direction: column; gap: 4px; }
 .modal input, .groups input, .jira-banner input { height: 34px; box-sizing: border-box; background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 10px; }
 .modal__actions { display: flex; gap: 8px; margin-top: 12px; }
-.modal button, .groups button, .jira-banner button, .toolbar button { height: 34px; box-sizing: border-box; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 14px; cursor: pointer; }
+.modal button:not(.dd-btn), .groups button:not(.dd-btn), .jira-banner button, .toolbar button { height: 34px; box-sizing: border-box; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 14px; cursor: pointer; }
 .modal button.primary, .groups button.primary, .toolbar button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
 .modal button:disabled, .groups button:disabled { opacity: 0.5; cursor: default; }
 .jira-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 12px 24px; background: var(--panel-2); border-bottom: 2px solid var(--warn); }
 .jira-banner__text { margin: 0; flex: 1; min-width: 260px; }
 .jira-banner__form { display: flex; align-items: flex-end; gap: 8px; }
 .jira-banner__form label { display: flex; flex-direction: column; gap: 4px; }
-.group-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--contour); padding: 14px 16px; margin-bottom: 12px; }
+.group-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--contour); padding: 14px 16px; margin-bottom: 10px; }
 .group-card__head { display: flex; align-items: center; gap: 8px; }
 .group-card__head h3 { margin: 0; font-size: 15px; line-height: 1.16; }
 .group-card__spacer { flex: 1; }
-.group-card__add { display: flex; gap: 8px; margin-top: 8px; }
-/* Малые нейтральные кнопки в шапке карточки группы (Переименовать / Удалить / ↑ / ↓) — 28px (KON-168) */
-.group-card__head button:not(.primary) { height: 28px; padding: 0 10px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 12px 0; padding: 0; }
-/* Чип статуса с удалением (KON-168): ×-кнопка круглая 20px, hover — плашка */
-.chip { background: var(--chip-bg); border: 1px solid var(--chip-border); border-radius: 999px; padding: 4px 6px 4px 12px; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 450; }
+.group-card__add { display: flex; gap: 8px; margin-top: 10px; }
+/* Малые нейтральные кнопки в шапке карточки группы (Переименовать / Удалить / ↑ / ↓) —
+   28px, 13px/450 (эталон KON-168 .btn-sm после унификации 04.12) */
+.group-card__head button:not(.primary):not(.dd-btn) { height: 28px; padding: 0 10px; font-size: 13px; font-weight: 450; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 10px 0 0; padding: 0; }
+/* Чип статуса с удалением (KON-168, унификация 04.12): 14px, ×-кнопка круглая 20px, hover — плашка */
+.chip { background: var(--chip-bg); border: 1px solid var(--chip-border); border-radius: 999px; padding: 4px 6px 4px 12px; display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 450; }
+/* ×-кнопка чипа: перебивает общее правило кнопок .groups (высота 34px, padding 0 14px) —
+   эталон .schip .x 20×20; padding 0 обязателен: flex-айтем с min-width:auto не сжимается
+   ниже min-content (иначе 30px вместо 20px) */
+.groups .chip > button { height: 20px; width: 20px; padding: 0; box-sizing: border-box; border-radius: 50%; color: var(--muted); }
+/* Отключённая вторичная кнопка — приглушённый текст (эталон .btn-sec:disabled).
+   !important — правило гиганта :is(...) кнопок (специфичность (0,27,1)) перебивает любые
+   обычные правила цвета; pager/qbtn/btn-secondary гигантом не перебиваются (там свои правила) */
+.group-card button:disabled:not(.primary) { color: var(--muted) !important; opacity: 1; cursor: default; }
 .chip button { width: 20px; height: 20px; padding: 0; flex: none; display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; border-radius: 50%; color: var(--muted); cursor: pointer; font-size: 14px; line-height: 1; }
 .chip button:hover { background: var(--panel-2); color: var(--text); }
 .chip button:focus-visible { outline: 2px solid var(--n-blue); outline-offset: 1px; }
@@ -300,26 +352,28 @@ a { color: var(--accent); }
 .access-add .primary { height: 34px; box-sizing: border-box; background: var(--primary); color: #fff; border: 1px solid var(--primary); border-radius: 8px; padding: 0 16px; font: inherit; cursor: pointer; }
 .access-add .primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
 .access-add .primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.access-note { font-size: 12.5px; margin: 4px 4px 0; }
-/* Пояснение и «Новая группа» — панели по эталону (KON-168): поле 280px (220 на 1024) */
-.groups-note { margin: 0; }
-.groups-form { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.access-note { font-size: 13px; margin: 4px 4px 0; line-height: 1.35; }
+/* R-29: кнопка «Добавить» (Доступ) — вес 500 (эталон KON-168 .btn; после унификации
+   04.12 эталонный кегль кнопки — 14px, как у .btn KON-167) */
+.access-add .primary { font-weight: 500; }
+/* «Группы статусов» (R-32, эталон KON-168): примечание 13px / max-width 980px / 1.35;
+   поле «Новая группа» — белое --field-bg */
+.groups-note { margin: 0; font-size: 13px; max-width: 980px; line-height: 1.35; }
+.groups-form { display: flex; align-items: end; gap: 10px; flex-wrap: wrap; }
 .groups-form input { width: 280px; }
+.groups input { background: var(--field-bg); }
 /* Карточка группы: ↑/↓ - квадратные 28px, «Удалить» - красный текст (KON-168) */
 .group-card__head button.group-card__icon { width: 28px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
 .group-card__head button.group-card__danger { color: var(--err); }
 .group-card__head button.group-card__danger:hover:not(:disabled) { border-color: var(--err); color: var(--err); }
 .group-card__add { align-items: center; }
-.group-card__add select { min-width: 220px; }
+.group-card__add .dd { min-width: 220px; }
 /* Заглушки вкладок (KON-168): панель и ровно одна строка, без подсказок */
 .stub { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--contour); padding: 20px 16px; }
 .stub p { margin: 0; font-size: 13px; color: var(--muted); }
-/* Ширина 1024 (KON-168 кр. 8): сетки форм в одну колонку, поле «Новая группа» уже */
-@media (max-width: 1100px) {
-  .dictionary, .match-settings, .ros-grid { grid-template-columns: 1fr; }
-  .groups-form input { width: 220px; }
-}
-.groups .toolbar { align-items: flex-end; }
+/* Ширина 1024 (KON-168 кр. 8): сетки форм в одну колонку, поле «Новая группа» уже —
+   ПРАВИЛА ПЕРЕНЕСЕНЫ В КОНЕЦ ФАЙЛА (каскадный порядок: после базовых правил сеток) */
+.groups .toolbar { align-items: end; }
 
 /* Сотрудники и Резюме (KON-40) */
 .button { display: inline-flex; align-items: center; height: 34px; box-sizing: border-box; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 14px; text-decoration: none; cursor: pointer; }
@@ -328,31 +382,44 @@ a { color: var(--accent); }
 .card__title { font-size: 16px; margin: 0; }
 .card__desc { color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; }
 .card__actions, .file__actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: auto; }
-.card__actions button:not(.act):not(.btn-assign), .card__actions .button, .resumes button:not(.link):not(.act):not(.kebab):not(.menu__item):not(.files-add):not(.archive-link) { height: 34px; box-sizing: border-box; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 14px; cursor: pointer; }
+.card__actions button:not(.act):not(.btn-assign), .card__actions .button, .resumes button:not(.link):not(.act):not(.kebab):not(.menu__item):not(.files-add):not(.archive-link):not(.btn-addcv):not(.dd-btn):not(.reset-btn) { height: 34px; box-sizing: border-box; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 14px; cursor: pointer; }
 .toolbar input[type="search"] { height: 34px; box-sizing: border-box; background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 10px; cursor: text; }
 .resumes button:disabled { opacity: 0.5; cursor: default; }
 /* «Резюме»: панель фильтров 2а, выравнивание раунда 2 (KON-167): flex-строка, «Технологии»
    растянуто (flex: 1 1 320px), «Условие/Уволенные/Сбросить» — правой группой (.fgroup,
    margin-left:auto), прижатой к правой границе блока; на 1024 правая группа переносится единым блоком */
-.resume-panel { container-type: inline-size; margin-bottom: 8px; border-radius: 12px; box-shadow: var(--contour); }
-.resume-filters { background: var(--panel); border: 1px solid var(--border); border-bottom: 0; border-radius: 12px 12px 0 0; padding: 10px 16px; box-shadow: none; }
+/* Панель фильтров «Резюме» (эталон KON-167 .panel): padding 14px, margin-bottom 10px;
+   семпоиск — продолжение той же панели (радиус/границы половин) */
+/* Единая карточка панели «Резюме» (эталон KON-167 .panel): рамка/фон/тень/паддинг 14px на карточке,
+   у фильтров и сем-блока собственных рамок и паддингов нет (разделителя нет, зазор сем-строки 12px) */
+.resume-panel { container-type: inline-size; margin-bottom: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--contour); padding: 14px; }
+.resume-filters { background: var(--panel); border: 0 solid var(--border); border-radius: 0; padding: 0; box-shadow: none; }
 .resume-filters.ga { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; }
 .resume-filters.ga > .field--search input { width: 240px; }
-.resume-filters.ga > .field--ro select { width: 230px; }
+/* РО «Резюме» — dropdown 230px (эталон KON-167) */
+.resume-filters.ga > .field--ro .dd { width: 230px; }
 .resume-filters.ga > .field--tech { flex: 1 1 240px; min-width: 280px; }
 .resume-filters.ga > .fgroup { display: flex; flex-wrap: nowrap; gap: 16px; align-items: flex-end; margin-left: auto; }
-/* Метки над полями — мелкий серый текст (KON-167, метки видимы) */
-.resume-filters.ga .field > label, .resume-filters.ga .field > .hint-label { font-size: 12.5px; color: var(--muted); }
+/* Метки над полями (эталон .field label): 12.5px/1.16, отступ до поля 5px — margin-bottom,
+   как в эталоне (flex-зазор даёт computed margin 0, эталон — 5px) */
+.resume-filters.ga .field { gap: 0; }
+.resume-filters.ga .field > label, .resume-filters.ga .field > .hint-label { font-size: 12.5px; color: var(--muted); min-height: 0; line-height: 1.16; margin-bottom: 5px; }
 .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .field > label, .field .sp, .field > .hint-label { display: flex; flex-direction: row; align-items: center; line-height: 20px; min-height: 20px; }
 /* Поля с белой заливкой (светлая тема) — единый стиль KON-166/167/168 (--field-bg) */
 .field input:not([type="checkbox"]) { width: 100%; box-sizing: border-box; min-width: 0; height: 34px; background: var(--field-bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 10px; font: inherit; }
 .field select { width: 100%; box-sizing: border-box; min-width: 0; height: 34px; font: inherit; }
 .field input:disabled { opacity: 0.5; }
+/* Поля фильтров «Резюме» (R-19, эталон KON-167 Б-3): высота 36px (шрифт уже 14px) */
+.resume-filters.ga .field input:not([type="checkbox"]) { height: 36px; }
+/* Строка «показать» у тумблера (Б-3): высота строки 36px */
+.resume-filters.ga .ctl { height: 36px; }
 .assign-form .field { margin-bottom: 14px; }
 .assign-form .field textarea:disabled, .assign-form .field select:disabled { opacity: 0.5; }
 .field .ctl { display: flex; align-items: center; gap: 8px; height: 34px; }
+/* «Сбросить» (R-20, эталон KON-167 Б-3): фон --panel-2 (серая), высота 36px */
 .resume-filters__actions button { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; height: 34px; padding: 0 16px; font: inherit; cursor: pointer; }
+.resume-filters__actions button.reset-btn { height: 36px; background: var(--panel-2); }
 .tsub { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; }
 .tsub .chips { margin: 0; }
 .match { display: inline-flex; align-items: center; }
@@ -365,13 +432,13 @@ a { color: var(--accent); }
 /* Карточка CV (Pre.Dev-69): имя файла 14px (основной), метка «Основное CV (дата, время)» и
    мета/действия — второстепенные 13px, метка-заголовок остаётся 12px серым */
 .file__kind { display: block; color: var(--muted); font-size: 12px; }
-.file__name { display: block; font-weight: 600; font-size: 14px; margin-top: 2px; word-break: break-word; }
+.file__name { display: block; font-weight: 600; font-size: 13px; margin-top: 2px; word-break: break-word; } /* R-25: имя файла 13px (эталон .cv-name) */
 .file__meta { font-size: 13px; margin: 2px 0 0; }
 .files__archive { margin-top: 8px; padding: 8px; background: var(--panel-2); border-radius: 8px; }
 .link--danger { color: var(--err); display: inline; }
 /* Строка 3: «Скачать/Просмотр» синими текст-ссылками, «Удалить» красным (KON-167) */
 .file__actions { gap: 12px; margin-top: 5px; }
-.file__actions a, .file__actions .link { font: inherit; font-size: 13px; text-decoration: none; }
+.file__actions a, .file__actions .link { font: inherit; font-size: 12.5px; text-decoration: none; } /* R-25: ссылки CV 12.5px (эталон .cv-links) */
 .file__actions a:hover, .file__actions .link:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 2px; }
 .file__actions .link--danger { color: var(--err); }
 /* Под карточками: «+ Добавить» слева (синяя ссылка с плюсом), «Архив основного CV» справа (серый текст) */
@@ -386,8 +453,8 @@ a { color: var(--accent); }
 .archive-link:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 2px; }
 .archive-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .archive-link:disabled { opacity: 0.5; cursor: default; }
-.needs.resumes button.act { font-size: 14px; white-space: nowrap; }
-.note { white-space: pre-wrap; }
+.needs.resumes button.act { font-size: 14px; white-space: nowrap; padding: 0; } /* R-26: «Изменить» заметки — padding 0, высота ~19px (эталон .act) */
+.note { white-space: pre-wrap; color: var(--text); } /* эталон .note KON-167: цвет текста */
 .modal--wide { width: min(960px, 92%); max-width: none; min-width: 0; max-height: calc(100% - 32px); padding: 0; display: flex; flex-direction: column; overflow: hidden; }
 .modal--profile { width: min(720px, 92%); }
 .modal--note { width: min(560px, 100%); box-sizing: border-box; }
@@ -453,18 +520,16 @@ a { color: var(--accent); }
    без собственной панели - лежит на фоне строки (светлая: голубой --row-sel), карточки кандидатов - белые */
 /* Блок «Кандидаты на N» (Pre.Dev-69): второстепенные тексты 13px; карточки кандидатов — 14px/1.35 */
 .candidates-block { padding: 2px 6px 16px; font-size: 13px; line-height: 1.35; }
-.candidates-block button:not(.act):not(.btn-assign):not(.hint-btn), .semantic button:not(.hint-btn), .runstatus button:not(.link):not(.hint-btn), .candidates button:not(.pct):not(.act):not(.btn-assign):not(.hint-btn) { height: 34px; box-sizing: border-box; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 14px; cursor: pointer; }
+.candidates-block button:not(.act):not(.btn-assign):not(.hint-btn), .semantic button:not(.hint-btn):not(.dd-btn), .runstatus button:not(.link):not(.hint-btn), .candidates button:not(.pct):not(.act):not(.btn-assign):not(.hint-btn) { height: 34px; box-sizing: border-box; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 14px; cursor: pointer; }
 .candidates-block button.primary, .semantic button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
 .candidates-block button:disabled, .semantic button:disabled, .candidates button:disabled { opacity: 0.5; cursor: default; }
 .candidates-block__head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 8px 0 2px; }
-.candidates-block__head .hint-label { font-size: 15px; }
+.candidates-block__head .hint-label { font-size: 15px; line-height: 1.16; } /* эталон .cands-head h3: 15px/1.16 */
 .candidates-block__calc { font-size: 13px; color: var(--muted); }
 .candidates-block__ctl { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 /* «Результат устарел!» в строке подсказки расчёта (KON-166 раунд 7) */
 .calc-stale { color: var(--warn); font-weight: 600; }
 .provider-select { display: flex; align-items: center; }
-/* Селект LLM в блоке кандидатов — 34px (глобальный select), шрифт 12.5px (KON-166 раунд 7) */
-.candidates-block select { font-size: 12.5px; }
 .techpicker input, .techpicker select, .llm-settings textarea, .llm-settings input[type="number"], .modal textarea { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; }
 /* Индикатор совпадения: круглый чип; светло-зелёный 75-100, светло-жёлтый 50-74, красный 0-49 (KON-166) */
 .pct { display: inline-flex; justify-content: center; align-items: center; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; }
@@ -472,13 +537,18 @@ a { color: var(--accent); }
 .pct--mid { background: #fbeabc; color: #7a4f00; }
 .pct--low { background: #f4c7c3; color: #8f1d14; }
 .candidate-note { margin-top: 5px; white-space: pre-wrap; font-size: 13px; }
+/* Селект «LLM по умолчанию» блока кандидатов (эталон KON-166 .cands select): 14px,
+   паддинг слева 8px (KON-166 .dd-34 — 8px, в отличие от 10px в KON-167/168) */
+.candidates-block .dd-34 .dd-btn { font-size: 14px; padding: 0 12px 0 8px; } /* Pre.Dev-91: padding-right 30→16→12 (эталон Pre.UX-25) */
+.candidates-block button:not(.act):not(.btn-assign):not(.hint-btn).dd-btn { padding: 0 12px 0 8px; background: var(--field-bg); } /* эталон .cands .dd-btn (0 12px 0 8px, фон --field-bg): перебивает общее правило кнопок (строка 523) */
+/* Кнопка «Резюме» в карточке кандидата (эталон .btn-sec): padding 0, высота ~19px */
+.needs .cand-card button.act { padding: 0; font-size: 14px; }
 .pct--none { background: var(--panel-2); color: var(--muted); border: 1px solid var(--border); }
 /* Карточка кандидата в блоке потребности (KON-166 раунды 6–8): белая карточка на фоне блока,
    4 колонки: ФИО + статус-облачко | % + навыки (+ заметка) | обоснование + «Чего не хватает» | кнопки */
-.cand-cards { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
-/* Карточка кандидата (Pre.Dev-69): основной текст 14px, межстрочный 1.35 по карточке;
-   обоснование/«Чего не хватает»/заметка — второстепенные 13px (правила ниже) */
-.cand-card { display: grid; grid-template-columns: 180px 220px minmax(0, 1fr) auto; gap: 14px; align-items: start; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-size: 14px; line-height: 1.35; }
+/* Карточка кандидата (эталон KON-166 Pre.UX-19): база 13px/1.35; отступ карточки 8px */
+.cand-cards { display: flex; flex-direction: column; gap: 0; margin-top: 0; }
+.cand-card { display: grid; grid-template-columns: 180px 220px minmax(0, 1fr) auto; gap: 14px; align-items: start; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin-top: 8px; font-size: 13px; line-height: 1.35; }
 .cand-name { font-weight: 600; }
 .cand-chip { margin-top: 4px; display: inline-block; }
 .cand-skills { color: var(--muted); margin-top: 5px; }
@@ -496,19 +566,32 @@ a { color: var(--accent); }
 .runstatus__errors { margin: 4px 0; padding-left: 20px; }
 .link--inline { display: inline; }
 .semantic { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--contour); padding: 12px 16px; margin-bottom: 16px; }
-/* Поиск по смыслу (KON-78 п. 7): продолжение панели фильтров, один ряд 34px */
-.resume-panel > .semantic { border-top-color: var(--border); border-radius: 0 0 12px 12px; margin-bottom: 0; padding: 8px 16px 12px; box-shadow: none; }
+/* Поиск по смыслу (KON-78 п. 7): продолжение панели фильтров — эталонная semantic-row:
+   подпись + поле + селект + «Найти» в одном ряду, зазор сверху 12px — как margin-top
+   эталонной .semantic-row (вычисленный margin совпадает с эталоном) */
+.resume-panel > .semantic { border: 0 solid var(--border); border-radius: 0; margin-bottom: 0; padding: 0; box-shadow: none; background: transparent; }
+.resume-panel > .semantic .sa__row { margin-top: 12px; }
 .semantic .muted { font-size: 13px; }
 .sa { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
-.sa__h { display: flex; align-items: center; min-height: 20px; }
-.sa__row { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.sa__row button { height: 34px; padding: 0 16px; flex: none; white-space: nowrap; }
-.sa__row .provider-select { flex: none; width: 240px; }
-.sa__row .provider-select select { display: block; width: 100%; box-sizing: border-box; height: 34px; }
-.semantic .sem-in { display: block; flex: 1 1 auto; min-width: 0; box-sizing: border-box; height: 34px; background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; font: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sa__row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.sa__row .hint-label { flex: none; font-size: 12.5px; color: var(--muted); line-height: 1.16; } /* подпись 12.5px (R-22) */
+/* Подпись семпоиска (эталон .lab KON-167, зазор 5px): hint-иконка 13px — как .hint-i,
+   не поднимает строку 14.5px (0,4,1 перебивает .hint-label > button.hint-btn 0,3,1) */
+.semantic .sa__row .hint-label .hint-btn { width: 13px; height: 13px; margin: 0 0 0 5px; }
+.semantic .sa__row .hint-btn svg { width: 13px; height: 13px; }
+.sa__row button:not(.dd-btn) { height: 34px; padding: 0 16px; flex: none; white-space: nowrap; }
+/* «Найти» (R-22, эталон KON-167 Б-3): 14px/500, БЕЗ рамки, padding 0 18px, primary-цвет.
+   Специфичность (0,5,1) — выше нейтрального правила кнопок блока (0,4,1) */
+.sa__row button.primary,
+.semantic .sa__row button:not(.hint-btn):not(.dd-btn).primary { padding: 0 18px; border: 0; font-weight: 500; background: var(--primary); color: #fff; }
+/* «LLM по умолчанию» (R-22): ширина по содержимому (эталон ~151px) — width не задаётся */
+.sa__row .provider-select { flex: none; }
+/* Поиск по смыслу (KON-78 п. 7): продолжение панели фильтров, один ряд 34px.
+   R-22 (эталон KON-167 Б-3): поле семпоиска 36px */
+.semantic .sem-in { display: block; flex: 1 1 auto; min-width: 0; box-sizing: border-box; height: 36px; background: var(--field-bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 10px; font: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sem-in::placeholder { color: var(--muted); }
-.foot { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-top: 4px; }
-.hint { font-size: 13px; line-height: 1.4; color: var(--muted); margin: 0; }
+.foot { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-top: 6px; font-size: 13px; color: var(--muted); line-height: 1.35; } /* эталон .semantic-hint: 13px muted 1.35 */
+.hint { font-size: 13px; line-height: 1.35; color: var(--muted); margin: 0; }
 .counter { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .counter--bad { color: var(--err); }
 @container (max-width: 1100px) {
@@ -520,20 +603,29 @@ a { color: var(--accent); }
 .llm-settings .group-card button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
 .llm-settings .group-card button.link { background: none; border: 0; color: var(--accent); padding: 2px 8px; }
 .llm-settings .group-card button.link--danger { color: var(--err); }
-/* Бейдж «по умолчанию» у провайдера (KON-168): пастель-облачко синим */
-.badge-def { display: inline-block; border-radius: 999px; padding: 2px 9px; margin-left: 6px; background: var(--n-tint-strong); color: var(--n-blue); font-size: 11.5px; font-weight: 600; white-space: nowrap; }
-/* Счётчик в шапке карточки группы - тот же бейдж, нейтральный тон (KON-168) */
-.badge-def--count { background: var(--panel-2); color: var(--muted); font-weight: 450; }
+/* Бейдж «по умолчанию» у провайдера + счётчики групп (KON-168, унификация 04.12): 13px/600 */
+.badge-def { display: inline-block; border-radius: 999px; padding: 2px 9px; margin-left: 6px; background: var(--n-tint-strong); color: var(--n-blue); font-size: 13px; font-weight: 600; white-space: nowrap; }
+/* Счётчик в шапке карточки группы - тот же бейдж, нейтральный тон, вес 600 (R-32) */
+.badge-def--count { background: var(--panel-2); color: var(--muted); font-weight: 600; }
 /* Таблица провайдеров: панель внутри карточки без двойного затемнения; на 1024 прокручивается в контейнере (KON-168 кр. 8) */
 .group-card .needs { box-shadow: none; }
 .needs-scroll { overflow-x: auto; }
 .needs--providers { min-width: 880px; }
-/* Действия провайдера «Изменить» / «Удалить» в одну строку (FR-030, Pre.Dev-70):
-   как .tlink прототипа KON-168 — inline, padding 0, 13px, зазор 12px (перебивает .link display:block).
-   Специфичность .llm-settings .group-card поднята, чтобы padding: 0 перебивал
-   .llm-settings .group-card button.link { padding: 2px 8px } (замечание QA Pre.Dev-70 1.1) */
-.prov-acts { display: flex; align-items: baseline; gap: 12px; white-space: nowrap; }
-.llm-settings .group-card .prov-acts button.link { display: inline; padding: 0; font-size: 13px; }
+/* Действия провайдера «Изменить» / «Удалить» в одну строку (FR-030, эталон .tlink KON-168):
+   inline, padding 0, 14px, зазор 12px; кнопки не блокифицируются (без flex — эталонная высота строки) */
+.prov-acts { white-space: nowrap; }
+.prov-acts button.link + button.link { margin-left: 12px; }
+.llm-settings .group-card .prov-acts button.link { display: inline; padding: 0; font-size: 14px; color: var(--n-blue); height: auto; } /* height: auto — эталон .tlink: высота строки (18.9), а не кнопки 34px */
+.llm-settings .group-card .prov-acts button.link--danger { color: var(--err); } /* эталон .tlink--danger (0,4,1 перебивает строку выше) */
+/* Описание вкладки LLM (эталон .panel .note): 13px, max-width 980px, 1.35 */
+.llm-settings .group-card > p.muted { font-size: 13px; margin: 8px 0 0; max-width: 980px; line-height: 1.35; }
+/* Отступы вкладки LLM по эталону KON-168: заголовки карточек вне .group-card__head — 15px,
+   margin 0 (карточка→заголовок 10px через margin-bottom панели); описание → таблица 10px
+   (.tablewrap margin-top); описания → колонки 10px (.grid2/.ros-grid margin-top) */
+.llm-settings .group-card > h3 { margin: 0; font-size: 15px; line-height: 1.16; }
+.llm-settings .needs-scroll { margin-top: 10px; }
+.llm-settings .dictionary { margin-top: 10px; }
+.llm-settings .match-settings { margin-top: 10px; }
 /* Словарь обезличивания и сопоставление: 2 колонки, на 1024 - одна (KON-168) */
 .dictionary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
 .dictionary label, .match-settings label { display: flex; flex-direction: column; gap: 4px; }
@@ -541,11 +633,11 @@ a { color: var(--accent); }
 .match-settings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; max-width: 660px; align-items: start; }
 .match-settings .modal__actions { grid-column: 1 / -1; align-items: center; }
 /* Поля числовых форм (ROS, настройки сопоставления): единый стиль KON-168 — 34px,
-   белая заливка (светлая тема), контур --border, радиус 8 */
-.ros-grid input[type="number"], .match-settings input[type="number"] { height: 34px; box-sizing: border-box; background: var(--field-bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 10px; font: inherit; font-size: 13px; }
+   белая заливка (светлая тема), контур --border, радиус 8; шрифт 14px ЯВНО (родитель
+   .field несёт 12.5px для лейблов, font:inherit унаследовал бы 12.5) */
+.ros-grid input[type="number"], .match-settings input[type="number"] { height: 34px; box-sizing: border-box; background: var(--field-bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 10px; font: inherit; font-size: 14px; }
 /* «Сохранено» рядом с кнопкой сохранения — серый статус-текст (KON-168) */
-.saved { font-size: 13px; color: var(--muted); }
-.tech-terms label { display: flex; flex-direction: column; gap: 4px; }
+.saved { font-size: 13px; color: var(--muted); }.tech-terms label { display: flex; flex-direction: column; gap: 4px; }
 .tech-terms .modal__actions { align-items: center; margin-top: 8px; }
 .modal .check { flex-direction: row; align-items: center; gap: 8px; }
 .cv-sections > div { margin-bottom: 8px; }
@@ -572,10 +664,11 @@ a { color: var(--accent); }
 
 /* Переключатель (UX-1 п. 4) */
 label.switch { display: inline-flex; flex-direction: row; align-items: center; gap: 8px; cursor: pointer; color: var(--text); user-select: none; }
-.switch input { appearance: none; -webkit-appearance: none; margin: 0; flex: none; min-width: 0; width: 36px; height: 20px; border-radius: 10px; position: relative; cursor: pointer; background: var(--panel-2); border: 1px solid var(--muted); transition: background 0.15s, border-color 0.15s; }
-.switch input::before { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--muted); transition: transform 0.15s, background 0.15s; }
+/* Тумблер «Уволенные» (R-21, эталон KON-167 .sw): 34×20, радиус 999 (pill), контур --border */
+.switch input { appearance: none; -webkit-appearance: none; margin: 0; flex: none; min-width: 0; width: 34px; height: 20px; border-radius: 999px; position: relative; cursor: pointer; background: var(--panel-2); border: 1px solid var(--border); transition: background 0.15s, border-color 0.15s; }
+.switch input::before { content: ""; position: absolute; top: 1px; left: 1px; width: 16px; height: 16px; border-radius: 50%; background: var(--muted); transition: transform 0.15s, background 0.15s; }
 .switch input:checked { background: var(--primary); border-color: var(--primary); }
-.switch input:checked::before { transform: translateX(16px); background: #fff; }
+.switch input:checked::before { transform: translateX(15px); background: #fff; }
 .switch:hover input:not(:disabled) { border-color: var(--text); }
 .switch:hover input:checked:not(:disabled) { border-color: var(--primary-hover); background: var(--primary-hover); }
 .switch input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -598,10 +691,12 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 :root, :root[data-theme="dark"] { --secondary: #5aa0fa; --secondary-hover-bg: rgba(90, 160, 250, 0.08); }
 @media (prefers-color-scheme: light) { :root { --secondary: #2368b8; --secondary-hover-bg: rgba(35, 104, 184, 0.08); } }
 :root[data-theme="light"] { --secondary: #2368b8; --secondary-hover-bg: rgba(35, 104, 184, 0.08); }
-.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; margin: 0 0 4px; }
-.page-head h1 { flex: none; margin: 21px 0 12px; }
-.head-sync { display: flex; align-items: flex-end; justify-content: flex-end; gap: 8px 12px; flex-wrap: nowrap; margin: 0 0 12px auto; flex: 1 1 420px; min-width: 0; }
-.head-sync .sync { justify-content: flex-start; text-align: left; flex: 0 1 auto; min-width: 0; align-items: center; padding-bottom: 6px; }
+/* Заголовок страницы (эталон KON-166/167/168, R-06): h1 без собственного отступа,
+   блок «штамп+Обновить» по центру высоты строки */
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; margin: 22px 0 14px; }
+.page-head h1 { flex: none; margin: 0; }
+.head-sync { display: flex; align-items: center; justify-content: flex-end; gap: 8px 12px; flex-wrap: nowrap; margin: 0 0 0 auto; flex: 1 1 420px; min-width: 0; }
+.head-sync .sync { justify-content: flex-start; text-align: left; flex: 0 1 auto; min-width: 0; align-items: center; }
 .head-sync .btn-secondary, .head-sync .btn-icon { flex: none; margin-left: 4px; }
 .head-msg { margin: 0 0 8px; text-align: left; }
 /* Вторичная контурная кнопка — единый стиль (KON-168): заливка --qbtn-bg, контур --qbtn-border,
@@ -612,10 +707,10 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 .btn-secondary:disabled { color: var(--muted); cursor: default; }
 .btn-secondary:disabled:hover { border-color: var(--qbtn-border); }
 :is(.modal, .groups, .jira-banner, .toolbar, .pager, .datefilter, .candidates-block, .semantic, .llm-settings, .runstatus, .resumes, .resume-filters__actions, .search, .cv-search, .files, .card__actions, .sa__row, .ga, .sec__f, .group-card)
-  button:not(.primary):not(.link):not(.act):not(.pm__x):not(.modal__x):not(.note-dlg__danger):not(.note-dlg__clear):not(.hint-btn):not(.pct):not(.primary-small):not(.ros-small):not(.tabs__item):not(.filter__item):not(.sort):not(.btn-secondary):not(.chip button):not(.group-card__danger):not(.kebab):not(.menu__item):not(.btn-icon):not(.btn-assign):not(.files-add):not(.archive-link),
+  button:not(.primary):not(.link):not(.act):not(.pm__x):not(.modal__x):not(.note-dlg__danger):not(.note-dlg__clear):not(.hint-btn):not(.pct):not(.primary-small):not(.ros-small):not(.tabs__item):not(.filter__item):not(.sort):not(.btn-secondary):not(.chip button):not(.reset-btn):not(.group-card__danger):not(.kebab):not(.menu__item):not(.btn-icon):not(.btn-assign):not(.files-add):not(.archive-link):not(.btn-addcv):not(.dd-btn),
 .button:not(.primary) { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; }
 :is(.modal, .groups, .jira-banner, .toolbar, .pager, .datefilter, .candidates-block, .semantic, .llm-settings, .runstatus, .resumes, .resume-filters__actions, .search, .cv-search, .files, .card__actions, .sa__row, .ga, .sec__f, .group-card)
-  button:not(.primary):not(.link):not(.act):not(.pm__x):not(.modal__x):not(.note-dlg__danger):not(.note-dlg__clear):not(.hint-btn):not(.pct):not(.primary-small):not(.ros-small):not(.tabs__item):not(.filter__item):not(.sort):not(.btn-secondary):not(.chip button):not(.reset-btn):not(.group-card__danger):not(.kebab):not(.menu__item):not(.btn-icon):not(.btn-assign):not(.files-add):not(.archive-link):hover:not(:disabled),
+  button:not(.primary):not(.link):not(.act):not(.pm__x):not(.modal__x):not(.note-dlg__danger):not(.note-dlg__clear):not(.hint-btn):not(.pct):not(.primary-small):not(.ros-small):not(.tabs__item):not(.filter__item):not(.sort):not(.btn-secondary):not(.chip button):not(.reset-btn):not(.group-card__danger):not(.kebab):not(.menu__item):not(.btn-icon):not(.btn-assign):not(.files-add):not(.archive-link):not(.btn-addcv):not(.dd-btn):hover:not(:disabled),
 .button:not(.primary):hover:not(:disabled) { border-color: var(--n-blue); color: var(--n-blue); }
 :is(.modal, .groups, .toolbar, .pager, .datefilter, .candidates-block, .semantic, .llm-settings, .runstatus, .resumes, .resume-filters__actions, .search, .cv-search, .files, .card__actions, .sa__row, .ga, .sec__f, .group-card) button:disabled { opacity: 0.5; }
 
@@ -624,24 +719,24 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 .needs.resumes { table-layout: fixed; min-width: 950px; }
 .needs.resumes td, .needs.resumes th { overflow-wrap: anywhere; }
 .needs.resumes .file__name { display: block; }
-.needs.resumes .files__none { margin: 0 0 4px; }
-.emp__chip { margin-top: 6px; }
+.needs.resumes .files__none { margin: 0 0 4px; font-size: 12.5px; } /* R-25: «нет основного CV» 12.5px (эталон .files__none) */
+.emp__chip { margin-top: 5px; }
 
-/* «Потребности»: фильтры в стиле «Резюме» 2а (KON-90, §10.1 п.6) */
-.nfilters { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--contour); padding: 10px 16px; margin-bottom: 12px; }
-.gn { display: grid; grid-template-columns: minmax(220px, 1fr) auto auto; gap: 8px 16px; align-items: center; }
+/* Панель фильтров «Потребности» (R-09, эталон KON-166): padding 12px, зазор 10px, margin снизу 8px */
+.nfilters { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--contour); padding: 12px; margin-bottom: 8px; }
+.gn { display: grid; grid-template-columns: minmax(220px, 1fr) auto auto; gap: 10px; align-items: center; }
 /* Поиск с иконкой слева и очисткой X (KON-166 раунд 9); нативный крестик webkit скрыт.
    Pre.Dev-68 п. 3: по эталону — высота 40px, шрифт строки 14px, иконка/крестик по центру поля */
 .nsearch { position: relative; min-width: 0; }
 .nsearch input { width: 100%; box-sizing: border-box; height: 34px; background: var(--field-bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 32px 0 32px; font: inherit; }
 .nsearch input::placeholder { color: var(--muted); }
 .nsearch input::-webkit-search-cancel-button { display: none; }
-.nsearch .lead { position: absolute; left: 10px; top: 10px; color: var(--muted); pointer-events: none; display: flex; }
+.nsearch .lead { position: absolute; left: 10px; top: 10px; color: var(--muted); pointer-events: none; }
 .nsearch .clr { position: absolute; right: 4px; top: 5px; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; background: none; border: 0; color: var(--muted); cursor: pointer; border-radius: 6px; }
 .nsearch .clr:hover { color: var(--text); background: var(--panel-2); }
 .nsearch .clr:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* Блок фильтров «Потребности» (Pre.Dev-68): строка фильтров по эталону KON-166 раунд 9 — все поля 40px */
-.nfilters .nsearch input { height: 40px; font-size: 14px; padding: 0 36px; }
+.nfilters .nsearch input { height: 40px; box-sizing: border-box; font-size: 14px; padding: 0 36px; } /* border-box: эталон * {box-sizing} — иначе контейнер 68px вместо 66 */
 .nfilters .nsearch .lead { left: 12px; top: 12px; }
 .nfilters .nsearch .clr { right: 8px; top: 8px; }
 .nfilters .qbtn { height: 40px; font-size: 14px; }
@@ -656,18 +751,53 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 /* Поле дат — единый стиль (KON-166 раунд 9): радиус 8, белая заливка (светлая тема), синий фокус контура.
    Pre.Dev-68 п. 2: ОДНА иконка календаря слева контура, нативные иконки в полях убраны;
    высота 40px и шрифт дат 13.5px — по эталону */
-.datebox { display: flex; align-items: center; gap: 6px; height: 34px; box-sizing: border-box; padding: 0 10px; background: var(--field-bg); border: 1px solid var(--border); border-radius: 8px; color: var(--muted); }
-/* Pre.Dev-69: иконка календаря слева кликабельна (кнопка) - showPicker() на поле «с»;
-   нативный индикатор webkit скрыт (одна иконка слева), выпадение работает в Chrome/Edge */
-.datebox .datebox__pick { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; padding: 0; background: none; border: 0; border-radius: 4px; color: var(--muted); cursor: pointer; }
-.datebox .datebox__pick:hover { color: var(--text); }
-.datebox .datebox__pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.datebox .datebox__pick svg { display: block; }
-.datebox input[type="date"] { height: 28px; width: auto; min-width: 0; background: transparent; border: 0; color: var(--text); font: inherit; padding: 0 2px; }
-.datebox input[type="date"]::-webkit-calendar-picker-indicator { display: none; }
-.datebox:focus-within { border-color: var(--n-blue); outline: none; }
-.nfilters .datebox { height: 40px; }
-.nfilters .datebox input[type="date"] { height: 32px; font-size: 14px; width: 10ch; }
+/* Поля дат (Pre.Dev-88, эталон Pre.UX-22 .f-dates): иконка-календарь 16px слева + два текстовых
+   поля (10ch, 14px) + разделитель; нативный date убран (отмена Pre.Dev-68), календарь — popup */
+.f-dates {
+  display: inline-flex; align-items: center; gap: 8px; flex: none; cursor: pointer;
+  height: 40px; box-sizing: border-box; border: 1px solid var(--border); border-radius: 8px; /* border-box: эталон * {box-sizing} */
+  background: var(--field-bg); padding: 0 12px; color: var(--muted);
+}
+.f-dates:focus-within { border-color: var(--n-blue); }
+.f-dates svg { flex: none; }
+.f-date { border: 0; background: transparent; color: var(--text); font: inherit; font-size: 14px; padding: 0; width: 10ch; }
+.f-date::placeholder { color: var(--muted); }
+/* Popup-календарь (эталон .cal-*): панель 272px как .dd-list/.menu, под полем по левому краю */
+.cal-wrap { position: relative; display: inline-flex; flex: none; }
+.cal-pop {
+  position: absolute; top: calc(100% + 4px); left: 0; z-index: 90;
+  width: 272px; padding: 10px; box-sizing: border-box; /* border-box: эталон * {box-sizing} — иначе 294px вместо 272 */
+  background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+  box-shadow: var(--modal-shadow);
+}
+.cal-pop[hidden] { display: none; }
+.cal-head { display: flex; align-items: center; gap: 4px; padding: 0 0 8px; }
+.cal-title { flex: 1; text-align: center; font-size: 14px; font-weight: 600; color: var(--text); }
+.cal-nav {
+  width: 28px; height: 28px; flex: none; display: inline-flex;
+  align-items: center; justify-content: center;
+  background: none; border: 0; border-radius: 6px; color: var(--muted); cursor: pointer;
+}
+.cal-nav:hover { background: var(--panel-2); color: var(--text); }
+.cal-nav:focus-visible { outline: 2px solid var(--n-blue); outline-offset: -2px; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.cal-dow span {
+  height: 24px; display: flex; align-items: center; justify-content: center;
+  font-size: 13px; color: var(--muted); line-height: 1.35;
+}
+.cal-grid button {
+  height: 30px; border: 0; padding: 0; border-radius: 6px;
+  background: none; color: var(--text); font: inherit;
+  font-size: 14px; font-weight: 450; line-height: 1.35;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.cal-grid button:hover { background: var(--n-tint); }
+.cal-grid button.we { color: var(--muted); }
+.cal-grid button.out { color: var(--muted); opacity: 0.55; }
+.cal-grid button.today { color: var(--n-blue); font-weight: 600; box-shadow: inset 0 0 0 1px var(--n-blue); }
+.cal-grid button.inrange { background: var(--n-tint); border-radius: 0; }
+.cal-grid button.sel { background: var(--n-tint-strong); color: var(--n-blue); font-weight: 600; border-radius: 6px; }
+.cal-grid button:focus-visible { outline: 2px solid var(--n-blue); outline-offset: -2px; }
 .gn > .error { grid-column: 1 / -1; }
 
 /* Редактор заметки в «Резюме» (KON-115, вариант B) */
@@ -692,13 +822,40 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 .sr-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* «Сотрудники»: панель фильтров с подписанными полями, строка итогов (design/KON-134, вариант A) */
+/* Панель фильтров Сотрудников (Pre.Dev-89, эталон KON-169 .panel): единая карточка
+   (radius 12, contour, padding 14, mb 10), .filters — flex gap 12 16, align end */
+.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--contour); padding: 14px; margin-bottom: 10px; }
+.panel .filters { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; }
+/* Метка поля: 12.5px muted, зазор до поля 5px (эталон .field label) */
+.panel .field { display: flex; flex-direction: column; gap: 0; min-width: 0; } /* gap 0: эталон .field — только margin-bottom 5px лейбла (4px базового gap давали двойной зазор, панель 94.6 вместо 85.5) */
+.panel .field label, .panel .field .flabel { display: flex; gap: 5px; align-items: center; font-size: 12.5px; color: var(--muted); margin-bottom: 5px; line-height: 1.16; min-height: 0; } /* 1.16/мин-высота 0: эталон .field label 14.5px — общий .field > label (line-height 20px) поднимал лейбл РО до 20 и панель до 90.6 */
+.panel .field input[type="search"] { height: 36px; box-sizing: border-box; width: 240px; max-width: 100%; border: 1px solid var(--border); border-radius: 8px; background: var(--field-bg); color: var(--text); font: inherit; font-size: 14px; padding: 0 10px; cursor: text; }
+.panel .switchbox { height: 36px; display: flex; align-items: center; }
+/* Счётчик (эталон .count-line KON-167 1:1): 13px/1.35, margin 2px по бокам / 10px снизу */
+.count-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 2px 2px 10px; font-size: 13px; color: var(--muted); line-height: 1.35; }
+.count-line b { font-weight: 600; color: var(--text); }
+.count-line .linkbtn { background: none; border: 0; color: var(--accent); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; padding: 0; }
+/* Карточки Сотрудников (эталон .card KON-169): контейнер-запросы для кнопок */
+.cards .card { container-type: inline-size; min-width: 0; font-size: 14px; line-height: 1.35; }
+.cards .card__title { font-weight: 700; line-height: 1.16; }
+.cards .card__title a { text-decoration: underline; }
+.cards .emp-roles { line-height: 1.16; }
+.cards .card__row strong { font-weight: 600; }
+.cards .card__actions { flex-wrap: nowrap; gap: 0; margin-left: -8px; }
+.cards .card__actions .act { display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px; line-height: 1.2; background: transparent; border: 0; border-radius: 4px; color: var(--muted); font-size: 14px; white-space: nowrap; cursor: pointer; text-decoration: none; }
+.cards .card__actions .act:hover { color: var(--text); }
+.cards .card__actions .act:focus-visible { outline: 2px solid var(--n-blue); outline-offset: 2px; }
+.cards .card__actions .act svg { flex: none; }
+@container (max-width: 20em) { .cards .card__actions .act { padding: 6px 6px; gap: 4px; } }
+@container (max-width: 17em) { .cards .card__actions .act svg { display: none; } }
 .toolbar--fields { align-items: flex-end; gap: 12px 16px; margin-bottom: 8px; }
 .fld { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .fld > span { font-size: 13px; color: var(--muted); }
 .fld input { height: 34px; background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 10px; font: inherit; }
 .fld select { height: 34px; font: inherit; }
 .toolbar .fld input[type="search"] { width: 220px; max-width: 100%; padding: 0 10px; cursor: text; }
-.fld select { width: 230px; max-width: 100%; text-overflow: ellipsis; }
+.fld .dd { width: 230px; max-width: 100%; }
+.panel .field .dd { width: 230px; max-width: 100%; } /* РО «Сотрудники» (KON-169: .dd-btn width 230); .panel — только их панель фильтров */
 .fld select:disabled { opacity: 0.6; }
 .fld input:focus-visible, .fld select:focus-visible, .linkbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .switchbox { height: 34px; display: flex; align-items: center; }
@@ -713,7 +870,7 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 /* «Резюме» (design/KON-134 v5): «Сбросить» - единственная кнопка блока, РО-подсказка на всю ширину строки */
 .resume-filters.ga > .rohint { flex-basis: 100%; margin: 0; }
 .resume-filters__actions button.reset-btn:disabled { cursor: default; }
-.resume-filters__actions button.reset-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--panel); }
+.resume-filters__actions button.reset-btn:hover:not(:disabled) { border-color: var(--n-blue); color: var(--n-blue); }
 .resume-filters__actions button.reset-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .semantic .hint b { color: var(--text); font-weight: 600; }
 
@@ -791,16 +948,17 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 
 /* BF-13 «Внешний бэнч» (Pre.Dev-63, design/KON-167 decision.md, approval 30.11.2026) */
 /* Кнопка «+ Добавить CV» на строке итогов (FR-042): текстовая, синяя, жирная, без контура/фона */
-.resume-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 2px 2px 10px; font-size: 13px; color: var(--muted); }
+.resume-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 2px 2px 10px; font-size: 13px; color: var(--muted); line-height: 1.35; } /* R-23: межстрочный 1.35 (эталон .count-line) */
 .resume-sum b { color: var(--text); font-weight: 600; }
-.btn-addcv { display: inline-flex; align-items: center; gap: 5px; background: none; border: 0; padding: 0; color: var(--n-blue); font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+/* «+ Добавить CV» (R-24): в строке заголовков таблицы (absolute в последней th), вес 450 */
+.btn-addcv { display: inline-flex; align-items: center; gap: 5px; background: none; border: 0; padding: 0; color: var(--n-blue); font-size: 14px; font-weight: 450; cursor: pointer; white-space: nowrap; }
 .btn-addcv:hover { text-decoration: underline; text-underline-offset: 2px; }
 .btn-addcv:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .btn-addcv svg { display: block; }
-.resume-sum .btn-addcv { margin-left: auto; }
+.thead-addcv { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); }
 /* «Назначить» в блоке кандидатов (KON-166 раунд 8; Pre.Dev-69: 14px): «текст, не кнопка» - синий жирный
    текст + закрашенная чекбокс-иконка, без контура/фона; hover - подчёркивание */
-.btn-assign { display: inline-flex; align-items: center; gap: 6px; background: transparent; border: 0; padding: 0; color: var(--n-blue); font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.btn-assign { display: inline-flex; align-items: center; gap: 6px; background: transparent; border: 0; padding: 0; color: var(--n-blue); font-size: 14px; font-weight: 450; cursor: pointer; white-space: nowrap; } /* вес 450 — правка владельца 03.12 вечер (R-14) */
 .btn-assign:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 2px; }
 .btn-assign:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .btn-assign:disabled { opacity: 0.5; cursor: default; }
@@ -824,7 +982,7 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 .kebab { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; background: none; border: 0; border-radius: 6px; color: var(--muted); cursor: pointer; }
 .kebab:hover { background: var(--panel-2); color: var(--text); }
 .kebab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.menu { position: absolute; top: calc(100% + 4px); right: 0; z-index: 30; min-width: 200px; padding: 5px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 10px 30px rgba(16, 24, 40, 0.16); }
+.menu { position: absolute; top: calc(100% + 4px); right: 0; z-index: 30; min-width: 200px; padding: 5px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--modal-shadow); } /* эталон: dark — 0 10px 30px rgba(0,0,0,.5) */
 /* Пункты выпадающих меню (Pre.Dev-69): 14px как основные кнопки; .menu__note — второстепенная 13px */
 .menu__item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 6px; background: none; color: var(--text); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
 .menu__item:hover:not(:disabled) { background: var(--row-hover); }
@@ -837,27 +995,84 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 .act--note, .act--note:hover, .act--note:focus-visible, .act--note:active { color: var(--n-blue); }
 .act--block { display: flex; margin-top: 4px; }
 
-/* Окно кандидата (FR-042/FR-046) и подтверждение удаления (FR-045) */
+/* Окно кандидата внешнего бэнча (FR-042/FR-046) — эталон KON-167: окно 460px без шапки/фута
+   с рамками, лейблы/легенда 12.5px muted, spacing по margin-модели эталона
+   (label 14px 0 5px, hint 5px 0 0, футер справа margin-top 20px) */
+.modal--bench { width: 460px; max-width: 100%; min-width: 0; box-sizing: border-box; padding: 20px 24px; }
+.modal--bench h2 { margin: 0 0 6px; font-size: 16px; line-height: 1.3; }
+.modal--bench .modal__meta { margin: 0 0 4px; line-height: 1.35; color: var(--muted); }
+.modal--bench .bench-dlg { gap: 0; }
+.modal--bench .bench-dlg label { display: block; font-weight: 450; font-size: 12.5px; color: var(--muted); margin: 14px 0 5px; }
+.modal--bench .bench-dlg .hint { margin: 5px 0 0; line-height: 1.35; }
+.modal--bench .bench-dlg .error { margin: 5px 0 0; }
+.modal--bench .modal__foot { justify-content: flex-end; margin-top: 20px; padding: 0; border-top: 0; background: transparent; }
+.modal--bench .modal__foot button.primary { font-weight: 500; padding: 0 16px; } /* эталон .btn KON-167: 14px/500, padding 0 16px */
+/* Подтверждение удаления (FR-045) — узкое окно без модификатора */
 .bench-dlg { display: flex; flex-direction: column; gap: 10px; }
 .bench-dlg label { font-weight: 600; }
-.bench-dlg input[type="text"], .bench-dlg select { height: 34px; box-sizing: border-box; background: var(--field-bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 10px; font: inherit; }
-/* Шеврон селекта: общий input+select выше содержит background-шорткат,
-   который сбрасывает background-image/position — возвращаем кастомный шеврон 12px
-   (Pre.UX-19, эталон KON-167: .modal .sel padding 0 30px 0 10px + шеврон) */
-.bench-dlg select { padding: 0 30px 0 10px; background-image: var(--sel-chev); background-repeat: no-repeat; background-position: right 12px center; }
+.bench-dlg input[type="text"] { height: 34px; box-sizing: border-box; background: var(--field-bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 10px; font: inherit; }
 .bench-dlg input[readonly] { opacity: 0.7; }
 .bench-dlg .hint { font-size: 13px; }
-/* Роли (Pre.Dev-68 п. 5): чипы В РЯД с переносом — как чипы мультивыбора статусов
-   (невыделенные #f7f9fe/--border, выбранные #d8e6fb/#1a66d9 + галочка — классы .filter__item);
-   контейнер с прокруткой, заголовок «Роли» */
-.bench-roles { border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--contour); padding: 8px 12px 10px; margin: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.bench-roles legend { font-weight: 600; padding: 0 4px; }
+/* Поле файла (эталон .m-file KON-167): 13px, пунктирный контур, белая заливка, padding 7px 10px */
+.bench-dlg input[type="file"] { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 13px; color: var(--text); border: 1px dashed var(--border); border-radius: 8px; background: var(--field-bg); padding: 7px 10px; }
+/* Роли (эталон .rolechips KON-167): чипы-пилюли в ряд с переносом, без рамки-контейнера;
+   легенда «Роли» — как .m-legend (12.5px muted, margin 14px 0 5px) */
+.bench-roles { border: 0; padding: 0; margin: 0; min-width: 0; }
+.bench-roles legend { font-weight: 450; font-size: 12.5px; color: var(--muted); padding: 0; margin: 14px 0 5px; }
 .bench-roles .filter { margin: 0; }
-/* невыделенные чипы — как чипы мультивыбора везде: 0,2,0 перебивает .modal button (0,1,1),
-   выбранное #d8e6fb/#1a66d9 остаётся на .filter--multi … [aria-pressed] (0,3,0) */
-.bench-roles .filter__item { background: var(--chip-bg); color: var(--chip-fg); }
-.bench-roles__list { display: flex; flex-wrap: wrap; gap: 8px; max-height: 220px; overflow-y: auto; }
+/* невыделенные чипы — как .rolchip эталона (0,2,1, позже .modal button:not(.dd-btn) 0,2,1):
+   padding 6px 14px, высота по строке (~30px, эталон 30.2), вес 450 */
+.bench-roles button.filter__item { height: auto; padding: 6px 14px; background: var(--chip-bg); color: var(--chip-fg); border-color: var(--chip-border); border-radius: 999px; font-weight: 450; }
+.bench-roles__list { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 0; } /* эталон .rolechips: margin 2px 0 0, без max-height */
+/* специфичность (0,2,0), позже в файле — перебивает .bench-roles .filter { margin: 0 } на том же элементе */
+.bench-roles .bench-roles__list { margin: 2px 0 0; }
 .bench-roles .filter__item:disabled { color: var(--muted); cursor: default; opacity: 0.6; }
 .bench-roles .chipopt-extra { margin: 0 0 0 4px; font-weight: 400; }
 .modal button.confirm-delete__yes { background: transparent; border: 0; color: var(--err); }
 .modal button.confirm-delete__yes:hover:not(:disabled), .modal button.confirm-delete__yes:focus-visible { text-decoration: underline; color: var(--err); }
+
+/* ===== Кастомный dropdown (Pre.UX-21, REW-89 — решение владельца 03.12.2026, вариант А):
+   нативный popup селекта рендерится браузером (~16px, не управляется CSS) — все селекты
+   интерфейса заменены списком, рендеримым страницей. Кнопка = вид закрытого селекта
+   (шрифт 14px, шеврон 12px от края, фон --field-bg, контур --border, фокус синий) +
+   aria-haspopup="listbox"/aria-expanded; список: фон --panel, тень, радиус 8, отступ 4px
+   от поля; опции 14px, высота ~34px; выбранная — ✓ + tint-strong/#1a66d9; hover — tint.
+   Клавиатура: ↑/↓ — фокус по опциям, Enter — выбор, Esc — закрыть (фокус возвращается),
+   Tab — закрыть; клик мимо — закрытие. role="listbox"/"option", aria-selected. ===== */
+.dd { position: relative; display: inline-block; }
+.dd, .dd * { box-sizing: border-box; } /* эталон * { box-sizing: border-box } */
+.dd-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--field-bg); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; white-space: nowrap; text-align: left; }
+.dd-btn .chev { color: var(--muted); flex: none; }
+.dd-btn .chev svg { display: block; transition: transform 0.12s; }
+.dd-btn[aria-expanded="true"] .chev svg { transform: rotate(180deg); }
+.dd-btn:focus { outline: none; border-color: var(--n-blue); }
+.dd-btn:focus-visible { outline: 2px solid var(--n-blue); outline-offset: 1px; }
+.dd-btn:disabled { opacity: 0.5; cursor: default; }
+/* Растянутая кнопка (dd-full): когда .dd получает ширину от контекста (проп width,
+   min-width контейнера), кнопка занимает его целиком — как style="width:100%" эталона */
+.dd-full > .dd-btn { width: 100%; }
+/* Вид кнопки = закрытый селект своего места (эталон): поля 34px (модалки, «Настройки»,
+   паддинг 10px), поля фильтров «Резюме» 36px, пейджер — авто-высота (паддинг 5px) */
+.dd-34 .dd-btn { height: 34px; padding: 0 12px 0 10px; } /* Pre.Dev-91: шеврон прижат к краю (эталон Pre.UX-25: padding-right 30→12) */
+.dd-36 .dd-btn { height: 36px; padding: 0 12px 0 10px; } /* Pre.Dev-91: то же */
+.dd-pg .dd-btn { padding: 5px 12px 5px 8px; } /* Pre.Dev-91: то же */
+/* Плейсхолдер («Выберите статус» и пр.) — приглушённый текст кнопки, не опция списка */
+.dd-btn[data-empty="true"] .dd-val { color: var(--muted); }
+.dd-list { position: absolute; top: calc(100% + 4px); left: 0; z-index: 90; min-width: 100%; width: max-content; max-width: 300px; margin: 0; padding: 4px; list-style: none; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--modal-shadow); }
+.dd-list[hidden] { display: none; }
+.dd-opt { display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 6px 10px; border-radius: 6px; font-size: 14px; color: var(--text); cursor: pointer; white-space: nowrap; }
+.dd-opt::before { content: ""; flex: none; width: 14px; }
+.dd-opt[aria-selected="true"]::before { content: "\2713"; font-weight: 600; color: var(--n-blue); }
+.dd-opt:hover { background: var(--n-tint); }
+.dd-opt[aria-selected="true"] { background: var(--n-tint-strong); color: var(--n-blue); }
+.dd-opt:focus-visible { outline: 2px solid var(--n-blue); outline-offset: -2px; }
+/* Тёмная тема (— = «как сейчас», FR-038): hover опций — row-hover */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dd-opt:hover { background: var(--row-hover); }
+}
+/* Ширина 1024 (KON-168 кр. 8): сетки форм в одну колонку, поле «Новая группа» уже.
+   В конце файла — после базовых правил сеток (иначе базовое перебивает media) */
+@media (max-width: 1100px) {
+  .dictionary, .match-settings, .ros-grid { grid-template-columns: 1fr; }
+  .groups-form input { width: 220px; }
+}

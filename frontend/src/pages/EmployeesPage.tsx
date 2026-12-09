@@ -64,27 +64,29 @@ export default function EmployeesPage() {
         onChange={(statuses) => patchFilters({ statuses })}
       />
 
-      <div className="toolbar toolbar--fields" role="search">
-        <label className="fld">
-          <span>Поиск</span>
-          <input
-            type="search"
-            aria-label="Поиск по ФИО и ключу"
-            placeholder="ФИО или ключ"
-            value={filters.search}
-            maxLength={200}
-            onChange={(e) => patchFilters({ search: e.target.value })}
-          />
-        </label>
-        <DeptHeadSelect value={filters.deptHead} onChange={(deptHead) => patchFilters({ deptHead })} list={dh.list} state={dh.state} />
-        <div className="switchbox">
-          <Switch label="Уволенные" checked={filters.showFired} onChange={(e) => patchFilters({ showFired: e.target.checked })} />
+      <div className="panel" aria-label="Фильтры">
+        <div className="filters" role="search">
+          <label className="field">
+            <span className="flabel">Поиск</span>
+            <input
+              type="search"
+              aria-label="Поиск по ФИО и ключу"
+              placeholder="ФИО или ключ"
+              value={filters.search}
+              maxLength={200}
+              onChange={(e) => patchFilters({ search: e.target.value })}
+            />
+          </label>
+          <DeptHeadSelect value={filters.deptHead} onChange={(deptHead) => patchFilters({ deptHead })} list={dh.list} state={dh.state} field />
+          <div className="switchbox">
+            <Switch label="Уволенные" checked={filters.showFired} onChange={(e) => patchFilters({ showFired: e.target.checked })} />
+          </div>
+          <DeptHeadHint state={dh.state} list={dh.list} onRetry={() => void dh.retry()} />
         </div>
-        <DeptHeadHint state={dh.state} list={dh.list} onRetry={() => void dh.retry()} />
       </div>
 
       {emps.items && (
-        <p className="fsum">
+        <p className="count-line">
           <span aria-live="polite">
             Показано <b>{shown.length}</b> из {total}
           </span>
@@ -99,7 +101,7 @@ export default function EmployeesPage() {
                 ))}{" "}
                 <span className="muted">(все условия сразу)</span>
               </span>
-              <button type="button" className="link linkbtn" onClick={reset}>
+              <button type="button" className="linkbtn" onClick={reset}>
                 Сбросить фильтры
               </button>
             </>

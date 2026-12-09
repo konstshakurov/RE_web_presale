@@ -827,8 +827,8 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--contour); padding: 14px; margin-bottom: 10px; }
 .panel .filters { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; }
 /* Метка поля: 12.5px muted, зазор до поля 5px (эталон .field label) */
-.panel .field { display: flex; flex-direction: column; min-width: 0; }
-.panel .field label, .panel .field .flabel { display: flex; gap: 5px; align-items: center; font-size: 12.5px; color: var(--muted); margin-bottom: 5px; }
+.panel .field { display: flex; flex-direction: column; gap: 0; min-width: 0; } /* gap 0: эталон .field — только margin-bottom 5px лейбла (4px базового gap давали двойной зазор, панель 94.6 вместо 85.5) */
+.panel .field label, .panel .field .flabel { display: flex; gap: 5px; align-items: center; font-size: 12.5px; color: var(--muted); margin-bottom: 5px; line-height: 1.16; min-height: 0; } /* 1.16/мин-высота 0: эталон .field label 14.5px — общий .field > label (line-height 20px) поднимал лейбл РО до 20 и панель до 90.6 */
 .panel .field input[type="search"] { height: 36px; box-sizing: border-box; width: 240px; max-width: 100%; border: 1px solid var(--border); border-radius: 8px; background: var(--field-bg); color: var(--text); font: inherit; font-size: 14px; padding: 0 10px; cursor: text; }
 .panel .switchbox { height: 36px; display: flex; align-items: center; }
 /* Счётчик (эталон .count-line KON-167 1:1): 13px/1.35, margin 2px по бокам / 10px снизу */

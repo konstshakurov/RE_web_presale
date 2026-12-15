@@ -11,12 +11,11 @@ import math
 import ssl
 from urllib.parse import urlparse
 
-from ldap3 import ANONYMOUS, BASE, SIMPLE, SUBTREE, Connection, Server, Tls
+from ldap3 import BASE, SIMPLE, Connection, Server, Tls
 from ldap3.core.exceptions import (
     LDAPBindError,
     LDAPException,
     LDAPInvalidCredentialsResult,
-    LDAPNoSuchObjectResult,
     LDAPSASLPrepError,
 )
 from ldap3.utils.conv import escape_filter_chars
@@ -101,11 +100,8 @@ class Ldap3Adapter:
         )
 
     def _connection(self, user: str | None, password: str | None) -> Connection:
-        # пары (None, None) нет в данных пользователя: это анонимная проверка логина
-        # без пароля (login_exists, CR-028); SIMPLE без user ldap3 отвергает ошибкой
-        auth = ANONYMOUS if (user is None and password is None) else SIMPLE
         return Connection(
-            self._server, user=user, password=password, authentication=auth,
+            self._server, user=user, password=password, authentication=SIMPLE,
             receive_timeout=self._timeout, raise_exceptions=True, auto_bind=False,
         )
 
@@ -145,55 +141,6 @@ class Ldap3Adapter:
         except Exception as exc:  # noqa: BLE001 - профиль необязателен
             log.warning("LDAP: профиль пользователя не прочитан: %s", type(exc).__name__)
             return "", ""
-
-    def login_exists(self, login: str) -> bool:
-        """Проверка существования логина без пароля: для админ-панели (CR-028, FR-021 v1.1).
-
-        bind_template: BASE-поиск по DN из шаблона; иначе поиск по LDAP_USER_FILTER.
-        Поиск идёт анонимно или служебной учёткой; ровно одна запись -> True.
-        Отклонённый bind проверки (анонимный запрещён, сервисная учётка не принята) и
-        недоступность сервера -> LdapUnavailable: сохранять логин без проверки нельзя.
-        """
-        if not login:
-            return False
-        if self._bind_template:
-            search_base = build_bind_dn(self._bind_template, login)
-            search_filter = "(objectClass=*)"
-            scope = BASE
-        else:
-            search_base = self._base_dn
-            search_filter = build_filter(self._filter, login)
-            scope = SUBTREE
-        # учётка проверки логина: осмысленна только парой DN+пароль (полунастроенный
-        # вариант трактуем как анонимный, чтобы не получить необъяснимый отказ bind)
-        svc_dn = self._bind_dn if (self._bind_dn and self._bind_password) else None
-        svc_pw = self._bind_password if svc_dn else None
-        conn = self._connection(svc_dn, svc_pw)
-        try:
-            self._bind(conn)
-        except LDAPInvalidCredentialsResult:
-            # анонимный bind запрещён или сервисная учётка неверна: проверка не выполнится,
-            # а молча сохранить логин нельзя (инцидент 14.12.2026)
-            log.error("LDAP: bind проверки логина отклонён (анонимный или LDAP_BIND_DN)")
-            raise LdapUnavailable("ldap login check bind rejected") from None
-        except (LDAPException, OSError) as exc:
-            log.error("LDAP недоступен или сбой протокола: %s", type(exc).__name__)
-            raise LdapUnavailable("ldap unavailable") from None
-        try:
-            conn.search(
-                search_base, search_filter, search_scope=scope,
-                attributes=["1.1"], size_limit=2, time_limit=int(self._timeout) or 1,
-            )
-            # ровно одна запись; 0 или >1 - не считаем найденным (как при входе)
-            return len(conn.entries) == 1
-        except LDAPNoSuchObjectResult:
-            return False
-        except (LDAPException, OSError) as exc:
-            log.error("LDAP недоступен или сбой протокола: %s", type(exc).__name__)
-            raise LdapUnavailable("ldap unavailable") from None
-        finally:
-            if conn.bound:
-                conn.unbind()
 
     def authenticate_profile(self, login: str, password: str) -> LdapProfile | None:
         """None - отказ; иначе профиль (имя = логин, если cn не прочитан)."""

@@ -10,17 +10,13 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from app.app_repo.repo import LAST_ADMIN, NOT_FOUND, UPDATED, AppUser, AppUserDetail
-from app.auth import LdapUnavailable, router
+from app.auth import router
 from app.auth.admin import router as admin_router
 from app.auth.sessions import csrf_token, hash_session_id, new_session_id
 from app.config import Secret, Settings
 
 KEY = base64.b64encode(os.urandom(32)).decode()
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
-
-AT_MSG = "Логин не должен содержать '@' - введите логин без домена (CR-028)"
-NOT_IN_LDAP_MSG = "Логин не найден в LDAP - проверьте написание (CR-028)"
-LDAP_DOWN_MSG = "Сервис входа временно недоступен, повторите позже"
 
 
 class FakeRepo:
@@ -79,34 +75,17 @@ class FakeRepo:
         return UPDATED
 
 
-class FakeLdap:
-    """login_exists по таблице учётных записей; down имитирует недоступность."""
-
-    def __init__(self, accounts: set[str]) -> None:
-        self.accounts = accounts
-        self.down = False
-        self.checked: list[str] = []
-
-    def login_exists(self, login: str) -> bool:
-        self.checked.append(login)
-        if self.down:
-            raise LdapUnavailable("down")
-        return login in self.accounts
-
-
 @pytest.fixture()
 def env():
     repo = FakeRepo()
     repo.put("boss", "admin")
     repo.put("ivan", "user")
-    ldap = FakeLdap({"boss", "ivan", "new.user"})
     app = FastAPI()
     app.include_router(router)
     app.include_router(admin_router)
     app.state.settings = Settings(app_db_url=Secret("postgresql://x"), enc_key=Secret(KEY))
     app.state.repo = repo
-    app.state.ldap = ldap
-    return app, repo, ldap
+    return app, repo
 
 
 def session_for(env, login):
@@ -159,11 +138,9 @@ def test_add_normalizes_and_is_idempotent(env):
     assert r.json()["role"] == "user" and r.json()["active"] is True
     again = c.post("/admin/users", json={"login": "NEW.USER"}, headers=h)
     assert again.status_code == 200 and len(env[1].users) == 3
-    # повтор активного - тоже с LDAP-проверкой (решение CR-028: защита от рассинхрона с LDAP)
-    assert env[2].checked.count("new.user") == 2
 
 
-@pytest.mark.parametrize("bad", ["", "   ", "x" * 129])
+@pytest.mark.parametrize("bad", ["", "   ", "x" * 129, "@simbirsoft.com"])
 def test_add_rejects_bad_login(env, bad):
     c, h = session_for(env, "boss")
     assert c.post("/admin/users", json={"login": bad}, headers=h).status_code == 422
@@ -171,48 +148,22 @@ def test_add_rejects_bad_login(env, bad):
 
 def test_add_accepts_login_of_exactly_128_chars(env):
     c, h = session_for(env, "boss")
-    login_128 = "a" * 128
-    env[2].accounts.add(login_128)
-    assert c.post("/admin/users", json={"login": login_128}, headers=h).status_code == 201
+    assert c.post("/admin/users", json={"login": "a" * 128}, headers=h).status_code == 201
 
 
-def test_add_rejects_login_with_domain_suffix(env):
+def test_add_strips_domain_suffix(env):
+    """CR-028 v1.2: логин с '@' сохраняется как часть до '@' (решение владельца)."""
     c, h = session_for(env, "boss")
     r = c.post("/admin/users", json={"login": "valeriya.kostromina@simbirsoft.com"}, headers=h)
-    assert r.status_code == 422 and r.json()["detail"] == AT_MSG
-    assert not any("@" in u for u in env[1].users)
-    assert env[2].checked == []  # формат отсекается до вызова LDAP
+    assert r.status_code == 201 and r.json()["login"] == "valeriya.kostromina"
+    assert "valeriya.kostromina" in env[1].users
 
 
-def test_patch_login_with_at_rejected(env):
+def test_patch_login_with_at_strips_suffix(env):
     c, h = session_for(env, "boss")
     r = c.patch("/admin/users/ivan@simbirsoft.com", json={"active": False}, headers=h)
-    assert r.status_code == 422 and r.json()["detail"] == AT_MSG
-    assert env[1].users["ivan"].active
-
-
-def test_add_rejects_login_not_in_ldap(env):
-    c, h = session_for(env, "boss")
-    r = c.post("/admin/users", json={"login": "nobody.here"}, headers=h)
-    assert r.status_code == 422 and r.json()["detail"] == NOT_IN_LDAP_MSG
-    assert "nobody.here" not in env[1].users
-    assert env[2].checked == ["nobody.here"]  # проверка выполнена до сохранения
-
-
-def test_add_ldap_down_gives_503_without_saving(env):
-    c, h = session_for(env, "boss")
-    env[2].down = True
-    r = c.post("/admin/users", json={"login": "new.user"}, headers=h)
-    assert r.status_code == 503 and r.json()["detail"] == LDAP_DOWN_MSG
-    assert "new.user" not in env[1].users
-
-
-def test_add_without_ldap_configured_gives_503(env):
-    c, h = session_for(env, "boss")
-    env[0].state.ldap = None
-    r = c.post("/admin/users", json={"login": "new.user"}, headers=h)
-    assert r.status_code == 503
-    assert "new.user" not in env[1].users
+    assert r.status_code == 200 and r.json()["login"] == "ivan"
+    assert env[1].users["ivan"].active is False
 
 
 def test_revoke_kills_open_session_and_readd_restores(env):

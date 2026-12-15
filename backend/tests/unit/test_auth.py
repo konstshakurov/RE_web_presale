@@ -10,7 +10,7 @@ from datetime import UTC, datetime, timedelta
 import pytest
 from fastapi import Depends, FastAPI
 from fastapi.testclient import TestClient
-from ldap3 import BASE, SUBTREE
+from ldap3 import BASE
 
 from app.app_repo.repo import AppUser
 from app.auth import (
@@ -358,17 +358,12 @@ class _Entry:
 
 
 class FakeConn:
-    """Минимальный Connection: пароль проверяется по таблице, search читает запись.
-
-    allow_anonymous имитирует политику сервера: без неё bind без пароля отклонён.
-    BASE-поиск по несуществующему пользовательскому DN даёт NoSuchObject (как LDAP).
-    """
+    """Минимальный Connection: пароль проверяется по таблице, search читает запись."""
 
     instances: list = []
     accounts: dict = {}
     attrs: dict = {"cn": ["Test User"], "mail": ["user@example.test"]}
     search_error: Exception | None = None
-    allow_anonymous: bool = False
 
     def __init__(self, server, user=None, password=None, **kw):
         self.user, self.password, self.bound, self.entries = user, password, False, []
@@ -378,9 +373,6 @@ class FakeConn:
     def bind(self):
         from ldap3.core.exceptions import LDAPInvalidCredentialsResult
 
-        if self.user is None and FakeConn.allow_anonymous:
-            self.bound = True
-            return
         if not self.password or FakeConn.accounts.get(self.user) != self.password:
             raise LDAPInvalidCredentialsResult()
         self.bound = True
@@ -389,20 +381,15 @@ class FakeConn:
         self.bound = False
 
     def search(self, base, flt, **kw):
-        from ldap3.core.exceptions import LDAPNoSuchObjectResult
-
         self.searches.append((base, flt, kw))
         if FakeConn.search_error:
             raise FakeConn.search_error
-        if base.startswith("uid=") and base not in FakeConn.accounts:
-            raise LDAPNoSuchObjectResult()
         self.entries = [_Entry(FakeConn.attrs)] if FakeConn.attrs is not None else []
 
 
 @pytest.fixture()
 def direct(monkeypatch):
     FakeConn.instances, FakeConn.search_error = [], None
-    FakeConn.allow_anonymous = False
     FakeConn.attrs = {"cn": ["Test User"], "mail": ["user@example.test"]}
     FakeConn.accounts = {"uid=ivan,cn=users,cn=accounts,dc=example,dc=test": FAKE_USER_PW}
     monkeypatch.setattr("app.auth.ldap_adapter.Connection", FakeConn)
@@ -466,73 +453,3 @@ def test_url_with_trailing_slash_is_accepted():
 def test_settings_pass_bind_template():
     s = make_settings(ldap_url="ldap://h:389/", ldap_bind_template=TEMPLATE, ldap_timeout_sec=5.0)
     assert Ldap3Adapter.from_settings(s)._bind_template == TEMPLATE
-
-
-# --- login_exists: проверка логина без пароля (CR-028, FR-021 v1.1) ---
-
-
-def test_login_exists_by_bind_template_dn(direct):
-    FakeConn.allow_anonymous = True
-    assert direct.login_exists("ivan") is True
-    assert direct.login_exists("nobody") is False  # NoSuchObject от сервера
-    c = FakeConn.instances[-1]
-    assert c.user is None and c.password is None  # анонимный bind, пароль не нужен
-    base, flt, kw = c.searches[0]
-    assert base == "uid=nobody,cn=users,cn=accounts,dc=example,dc=test"
-    assert kw["search_scope"] == BASE and kw["attributes"] == ["1.1"]
-    assert direct.login_exists("") is False  # пустой логин без сети
-
-
-def test_login_exists_anonymous_rejected_is_unavailable(direct):
-    # сервер запрещает анонимный bind: проверить нечем - отказ, а не False
-    with pytest.raises(LdapUnavailable) as e:
-        direct.login_exists("ivan")
-    assert "ivan" not in str(e.value)
-
-
-def test_login_exists_service_account_rejected_is_unavailable(monkeypatch):
-    FakeConn.instances, FakeConn.search_error = [], None
-    FakeConn.allow_anonymous = False  # анонимный bind запрещён - проверяется сервисная учётка
-    FakeConn.accounts = {"cn=ivan,cn=users,dc=example,test": "x"}
-    FakeConn.attrs = {"cn": ["Test User"], "mail": ["user@example.test"]}
-    monkeypatch.setattr("app.auth.ldap_adapter.Connection", FakeConn)
-    ad = Ldap3Adapter(
-        "ldap://h:389", "dc=example,test", "(uid={login})",
-        bind_dn="cn=admin,dc=x", bind_password="svc-wrong",
-    )
-    with pytest.raises(LdapUnavailable):
-        ad.login_exists("ivan")
-
-
-def test_login_exists_rejects_injection_in_filter_mode(monkeypatch):
-    """Прямое покрытие QA 6б: инъекция в search-режиме экранируется, «всех» не находит.
-
-    FakeConn фильтр не вычисляет, поэтому защищённость проверяем по строке фильтра:
-    подстановка escape_filter_chars ломаетPayload инъекции до вызова сервера.
-    """
-    FakeConn.instances, FakeConn.search_error = [], None
-    FakeConn.allow_anonymous = True
-    FakeConn.accounts = {}
-    FakeConn.attrs = {"cn": ["Test User"], "mail": ["user@example.test"]}
-    monkeypatch.setattr("app.auth.ldap_adapter.Connection", FakeConn)
-    ad = Ldap3Adapter("ldap://h:389", "dc=example,test", "(uid={login})")
-    ad.login_exists(")(uid=*")
-    flt = FakeConn.instances[0].searches[0][1]
-    assert flt == "(uid=\\29\\28uid=\\2a)"  # ) ( * экранированы - инъекция разоружена
-
-
-def test_login_exists_search_mode_with_service_account(monkeypatch):
-    FakeConn.instances, FakeConn.search_error = [], None
-    FakeConn.allow_anonymous = False
-    FakeConn.accounts = {"cn=admin,dc=example,test": "svc-pw"}
-    FakeConn.attrs = {"cn": ["Test User"], "mail": ["user@example.test"]}
-    monkeypatch.setattr("app.auth.ldap_adapter.Connection", FakeConn)
-    ad = Ldap3Adapter(
-        "ldap://h:389", "dc=example,test", "(uid={login})",
-        bind_dn="cn=admin,dc=example,test", bind_password="svc-pw",
-    )
-    assert ad.login_exists("ivan") is True
-    c = FakeConn.instances[0]
-    assert c.user == "cn=admin,dc=example,test"  # сервисная учётка, не пароль пользователя
-    base, flt, kw = c.searches[0]
-    assert base == "dc=example,test" and flt == "(uid=ivan)" and kw["search_scope"] == SUBTREE

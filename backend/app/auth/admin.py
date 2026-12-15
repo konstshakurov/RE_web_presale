@@ -11,7 +11,8 @@ from pydantic import BaseModel, Field
 from ..app_repo import AppRepo, AppUserDetail
 from ..app_repo.repo import LAST_ADMIN, NOT_FOUND
 from .deps import SessionContext, require_admin
-from .ldap_port import normalize_login
+from .ldap_port import LdapUnavailable, normalize_login
+from .router import LDAP_DOWN
 
 log = logging.getLogger(__name__)
 
@@ -23,6 +24,8 @@ router = APIRouter(
 )
 
 LAST_ADMIN_MSG = "Нельзя отозвать или понизить последнего активного администратора"
+AT_MSG = "Логин не должен содержать '@' - введите логин без домена (CR-028)"
+NOT_IN_LDAP_MSG = "Логин не найден в LDAP - проверьте написание (CR-028)"
 
 
 class UserOut(BaseModel):
@@ -34,7 +37,9 @@ class UserOut(BaseModel):
 
 
 class AddUserRequest(BaseModel):
-    login: str = Field(description="Логин LDAP; приводится к нижнему регистру, 1..128 символов")
+    login: str = Field(
+        description="Логин LDAP без доменного суффикса; приводится к нижнему регистру, 1..128 символов",
+    )
 
 
 class PatchUserRequest(BaseModel):
@@ -53,6 +58,8 @@ def _login(raw: str) -> str:
     login = normalize_login(raw)
     if not 1 <= len(login) <= 128:
         raise HTTPException(status_code=422, detail="Логин: от 1 до 128 символов")
+    if "@" in login:
+        raise HTTPException(status_code=422, detail=AT_MSG)
     return login
 
 
@@ -65,15 +72,39 @@ def list_users(request: Request, _: SessionContext = Depends(require_admin)) -> 
     return [_out(u) for u in _repo(request).list_users_detail()]
 
 
-@router.post("", response_model=UserOut, responses={201: {"description": "Добавлен или возвращён"}})
+@router.post(
+    "",
+    response_model=UserOut,
+    responses={
+        201: {"description": "Добавлен или возвращён"},
+        422: {"description": "Логин с '@' или не найден в LDAP"},
+        503: {"description": "LDAP не настроен или недоступен - логин не сохранён"},
+    },
+)
 def add_user(
     body: AddUserRequest,
     request: Request,
     response: Response,
     ctx: SessionContext = Depends(require_admin),
 ) -> UserOut:
-    """Добавить логин; отозванный снова active=true. Повтор для активного: 200, без изменений."""
-    user, changed = _repo(request).add_user(_login(body.login))
+    """Добавить логин; отозванный снова active=true. Повтор для активного: 200, без изменений.
+
+    CR-028 (FR-021 v1.1): перед сохранением логин проверяется в LDAP - логин с '@'
+    и логин, не найденный в LDAP, отклоняются. Молчаливое сохранение запрещено.
+    """
+    login_name = _login(body.login)
+    ldap = getattr(request.app.state, "ldap", None)
+    if ldap is None:
+        log.error("добавление в список невозможно: LDAP не настроен")
+        raise HTTPException(status_code=503, detail=LDAP_DOWN)
+    try:
+        exists = ldap.login_exists(login_name)
+    except LdapUnavailable:
+        raise HTTPException(status_code=503, detail=LDAP_DOWN) from None
+    if not exists:
+        log.info("список допущенных: %s отклонил %s (нет в LDAP)", ctx.login, login_name)
+        raise HTTPException(status_code=422, detail=NOT_IN_LDAP_MSG)
+    user, changed = _repo(request).add_user(login_name)
     response.status_code = 201 if changed else 200
     if changed:
         log.info("список допущенных: %s добавил %s", ctx.login, user.ldap_login)

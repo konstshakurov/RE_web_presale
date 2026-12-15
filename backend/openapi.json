@@ -68,7 +68,7 @@
       "AddUserRequest": {
         "properties": {
           "login": {
-            "description": "Логин LDAP; приводится к нижнему регистру, 1..128 символов",
+            "description": "Логин LDAP без доменного суффикса; приводится к нижнему регистру, 1..128 символов",
             "title": "Login",
             "type": "string"
           }
@@ -5954,7 +5954,7 @@
         ]
       },
       "post": {
-        "description": "Добавить логин; отозванный снова active=true. Повтор для активного: 200, без изменений.",
+        "description": "Добавить логин; отозванный снова active=true. Повтор для активного: 200, без изменений.\n\nCR-028 (FR-021 v1.1): перед сохранением логин проверяется в LDAP - логин с '@'\nи логин, не найденный в LDAP, отклоняются. Молчаливое сохранение запрещено.",
         "operationId": "add_user_admin_users_post",
         "requestBody": {
           "content": {
@@ -5987,14 +5987,10 @@
             "description": "Не админ или CSRF"
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
+            "description": "Логин с '@' или не найден в LDAP"
+          },
+          "503": {
+            "description": "LDAP не настроен или недоступен - логин не сохранён"
           }
         },
         "security": [

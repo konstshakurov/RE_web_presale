@@ -322,8 +322,9 @@ export const api = {
     ),
   startManualMatch: (key: string, body: ManualMatchRequest) =>
     request<MatchState>("POST", `/needs/${encodeURIComponent(key)}/match/manual`, body),
-  // Список сотрудников для модалки выбора (FR-049); уволенных в ответе нет (серверная фильтрация, CR-030)
-  matchPicker: () => request<PickerEmployee[]>("GET", "/needs/match-picker"),
+  // Список сотрудников для модалки выбора (FR-049): {items:[...]}, без пагинации;
+  // уволенных в ответе нет (серверная фильтрация, CR-030)
+  matchPicker: async () => (await request<{ items: PickerEmployee[] }>("GET", "/needs/match-picker")).items,
   // Прогон: предпросмотр обезличенного текста и единое подтверждение внешней отправки (FR-023)
   runPreview: (runId: string) => request<RunOut>("GET", `/matching/runs/${encodeURIComponent(runId)}`),
   confirmRun: (runId: string) => request<RunOut>("POST", `/matching/runs/${encodeURIComponent(runId)}/confirm`),

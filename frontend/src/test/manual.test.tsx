@@ -157,7 +157,7 @@ function serve(h: Handler, role = "user") {
       return json({ groups: [{ key: "all", id: null, name: "Все статусы", count: 1 }], statuses: [], sync: STAMP });
     if (url.includes("/sync/needs?")) return json({ items: [NEED], total: 1, limit: 100, offset: 0, sync: STAMP });
     if (url.endsWith("/llm/providers")) return json([]);
-    if (url.endsWith("/needs/match-picker")) return json(PICKER_ROWS);
+    if (url.endsWith("/needs/match-picker")) return json({ items: PICKER_ROWS });
     return json({ detail: "не найдено" }, 404);
   });
 }

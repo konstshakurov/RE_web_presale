@@ -2,7 +2,7 @@
   "project": "re_web_presale",
   "formality_level": "Standard",
   "created": "2026-10-02",
-  "updated": "2026-12-15",
+  "updated": "2026-12-18",
   "requirements": [
     {
       "id": "FR-001",
@@ -354,6 +354,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -715,6 +757,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -1059,6 +1143,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -1396,6 +1522,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -1403,14 +1571,14 @@
       "id": "FR-005",
       "type": "functional",
       "title": "Рекомендация кандидата с % соответствия и обоснованием",
-      "version": "1.1",
+      "version": "1.2",
       "status": "approved",
       "priority": "Must",
       "owner": "Руководитель направления Аналитики",
       "stability": "Unknown",
       "source_artifact": "output\\data\\re_web_presale\\specs\\fr_005_рекомендация_кандидата_с_%_соо.md",
       "added": "2026-10-02",
-      "last_reviewed": "2026-11-09",
+      "last_reviewed": "2026-12-18",
       "success_criteria": {
         "baseline": "Время от открытия потребности до выбора кандидата: к замеру (выгрузка дат смены статусов из Jira)",
         "target": "До 1 минуты",
@@ -1769,6 +1937,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -2113,6 +2323,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -2456,6 +2708,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -2823,6 +3117,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -3160,6 +3496,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -3496,6 +3874,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -3877,6 +4297,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -4221,6 +4683,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -4564,6 +5068,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -4913,6 +5459,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -5282,6 +5870,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -5618,6 +6248,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -5978,6 +6650,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -6321,6 +7035,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -6666,6 +7422,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -7010,6 +7808,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -7346,6 +8186,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.18",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -7691,6 +8573,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -8034,6 +8958,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -8380,6 +9346,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -8723,6 +9731,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -9068,6 +10118,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -9404,6 +10496,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -9758,6 +10892,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -10094,6 +11270,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -10438,6 +11656,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -10954,6 +12214,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -11290,6 +12592,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -11628,6 +12972,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.22",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -11965,6 +13351,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -12301,6 +13729,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -12646,6 +14116,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -12989,6 +14501,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -13334,6 +14888,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -13677,6 +15273,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -14022,6 +15660,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -14366,6 +16046,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -14702,6 +16424,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -15047,6 +16811,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -15390,6 +17196,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -15749,6 +17597,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -16117,6 +18007,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -16465,6 +18397,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -16824,6 +18798,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -17190,6 +19206,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -17534,6 +19592,48 @@
           "action": "baselined",
           "baseline_version": "v2.18",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -17871,6 +19971,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -18041,6 +20183,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -18195,6 +20379,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -18548,6 +20774,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -18909,6 +21177,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -19253,6 +21563,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -19260,14 +21612,14 @@
       "id": "FR-034",
       "type": "functional",
       "title": "Таблица потребностей и кнопка синхронизации",
-      "version": "1.4",
+      "version": "1.5",
       "status": "approved",
       "priority": "Must",
       "owner": "Руководитель направления Аналитики",
       "stability": "Volatile",
       "source_artifact": "output\\data\\re_web_presale\\specs\\fr_034_таблица_потребностей_и_кнопка_.md",
       "added": "2026-10-02",
-      "last_reviewed": "2026-11-30",
+      "last_reviewed": "2026-12-18",
       "stakeholders": [
         {
           "name": "Евгения",
@@ -19643,6 +21995,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -20035,6 +22429,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -20042,14 +22478,14 @@
       "id": "FR-036",
       "type": "functional",
       "title": "Сопоставление потребности с кандидатами (статус кандидата цветным чипом)",
-      "version": "1.4",
+      "version": "1.5",
       "status": "approved",
       "priority": "Must",
       "owner": "Руководитель направления Аналитики",
       "stability": "Volatile",
       "source_artifact": "output\\data\\re_web_presale\\specs\\fr_036_сопоставление_потребности_с_ка.md",
       "added": "2026-10-02",
-      "last_reviewed": "2026-11-30",
+      "last_reviewed": "2026-12-18",
       "stakeholders": [
         {
           "name": "Евгения",
@@ -20420,6 +22856,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -20763,6 +23241,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -21167,6 +23687,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -21510,6 +24072,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -21855,6 +24459,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -21995,6 +24641,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -23705,6 +26393,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -23938,6 +26668,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -24173,6 +26945,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -24406,6 +27220,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -24641,6 +27497,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -24874,6 +27772,48 @@
           "date": "2026-12-15",
           "action": "baselined",
           "baseline_version": "v2.19",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
           "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
@@ -27886,6 +30826,48 @@
           "action": "baselined",
           "baseline_version": "v2.19",
           "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-029 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
         }
       ]
     },
@@ -28808,6 +31790,619 @@
         "rationale": "Инцидент 14.12.2026: доступ пользователю предоставлен, пароль верный (LDAP bind проходил), но вход невозможен — логин сохранён в app_user с доменным суффиксом и не совпал при проверке списка допущенных; исправлен ручным UPDATE в prod. Корневая причина не устранена: админ-панель сохраняет логин с @домен молча. Предварительный вердикт 'Modify' (score 4.0) вызван завышением автоосей Impact/Schedule транзитивным BFS-обходом (71 узел по derives от широко связанного FR-021); фактический скоуп узкий: тексты FR-021/UC-006, валидация в backend/app/auth/admin.py, юнит-тесты auth. Cost Low, выгода — исключение повторных молчаливых отказов доступа. Вердикт скорректирован на Approve явно, с указанием причины. Решение принято владельцем 15.12.2026 (мандат 'делай CR').",
         "modification_notes": "Скоуп подтверждён узким: (1) при добавлении пользователя отклонять или отрезать доменный суффикс; (2) валидировать логин по LDAP (uid существует) до сохранения. Реализация — без изменения контрактов остальных API и поведения входа.",
         "decision_date": "2026-12-15"
+      }
+    },
+    {
+      "id": "CR-029",
+      "type": "change_request",
+      "title": "Выборочное сопоставление потребности вручную выбранным сотрудникам (BF-14)",
+      "description": "Новая функция BF-14 «Сопоставление вручную» (решения владельца 18.12.2026, Pre.RE-2): (1) запуск сопоставления потребности на 1..n выбранных вручную сотрудников из нового пункта «Вручную» кебаб-меню карточки потребности — это меняет утверждённый состав кебаба FR-034 v1.4 (только «ROS» и «Правила», KON-166); (2) правило отбора выборочного прогона: сотрудники в ЛЮБОМ статусе Jira при наличии Основного CV — расширяет FR-005 (обычное «Сопоставить» и его правило отбора сохраняются без изменений); (3) результат выборочного прогона — в штатном блоке «Кандидаты» рядом с общим, переключатель «Общий / Выборочный», без истории прогонов (дополнение FR-036); (4) в выборочном прогоне «Назначить» скрыт для сотрудников вне статусов назначения. Формализации — новые FR-048/FR-049/FR-050 (7.1).",
+      "initiator": "Константин Шакуров (владелец продукта), чат 18.12.2026",
+      "cr_type": "new_requirement",
+      "formality": "standard",
+      "urgency": "Normal",
+      "project_phase": "development",
+      "regulatory": false,
+      "target_req_ids": [
+        "FR-005",
+        "FR-034"
+      ],
+      "related_cr_ids": [],
+      "status": "approved",
+      "opened_date": "2026-12-18",
+      "impact_analysis": {
+        "affected_count": 71,
+        "affected_ids": [
+          "UC-001",
+          "NFR-010",
+          "FR-001",
+          "FR-006",
+          "FR-007",
+          "FR-008",
+          "FR-009",
+          "FR-010",
+          "FR-014",
+          "FR-015",
+          "FR-016",
+          "FR-018",
+          "FR-019",
+          "FR-020",
+          "FR-035",
+          "FR-036",
+          "FR-037",
+          "FR-023",
+          "FR-028",
+          "FR-029",
+          "FR-031",
+          "BP-001",
+          "COMP-SEQ-JiraAssignCandidate",
+          "FR-047",
+          "BR-003",
+          "BR-005",
+          "NFR-009",
+          "BR-010",
+          "BR-006",
+          "COMP-SEQ-JiraEpicRules",
+          "BR-002",
+          "BR-009",
+          "BR-008",
+          "NFR-008",
+          "COMP-SEQ-JiraIncrementalSync",
+          "FR-038",
+          "UC-002",
+          "UC-003",
+          "UC-004",
+          "UC-005",
+          "UC-006",
+          "FR-002",
+          "FR-011",
+          "FR-013",
+          "FR-026",
+          "COMP-SEQ-JiraChangeStatus",
+          "FR-003",
+          "FR-004",
+          "FR-022",
+          "FR-027",
+          "FR-032",
+          "FR-033",
+          "FR-039",
+          "FR-040",
+          "FR-012",
+          "FR-017",
+          "FR-024",
+          "FR-025",
+          "COMP-SEQ-JiraLoginSession",
+          "COMP-SEQ-JiraSessionExpired",
+          "FR-021",
+          "FR-030",
+          "BR-001",
+          "BR-007",
+          "NFR-007",
+          "NFR-006",
+          "COMP-DB-ReWebPresale",
+          "ERD-001",
+          "DD-001",
+          "FR-005",
+          "FR-034"
+        ],
+        "impact_auto": "High",
+        "impact_score": 3,
+        "schedule_auto": "High",
+        "schedule_score": 3,
+        "by_relation": {
+          "derives": [
+            "UC-001",
+            "NFR-010",
+            "FR-001",
+            "FR-006",
+            "FR-007",
+            "FR-008",
+            "FR-009",
+            "FR-010",
+            "FR-014",
+            "FR-015",
+            "FR-016",
+            "FR-018",
+            "FR-019",
+            "FR-020",
+            "FR-035",
+            "FR-036",
+            "FR-037",
+            "FR-023",
+            "FR-028",
+            "FR-029",
+            "FR-031",
+            "BP-001",
+            "FR-047",
+            "BR-003",
+            "BR-005",
+            "NFR-009",
+            "BR-010",
+            "BR-006",
+            "BR-002",
+            "BR-009",
+            "BR-008",
+            "NFR-008",
+            "FR-038",
+            "UC-002",
+            "UC-003",
+            "UC-004",
+            "UC-005",
+            "UC-006",
+            "FR-002",
+            "FR-011",
+            "FR-013",
+            "FR-026",
+            "FR-003",
+            "FR-004",
+            "FR-022",
+            "FR-027",
+            "FR-032",
+            "FR-033",
+            "FR-039",
+            "FR-040",
+            "FR-012",
+            "FR-017",
+            "FR-024",
+            "FR-025",
+            "FR-021",
+            "FR-030",
+            "BR-001",
+            "BR-007",
+            "NFR-007",
+            "NFR-006"
+          ],
+          "satisfies": [
+            "COMP-SEQ-JiraAssignCandidate",
+            "COMP-SEQ-JiraEpicRules",
+            "COMP-SEQ-JiraIncrementalSync",
+            "COMP-SEQ-JiraChangeStatus",
+            "COMP-SEQ-JiraLoginSession",
+            "COMP-SEQ-JiraSessionExpired",
+            "COMP-DB-ReWebPresale",
+            "ERD-001",
+            "DD-001"
+          ]
+        },
+        "volatile_req_ids": [
+          "FR-008",
+          "FR-015",
+          "FR-035",
+          "FR-036",
+          "FR-038",
+          "FR-011",
+          "FR-026",
+          "FR-034"
+        ],
+        "priority_conflicts": [],
+        "no_br_trace": [
+          "FR-005",
+          "FR-034"
+        ],
+        "analysis_date": "2026-12-18"
+      },
+      "score": {
+        "benefit": "High",
+        "benefit_n": 3,
+        "cost": "Medium",
+        "cost_n": 2,
+        "urgency": "Normal",
+        "urgency_n": 1,
+        "impact_auto": "High",
+        "impact_n": 3,
+        "schedule_auto": "High",
+        "schedule_n": 3,
+        "total_score": 4.5,
+        "formula_verdict": "🟡 Modify",
+        "ba_notes": "BFS показал 71 узел, но это транзитивный разлив по derives от широко связанного FR-005/FR-034 (тот же эффект, что в CR-028): фактический скоуп узкий — новые FR-048/FR-049/FR-050, текстовые дополнения FR-034 (кебаб) и FR-036 (переключатель режимов в блоке «Кандидаты»), сохранение правила отбора FR-005 для обычного прогона, модель данных (хранение отдельного выборочного прогона на потребность — расширение COMP-DB-ReWebPresale/ERD-001), точка запуска в кебабе NeedsRowMenu.tsx и модалка выбора сотрудников. Поведение обычного «Сопоставить», назначение (FR-008), синхронизация и LLM-конвейер не меняются. Cost Medium: расширение хранения прогонов (один run_id → отдельный выборочный прогон) плюс модалка выбора. Benefit High: точечная проверка конкретного человека под потребность (в т.ч. вне статусов назначения) — прямо запрошено владельцем. Предупреждение «нет трассировки к BR»: FR-005/FR-034 derives от BP-001, трассировка в графе есть — warning касается BR-звена, отметить как уточнение. Волатильность FR-034/FR-036 (v1.3+) учтена: изменения оформляются через CR и 5.5.",
+        "scored_date": "2026-12-18"
+      },
+      "decision": {
+        "verdict": "Approved",
+        "decided_by": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+        "rationale": "Решение владельца 18.12.2026 (чат, Гейт 1): CR-029 утверждён Approve, без условий. Скоуп принят как предложен: (1) пункт «Вручную» в кебаб-меню карточки потребности (меняет утверждённый состав кебаба FR-034 v1.4/KON-166 — осознанное решение владельца, дизайн-эталон design/[BF-14] Pre.UX-26/decision.md approved 18.12.2026); (2) правило отбора выборочного прогона — любой статус Jira при наличии Основного CV, обычное «Сопоставить» и правило FR-005 сохраняются без изменений; (3) результат выборочного прогона — в блоке «Кандидаты» рядом с общим, переключатель «Общий / Выборочный», без истории прогонов; (4) «Назначить» скрыт вне статусов назначения; (5) права на запуск — все допущенные пользователи. Предварительный вердикт формулы «Modify» (score 4.5) скорректирован на Approve явно: завышение автоосей Impact/Schedule транзитивным BFS-обходом (71 узел), фактический скоуп узкий (прецедент CR-028). Формализации — новые FR-048/FR-049/FR-050 (пакет APKG-CR029, Гейт 2 принят владельцем тем же решением 18.12.2026).",
+        "modification_notes": "",
+        "decision_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "FR-048",
+      "type": "functional",
+      "title": "Запуск «Сопоставить вручную» из кебаб-меню карточки потребности",
+      "version": "1.0",
+      "status": "approved",
+      "priority": "High",
+      "owner": "Владелец продукта (Руководитель направления Аналитики)",
+      "stability": "Unknown",
+      "source_artifact": "output\\data\\re_web_presale\\specs\\fr_048_запуск_«сопоставить_вручную»_и.md",
+      "added": "2026-12-18",
+      "last_reviewed": "2026-12-18",
+      "history": [
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        }
+      ]
+    },
+    {
+      "id": "FR-049",
+      "type": "functional",
+      "title": "Правила выборочного прогона: выбор 1..n сотрудников вручную, любой статус при наличии Основного CV",
+      "version": "1.1",
+      "status": "approved",
+      "priority": "High",
+      "owner": "Владелец продукта (Руководитель направления Аналитики)",
+      "stability": "Unknown",
+      "source_artifact": "output\\data\\re_web_presale\\specs\\fr_049_правила_выборочного_прогона_в.md",
+      "added": "2026-12-18",
+      "last_reviewed": "2026-12-18",
+      "history": [
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        }
+      ]
+    },
+    {
+      "id": "FR-050",
+      "type": "functional",
+      "title": "Результат выборочного прогона в блоке «Кандидаты» рядом с общим",
+      "version": "1.0",
+      "status": "approved",
+      "priority": "High",
+      "owner": "Владелец продукта (Руководитель направления Аналитики)",
+      "stability": "Unknown",
+      "source_artifact": "output\\data\\re_web_presale\\specs\\fr_050_результат_выборочного_прогона_.md",
+      "added": "2026-12-18",
+      "last_reviewed": "2026-12-18",
+      "history": [
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.20",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "status_changed",
+          "from": "approved",
+          "to": "under_change",
+          "reason": "CR CR-030 approved by Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-18",
+          "action": "baselined",
+          "baseline_version": "v2.21",
+          "decided_by": "Константин Шакуров (владелец продукта)"
+        }
+      ]
+    },
+    {
+      "id": "CR-030",
+      "type": "change_request",
+      "title": "BF-14: уволенные сотрудники исключаются из сопоставлений",
+      "description": "Дополнительное решение владельца 18.12.2026 (чат, записанное согласование) по BF-14 «Сопоставление вручную»: уволенные сотрудники НЕ должны участвовать в сопоставлениях — в новой БФ их НЕ отображать в списке выбора в модальном окне (FR-049 v1.0 разрешал «любой статус» — уволенные попадали в список). Владелец одобрил прототип с этой правкой. FR-049 v1.1: выборочный прогон выполняется по 1..n сотрудникам, выбранным вручную; сотрудник в статусе увольнения («Уволен») в сопоставлении не участвует и в списке выбора модалки не отображается; обязательное наличие Основного CV сохраняется. Правило FR-050 «Назначить скрыт вне статусов назначения» остаётся для прочих статусов (например «Внешн. бэнч»); текст FR-050 не меняется. FR-005 (обычный «Сопоставить») не затрагивается — уволенные в него и раньше не попадали (статусное ограничение).",
+      "initiator": "Константин Шакуров (владелец продукта), чат 18.12.2026",
+      "cr_type": "change_existing",
+      "formality": "standard",
+      "urgency": "Normal",
+      "project_phase": "development",
+      "regulatory": false,
+      "target_req_ids": [
+        "FR-049"
+      ],
+      "related_cr_ids": [],
+      "status": "approved",
+      "opened_date": "2026-12-18",
+      "impact_analysis": {
+        "affected_count": 74,
+        "affected_ids": [
+          "FR-005",
+          "FR-048",
+          "UC-001",
+          "NFR-010",
+          "FR-034",
+          "FR-001",
+          "FR-006",
+          "FR-007",
+          "FR-008",
+          "FR-009",
+          "FR-010",
+          "FR-014",
+          "FR-015",
+          "FR-016",
+          "FR-018",
+          "FR-019",
+          "FR-020",
+          "FR-035",
+          "FR-036",
+          "FR-037",
+          "FR-023",
+          "FR-028",
+          "FR-029",
+          "FR-031",
+          "BP-001",
+          "COMP-SEQ-JiraAssignCandidate",
+          "FR-047",
+          "FR-050",
+          "BR-003",
+          "BR-005",
+          "NFR-009",
+          "BR-010",
+          "BR-006",
+          "COMP-SEQ-JiraEpicRules",
+          "BR-002",
+          "BR-009",
+          "BR-008",
+          "NFR-008",
+          "COMP-SEQ-JiraIncrementalSync",
+          "FR-038",
+          "UC-002",
+          "UC-003",
+          "UC-004",
+          "UC-005",
+          "UC-006",
+          "FR-002",
+          "FR-011",
+          "FR-013",
+          "FR-026",
+          "COMP-SEQ-JiraChangeStatus",
+          "FR-003",
+          "FR-004",
+          "FR-022",
+          "FR-027",
+          "FR-032",
+          "FR-033",
+          "FR-039",
+          "FR-040",
+          "FR-012",
+          "FR-017",
+          "FR-024",
+          "FR-025",
+          "COMP-SEQ-JiraLoginSession",
+          "COMP-SEQ-JiraSessionExpired",
+          "FR-021",
+          "FR-030",
+          "BR-001",
+          "BR-007",
+          "NFR-007",
+          "NFR-006",
+          "COMP-DB-ReWebPresale",
+          "ERD-001",
+          "DD-001",
+          "FR-049"
+        ],
+        "impact_auto": "High",
+        "impact_score": 3,
+        "schedule_auto": "High",
+        "schedule_score": 3,
+        "by_relation": {
+          "derives": [
+            "FR-005",
+            "FR-048",
+            "UC-001",
+            "NFR-010",
+            "FR-034",
+            "FR-001",
+            "FR-006",
+            "FR-007",
+            "FR-008",
+            "FR-009",
+            "FR-010",
+            "FR-014",
+            "FR-015",
+            "FR-016",
+            "FR-018",
+            "FR-019",
+            "FR-020",
+            "FR-035",
+            "FR-036",
+            "FR-037",
+            "FR-023",
+            "FR-028",
+            "FR-029",
+            "FR-031",
+            "BP-001",
+            "FR-047",
+            "FR-050",
+            "BR-003",
+            "BR-005",
+            "NFR-009",
+            "BR-010",
+            "BR-006",
+            "BR-002",
+            "BR-009",
+            "BR-008",
+            "NFR-008",
+            "FR-038",
+            "UC-002",
+            "UC-003",
+            "UC-004",
+            "UC-005",
+            "UC-006",
+            "FR-002",
+            "FR-011",
+            "FR-013",
+            "FR-026",
+            "FR-003",
+            "FR-004",
+            "FR-022",
+            "FR-027",
+            "FR-032",
+            "FR-033",
+            "FR-039",
+            "FR-040",
+            "FR-012",
+            "FR-017",
+            "FR-024",
+            "FR-025",
+            "FR-021",
+            "FR-030",
+            "BR-001",
+            "BR-007",
+            "NFR-007",
+            "NFR-006"
+          ],
+          "satisfies": [
+            "COMP-SEQ-JiraAssignCandidate",
+            "COMP-SEQ-JiraEpicRules",
+            "COMP-SEQ-JiraIncrementalSync",
+            "COMP-SEQ-JiraChangeStatus",
+            "COMP-SEQ-JiraLoginSession",
+            "COMP-SEQ-JiraSessionExpired",
+            "COMP-DB-ReWebPresale",
+            "ERD-001",
+            "DD-001"
+          ]
+        },
+        "volatile_req_ids": [
+          "FR-034",
+          "FR-008",
+          "FR-015",
+          "FR-035",
+          "FR-036",
+          "FR-038",
+          "FR-011",
+          "FR-026"
+        ],
+        "priority_conflicts": [],
+        "no_br_trace": [
+          "FR-049"
+        ],
+        "analysis_date": "2026-12-18"
+      },
+      "score": {
+        "benefit": "Medium",
+        "benefit_n": 2,
+        "cost": "Low",
+        "cost_n": 1,
+        "urgency": "Normal",
+        "urgency_n": 1,
+        "impact_auto": "High",
+        "impact_n": 3,
+        "schedule_auto": "High",
+        "schedule_n": 3,
+        "total_score": 4.0,
+        "formula_verdict": "🟡 Modify",
+        "ba_notes": "BFS дал 74 узла — транзитивный разлив по derives от FR-049 (через FR-005/UC-001); фактический скоуп узкий: текст FR-049 (одно исключение по статусу «Уволен» в модалке выбора) и фильтр списка в UI-модалке (эталон UX правит параллельный агент, ревизия 4). FR-050 текстом не меняется («Назначить скрыт вне статусов назначения» остаётся для прочих статусов); FR-005/обычный «Сопоставить» не затрагиваются — уволенные туда и раньше не попадали. Cost Low: одна правка формулировки + фильтр в модалке. Benefit Medium: список выбора перестаёт вводить в заблуждение (уволенный не может быть кандидатом), меньше пустых оценок. Решение владельца уже дано в чате 18.12.2026 (Approve, без условий) — скоринг фиксирует рекомендацию для audit trail.",
+        "scored_date": "2026-12-18"
+      },
+      "decision": {
+        "verdict": "Approved",
+        "decided_by": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+        "rationale": "Решение владельца 18.12.2026 (чат, записанное согласование): CR-030 утверждён Approve, без условий. Уволенные сотрудники не могут быть кандидатами — в BF-14 их не отображать в списке выбора модалки; правило FR-050 «Назначить скрыт вне статусов назначения» остаётся для прочих статусов; FR-005/FR-050 текстом не меняются. Владелец одобрил прототип с этой правкой (эталон UX — ревизия UX-агента, design/ не меняю). Формализация: FR-049 v1.1. Предварительный вердикт формулы вызван завышением автоосей транзитивным BFS (74 узла); фактический скоуп — один текст и фильтр модалки.",
+        "modification_notes": "",
+        "decision_date": "2026-12-18"
       }
     }
   ],
@@ -31303,6 +34898,69 @@
       "relation": "modifies",
       "rationale": "CR CR-028 modifies UC-006",
       "added_date": "2026-12-15"
+    },
+    {
+      "from": "CR-029",
+      "to": "FR-005",
+      "relation": "modifies",
+      "rationale": "CR CR-029 modifies FR-005",
+      "added_date": "2026-12-18"
+    },
+    {
+      "from": "CR-029",
+      "to": "FR-034",
+      "relation": "modifies",
+      "rationale": "CR CR-029 modifies FR-034",
+      "added_date": "2026-12-18"
+    },
+    {
+      "from": "FR-048",
+      "to": "FR-034",
+      "relation": "derives",
+      "rationale": "Точка входа — новый пункт «Вручную» в кебаб-меню строки таблицы потребностей (состав кебаба FR-034); CR-029",
+      "added": "2026-12-18"
+    },
+    {
+      "from": "FR-048",
+      "to": "UC-001",
+      "relation": "derives",
+      "rationale": "Расширяет основной сценарий подбора и назначения кандидата отдельным режимом запуска сопоставления; CR-029",
+      "added": "2026-12-18"
+    },
+    {
+      "from": "FR-049",
+      "to": "FR-005",
+      "relation": "derives",
+      "rationale": "Правило отбора выборочного прогона расширяет FR-005 (любой статус при наличии Основного CV); правило обычного «Сопоставить» сохраняется; CR-029",
+      "added": "2026-12-18"
+    },
+    {
+      "from": "FR-049",
+      "to": "FR-048",
+      "relation": "derives",
+      "rationale": "Модалка выбора открывается пунктом «Вручную» кебаба (FR-048); CR-029",
+      "added": "2026-12-18"
+    },
+    {
+      "from": "FR-050",
+      "to": "FR-036",
+      "relation": "derives",
+      "rationale": "Результат показывается в штатном блоке «Кандидаты» FR-036, рядом с общим прогоном, переключатель режимов; CR-029",
+      "added": "2026-12-18"
+    },
+    {
+      "from": "FR-050",
+      "to": "UC-001",
+      "relation": "derives",
+      "rationale": "Назначение из результатов выборочного прогона — часть сценария UC-001; CR-029",
+      "added": "2026-12-18"
+    },
+    {
+      "from": "CR-030",
+      "to": "FR-049",
+      "relation": "modifies",
+      "rationale": "CR CR-030 modifies FR-049",
+      "added_date": "2026-12-18"
     }
   ],
   "history": [
@@ -38741,6 +42399,293 @@
       "reason": "CR-028 v1.2: сценарий 1б — суффикс отрезается, LDAP-проверка при добавлении не выполняется",
       "note": "",
       "date": "2026-12-15"
+    },
+    {
+      "date": "2026-12-18",
+      "action": "cr_opened",
+      "cr_id": "CR-029",
+      "initiator": "Константин Шакуров (владелец продукта), чат 18.12.2026"
+    },
+    {
+      "action": "requirement_added",
+      "req_id": "FR-048",
+      "source": "7.1_spec",
+      "date": "2026-12-18"
+    },
+    {
+      "action": "requirement_added",
+      "req_id": "FR-049",
+      "source": "7.1_spec",
+      "date": "2026-12-18"
+    },
+    {
+      "action": "requirement_added",
+      "req_id": "FR-050",
+      "source": "7.1_spec",
+      "date": "2026-12-18"
+    },
+    {
+      "action": "link_added",
+      "from": "FR-048",
+      "to": "FR-034",
+      "relation": "derives",
+      "date": "2026-12-18"
+    },
+    {
+      "action": "link_added",
+      "from": "FR-048",
+      "to": "UC-001",
+      "relation": "derives",
+      "date": "2026-12-18"
+    },
+    {
+      "action": "link_added",
+      "from": "FR-049",
+      "to": "FR-005",
+      "relation": "derives",
+      "date": "2026-12-18"
+    },
+    {
+      "action": "link_added",
+      "from": "FR-049",
+      "to": "FR-048",
+      "relation": "derives",
+      "date": "2026-12-18"
+    },
+    {
+      "action": "link_added",
+      "from": "FR-050",
+      "to": "FR-036",
+      "relation": "derives",
+      "date": "2026-12-18"
+    },
+    {
+      "action": "link_added",
+      "from": "FR-050",
+      "to": "UC-001",
+      "relation": "derives",
+      "date": "2026-12-18"
+    },
+    {
+      "date": "2026-12-18",
+      "action": "cr_resolved",
+      "cr_id": "CR-029",
+      "decision": "Approved",
+      "decided_by": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+      "updated_requirements": [
+        "FR-008",
+        "FR-010",
+        "NFR-008",
+        "FR-034",
+        "UC-005",
+        "FR-031",
+        "BP-001",
+        "FR-040",
+        "NFR-010",
+        "FR-009",
+        "BR-006",
+        "FR-021",
+        "BR-001",
+        "FR-024",
+        "FR-001",
+        "UC-006",
+        "FR-005",
+        "FR-018",
+        "BR-005",
+        "FR-006",
+        "FR-033",
+        "FR-019",
+        "FR-047",
+        "FR-028",
+        "BR-010",
+        "BR-009",
+        "BR-008",
+        "FR-003",
+        "COMP-SEQ-JiraIncrementalSync",
+        "DD-001",
+        "FR-026",
+        "FR-013",
+        "FR-025",
+        "FR-015",
+        "BR-003",
+        "FR-032",
+        "NFR-007",
+        "FR-022",
+        "COMP-SEQ-JiraChangeStatus",
+        "FR-017",
+        "FR-023",
+        "BR-007",
+        "NFR-006",
+        "FR-004",
+        "COMP-SEQ-JiraEpicRules",
+        "COMP-DB-ReWebPresale",
+        "FR-038",
+        "COMP-SEQ-JiraLoginSession",
+        "FR-035",
+        "FR-012",
+        "ERD-001",
+        "FR-030",
+        "FR-039",
+        "COMP-SEQ-JiraAssignCandidate",
+        "UC-004",
+        "NFR-009",
+        "FR-037",
+        "FR-016",
+        "FR-027",
+        "UC-003",
+        "FR-007",
+        "BR-002",
+        "FR-020",
+        "FR-014",
+        "COMP-SEQ-JiraSessionExpired",
+        "FR-011",
+        "UC-002",
+        "FR-002",
+        "FR-036",
+        "FR-029",
+        "UC-001"
+      ]
+    },
+    {
+      "action": "requirement_updated",
+      "req_id": "FR-005",
+      "changes": {
+        "version": {
+          "from": "1.1",
+          "to": "1.2"
+        }
+      },
+      "reason": "CR-029 (решение владельца 18.12.2026, Approve без условий): для выборочного прогона «Сопоставить вручную» статусное ограничение не действует; правило обычного «Сопоставить» сохранено. Тело спецификации обновлено в 7.1.",
+      "note": "Содержание менялось — minor-версия (дополнение режима, суть правила для обычного прогона сохранена).",
+      "date": "2026-12-18"
+    },
+    {
+      "action": "requirement_updated",
+      "req_id": "FR-034",
+      "changes": {
+        "version": {
+          "from": "1.4",
+          "to": "1.5"
+        }
+      },
+      "reason": "CR-029 (решение владельца 18.12.2026, Approve без условий): состав кебаб-меню строки дополнен пунктом «Вручную» (запуск выборочного сопоставления, FR-048) — меняет утверждённый состав KON-166. Тело спецификации обновлено в 7.1.",
+      "note": "Minor: новый пункт меню, состав остального без изменений.",
+      "date": "2026-12-18"
+    },
+    {
+      "action": "requirement_updated",
+      "req_id": "FR-036",
+      "changes": {
+        "version": {
+          "from": "1.4",
+          "to": "1.5"
+        }
+      },
+      "reason": "CR-029 (решение владельца 18.12.2026, Approve без условий): блок «Кандидаты» дополнен переключателем «Общий / Выборочный»; выборочный прогон хранится отдельно, без истории прогонов; «Назначить» скрыт вне статусов назначения. Тело спецификации обновлено в 7.1.",
+      "note": "Minor: дополнение блока режимами, штатный вид общего прогона сохранён.",
+      "date": "2026-12-18"
+    },
+    {
+      "date": "2026-12-18",
+      "action": "cr_opened",
+      "cr_id": "CR-030",
+      "initiator": "Константин Шакуров (владелец продукта), чат 18.12.2026"
+    },
+    {
+      "date": "2026-12-18",
+      "action": "cr_resolved",
+      "cr_id": "CR-030",
+      "decision": "Approved",
+      "decided_by": "Константин Шакуров (владелец продукта, уполномоченный по governance 3.3)",
+      "updated_requirements": [
+        "FR-008",
+        "FR-010",
+        "NFR-008",
+        "FR-034",
+        "UC-005",
+        "FR-031",
+        "BP-001",
+        "FR-040",
+        "NFR-010",
+        "FR-009",
+        "FR-048",
+        "BR-006",
+        "FR-021",
+        "BR-001",
+        "FR-024",
+        "FR-001",
+        "FR-005",
+        "UC-006",
+        "FR-018",
+        "BR-005",
+        "FR-006",
+        "FR-033",
+        "FR-019",
+        "FR-047",
+        "FR-028",
+        "BR-010",
+        "BR-009",
+        "BR-008",
+        "FR-003",
+        "COMP-SEQ-JiraIncrementalSync",
+        "DD-001",
+        "FR-026",
+        "FR-013",
+        "FR-050",
+        "FR-015",
+        "BR-003",
+        "FR-032",
+        "FR-025",
+        "NFR-007",
+        "FR-022",
+        "FR-049",
+        "COMP-SEQ-JiraChangeStatus",
+        "FR-017",
+        "FR-023",
+        "BR-007",
+        "NFR-006",
+        "FR-004",
+        "COMP-SEQ-JiraEpicRules",
+        "COMP-DB-ReWebPresale",
+        "FR-038",
+        "COMP-SEQ-JiraLoginSession",
+        "FR-035",
+        "FR-012",
+        "ERD-001",
+        "FR-030",
+        "FR-039",
+        "COMP-SEQ-JiraAssignCandidate",
+        "UC-004",
+        "NFR-009",
+        "FR-037",
+        "FR-016",
+        "FR-027",
+        "UC-003",
+        "FR-007",
+        "BR-002",
+        "FR-020",
+        "FR-014",
+        "COMP-SEQ-JiraSessionExpired",
+        "FR-011",
+        "UC-002",
+        "FR-002",
+        "FR-036",
+        "FR-029",
+        "UC-001"
+      ]
+    },
+    {
+      "action": "requirement_updated",
+      "req_id": "FR-049",
+      "changes": {
+        "version": {
+          "from": "1.0",
+          "to": "1.1"
+        }
+      },
+      "reason": "CR-030 (решение владельца 18.12.2026, Approve без условий): статус «Уволен» исключён из выборочного прогона — не отображается в списке выбора модалки; Основное CV обязательно. Тело спецификации обновлено в 7.1.",
+      "note": "Minor: уточнение правила отбора (исключение одного статуса), суть требования сохранена.",
+      "date": "2026-12-18"
     }
   ]
 }

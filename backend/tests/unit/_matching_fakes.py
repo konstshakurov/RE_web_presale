@@ -14,6 +14,7 @@ from app.matching.repo import (
     CandRow,
     EmployeeCard,
     NeedRow,
+    PickerEmployee,
     RecRow,
     ResumeRow,
     RunRow,
@@ -184,6 +185,19 @@ class FakeMatchRepo:
                 for t in tags:
                     cnt[t] = cnt.get(t, 0) + 1
         return sorted(cnt.items(), key=lambda kv: (-kv[1], kv[0]))[:limit]
+
+    def list_picker_employees(self):
+        """Как SQL: без «Уволен», полный список; Основное CV - только с извлечённым текстом."""
+        out = []
+        for key, e in sorted(self.employees.items(), key=lambda kv: (kv[1]["name"], kv[0])):
+            if e["status"] == "Уволен":
+                continue
+            cur = self._current(key)
+            fid = cur[0] if cur and cur[1]["status"] == "ok" else None
+            out.append(PickerEmployee(
+                key, e["name"], e["status"], e["assignable"], e["bench"], e["dept_head"],
+                tuple(sorted(e["roles"])), fid))
+        return out
 
     # --- навыки ---
     def _state(self, fid) -> SkillState | None:

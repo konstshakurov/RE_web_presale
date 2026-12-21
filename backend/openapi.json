@@ -1395,6 +1395,231 @@
         "title": "MainCvText",
         "type": "object"
       },
+      "ManualMatchRequest": {
+        "description": "Запуск выборочного прогона (BF-14, FR-048-FR-050): оценка явно выбранных сотрудников.",
+        "properties": {
+          "employee_keys": {
+            "description": "Ключи карточек сотрудников (1..n); повторы схлопываются. Правила: статус не «Уволен» (иначе 422 employee_dismissed), обязательно Основное CV с извлечённым текстом (иначе 422 no_main_cv), не больше 100 сотрудников за прогон (иначе 422 too_many_employees)",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "title": "Employee Keys",
+            "type": "array"
+          },
+          "provider_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Провайдер LLM; пусто - по умолчанию",
+            "title": "Provider Id"
+          }
+        },
+        "required": [
+          "employee_keys"
+        ],
+        "title": "ManualMatchRequest",
+        "type": "object"
+      },
+      "ManualMatchStateOut": {
+        "description": "Состояние и результат выборочного прогона (BF-14): тот же контракт, что у общего,\nс run_type=manual; в items заполнено common_percent («в общем прогоне: N% | не\nоценивался»). Состояния мастера прогона (FR-023) и stale - те же, что у общего.\n«Оценить следующих» и скрининг у выборочного прогона нет: глубокая оценка всего списка\nсразу, поэтому can_evaluate_next всегда false, remaining/screened равны 0.",
+        "properties": {
+          "batches_done": {
+            "title": "Batches Done",
+            "type": "integer"
+          },
+          "batches_failed": {
+            "title": "Batches Failed",
+            "type": "integer"
+          },
+          "batches_total": {
+            "title": "Batches Total",
+            "type": "integer"
+          },
+          "calculated_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Дата расчёта для показа в списке (FR-036)",
+            "title": "Calculated At"
+          },
+          "can_evaluate_next": {
+            "default": false,
+            "description": "Можно запустить POST /needs/{key}/match/next (есть кого оценивать, прогона нет, провайдер настроен)",
+            "title": "Can Evaluate Next",
+            "type": "boolean"
+          },
+          "candidates_total": {
+            "description": "Допустимые к назначению с основным CV",
+            "title": "Candidates Total",
+            "type": "integer"
+          },
+          "deep_size": {
+            "default": 0,
+            "description": "Порция глубокой оценки N (настройка администратора)",
+            "title": "Deep Size",
+            "type": "integer"
+          },
+          "errors": {
+            "description": "Причины отказов пакетов, без текстов CV",
+            "items": {
+              "type": "string"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "evaluated": {
+            "title": "Evaluated",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/MatchItemOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "need_key": {
+            "title": "Need Key",
+            "type": "string"
+          },
+          "remaining": {
+            "default": 0,
+            "description": "Допустимые, ещё не оценённые глубоко",
+            "title": "Remaining",
+            "type": "integer"
+          },
+          "requested_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requested By"
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Текущий прогон: при status=awaiting_confirmation - его предпросмотр и подтверждение (GET/POST /matching/runs/{run_id}...)",
+            "title": "Run Id"
+          },
+          "run_type": {
+            "const": "manual",
+            "default": "manual",
+            "title": "Run Type",
+            "type": "string"
+          },
+          "screen_total": {
+            "default": 0,
+            "description": "Допустимые с выделенными навыками",
+            "title": "Screen Total",
+            "type": "integer"
+          },
+          "screened": {
+            "default": 0,
+            "description": "Кандидаты со свежим баллом скрининга LLM",
+            "title": "Screened",
+            "type": "integer"
+          },
+          "stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Ступень текущего прогона: screening | deep; null - прогона нет",
+            "title": "Stage"
+          },
+          "stale": {
+            "title": "Stale",
+            "type": "boolean"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "status": {
+            "description": "none | running | awaiting_confirmation | done | partial | failed",
+            "title": "Status",
+            "type": "string"
+          },
+          "tasks": {
+            "items": {
+              "$ref": "#/components/schemas/app__matching__router__TaskOut"
+            },
+            "title": "Tasks",
+            "type": "array"
+          },
+          "total": {
+            "description": "Размер выдачи; items - срез limit/offset («Показать ещё»)",
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "need_key",
+          "status",
+          "requested_by",
+          "model",
+          "started_at",
+          "calculated_at",
+          "stale",
+          "candidates_total",
+          "evaluated",
+          "total",
+          "items",
+          "tasks",
+          "batches_total",
+          "batches_done",
+          "batches_failed",
+          "errors"
+        ],
+        "title": "ManualMatchStateOut",
+        "type": "object"
+      },
       "MatchCountsOut": {
         "properties": {
           "counts": {
@@ -1418,6 +1643,20 @@
             "format": "date-time",
             "title": "Calculated At",
             "type": "string"
+          },
+          "common_percent": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Заполнено ТОЛЬКО в ответах выборочного прогона (BF-14, FR-036): то, что вкладка «Общий» показывает для этого сотрудника по тому же файлу - строка «в общем прогоне: N%»; null - общего прогона нет («не оценивался»). Кэш глубокой оценки общий для обоих типов прогонов (потребность+CV+модель), поэтому после выборочного пересчёта значение совпадает с вкладкой «Общий»",
+            "title": "Common Percent"
           },
           "cv_file_id": {
             "description": "Основное CV: кнопка «Резюме» (FR-037)",
@@ -1736,6 +1975,12 @@
             ],
             "description": "Текущий прогон: при status=awaiting_confirmation - его предпросмотр и подтверждение (GET/POST /matching/runs/{run_id}...)",
             "title": "Run Id"
+          },
+          "run_type": {
+            "default": "common",
+            "description": "Тип прогона: common - общий (этот эндпоинт); manual - выборочный (POST/GET /needs/{key}/match/manual, BF-14)",
+            "title": "Run Type",
+            "type": "string"
           },
           "screen_total": {
             "default": 0,
@@ -2259,6 +2504,87 @@
           }
         },
         "title": "PatchUserRequest",
+        "type": "object"
+      },
+      "PickerEmployeeOut": {
+        "description": "Строка модалки «Сопоставить вручную» (FR-049).",
+        "properties": {
+          "assignable": {
+            "description": "Статус допускает назначение (FR-008); false - в результатах прогонов кнопки «Назначить» не будет, останется «Резюме»",
+            "title": "Assignable",
+            "type": "boolean"
+          },
+          "dept_head": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "РО (отображаемое имя); null - «Без РО»",
+            "title": "Dept Head"
+          },
+          "employee_key": {
+            "title": "Employee Key",
+            "type": "string"
+          },
+          "full_name": {
+            "title": "Full Name",
+            "type": "string"
+          },
+          "has_main_cv": {
+            "description": "true - Основное CV с извлечённым текстом; false - строка недоступна для выбора («Нет Основного CV - оценка невозможна»)",
+            "title": "Has Main Cv",
+            "type": "boolean"
+          },
+          "is_external_bench": {
+            "title": "Is External Bench",
+            "type": "boolean"
+          },
+          "roles": {
+            "description": "Названия ролей (FR-043); без ролей список пуст",
+            "items": {
+              "type": "string"
+            },
+            "title": "Roles",
+            "type": "array"
+          },
+          "status": {
+            "description": "Статус в Jira либо «Внешн. бэнч» (кандидат бэнча)",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "employee_key",
+          "full_name",
+          "status",
+          "is_external_bench",
+          "assignable",
+          "dept_head",
+          "roles",
+          "has_main_cv"
+        ],
+        "title": "PickerEmployeeOut",
+        "type": "object"
+      },
+      "PickerListOut": {
+        "properties": {
+          "items": {
+            "description": "Полный список без пагинации: поиск по ФИО/роли/РО и чипы статусов - на клиенте; «Уволен» отфильтрован на сервере (CR-030) - таких строк нет",
+            "items": {
+              "$ref": "#/components/schemas/PickerEmployeeOut"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "PickerListOut",
         "type": "object"
       },
       "PreviewOut": {
@@ -3422,6 +3748,12 @@
           },
           "run_id": {
             "title": "Run Id",
+            "type": "string"
+          },
+          "run_type": {
+            "default": "common",
+            "description": "Тип прогона сопоставления: common | manual (BF-14); у поиска по смыслу - common",
+            "title": "Run Type",
             "type": "string"
           },
           "stage": {
@@ -8131,6 +8463,39 @@
         ]
       }
     },
+    "/needs/match-picker": {
+      "get": {
+        "description": "Список сотрудников для модалки «Сопоставить вручную» (BF-14, FR-049): полный, без\nпагинации (поиск и чипы статусов - на клиенте). «Уволен» отфильтрован на сервере (CR-030,\nFR-049 v1.1): уволенных в списке нет вовсе. Права - все допущенные (FR-048); потребность\nне используется: список одинаков для всех.",
+        "operationId": "get_match_picker_needs_match_picker_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PickerListOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется вход"
+          },
+          "403": {
+            "description": "CSRF или права"
+          }
+        },
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "summary": "Get Match Picker",
+        "tags": [
+          "matching"
+        ]
+      }
+    },
     "/needs/rate-benchmark": {
       "get": {
         "operationId": "rate_benchmark_needs_rate_benchmark_get",
@@ -8667,6 +9032,158 @@
           }
         ],
         "summary": "Start Match",
+        "tags": [
+          "matching"
+        ]
+      }
+    },
+    "/needs/{need_key}/match/manual": {
+      "get": {
+        "description": "Состояние и результат выборочного прогона (BF-14, FR-036 v1.5): карточки выбранного\nсписка с common_percent («в общем прогоне: N%»; null - «не оценивался»). Без прогона -\nstatus=none и пустой список; выборочный и общий прогоны существуют рядом и не смешиваются.",
+        "operationId": "get_manual_match_needs__need_key__match_manual_get",
+        "parameters": [
+          {
+            "description": "Ключ потребности Jira",
+            "in": "path",
+            "name": "need_key",
+            "required": true,
+            "schema": {
+              "description": "Ключ потребности Jira",
+              "pattern": "^[A-Z][A-Z0-9_]*-[0-9]+$",
+              "title": "Need Key",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Первые 10; «Показать ещё» - offset",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "description": "Первые 10; «Показать ещё» - offset",
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ManualMatchStateOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется вход"
+          },
+          "403": {
+            "description": "CSRF или права"
+          },
+          "404": {
+            "description": "Потребность не найдена в кэше"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "summary": "Get Manual Match",
+        "tags": [
+          "matching"
+        ]
+      },
+      "post": {
+        "description": "«Сопоставить вручную» (BF-14): глубокая оценка по тексту CV для 1..n выбранных\nсотрудников, любой статус Jira кроме «Уволен» (FR-049), обязательно Основное CV.\nПрава - все допущенные пользователи, как у «Сопоставить» (FR-048). Прогон run_type=manual\nзаменяет предыдущий выборочный, общий не трогается (FR-050); состояния мастера прогона -\nкак у общего (FR-023: предпросмотр/подтверждение внешней LLM). Повторы в списке\nсхлопываются. Результат читается GET .../match/manual.",
+        "operationId": "start_manual_match_needs__need_key__match_manual_post",
+        "parameters": [
+          {
+            "description": "Ключ потребности Jira",
+            "in": "path",
+            "name": "need_key",
+            "required": true,
+            "schema": {
+              "description": "Ключ потребности Jira",
+              "pattern": "^[A-Z][A-Z0-9_]*-[0-9]+$",
+              "title": "Need Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ManualMatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ManualMatchStateOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется вход"
+          },
+          "403": {
+            "description": "CSRF или права"
+          },
+          "404": {
+            "description": "Потребность не найдена в кэше; сотрудник не найден"
+          },
+          "409": {
+            "description": "Провайдер LLM по умолчанию не настроен"
+          },
+          "422": {
+            "description": "Пустой список; больше 100 сотрудников за прогон; сотрудник в статусе «Уволен»; нет Основного CV с извлечённым текстом; обезличивание не удалось"
+          }
+        },
+        "security": [
+          {
+            "SessionCookie": []
+          },
+          {
+            "CsrfToken": []
+          }
+        ],
+        "summary": "Start Manual Match",
         "tags": [
           "matching"
         ]

@@ -295,6 +295,20 @@ def test_run_type_default_is_common_for_preexisting_rows(env):
     assert "manual" not in runs
 
 
+def test_picker_employees_exclude_dismissed_and_require_cv_text(env):
+    """BF-14 (FR-049 v1.1, CR-030): список модалки «Сопоставить вручную» - серверная
+    фильтрация: «Уволен» отсутствует вовсе; без Основного CV или без извлечённого текста -
+    main_cv_id None (строка недоступна для выбора)."""
+    _, _, repo, _, _ = env
+    rows = {r.employee_key: r for r in repo.list_picker_employees()
+            if r.employee_key.startswith("KONT38-")}
+    assert sorted(rows) == ["KONT38-10", "KONT38-11", "KONT38-12", "KONT38-15"]
+    assert "KONT38-13" not in rows                      # «Уволен» - нет в списке вовсе
+    assert rows["KONT38-10"].main_cv_id is not None
+    assert rows["KONT38-15"].main_cv_id is None         # CV есть, текст не извлечён
+    assert all(r.dept_head is None and r.roles == () for r in rows.values())
+
+
 def test_resume_filters(env):
     _, _, repo, _, files = env
     f10, f11 = files["KONT38-10"], files["KONT38-11"]

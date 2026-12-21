@@ -16,7 +16,7 @@ import logging
 import re
 from collections.abc import Sequence
 from datetime import datetime
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request
 from pydantic import BaseModel, Field
@@ -34,6 +34,7 @@ from .screening import (
 )
 from .semantic import MAX_QUERY_CHARS, MIN_QUERY_CHARS
 from .service import (
+    MAX_MANUAL,
     MatchingError,
     MatchingService,
     MatchState,
@@ -63,7 +64,8 @@ _GATEWAY_STATUS = {
 }
 _MATCHING_STATUS = {
     "need_not_found": 404, "employee_not_found": 404, "bad_query": 422, "run_not_found": 404,
-    "bad_settings": 422, "task_not_found": 404}
+    "bad_settings": 422, "task_not_found": 404, "empty_selection": 422,
+    "too_many_employees": 422, "employee_dismissed": 422, "no_main_cv": 422}
 RUN_ID = Path(pattern=r"^[0-9a-fA-F-]{36}$", description="Идентификатор прогона (run_id)")
 
 
@@ -73,6 +75,17 @@ class MatchRequest(BaseModel):
     provider_id: int | None = Field(None, description="Провайдер LLM; пусто - по умолчанию")
     force: bool = Field(
         False, description="Пересчитать, даже если результат в кэше («Пересчитать»)")
+
+
+class ManualMatchRequest(BaseModel):
+    """Запуск выборочного прогона (BF-14, FR-048-FR-050): оценка явно выбранных сотрудников."""
+    employee_keys: list[str] = Field(
+        min_length=1, max_length=500,
+        description="Ключи карточек сотрудников (1..n); повторы схлопываются. Правила: "
+                    "статус не «Уволен» (иначе 422 employee_dismissed), обязательно Основное CV "
+                    f"с извлечённым текстом (иначе 422 no_main_cv), не больше {MAX_MANUAL} "
+                    "сотрудников за прогон (иначе 422 too_many_employees)")
+    provider_id: int | None = Field(None, description="Провайдер LLM; пусто - по умолчанию")
 
 
 class NextRequest(BaseModel):
@@ -110,11 +123,21 @@ class MatchItemOut(BaseModel):
     gaps: list[str] | None = Field(
         None, description="Чего не хватает до 100% (до 5 пунктов); [] - полное совпадение; "
                           "null - не рассчитано (оценка до расширения), нужен «Пересчитать»")
+    common_percent: int | None = Field(
+        None, ge=0, le=100,
+        description="Заполнено ТОЛЬКО в ответах выборочного прогона (BF-14, FR-036): то, что "
+                    "вкладка «Общий» показывает для этого сотрудника по тому же файлу - строка "
+                    "«в общем прогоне: N%»; null - общего прогона нет («не оценивался»). Кэш "
+                    "глубокой оценки общий для обоих типов прогонов (потребность+CV+модель), "
+                    "поэтому после выборочного пересчёта значение совпадает с вкладкой «Общий»")
     skills: list[str]
 
 
 class MatchStateOut(BaseModel):
     need_key: str
+    run_type: str = Field(
+        "common", description="Тип прогона: common - общий (этот эндпоинт); manual - "
+                              "выборочный (POST/GET /needs/{key}/match/manual, BF-14)")
     status: str = Field(
         description="none | running | awaiting_confirmation | done | partial | failed")
     requested_by: str | None
@@ -143,6 +166,37 @@ class MatchStateOut(BaseModel):
     can_evaluate_next: bool = Field(
         False, description="Можно запустить POST /needs/{key}/match/next (есть кого оценивать, "
                            "прогона нет, провайдер настроен)")
+
+
+class ManualMatchStateOut(MatchStateOut):
+    """Состояние и результат выборочного прогона (BF-14): тот же контракт, что у общего,
+    с run_type=manual; в items заполнено common_percent («в общем прогоне: N% | не
+    оценивался»). Состояния мастера прогона (FR-023) и stale - те же, что у общего.
+    «Оценить следующих» и скрининг у выборочного прогона нет: глубокая оценка всего списка
+    сразу, поэтому can_evaluate_next всегда false, remaining/screened равны 0."""
+    run_type: Literal["manual"] = "manual"
+
+
+class PickerEmployeeOut(BaseModel):
+    """Строка модалки «Сопоставить вручную» (FR-049)."""
+    employee_key: str
+    full_name: str
+    status: str = Field(description="Статус в Jira либо «Внешн. бэнч» (кандидат бэнча)")
+    is_external_bench: bool
+    assignable: bool = Field(
+        description="Статус допускает назначение (FR-008); false - в результатах прогонов "
+                    "кнопки «Назначить» не будет, останется «Резюме»")
+    dept_head: str | None = Field(description="РО (отображаемое имя); null - «Без РО»")
+    roles: list[str] = Field(description="Названия ролей (FR-043); без ролей список пуст")
+    has_main_cv: bool = Field(
+        description="true - Основное CV с извлечённым текстом; false - строка недоступна "
+                    "для выбора («Нет Основного CV - оценка невозможна»)")
+
+
+class PickerListOut(BaseModel):
+    items: list[PickerEmployeeOut] = Field(
+        description="Полный список без пагинации: поиск по ФИО/роли/РО и чипы статусов - "
+                    "на клиенте; «Уволен» отфильтрован на сервере (CR-030) - таких строк нет")
 
 
 class SearchRequest(BaseModel):
@@ -266,6 +320,9 @@ class RunOut(BaseModel):
     tasks: list[RunTaskOut] = Field(description="Предпросмотр: все пакеты прогона, обезличенные")
     replacements: dict[str, int] = Field(description="Подстановки по всему прогону")
     need_key: str | None = None
+    run_type: str = Field(
+        "common", description="Тип прогона сопоставления: common | manual (BF-14); "
+                              "у поиска по смыслу - common")
 
 
 class MatchSettingsOut(BaseModel):
@@ -386,7 +443,7 @@ def _run_out(r: RunInfo) -> RunOut:
         run_id=r.run_id, kind=r.kind, stage=r.stage, status=r.status,
         requires_confirmation=r.requires_confirmation, is_external=r.is_external,
         provider_name=r.provider_name, candidates=r.candidates, replacements=r.replacements,
-        need_key=r.need_key,
+        need_key=r.need_key, run_type=r.run_type,
         tasks=[RunTaskOut(
             task_id=t.task_id, status=t.status, candidates=t.candidates,
             requires_confirmation=t.requires_confirmation, system=t.system, prompt=t.prompt,
@@ -402,8 +459,9 @@ def _settings_out(deep: int, screen: int) -> MatchSettingsOut:
 
 
 def _state_out(s: MatchState) -> MatchStateOut:
-    return MatchStateOut(
-        need_key=s.need_key, status=s.status, requested_by=s.requested_by, model=s.model,
+    base = dict(
+        need_key=s.need_key, run_type=s.run_type, status=s.status,
+        requested_by=s.requested_by, model=s.model,
         started_at=s.started_at, calculated_at=s.calculated_at, stale=s.stale,
         candidates_total=s.candidates_total, evaluated=s.evaluated, total=s.total,
         items=[MatchItemOut(
@@ -412,7 +470,7 @@ def _state_out(s: MatchState) -> MatchStateOut:
             percent=i.percent, rationale=i.rationale, note=i.note, note_author=i.note_author,
             note_updated_at=i.note_updated_at, cv_file_id=i.cv_file_id,
             calculated_at=i.calculated_at, stale=i.stale, skills=list(i.skills),
-            gaps=None if i.gaps is None else list(i.gaps))
+            gaps=None if i.gaps is None else list(i.gaps), common_percent=i.common_percent)
             for i in s.items],
         tasks=_tasks_out(s.tasks),
         batches_total=s.batches_total, batches_done=s.batches_done,
@@ -420,6 +478,10 @@ def _state_out(s: MatchState) -> MatchStateOut:
         deep_size=s.deep_size, remaining=s.remaining, screened=s.screened,
         screen_total=s.screen_total, can_evaluate_next=s.can_evaluate_next,
     )
+    # выборочный прогон - тот же контракт с явным типом (BF-14)
+    if s.run_type == "manual":
+        return ManualMatchStateOut(**base)
+    return MatchStateOut(**base)
 
 
 def _search_out(s: SearchState) -> SearchStateOut:
@@ -525,6 +587,21 @@ def get_match_counts(
     return MatchCountsOut(counts=_service(request).match_counts(clean))
 
 
+@router.get("/needs/match-picker", response_model=PickerListOut)
+def get_match_picker(
+    request: Request, _: SessionContext = Depends(authenticated),
+) -> PickerListOut:
+    """Список сотрудников для модалки «Сопоставить вручную» (BF-14, FR-049): полный, без
+    пагинации (поиск и чипы статусов - на клиенте). «Уволен» отфильтрован на сервере (CR-030,
+    FR-049 v1.1): уволенных в списке нет вовсе. Права - все допущенные (FR-048); потребность
+    не используется: список одинаков для всех."""
+    rows = _service(request).picker_employees()
+    return PickerListOut(items=[PickerEmployeeOut(
+        employee_key=r.employee_key, full_name=r.full_name, status=r.status,
+        is_external_bench=r.is_external_bench, assignable=r.assignable, dept_head=r.dept_head,
+        roles=list(r.roles), has_main_cv=r.main_cv_id is not None) for r in rows])
+
+
 @router.get("/needs/{need_key}/match", response_model=MatchStateOut,
             responses={404: {"description": "Потребность не найдена в кэше"}})
 def get_match(
@@ -560,6 +637,58 @@ def evaluate_next(
         _raise(exc)
     log.info("matching: %s запустил оценку следующих %s", ctx.login, need_key)
     return _state_out(state)
+
+
+# --- выборочный прогон по списку сотрудников (BF-14, FR-048-FR-050) ---
+
+@router.post(
+    "/needs/{need_key}/match/manual", response_model=ManualMatchStateOut, status_code=202,
+    responses={
+        404: {"description": "Потребность не найдена в кэше; сотрудник не найден"},
+        409: {"description": "Провайдер LLM по умолчанию не настроен"},
+        422: {"description": "Пустой список; больше 100 сотрудников за прогон; сотрудник "
+                             "в статусе «Уволен»; нет Основного CV с извлечённым текстом; "
+                             "обезличивание не удалось"},
+    },
+)
+def start_manual_match(
+    request: Request, need_key: Annotated[str, NEED_KEY], body: ManualMatchRequest,
+    ctx: SessionContext = Depends(authenticated_csrf),
+) -> ManualMatchStateOut:
+    """«Сопоставить вручную» (BF-14): глубокая оценка по тексту CV для 1..n выбранных
+    сотрудников, любой статус Jira кроме «Уволен» (FR-049), обязательно Основное CV.
+    Права - все допущенные пользователи, как у «Сопоставить» (FR-048). Прогон run_type=manual
+    заменяет предыдущий выборочный, общий не трогается (FR-050); состояния мастера прогона -
+    как у общего (FR-023: предпросмотр/подтверждение внешней LLM). Повторы в списке
+    схлопываются. Результат читается GET .../match/manual."""
+    try:
+        state = _service(request).start_manual_match(
+            need_key, body.employee_keys, ctx.login, provider_id=body.provider_id)
+    except (MatchingError, GatewayError, AnonymizationError) as exc:
+        _raise(exc)
+    log.info("matching: %s запустил выборочный прогон %s (%s выбр.)",
+             ctx.login, need_key, len(body.employee_keys))
+    return _state_out(state)  # type: ignore[return-value]
+
+
+@router.get(
+    "/needs/{need_key}/match/manual", response_model=ManualMatchStateOut,
+    responses={404: {"description": "Потребность не найдена в кэше"}},
+)
+def get_manual_match(
+    request: Request, need_key: Annotated[str, NEED_KEY],
+    limit: int = Query(10, ge=1, le=100, description="Первые 10; «Показать ещё» - offset"),
+    offset: int = Query(0, ge=0),
+    _: SessionContext = Depends(authenticated),
+) -> ManualMatchStateOut:
+    """Состояние и результат выборочного прогона (BF-14, FR-036 v1.5): карточки выбранного
+    списка с common_percent («в общем прогоне: N%»; null - «не оценивался»). Без прогона -
+    status=none и пустой список; выборочный и общий прогоны существуют рядом и не смешиваются."""
+    try:
+        return _state_out(  # type: ignore[return-value]
+            _service(request).get_manual_state(need_key, limit=limit, offset=offset))
+    except MatchingError as exc:
+        _raise(exc)
 
 
 # --- «Поиск по смыслу (LLM)» (FR-032) ---

@@ -73,6 +73,20 @@ class EmployeeCard:
 
 
 @dataclass(frozen=True)
+class PickerEmployee:
+    """Строка модалки «Сопоставить вручную» (FR-049). ``main_cv_id`` - Основное CV с
+    извлечённым текстом; None - строка недоступна для выбора («Нет Основного CV»)."""
+    employee_key: str
+    full_name: str
+    status: str
+    assignable: bool
+    is_external_bench: bool
+    dept_head: str | None
+    roles: tuple[str, ...]
+    main_cv_id: int | None
+
+
+@dataclass(frozen=True)
 class ResumeRow:
     """Строка раздела «Резюме» (FR-032): карточка + основное CV + навыки."""
     employee_key: str
@@ -556,6 +570,26 @@ class MatchRepo:
                 "AND NOT f.is_archived GROUP BY s.tag ORDER BY count(*) DESC, s.tag LIMIT %s",
                 (limit,),
             ).fetchall()
+
+    def list_picker_employees(self) -> list[PickerEmployee]:
+        """Список для модалки «Сопоставить вручную» (FR-049): полный, без пагинации (поиск
+        и чипы статусов - на клиенте). «Уволен» отфильтрован на сервере (CR-030, FR-049 v1.1):
+        в списке выбора уволенных нет вовсе. ``assignable`` - признак для правила показа
+        «Назначить» (FR-008); ``roles`` - названия ролей (FR-043)."""
+        with self._pool.connection() as conn:
+            rows = conn.execute(
+                "SELECT e.jira_key, e.full_name, e.status, e.assignable, e.is_external_bench, "
+                "COALESCE(e.dept_head_display_name, e.dept_head_login), "
+                "COALESCE((SELECT array_agg(r.name ORDER BY r.name) FROM cv.employee_role er "
+                "JOIN cv.role r ON r.id = er.role_id WHERE er.employee_key = e.jira_key), '{}'), "
+                "f.id "
+                "FROM cv.employee e "
+                "LEFT JOIN cv.employee_file f ON f.employee_key = e.jira_key "
+                "AND f.kind = 'main_cv' AND NOT f.is_archived AND f.extraction_status = 'ok' "
+                "WHERE e.status <> %s "
+                "ORDER BY e.full_name, e.jira_key", (DISMISSED_STATUS,),
+            ).fetchall()
+        return [PickerEmployee(*r[:6], tuple(r[6]), r[7]) for r in rows]
 
     # --- навыки (FR-027) ---
 

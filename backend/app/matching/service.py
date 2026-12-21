@@ -43,6 +43,7 @@ from .repo import (
     FAILED,
     PENDING,
     RUN_COMMON,
+    RUN_MANUAL,
     STAGE_DEEP,
     STAGE_SCREEN,
     BatchRow,
@@ -52,6 +53,7 @@ from .repo import (
     NewBatch,
     NewRec,
     NewScreen,
+    PickerEmployee,
     RecRow,
     RunRow,
     ScreenRow,
@@ -103,6 +105,11 @@ BACKFILL_LIMIT = 200
 #: Глубокая оценка: пакет - не более стольких кандидатов и символов
 DEEP_BATCH_MAX = 5
 DEEP_BATCH_CHARS = 24_000
+#: Выборочный прогон (BF-14, FR-049): максимум сотрудников в одном запуске. NFR-010 лимит
+#: размера выборки не задаёт (только таймаут 120 с на запрос LLM); значение согласовано
+#: с максимумом порции глубокой оценки (DEEP_SIZE_MAX). ДОПУЩЕНИЕ (финал за владельцем):
+#: число может быть скорректировано без изменения контракта (ошибка too_many_employees).
+MAX_MANUAL = 100
 
 #: Итоговый статус прогона
 NONE, RUNNING, AWAITING, DONE_RUN, PARTIAL, FAILED_RUN = (
@@ -165,6 +172,9 @@ class MatchItem:
     stale: bool
     skills: tuple[str, ...]
     gaps: tuple[str, ...] | None = None  # None - не рассчитано (оценка до V010)
+    # Только у выборочного прогона (BF-14, FR-036): % из общего прогона по тому же файлу
+    # («в общем прогоне: N%»); None - в общем прогоне не оценивался / общего прогона нет
+    common_percent: int | None = None
 
 
 @dataclass(frozen=True)
@@ -192,6 +202,7 @@ class MatchState:
     screened: int = 0          # с предварительным баллом скрининга LLM
     screen_total: int = 0      # допустимые с выделенными навыками (кандидаты скрининга)
     can_evaluate_next: bool = False
+    run_type: str = RUN_COMMON  # common - общий прогон | manual - выборочный (BF-14)
 
 
 @dataclass(frozen=True)
@@ -316,6 +327,7 @@ class RunInfo:
     tasks: list[RunTask]
     replacements: dict[str, int]
     need_key: str | None = None
+    run_type: str = RUN_COMMON  # тип прогона сопоставления (BF-14); у поиска - common
 
 
 _ANON_FAILED = "Не удалось надёжно обезличить текст для внешней LLM; отправка отменена"
@@ -621,10 +633,12 @@ class MatchingService:
     def _submit_match(
         self, need: NeedRow, login: str, provider_id: int, model: str, todo: list[CandRow],
         *, stage: str, chain_state: str, expect_chain: bool = False,
+        run_type: str = RUN_COMMON,
     ) -> bool:
         """Поставить прогон ступени ``stage``: задачи шлюза по пакетам и запись прогона в одной
         транзакции под блокировкой потребности. False - прогон уже идёт (или решение о ступени 2
-        уже принято другим сборщиком) - второй не запускаем."""
+        уже принято другим сборщиком) - второй не запускаем. ``run_type`` - общий (по умолчанию)
+        либо выборочный по явному списку (BF-14): заменяется только свой тип прогона."""
         run_id = str(uuid.uuid4())
         nt = NeedText(need.title, need.description, need.requirements_text)
         if stage == STAGE_SCREEN:
@@ -650,7 +664,7 @@ class MatchingService:
                     self._cand(f"K{i + 1}", c, texts.get(c.file_id, ""))
                     for i, c in enumerate(chunk)])
 
-        with self._repo.run_tx(need.jira_key) as tx:
+        with self._repo.run_tx(need.jira_key, run_type) as tx:
             if expect_chain:
                 cur = tx.run()
                 if cur is None or cur.chain_state == CHAIN_DONE:
@@ -667,7 +681,7 @@ class MatchingService:
                 new_batches)
         log.info("сопоставление: прогон создан", extra={
             "need_key": need.jira_key, "stage": _STAGE_NAME[stage], "run_id": run_id,
-            "batches": len(groups), "candidates": len(todo)})
+            "batches": len(groups), "candidates": len(todo), "run_type": run_type})
         return True
 
     @staticmethod
@@ -855,6 +869,143 @@ class MatchingService:
             deep_size=self._settings.deep_size(), remaining=len(cands) - len(items),
             screened=len(screened), screen_total=sum(1 for c in cands if c.skills),
             can_evaluate_next=can_next)
+
+    # ------------------------------------------------- выборочный прогон (BF-14, FR-048-050)
+
+    def start_manual_match(
+        self, need_key: str, employee_keys: list[str], login: str,
+        *, provider_id: int | None = None,
+    ) -> MatchState:
+        """«Вручную» (BF-14): глубокая оценка по тексту CV для 1..n явно выбранных сотрудников -
+        без скрининга и без статусного ограничения FR-005 (обязательно Основное CV с извлечённым
+        текстом, FR-027). Прогон run_type=manual заменяет предыдущий выборочный, общий
+        не трогается (FR-050). Повторы в списке схлопываются. «Уволен», отсутствие CV и
+        неизвестные ключи - отказ с понятной ошибкой, не тихий пропуск. Выбранный список
+        оценивается целиком при каждом запуске (проверка «а вот этот человек?»): результат
+        выборочного прогона всегда равен последнему выбранному списку."""
+        keys = list(dict.fromkeys(k.strip() for k in employee_keys if k and k.strip()))
+        if not keys:
+            raise MatchingError("empty_selection", "Не выбран ни один сотрудник")
+        if len(keys) > MAX_MANUAL:
+            raise MatchingError(
+                "too_many_employees",
+                f"Выбрано {len(keys)} сотрудников за один прогон - не больше {MAX_MANUAL}")
+        need = self._needs.get_need(need_key)
+        if need is None:
+            raise MatchingError("need_not_found", "Потребность не найдена в кэше Jira")
+        by_key = {c.employee_key: c for c in self._repo.list_candidates(only_assignable=False)}
+        missing: list[str] = []
+        dismissed: list[str] = []
+        no_cv: list[str] = []
+        for k in keys:
+            cand = by_key.get(k)
+            if cand is not None:
+                if cand.status == DISMISSED_STATUS:
+                    dismissed.append(k)  # «Уволен» не участвует в сопоставлении (CR-030)
+                continue
+            card = self._repo.get_employee(k)
+            if card is None:
+                missing.append(k)
+            elif card.status == DISMISSED_STATUS:
+                dismissed.append(k)
+            else:
+                no_cv.append(k)
+        if missing:
+            raise MatchingError(
+                "employee_not_found", f"Сотрудники не найдены: {', '.join(missing)}")
+        if dismissed:
+            raise MatchingError(
+                "employee_dismissed",
+                "Сотрудники в статусе «Уволен» не участвуют в сопоставлении (FR-049): "
+                + ", ".join(dismissed))
+        if no_cv:
+            raise MatchingError(
+                "no_main_cv",
+                "Нет Основного CV с извлечённым текстом - оценка невозможна (FR-027): "
+                + ", ".join(no_cv))
+        provider = self._gw.resolve_provider(provider_id)  # GatewayError - как есть
+        self._submit_match(
+            need, login, provider.id, provider.model, [by_key[k] for k in keys],
+            stage=STAGE_DEEP, chain_state=CHAIN_DONE, run_type=RUN_MANUAL)
+        return self.get_manual_state(need_key, limit=10, offset=0)
+
+    def _refresh_manual(self, need_key: str) -> None:
+        """Ленивый сбор выборочного прогона: только сбор пакетов - ступени 2 у него нет
+        (глубокая оценка всего списка сразу, BF-14)."""
+        for b in self._repo.list_batches(need_key, RUN_MANUAL):
+            if b.status == PENDING:
+                self._collect_batch(b)
+
+    def get_manual_state(self, need_key: str, *, limit: int, offset: int) -> MatchState:
+        """Состояние и результат выборочного прогона (BF-14, FR-036 v1.5): только выбранные
+        сотрудники, у каждого - common_percent из общего прогона по тому же файлу
+        («в общем прогоне: N%»; None - «не оценивался» либо общего прогона нет). Состояния
+        мастера прогона и stale - те же, что у общего (FR-023)."""
+        need = self._needs.get_need(need_key)
+        if need is None:
+            raise MatchingError("need_not_found", "Потребность не найдена в кэше Jira")
+        self._refresh_manual(need_key)
+        run = self._repo.get_run(need_key, RUN_MANUAL)
+        batches = self._repo.list_batches(need_key, RUN_MANUAL)
+        tasks, status, n_done, n_failed = self._overview(
+            batches, has_run=run is not None, chain_pending=False)
+
+        selected = {k for b in batches for k in b.employee_keys}
+        cands = [c for c in self._repo.list_candidates(only_assignable=False)
+                 if c.employee_key in selected]
+        recs = self._repo.list_recommendations(need_key)
+        model = run.model if run else None
+        active_model = self._active_model()
+        common = self._repo.get_run(need_key, RUN_COMMON)
+        common_pct: dict[tuple[str, int], int] = {}
+        if common is not None:
+            # как во вкладке «Общий» (get_state): предпочтение модели общего прогона,
+            # иначе самый свежий балл по связке (сотрудник, файл); null - общего прогона нет
+            first: dict[tuple[str, int], int] = {}
+            by_model: dict[tuple[str, int], int] = {}
+            for r in recs:  # свежие сверху
+                key = (r.employee_key, r.cv_file_id)
+                first.setdefault(key, r.match_percent)
+                if r.model == common.model:
+                    by_model.setdefault(key, r.match_percent)
+            common_pct = {k: by_model.get(k, v) for k, v in first.items()}
+        items: list[MatchItem] = []
+        for c in cands:
+            mine = [r for r in recs if r.employee_key == c.employee_key
+                    and r.cv_file_id == c.file_id]
+            if not mine:
+                continue
+            rec = next((r for r in mine if r.model == model), mine[0])  # свежие сверху
+            stale = (
+                rec.need_jira_updated_at != need.jira_updated_at
+                or not _same(rec.note_snapshot_at, c.note_updated_at)
+                or (active_model is not None and rec.model != active_model))
+            items.append(MatchItem(
+                c.employee_key, c.full_name, c.status, c.is_external_bench, rec.match_percent,
+                rec.rationale, c.note, c.note_author, c.note_updated_at, c.file_id,
+                rec.created_at, stale, c.skills,
+                None if rec.gaps is None else tuple(rec.gaps),
+                common_pct.get((c.employee_key, c.file_id))))
+        items.sort(key=lambda i: (-i.percent, i.full_name, i.employee_key))
+        calc = max((i.calculated_at for i in items), default=None)
+        errors = sorted({b.error_message for b in batches
+                         if b.status == FAILED and b.error_message})
+        return MatchState(
+            need_key=need_key, run_type=RUN_MANUAL, status=status,
+            requested_by=run.requested_by if run else None, model=model,
+            started_at=run.created_at if run else None, calculated_at=calc,
+            stale=any(i.stale for i in items), candidates_total=len(selected),
+            evaluated=len(items), total=len(items), items=items[offset:offset + limit],
+            tasks=tasks, batches_total=len(batches), batches_done=n_done,
+            batches_failed=n_failed, errors=errors,
+            stage=_STAGE_NAME.get(batches[-1].stage) if batches else None,
+            run_id=batches[-1].run_id or None if batches else None,
+            deep_size=self._settings.deep_size(), remaining=0, screened=0, screen_total=0,
+            can_evaluate_next=False)
+
+    def picker_employees(self) -> list[PickerEmployee]:
+        """Список модалки «Сопоставить вручную» (FR-049): без «Уволен» - фильтрация на сервере."""
+        return self._repo.list_picker_employees()
 
     # ------------------------------------------------------------------ поиск по смыслу (FR-032)
 
@@ -1322,7 +1473,7 @@ class MatchingService:
             status=status, requires_confirmation=any(t.requires_confirmation for t in tasks),
             is_external=external, provider_name=provider,
             candidates=sum(t.candidates for t in tasks), tasks=tasks, replacements=replacements,
-            need_key=need_key)
+            need_key=need_key, run_type=batches[0].run_type if kind == "match" else RUN_COMMON)
 
     def confirm_run(self, login: str, run_id: str) -> RunInfo:
         """Подтвердить отправку всего прогона разом (FR-023): все задачи, ожидающие

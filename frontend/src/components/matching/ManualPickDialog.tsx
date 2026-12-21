@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 
 import { ApiError, api } from "../../api/client";
 import type { PickerEmployee } from "../../api/types";
@@ -84,7 +85,7 @@ export default function ManualPickDialog({ needKey, onClose, onSubmit }: Props) 
     onSubmit([...checked]);
   }
 
-  return (
+  return createPortal(
     <Modal
       title={`Сопоставить вручную · потребность ${shortKey(needKey)}`}
       wide
@@ -186,6 +187,9 @@ export default function ManualPickDialog({ needKey, onClose, onSubmit }: Props) 
           )}
         </>
       )}
-    </Modal>
-  );
+      </Modal>,
+      // В body, как в эталоне (variant_a.html): из блока потребности модалка наследовала
+      // 13px шрифт и правила .candidates-block button - чипы/строки выглядели иначе
+      document.body,
+    );
 }

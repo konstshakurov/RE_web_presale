@@ -91,9 +91,9 @@ export default function NeedsTable({ items, sort, onSort, onChanged }: Props) {
       alive = false;
     };
   }, [keysId, refresh]);
-  // Блок «Кандидаты»: start - открыт кнопкой «Сопоставить» (сразу расчёт), view - только сохранённый результат;
-  // pick (BF-14) - открыт пунктом кебаба «Вручную»: блок раскрывается, сразу модалка выбора сотрудников
-  const [cand, setCand] = useState<{ key: string; start: boolean; pick?: boolean } | null>(null);
+  // Блок «Кандидаты»: start - открыт кнопкой «Сопоставить» (сразу расчёт); pickSeq (BF-14) -
+  // счётчик нажатий кебаба «Вручную»: сигнал открывает модалку выбора и при уже открытом блоке
+  const [cand, setCand] = useState<{ key: string; start: boolean; pickSeq?: number } | null>(null);
   // Окно «ROS специалиста» (FR-041, KON-161): ничего не сохраняет
   const [rosNeed, setRosNeed] = useState<NeedOut | null>(null);
   // Блок дублей (FR-014, KON-165): открыт для ключа потребности
@@ -269,7 +269,13 @@ export default function NeedsTable({ items, sort, onSort, onChanged }: Props) {
                     rulesOpen={expanded}
                     onRos={() => setRosNeed(n)}
                     onRules={() => setOpen(expanded ? null : n.jira_key)}
-                    onManual={() => setCand({ key: n.jira_key, start: false, pick: true })}
+                    onManual={() =>
+                      setCand((prev) => ({
+                        key: n.jira_key,
+                        start: false,
+                        pickSeq: prev?.key === n.jira_key ? (prev.pickSeq ?? 0) + 1 : 1,
+                      }))
+                    }
                   />
                 </td>
               </tr>
@@ -338,10 +344,10 @@ export default function NeedsTable({ items, sort, onSort, onChanged }: Props) {
                 <tr className="needs__details is-selected" id={`cands-${n.jira_key}`}>
                   <td colSpan={10}>
                     <NeedCandidates
-                      key={`${n.jira_key}:${cand!.start}:${cand!.pick ? "pick" : ""}`}
+                      key={`${n.jira_key}:${cand!.start}`}
                       needKey={n.jira_key}
                       autoStart={cand!.start}
-                      autoPick={cand!.pick}
+                      pickSignal={cand!.pickSeq}
                       need={n}
                       onAssigned={() => {
                         onChanged?.();

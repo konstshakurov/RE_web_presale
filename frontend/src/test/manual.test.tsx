@@ -209,12 +209,14 @@ describe("BF-14 «Вручную»: кебаб и модалка выбора", 
 
   it("модалка: 0 выбранных - кнопка недоступна; выбор 1..n - «Выбрано: N», запуск POST со списком", async () => {
     let submitted: string[] | null = null;
+    let finished = false;
     serve((url, method, body) => {
       if (url.endsWith("/needs/AN-1/match/manual") && method === "POST") {
         submitted = (body as { employee_keys: string[] }).employee_keys;
         return json(manualState({ status: "running", items: [], total: 0, evaluated: 0, calculated_at: null }), 202);
       }
-      if (url.includes("/needs/AN-1/match/manual?")) return json(manualState());
+      if (url.includes("/needs/AN-1/match/manual?"))
+        return json(finished ? manualState() : manualState({ status: "running", items: [], total: 0, evaluated: 0, calculated_at: null }));
       if (url.includes("/needs/AN-1/match?")) return json(state());
     });
     renderAt("/needs");
@@ -234,6 +236,7 @@ describe("BF-14 «Вручную»: кебаб и модалка выбора", 
     expect(await screen.findByRole("status")).toHaveTextContent(/Расчёт идёт/);
     const runseg = screen.getByRole("tablist", { name: "Прогоны сопоставления" });
     expect(within(runseg).getByRole("button", { name: /Вручную/ })).toHaveAttribute("aria-selected", "true");
+    finished = true;
   });
 
   it("модалка: пустой поиск - сообщение и «Сбросить поиск»; Enter в поиске не запускает расчёт", async () => {
@@ -252,6 +255,24 @@ describe("BF-14 «Вручную»: кебаб и модалка выбора", 
     expect(called("POST", "/match/manual")).toHaveLength(0); // Enter не запускает расчёт
     await userEvent.click(screen.getByRole("button", { name: "Сбросить поиск" }));
     expect(await screen.findByRole("checkbox", { name: "Тестов Тест" })).toBeInTheDocument();
+  });
+  it("кебаб «Вручную» при уже открытом блоке снова открывает модалку выбора (pickSignal)", async () => {
+    serve((url) => {
+      if (url.includes("/needs/AN-1/match?")) return json(state());
+      if (url.includes("/needs/AN-1/match/manual?")) return json(manualState());
+    });
+    renderAt("/needs");
+    await userEvent.click(await screen.findByRole("button", { name: "1 кандидат, AN-1" }));
+    await screen.findByText("Тестов Тест"); // блок открыт
+    await userEvent.click(screen.getByRole("button", { name: "Действия, AN-1" }));
+    await userEvent.click(screen.getByRole("menuitem", { name: "Вручную" }));
+    expect(await screen.findByRole("heading", { name: "Сопоставить вручную · потребность 1" })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Закрыть окно" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    // повторное нажатие кебаба при открытом блоке - модалка открывается снова
+    await userEvent.click(screen.getByRole("button", { name: "Действия, AN-1" }));
+    await userEvent.click(screen.getByRole("menuitem", { name: "Вручную" }));
+    expect(await screen.findByRole("heading", { name: "Сопоставить вручную · потребность 1" })).toBeInTheDocument();
   });
 });
 

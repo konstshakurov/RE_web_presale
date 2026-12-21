@@ -21,7 +21,7 @@ import RunStatusBar from "./RunStatusBar";
 interface Props {
   needKey: string;
   autoStart: boolean; // открыт кнопкой «Сопоставить»: сразу ставим расчёт (кэш вернётся без LLM)
-  autoPick?: boolean; // открыт пунктом кебаба «Вручную» (BF-14): сразу открываем модалку выбора
+  pickSignal?: number; // BF-14: счётчик нажатий кебаба «Вручную»; изменение - открыть модалку выбора (в т.ч. при открытом блоке)
   onTotal?: (n: number) => void; // число кандидатов в результате - для колонки «Кандидаты» списка
   need?: NeedOut; // для окна «Назначить»: контекст и признак «ставка обязательна»
   onAssigned?: () => void; // назначение выполнено: список перечитывает потребность
@@ -79,7 +79,7 @@ export function manualStamp(s: MatchState): string | null {
 // Блок «Кандидаты» потребности (FR-036, FR-005): расчёт в фоне, опрос, подтверждение внешней
 // отправки (FR-023). BF-14 (Pre.UX-26): в блоке живут оба прогона - общий и выборочный;
 // переключатель «Общий / Вручную», точка входа выборочного - кебаб «Вручную» (FR-048-FR-050).
-export default function NeedCandidates({ needKey, autoStart, autoPick, onTotal, need, onAssigned }: Props) {
+export default function NeedCandidates({ needKey, autoStart, pickSignal, onTotal, need, onAssigned }: Props) {
   const [data, setData] = useState<MatchState | null>(null);
   const [items, setItems] = useState<MatchItem[]>([]);
   const [error, setError] = useState("");
@@ -93,7 +93,7 @@ export default function NeedCandidates({ needKey, autoStart, autoPick, onTotal, 
   const [manualItems, setManualItems] = useState<MatchItem[]>([]);
   const [manualError, setManualError] = useState("");
   const [manualBusy, setManualBusy] = useState(false);
-  const [pickerOpen, setPickerOpen] = useState(autoPick); // модалка выбора сотрудников
+  const [pickerOpen, setPickerOpen] = useState(false); // модалка выбора сотрудников
   const [tab, setTab] = useState<"common" | "manual">("common");
   const { providers, providerId, setProviderId } = useProviders();
   const itemsLen = useRef(0);
@@ -159,6 +159,11 @@ export default function NeedCandidates({ needKey, autoStart, autoPick, onTotal, 
 
   usePolling(isRunning(data?.status), reload);
   usePolling(isRunning(manual?.status), reloadManual);
+
+  // BF-14: нажатие кебаба «Вручную» при открытом блоке - открыть модалку выбора (сигнал от NeedsTable)
+  useEffect(() => {
+    if (pickSignal !== undefined) setPickerOpen(true);
+  }, [pickSignal]);
 
   useEffect(() => {
     if (data && data.status !== "none" && data.total > 0) onTotal?.(data.total);

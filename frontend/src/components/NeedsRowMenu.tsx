@@ -8,18 +8,22 @@ interface Props {
   rulesOpen: boolean;
   onRos: () => void;
   onRules: () => void;
+  onManual: () => void;
 }
 
 // Кебаб-меню строки «Потребности» (KON-166 раунд 7): «ROS» - расчёт ROS специалиста (FR-041),
 // «Правила» - блок правил клиента (FR-015); пункты - серые, иконка + текст. Паттерн RowMenu:
 // меню в 4px от кебаба, фокус на первом пункте, Esc и щелчок мимо - закрыть.
-export default function NeedsRowMenu({ need, rulesOpen, onRos, onRules }: Props) {
+// BF-14 (Pre.UX-26): третий пункт «Вручную» - модалка выбора сотрудников для выборочного
+// прогона (FR-048); единственная точка входа, третьей иконки в столбце «Кандидаты» нет.
+export default function NeedsRowMenu({ need, rulesOpen, onRos, onRules, onManual }: Props) {
   const [open, setOpen] = useState(false);
   const id = useId();
   const wrap = useRef<HTMLSpanElement>(null);
   const kebab = useRef<HTMLButtonElement>(null);
   const showRos = rosVisible(need.status);
   const showRules = !!need.epic_key;
+  const showManual = true; // «Вручную» - у любой потребности (точка входа одна - кебаб, BF-14)
 
   // Фокус на первом пункте при открытии; Esc и щелчок мимо - закрыть
   useEffect(() => {
@@ -46,7 +50,7 @@ export default function NeedsRowMenu({ need, rulesOpen, onRos, onRules }: Props)
     action();
   }
 
-  if (!showRos && !showRules) return null;
+  if (!showRos && !showRules && !showManual) return null;
   return (
     <span className="menuwrap" ref={wrap}>
       <button
@@ -91,6 +95,17 @@ export default function NeedsRowMenu({ need, rulesOpen, onRos, onRules }: Props)
                 </svg>
               </span>
               Правила
+            </button>
+          )}
+          {showManual && (
+            <button type="button" role="menuitem" className="menu__item" onClick={() => pick(onManual)}>
+              <span className="mi">
+                {/* Круговая стрелка - как у кнопки «Сопоставить»/«Обновить» (Pre.UX-26) */}
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 1.8v2.7h-2.7" />
+                </svg>
+              </span>
+              Вручную
             </button>
           )}
         </span>

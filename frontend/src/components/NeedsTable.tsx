@@ -91,8 +91,9 @@ export default function NeedsTable({ items, sort, onSort, onChanged }: Props) {
       alive = false;
     };
   }, [keysId, refresh]);
-  // Блок «Кандидаты»: start - открыт кнопкой «Сопоставить» (сразу расчёт), view - только сохранённый результат
-  const [cand, setCand] = useState<{ key: string; start: boolean } | null>(null);
+  // Блок «Кандидаты»: start - открыт кнопкой «Сопоставить» (сразу расчёт), view - только сохранённый результат;
+  // pick (BF-14) - открыт пунктом кебаба «Вручную»: блок раскрывается, сразу модалка выбора сотрудников
+  const [cand, setCand] = useState<{ key: string; start: boolean; pick?: boolean } | null>(null);
   // Окно «ROS специалиста» (FR-041, KON-161): ничего не сохраняет
   const [rosNeed, setRosNeed] = useState<NeedOut | null>(null);
   // Блок дублей (FR-014, KON-165): открыт для ключа потребности
@@ -261,12 +262,14 @@ export default function NeedsTable({ items, sort, onSort, onChanged }: Props) {
                 </td>
                 <td>{formatDateTime(n.jira_created_at) || "—"}</td>
                 <td className="cell-acts">
-                  {/* Кебаб (KON-166 раунд 7): «ROS» - расчёт ROS, «Правила» - блок правил клиента */}
+                  {/* Кебаб (KON-166 раунд 7): «ROS» - расчёт ROS, «Правила» - блок правил клиента;
+                      «Вручную» (BF-14, Pre.UX-26) - модалка выбора для выборочного прогона */}
                   <NeedsRowMenu
                     need={n}
                     rulesOpen={expanded}
                     onRos={() => setRosNeed(n)}
                     onRules={() => setOpen(expanded ? null : n.jira_key)}
+                    onManual={() => setCand({ key: n.jira_key, start: false, pick: true })}
                   />
                 </td>
               </tr>
@@ -335,9 +338,10 @@ export default function NeedsTable({ items, sort, onSort, onChanged }: Props) {
                 <tr className="needs__details is-selected" id={`cands-${n.jira_key}`}>
                   <td colSpan={10}>
                     <NeedCandidates
-                      key={`${n.jira_key}:${cand!.start}`}
+                      key={`${n.jira_key}:${cand!.start}:${cand!.pick ? "pick" : ""}`}
                       needKey={n.jira_key}
                       autoStart={cand!.start}
+                      autoPick={cand!.pick}
                       need={n}
                       onAssigned={() => {
                         onChanged?.();

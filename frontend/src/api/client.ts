@@ -21,6 +21,7 @@ import type {
   GroupOut,
   LlmTask,
   LoginRequest,
+  ManualMatchRequest,
   MatchSettings,
   MatchState,
   MeResponse,
@@ -28,6 +29,7 @@ import type {
   NeedGroups,
   NeedsPage,
   NeedsQuery,
+  PickerEmployee,
   ProviderCreate,
   ProviderOut,
   ProviderPatch,
@@ -311,6 +313,17 @@ export const api = {
     request<MatchState>("POST", `/needs/${encodeURIComponent(key)}/match`, body),
   matchNext: (key: string, providerId?: number | null) =>
     request<MatchState>("POST", `/needs/${encodeURIComponent(key)}/match/next`, { provider_id: providerId ?? null }),
+  // BF-14 «Вручную» (FR-048-FR-050): выборочный прогон по явно выбранным сотрудникам.
+  // 422: пустой список, >100 (too_many_employees), «Уволен» (employee_dismissed), нет Основного CV (no_main_cv)
+  manualMatchState: (key: string, limit = 10, offset = 0) =>
+    request<MatchState>(
+      "GET",
+      `/needs/${encodeURIComponent(key)}/match/manual?limit=${limit}&offset=${offset}`,
+    ),
+  startManualMatch: (key: string, body: ManualMatchRequest) =>
+    request<MatchState>("POST", `/needs/${encodeURIComponent(key)}/match/manual`, body),
+  // Список сотрудников для модалки выбора (FR-049); уволенных в ответе нет (серверная фильтрация, CR-030)
+  matchPicker: () => request<PickerEmployee[]>("GET", "/needs/match-picker"),
   // Прогон: предпросмотр обезличенного текста и единое подтверждение внешней отправки (FR-023)
   runPreview: (runId: string) => request<RunOut>("GET", `/matching/runs/${encodeURIComponent(runId)}`),
   confirmRun: (runId: string) => request<RunOut>("POST", `/matching/runs/${encodeURIComponent(runId)}/confirm`),

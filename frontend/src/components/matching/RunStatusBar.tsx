@@ -8,10 +8,11 @@ interface Props {
   state: RunState;
   onOpenPreview: () => void;
   onRetried: () => void;
+  note?: string; // приписка к прогрессу (BF-14: «Общий прогон доступен на переключателе «Общий»»)
 }
 
 // Состояние расчёта: индикатор, ожидание подтверждения, таймаут с повтором, причины отказов.
-export default function RunStatusBar({ state, onOpenPreview, onRetried }: Props) {
+export default function RunStatusBar({ state, onOpenPreview, onRetried, note }: Props) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const retry = retryableTasks(state.tasks);
@@ -35,6 +36,7 @@ export default function RunStatusBar({ state, onOpenPreview, onRetried }: Props)
       {isRunning(state.status) && (
         <p className="runstatus__busy" role="status">
           <span className="spinner" aria-hidden="true" /> {progressText(state)}. Интерфейс доступен, результат появится сам.
+          {note && <> {note}</>}
         </p>
       )}
       {isAwaiting(state) && (

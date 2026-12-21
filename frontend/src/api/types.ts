@@ -319,6 +319,7 @@ export interface MatchItem {
   full_name: string;
   status: string;
   is_external_bench?: boolean; // true - кандидат внешнего бэнча (FR-047): без кнопки «Назначить»
+  common_percent?: number | null; // BF-14: % из общего прогона («в общем прогоне: N%»); null - «не оценивался»; только в manual
   percent: number;
   rationale: string;
   gaps?: string[] | null; // чего не хватает до 100%; [] - полное совпадение; null - не рассчитано
@@ -344,6 +345,7 @@ export interface MatchTask {
 // Общая часть состояния сопоставления и поиска по смыслу.
 export interface RunState {
   status: RunStatus;
+  run_type?: string; // common - общий (по умолчанию) | manual - выборочный (BF-14)
   requested_by: string | null;
   model: string | null;
   started_at: string | null;
@@ -369,6 +371,12 @@ export interface RunState {
 export interface MatchState extends RunState {
   need_key: string;
   items: MatchItem[];
+}
+
+// Запуск выборочного прогона (BF-14, FR-048; POST /needs/{key}/match/manual).
+export interface ManualMatchRequest {
+  employee_keys: string[]; // 1..n; уволен/без CV/больше 100 - отказ 422
+  provider_id?: number | null; // пусто - по умолчанию
 }
 
 export type SearchSource = "llm" | "screening" | "fallback" | string;
@@ -688,6 +696,19 @@ export interface RoleOut {
   id: number;
   name: string;
   is_active: boolean; // false - устаревшая роль, в мультивыбор не попадает
+}
+
+// Сотрудник для модалки «Вручную» (BF-14, FR-049; GET /needs/match-picker).
+// Уволенных в ответе нет вовсе (CR-030, серверная фильтрация).
+export interface PickerEmployee {
+  employee_key: string;
+  full_name: string;
+  status: string;
+  is_external_bench: boolean;
+  assignable: boolean; // правило показа «Назначить» (FR-008)
+  dept_head: string | null; // null - «РО: не указан»
+  roles: string[]; // названия ролей (FR-043); без ролей список пуст
+  has_main_cv: boolean; // false - без Основного CV выбрать нельзя (FR-027)
 }
 
 // Краткие данные файла в ответе создания/редактирования (FileBrief).

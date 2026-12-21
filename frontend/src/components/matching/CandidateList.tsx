@@ -1,5 +1,6 @@
 import { formatDateTime } from "../../lib/needs";
 import { percentTone } from "../../lib/matching";
+import { statusAssignable } from "../../lib/employees";
 import { statusClass } from "../../lib/statusTone";
 import ActIcon from "../ActIcon";
 
@@ -10,6 +11,7 @@ export interface CandidateRow {
   status: string;
   percent: number | null; // нет процента (fallback) - показываем «без оценки»
   isExternalBench?: boolean; // кандидат внешнего бэнча (FR-047): без кнопки «Назначить»
+  commonPercent?: number | null; // BF-14: % общего прогона («в общем прогоне: N%»); null - «не оценивался»; undefined - строку не показывать
   preliminary?: boolean; // предварительная оценка скрининга
   sourceLabel?: string;
   rationale: string;
@@ -71,6 +73,12 @@ function MatchCell({ r }: { r: CandidateRow }) {
       {r.preliminary && <div className="muted">предварительно</div>}
       {r.sourceLabel && <div className="muted">{r.sourceLabel}</div>}
       {r.tags.length > 0 && <div className="cand-skills">{r.tags.join(", ")}</div>}
+      {/* BF-14: сравнение с общим прогоном - только в карточках выборочного (undefined - не показывать) */}
+      {r.commonPercent !== undefined && (
+        <div className="cand-prev">
+          в общем прогоне: <b>{r.commonPercent == null ? "не оценивался" : `${r.commonPercent}%`}</b>
+        </div>
+      )}
       {r.note && (
         <div className="candidate-note" title={[r.noteAuthor, formatDateTime(r.noteUpdatedAt)].filter(Boolean).join(", ")}>
           <span className="note-icon" aria-hidden="true">
@@ -106,7 +114,9 @@ function ActionsCell({
   return (
     <div className="card__actions">
       {/* Порядок сверху вниз: «Назначить» (синий текст + чекбокс-иконка), ниже «Резюме» (серый) - KON-166 раунд 8 */}
-      {assign && !r.isExternalBench && (
+      {/* «Назначить» (FR-008): только у допустимых статусов; у «Внешн. бэнча» и запрещённых
+          статусов кнопки нет - именно скрыть (Pre.Dev-96); «Резюме» есть у всех */}
+      {assign && !r.isExternalBench && statusAssignable(r.status) && (
         <button type="button" className="btn-assign" disabled={!onAssign} onClick={() => onAssign?.(r.key, r.name)}>
           <AssignIcon />
           Назначить

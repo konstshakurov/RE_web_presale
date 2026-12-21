@@ -28,6 +28,19 @@ export interface StatusOption {
   count: number;
 }
 
+// Сотрудник в этих статусах не назначается на потребность (FR-002/FR-008; зеркало
+// NOT_ASSIGNABLE_STATUSES в backend/app/sync/mapping.py): у карточек с таким статусом
+// кнопки «Назначить» нет (Pre.Dev-96).
+export const NOT_ASSIGNABLE_STATUSES = ["Коммерческий проект", "Недоступен для подключения", "Уволен", "Декрет"];
+
+const normStatus = (s: string) => s.trim().toLowerCase().replace(/\s+/g, " ");
+
+// Правило показа «Назначить» (FR-008): статус не входит в запрещённые. «Внешн. бэнч»
+// здесь не статус Jira - проверяется отдельно по is_external_bench (FR-047).
+export function statusAssignable(status: string): boolean {
+  return !NOT_ASSIGNABLE_STATUSES.map(normStatus).includes(normStatus(status));
+}
+
 // 10 статусов FR-002 в фиксированном порядке (с нулями); статус вне списка (Jira добавила) - в конце.
 // «Внешн. бэнч» (BF-13, FR-044) добавляется всегда последним - чип фильтра обязан быть в списке.
 export function statusOptions(counts: { status: string; count: number }[]): StatusOption[] {

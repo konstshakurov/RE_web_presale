@@ -207,15 +207,23 @@ describe("Окно «ROS специалиста»", () => {
     expect(hint(dlg)).toContain("1,20");
   });
 
-  it("ROS в кебабе скрыт вне статусов действий кандидата; без клиента и без ROS кебаба нет", async () => {
+  it("ROS в кебабе скрыт вне статусов действий кандидата; кебаб остаётся с «Вручную» (BF-14, Pre.UX-26)", async () => {
     status = "Отказ по кандидату";
     renderNeeds();
     await screen.findByText("Аналитик 1С");
-    expect(screen.queryByRole("button", { name: "Действия, AN-5919" })).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Действия, AN-5919" }));
+    const menu = screen.getByRole("menu", { name: "Действия" });
+    expect(within(menu).getAllByRole("menuitem").map((i) => i.textContent)).toEqual(["Вручную"]);
+  });
+
+  it("ROS в кебабе скрыт у «Кандидат назначен»; кебаб остаётся с «Вручную» (BF-14, Pre.UX-26)", async () => {
     status = "Кандидат назначен";
     renderNeeds();
     await screen.findByText("Аналитик 1С");
-    expect(screen.queryByRole("button", { name: "Действия, AN-5919" })).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Действия, AN-5919" }));
+    expect(within(screen.getByRole("menu", { name: "Действия" })).getAllByRole("menuitem").map((i) => i.textContent)).toEqual([
+      "Вручную",
+    ]);
   });
 });
 

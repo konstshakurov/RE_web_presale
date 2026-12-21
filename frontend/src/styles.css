@@ -544,6 +544,55 @@ a { color: var(--n-blue); text-underline-offset: 2px; }
 /* Кнопка «Резюме» в карточке кандидата (эталон .btn-sec): padding 0, высота ~19px */
 .needs .cand-card button.act { padding: 0; font-size: 14px; }
 .pct--none { background: var(--panel-2); color: var(--muted); border: 1px solid var(--border); }
+
+/* ===== BF-14 «Вручную» (Pre.Dev-96; эталон design/[BF-14] Pre.UX-26, ревизии 1–4) ===== */
+
+/* Переключатель «Общий / Вручную» в шапке блока «Кандидаты»: контурный сегмент-контрол
+   из токенов проекта (язык .qbtn/.filter__item): контур --border, фон --field-bg,
+   активный сегмент - tint-strong + синий, 600; высота сегмента 32px в контроле 34px; шрифт 13px */
+.runseg { display: inline-flex; align-items: center; flex: none; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--field-bg); }
+.runseg button { border: 0; background: none; height: 32px; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; cursor: pointer; white-space: nowrap; }
+.runseg button + button { border-left: 1px solid var(--border); }
+.runseg button.on { background: var(--n-tint-strong); color: var(--n-blue); font-weight: 600; }
+.runseg button:focus-visible { outline: 2px solid var(--n-blue); outline-offset: -2px; }
+.runseg .runseg__cnt { font-weight: 400; opacity: 0.75; }
+.runseg button.on .runseg__cnt { opacity: 0.85; }
+
+/* Строка «в общем прогоне: N%» в карточке выборочного прогона - язык .cand-note
+   (13px, muted), значение - --text/600 */
+.cand-prev { margin-top: 5px; color: var(--muted); font-size: 13px; line-height: 1.35; }
+.cand-prev b { color: var(--text); font-weight: 600; }
+
+/* Кнопки блока статуса расчёта в ряд («Повторить» / «Выбрать других сотрудников») */
+.runstatus .acts { display: flex; gap: 8px; margin: 4px 0 0; }
+
+/* Модалка выбора сотрудников: поиск - язык .nsearch, чипы - .filter--multi (KON-134) */
+.pick-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 12px; }
+.pick-search { min-width: 260px; flex: 1 1 260px; max-width: 420px; }
+.pick-tools .filter { margin: 0; } /* чипы внутри .pick-tools - без отступа списка фильтров */
+.pick-list { border: 1px solid var(--border); border-radius: 8px; background: var(--panel); overflow: hidden; }
+.pick-row { display: grid; grid-template-columns: auto minmax(210px, 1.3fr) 170px minmax(150px, 1fr) 120px; gap: 12px; align-items: center; padding: 8px 12px; border-top: 1px solid var(--border); font-size: 14px; line-height: 1.35; cursor: pointer; }
+.pick-row:first-child { border-top: 0; }
+.pick-row:hover { background: var(--row-hover); }
+[data-theme="light"] .pick-row:hover { background: var(--n-tint); }
+.pick-row input[type="checkbox"] { margin: 0; }
+.pick-name { font-weight: 600; }
+.pick-role { display: block; color: var(--muted); font-size: 13px; }
+.pick-ro { color: var(--muted); font-size: 13px; }
+.pick-cv { color: var(--muted); font-size: 13px; }
+/* Строка без Основного CV: приглушена, чекбокс недоступен - недопустимость передаётся текстом (FR-027) */
+.pick-row.off { cursor: default; }
+.pick-row.off:hover { background: none; }
+.pick-row.off .pick-name, .pick-row.off .pick-role, .pick-row.off .pick-ro,
+.pick-row.off .pick-cv, .pick-row.off .status { opacity: 0.55; }
+.pick-nocv { color: var(--warn); font-size: 12px; }
+/* Пустой поиск (picker_empty) */
+.pick-empty { border: 1px dashed var(--border); border-radius: 8px; padding: 24px 20px; text-align: center; }
+.pick-empty p { margin: 4px 0; font-size: 14px; line-height: 1.35; }
+.pick-empty__acts { margin-top: 10px; }
+.pick-note { color: var(--muted); font-size: 13px; margin: 8px 0 0; line-height: 1.35; }
+.pick-chosen { color: var(--muted); font-size: 13px; }
+.pick-chosen b { color: var(--text); font-weight: 600; }
 /* Карточка кандидата в блоке потребности (KON-166 раунды 6–8): белая карточка на фоне блока,
    4 колонки: ФИО + статус-облачко | % + навыки (+ заметка) | обоснование + «Чего не хватает» | кнопки */
 /* Карточка кандидата (эталон KON-166 Pre.UX-19): база 13px/1.35; отступ карточки 8px */

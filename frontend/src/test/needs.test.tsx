@@ -342,11 +342,15 @@ describe("Потребности", () => {
     expect(await screen.findByText(/Правила клиента: Клиент А/)).toBeInTheDocument();
   });
 
-  it("кебаб: у статуса без действий и без клиента меню нет", async () => {
+  it("кебаб: у статуса без действий и без клиента остаётся только «Вручную» (BF-14: точка входа одна - кебаб)", async () => {
     route((u) => (u.includes("/sync/needs?") ? json(page([need({ status: "Отказ по кандидату", epic_key: null })])) : undefined));
     renderNeeds();
     await screen.findByRole("cell", { name: "1" });
-    expect(screen.queryByRole("button", { name: "Действия, AN-1" })).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Действия, AN-1" }));
+    const menu = screen.getByRole("menu", { name: "Действия" });
+    expect(within(menu).getAllByRole("menuitem").map((i) => i.textContent)).toEqual(["Вручную"]);
+    expect(within(menu).queryByRole("menuitem", { name: "ROS" })).toBeNull();
+    expect(within(menu).queryByRole("menuitem", { name: "Правила" })).toBeNull();
   });
 
   it("«Обновить»: POST scope=needs, перезагрузка и штамп", async () => {

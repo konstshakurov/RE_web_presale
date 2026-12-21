@@ -23,6 +23,9 @@ DONE = "done"
 STAGE_SCREEN, STAGE_DEEP = "screen", "deep"
 #: Ступень 2 после скрининга: ждёт скрининга | то же без учёта кэша | решение принято
 CHAIN_PENDING, CHAIN_FORCE, CHAIN_DONE = "pending", "pending_force", "done"
+#: Тип прогона на потребности: общий по всему отбору | выборочный по списку сотрудников
+#: (BF-14, FR-048-FR-050). Выборочный заменяет только выборочный, общий не трогается.
+RUN_COMMON, RUN_MANUAL = "common", "manual"
 #: Предел «зависшего» claim без задачи (процесс упал между claim и submit), секунды
 CLAIM_STALE_SEC = 120
 
@@ -135,6 +138,7 @@ class RunRow:
     need_jira_updated_at: datetime
     created_at: datetime
     chain_state: str = CHAIN_DONE
+    run_type: str = RUN_COMMON
 
 
 @dataclass(frozen=True)
@@ -149,6 +153,7 @@ class BatchRow:
     error_message: str | None
     stage: str = STAGE_DEEP
     run_id: str = ""
+    run_type: str = RUN_COMMON
 
 
 @dataclass(frozen=True)
@@ -247,8 +252,9 @@ _MAIN_JOIN = (
 _STATE = "file_id, status, task_id::text, model, requested_by, error_code, error_message, " \
          "extracted_at, updated_at"
 _BATCH = ("id, need_key, task_id::text, employee_keys, file_ids, status, error_code, "
-          "error_message, stage, run_id::text")
-_RUN = "need_key, requested_by, provider_id, model, need_jira_updated_at, created_at, chain_state"
+          "error_message, stage, run_id::text, run_type")
+_RUN = ("need_key, requested_by, provider_id, model, need_jira_updated_at, created_at, "
+        "chain_state, run_type")
 _SRUN = ("requested_by, query_hash, query_text, provider_id, model, created_at, chain_state, "
          "scope")
 _SBATCH = ("id, requested_by, query_hash, task_id::text, employee_keys, file_ids, status, "
@@ -260,7 +266,8 @@ def _like(q: str) -> str:
 
 
 def _batch(r) -> BatchRow:
-    return BatchRow(r[0], r[1], r[2], tuple(r[3]), tuple(r[4]), r[5], r[6], r[7], r[8], r[9])
+    return BatchRow(r[0], r[1], r[2], tuple(r[3]), tuple(r[4]), r[5], r[6], r[7], r[8], r[9],
+                    r[10])
 
 
 def _sbatch(r) -> SearchBatchRow:
@@ -286,45 +293,53 @@ class NeedSource:
 
 
 class RunTx:
-    """Операции над прогоном внутри транзакции с advisory-lock по потребности."""
+    """Операции над прогоном одного типа внутри транзакции с advisory-lock по потребности.
+    Общий и выборочный прогон на потребности хранятся рядом, но заменяются по отдельности
+    (BF-14, FR-050): DELETE+INSERT затрагивает только свой run_type."""
 
-    def __init__(self, conn, need_key: str) -> None:
+    def __init__(self, conn, need_key: str, run_type: str = RUN_COMMON) -> None:
         self._conn = conn
         self._need = need_key
+        self._type = run_type
 
     def run(self) -> RunRow | None:
         r = self._conn.execute(
-            f"SELECT {_RUN} FROM cv.match_run WHERE need_key = %s", (self._need,)).fetchone()
+            f"SELECT {_RUN} FROM cv.match_run WHERE need_key = %s AND run_type = %s",
+            (self._need, self._type)).fetchone()
         return RunRow(*r) if r else None
 
     def batches(self) -> list[BatchRow]:
         rows = self._conn.execute(
-            f"SELECT {_BATCH} FROM cv.match_batch WHERE need_key = %s ORDER BY id",
-            (self._need,)).fetchall()
+            f"SELECT {_BATCH} FROM cv.match_batch WHERE need_key = %s AND run_type = %s "
+            "ORDER BY id", (self._need, self._type)).fetchall()
         return [_batch(r) for r in rows]
 
     def replace(self, run: RunRow, batches: Sequence[NewBatch]) -> None:
-        """Прогон по потребности один: прежний (с пакетами, каскадом) заменяется."""
+        """Прогон (потребность, тип) один: прежний (с пакетами, каскадом) заменяется,
+        прогон другого типа не затрагивается."""
         c = self._conn
-        c.execute("DELETE FROM cv.match_run WHERE need_key = %s", (run.need_key,))
+        c.execute("DELETE FROM cv.match_run WHERE need_key = %s AND run_type = %s",
+                  (run.need_key, self._type))
         c.execute(
             "INSERT INTO cv.match_run (need_key, requested_by, provider_id, model, "
-            "need_jira_updated_at, chain_state) VALUES (%s, %s, %s, %s, %s, %s)",
+            "need_jira_updated_at, chain_state, run_type) VALUES (%s, %s, %s, %s, %s, %s, %s)",
             (run.need_key, run.requested_by, run.provider_id, run.model,
-             run.need_jira_updated_at, run.chain_state),
+             run.need_jira_updated_at, run.chain_state, self._type),
         )
         for b in batches:
             c.execute(
                 "INSERT INTO cv.match_batch (need_key, task_id, employee_keys, file_ids, stage, "
-                "run_id) VALUES (%s, %s::uuid, %s::text[], %s::bigint[], %s, %s::uuid)",
+                "run_id, run_type) VALUES (%s, %s::uuid, %s::text[], %s::bigint[], %s, "
+                "%s::uuid, %s)",
                 (run.need_key, b.task_id, list(b.employee_keys), list(b.file_ids), b.stage,
-                 b.run_id),
+                 b.run_id, self._type),
             )
 
     def finish_chain(self) -> None:
         """Решение о ступени 2 принято (отправлять нечего либо ступень не нужна)."""
         self._conn.execute(
-            "UPDATE cv.match_run SET chain_state = 'done' WHERE need_key = %s", (self._need,))
+            "UPDATE cv.match_run SET chain_state = 'done' "
+            "WHERE need_key = %s AND run_type = %s", (self._need, self._type))
 
 
 class SearchTx:
@@ -666,24 +681,34 @@ class MatchRepo:
     # --- прогоны ---
 
     @contextmanager
-    def run_tx(self, need_key: str) -> Iterator[RunTx]:
+    def run_tx(self, need_key: str, run_type: str = RUN_COMMON) -> Iterator[RunTx]:
         """Транзакция с advisory-lock по потребности: два «Сопоставить» подряд не создадут
-        двух прогонов. Откат при исключении."""
+        двух прогонов одного типа (общий и выборочный живут рядом, но под одной блокировкой
+        потребности, BF-14). Откат при исключении."""
         with self._pool.connection() as conn, conn.transaction():
             conn.execute("SELECT pg_advisory_xact_lock(hashtext(%s))", ("match:" + need_key,))
-            yield RunTx(conn, need_key)
+            yield RunTx(conn, need_key, run_type)
 
-    def get_run(self, need_key: str) -> RunRow | None:
+    def get_run(self, need_key: str, run_type: str = RUN_COMMON) -> RunRow | None:
         with self._pool.connection() as conn:
             r = conn.execute(
-                f"SELECT {_RUN} FROM cv.match_run WHERE need_key = %s", (need_key,)).fetchone()
+                f"SELECT {_RUN} FROM cv.match_run WHERE need_key = %s AND run_type = %s",
+                (need_key, run_type)).fetchone()
         return RunRow(*r) if r else None
 
-    def list_batches(self, need_key: str) -> list[BatchRow]:
+    def get_runs(self, need_key: str) -> dict[str, RunRow]:
+        """Прогоны потребности по типам (BF-14): {'common': ..., 'manual': ...} - в ответ
+        попадают только существующие."""
         with self._pool.connection() as conn:
             rows = conn.execute(
-                f"SELECT {_BATCH} FROM cv.match_batch WHERE need_key = %s ORDER BY id",
-                (need_key,)).fetchall()
+                f"SELECT {_RUN} FROM cv.match_run WHERE need_key = %s", (need_key,)).fetchall()
+        return {r[-1]: RunRow(*r) for r in rows}
+
+    def list_batches(self, need_key: str, run_type: str = RUN_COMMON) -> list[BatchRow]:
+        with self._pool.connection() as conn:
+            rows = conn.execute(
+                f"SELECT {_BATCH} FROM cv.match_batch WHERE need_key = %s AND run_type = %s "
+                "ORDER BY id", (need_key, run_type)).fetchall()
         return [_batch(r) for r in rows]
 
     def batch_by_task(self, task_id: str) -> BatchRow | None:

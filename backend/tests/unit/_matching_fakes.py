@@ -59,7 +59,7 @@ class FakeMatchRepo:
         self.skills: dict[int, list[str]] = {}
         self.states: dict[int, dict] = {}
         self.recs: dict[tuple[str, int, str], dict] = {}
-        self.runs: dict[str, RunRow] = {}
+        self.runs: dict[tuple[str, str], RunRow] = {}  # (need_key, run_type)
         self.batches: list[dict] = []
         self.sruns: dict[tuple[str, str], SearchRunRow] = {}
         self.sbatches: list[dict] = []
@@ -258,43 +258,45 @@ class FakeMatchRepo:
 
     # --- прогоны ---
     @contextmanager
-    def run_tx(self, need_key):
+    def run_tx(self, need_key, run_type="common"):
         repo = self
 
         class Tx:
             def run(self_):
-                return repo.runs.get(need_key)
+                return repo.runs.get((need_key, run_type))
 
             def batches(self_):
-                return repo.list_batches(need_key)
+                return repo.list_batches(need_key, run_type)
 
             def replace(self_, run, batches):
-                repo.runs[need_key] = RunRow(
+                repo.runs[(need_key, run_type)] = RunRow(
                     need_key, run.requested_by, run.provider_id, run.model,
                     run.need_jira_updated_at, datetime(2026, 10, 12, 9, tzinfo=UTC),
-                    run.chain_state)
-                repo.batches = [b for b in repo.batches if b["need"] != need_key]
+                    run.chain_state, run_type)
+                repo.batches = [b for b in repo.batches
+                                if b["need"] != need_key or b["run_type"] != run_type]
                 for b in batches:
                     repo._bid += 1
                     repo.batches.append(dict(
                         id=repo._bid, need=need_key, task_id=b.task_id, keys=b.employee_keys,
                         fids=b.file_ids, status="pending", code=None, msg=None,
-                        stage=b.stage, run_id=b.run_id))
+                        stage=b.stage, run_id=b.run_id, run_type=run_type))
 
             def finish_chain(self_):
-                r = repo.runs.get(need_key)
+                r = repo.runs.get((need_key, run_type))
                 if r is not None:
-                    repo.runs[need_key] = RunRow(
+                    repo.runs[(need_key, run_type)] = RunRow(
                         r.need_key, r.requested_by, r.provider_id, r.model,
-                        r.need_jira_updated_at, r.created_at, "done")
+                        r.need_jira_updated_at, r.created_at, "done", r.run_type)
         yield Tx()
 
-    def get_run(self, need_key):
-        return self.runs.get(need_key)
+    def get_run(self, need_key, run_type="common"):
+        return self.runs.get((need_key, run_type))
 
     def _b(self, b) -> _BatchRow:
         return _BatchRow(b["id"], b["need"], b["task_id"], tuple(b["keys"]), tuple(b["fids"]),
-                         b["status"], b["code"], b["msg"], b["stage"], b["run_id"])
+                         b["status"], b["code"], b["msg"], b["stage"], b["run_id"],
+                         b["run_type"])
 
     def batches_by_run(self, run_id):
         return [self._b(b) for b in self.batches if b["run_id"] == run_id]
@@ -335,8 +337,9 @@ class FakeMatchRepo:
                 emp=r.employee_key, pct=r.match_percent, hash=r.skills_hash, order=self.tick)
         return len(rows)
 
-    def list_batches(self, need_key):
-        return [self._b(b) for b in self.batches if b["need"] == need_key]
+    def list_batches(self, need_key, run_type="common"):
+        return [self._b(b) for b in self.batches
+                if b["need"] == need_key and b["run_type"] == run_type]
 
     def batch_by_task(self, task_id):
         return next((self._b(b) for b in self.batches if b["task_id"] == task_id), None)

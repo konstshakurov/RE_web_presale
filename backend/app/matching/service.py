@@ -42,6 +42,7 @@ from .repo import (
     DONE,
     FAILED,
     PENDING,
+    RUN_COMMON,
     STAGE_DEEP,
     STAGE_SCREEN,
     BatchRow,
@@ -679,7 +680,9 @@ class MatchingService:
         batch = self._repo.batch_by_task(task_id)
         if batch is not None:
             done = self._collect_batch(batch)
-            self._advance_match(batch.need_key)
+            if batch.run_type == RUN_COMMON:
+                # ступень 2 - логика общего прогона; выборочный собирается без неё (BF-14)
+                self._advance_match(batch.need_key)
             return done
         sb = self._repo.search_batch_by_task(task_id)
         if sb is not None:
@@ -712,7 +715,7 @@ class MatchingService:
         early = self._failed_batch(b, view, self._repo.finish_batch)
         if early is not None:
             return early
-        run = self._repo.get_run(b.need_key)
+        run = self._repo.get_run(b.need_key, run_type=b.run_type)
         if run is None:
             return False
         try:

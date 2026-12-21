@@ -10,11 +10,13 @@ from __future__ import annotations
 import os
 from datetime import UTC, datetime
 
+import psycopg.errors as pg_errors
 import pytest
 
 from app.app_repo import create_pool
 from app.cv.repo import CvRepo
 from app.matching.repo import (
+    RUN_MANUAL,
     MatchRepo,
     NeedSource,
     NewBatch,
@@ -224,6 +226,73 @@ def test_runs_and_batches(env):
         tx.replace(run, [NewBatch(t2, ("KONT38-10",), (files["KONT38-10"],))])
     assert [x.task_id for x in repo.list_batches(NEED)] == [t2]
     assert repo.batch_by_task(t1) is None
+
+
+def test_manual_run_coexists_and_replaces_only_itself(env):
+    """BF-14 (FR-048-FR-050): выборочный прогон по 1..n сотрудникам хранится рядом с общим;
+    повторный выборочный ЗАМЕНЯЕТ предыдущий выборочный, общий не трогается никогда."""
+    _, _, repo, _, files = env
+    f10, f11 = files["KONT38-10"], files["KONT38-11"]
+    tc1, tm1 = "66666666-6666-4666-8666-666666666661", "66666666-6666-4666-8666-666666666662"
+    tm2, tc2 = "66666666-6666-4666-8666-666666666663", "66666666-6666-4666-8666-666666666664"
+    common = RunRow(NEED, LOGIN, 1, "m-common", T1, T1)
+    with repo.run_tx(NEED) as tx:                       # общий прогон по всему отбору
+        tx.replace(common, [NewBatch(tc1, ("KONT38-10", "KONT38-11"), (f10, f11))])
+    with repo.run_tx(NEED, RUN_MANUAL) as tx:           # выборочный по явному списку
+        assert tx.run() is None and tx.batches() == []  # своего прогона у типа ещё нет
+        tx.replace(RunRow(NEED, LOGIN, 2, "m-manual", T1, T1, run_type=RUN_MANUAL),
+                   [NewBatch(tm1, ("KONT38-10",), (f10,))])
+    runs = repo.get_runs(NEED)                          # оба прогона сосуществуют
+    assert runs["common"].model == "m-common" and runs["common"].run_type == "common"
+    assert runs["manual"].model == "m-manual" and runs["manual"].run_type == RUN_MANUAL
+    common_created = runs["common"].created_at
+    # чтение по типу: существующий API (без run_type) читает общий, расширенный - оба
+    assert repo.get_run(NEED).model == "m-common"
+    assert repo.get_run(NEED, RUN_MANUAL).model == "m-manual"
+    assert [b.task_id for b in repo.list_batches(NEED)] == [tc1]
+    assert [b.task_id for b in repo.list_batches(NEED, RUN_MANUAL)] == [tm1]
+    # повторный выборочный заменяет только выборочный (пакеты прежнего удаляются каскадом)
+    with repo.run_tx(NEED, RUN_MANUAL) as tx:
+        tx.replace(RunRow(NEED, LOGIN, 2, "m-manual2", T2, T2, run_type=RUN_MANUAL),
+                   [NewBatch(tm2, ("KONT38-11",), (f11,))])
+    runs = repo.get_runs(NEED)
+    assert runs["common"].model == "m-common"           # общий не перезаписан
+    assert runs["common"].created_at == common_created
+    assert runs["manual"].model == "m-manual2"
+    assert [b.task_id for b in repo.list_batches(NEED)] == [tc1]
+    assert [b.task_id for b in repo.list_batches(NEED, RUN_MANUAL)] == [tm2]
+    assert repo.batch_by_task(tm1) is None and repo.batch_by_task(tc1) is not None
+    # повторный общий не трогает выборочный
+    with repo.run_tx(NEED) as tx:
+        tx.replace(common, [NewBatch(tc2, ("KONT38-10",), (f10,))])
+    assert repo.get_run(NEED, RUN_MANUAL).model == "m-manual2"
+    assert [b.task_id for b in repo.list_batches(NEED, RUN_MANUAL)] == [tm2]
+
+
+def test_manual_run_duplicate_is_rejected_by_need_and_type_key(env):
+    """Уникальность (need_key, run_type) (cv_db V014): второй выборочный прогон на потребность
+    не может вставиться мимо замены - ровно одна строка на (потребность, тип)."""
+    cv_pool, _, repo, _, _ = env
+    with repo.run_tx(NEED, RUN_MANUAL) as tx:
+        tx.replace(RunRow(NEED, LOGIN, 1, "m", T1, T1, run_type=RUN_MANUAL),
+                   [NewBatch("66666666-6666-4666-8666-666666666665", ("KONT38-10",), (1,))])
+    with cv_pool.connection() as c, pytest.raises(pg_errors.UniqueViolation):
+        c.execute("INSERT INTO cv.match_run (need_key, run_type, requested_by, model, "
+                  "need_jira_updated_at) VALUES (%s, 'manual', %s, 'm2', %s)",
+                  (NEED, LOGIN, T2))
+
+
+def test_run_type_default_is_common_for_preexisting_rows(env):
+    """Backfill V014: строки, записанные до появления run_type, - общие прогоны.
+    ADD COLUMN ... NOT NULL DEFAULT 'common' заполняет существующие строки тем же значением,
+    что и явный backfill UPDATE; вставка «старым» кодом (без run_type) даёт общий тип."""
+    cv_pool, _, repo, _, _ = env
+    with cv_pool.connection() as c:
+        c.execute("INSERT INTO cv.match_run (need_key, requested_by, model, "
+                  "need_jira_updated_at) VALUES (%s, %s, 'm-old', %s)", (NEED, LOGIN, T1))
+    runs = repo.get_runs(NEED)
+    assert runs["common"].model == "m-old" and runs["common"].run_type == "common"
+    assert "manual" not in runs
 
 
 def test_resume_filters(env):

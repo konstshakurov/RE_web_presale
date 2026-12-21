@@ -1,0 +1,610 @@
+{
+ "menu_light": {
+  "kebab": {
+   "sel": ".kebab",
+   "found": true,
+   "rect": {
+    "w": 28,
+    "h": 28
+   },
+   "css": {
+    "background-color": "rgb(238, 241, 245)",
+    "border-color": "rgb(30, 41, 59)",
+    "border-radius": "6px",
+    "border-top-width": "0px",
+    "padding": "0px",
+    "height": "28px",
+    "opacity": "1",
+    "box-shadow": "none",
+    "display": "inline-flex",
+    "align-items": "center",
+    "justify-content": "center"
+   },
+   "text": ""
+  },
+  "menu": {
+   "sel": ".acts-menu",
+   "found": true,
+   "rect": {
+    "w": 172,
+    "h": 116.7
+   },
+   "css": {
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "border-radius": "10px",
+    "border-top-width": "1px",
+    "padding": "5px",
+    "height": "104.672px",
+    "opacity": "1",
+    "box-shadow": "rgba(16, 24, 40, 0.16) 0px 10px 30px 0px",
+    "min-width": "160px",
+    "position": "absolute",
+    "top": "32px",
+    "right": "0px"
+   },
+   "text": "ROSПравилаВручную"
+  },
+  "menu_item": {
+   "sel": ".acts-menu .menu__item",
+   "found": true,
+   "rect": {
+    "w": 160,
+    "h": 34.9
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(30, 41, 59)",
+    "white-space": "normal",
+    "display": "flex",
+    "align-items": "center",
+    "gap": "10px",
+    "padding": "8px 10px",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "border-radius": "6px",
+    "width": "160px"
+   },
+   "text": "ROS"
+  },
+  "menu_item_manual": {
+   "sel": ".acts-menu .menu__item:nth-child(3)",
+   "found": true,
+   "rect": {
+    "w": 160,
+    "h": 34.9
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(30, 41, 59)",
+    "white-space": "normal",
+    "display": "flex",
+    "align-items": "center",
+    "gap": "10px",
+    "padding": "8px 10px"
+   },
+   "text": "Вручную"
+  },
+  "menu_mi": {
+   "sel": ".acts-menu .mi",
+   "found": true,
+   "rect": {
+    "w": 15,
+    "h": 15
+   },
+   "css": {
+    "display": "flex",
+    "width": "15px",
+    "height": "15px",
+    "color": "rgb(90, 106, 127)",
+    "margin": "0px"
+   },
+   "text": ""
+  }
+ },
+ "picker_light": {
+  "modal": {
+   "sel": ".modal--wide",
+   "found": true,
+   "rect": {
+    "w": 962,
+    "h": 970
+   },
+   "css": {
+    "width": "960px",
+    "max-width": "none",
+    "max-height": "calc(100% - 32px)",
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "border-radius": "12px",
+    "box-shadow": "rgba(16, 24, 40, 0.16) 0px 10px 30px 0px",
+    "padding": "0px",
+    "display": "flex",
+    "flex-direction": "column",
+    "overflow": "hidden"
+   },
+   "text": "Сопоставить вручную · потребность 1104Выберите одного или нескольких сотрудников"
+  },
+  "modal_backdrop": {
+   "sel": ".modal-backdrop",
+   "found": true,
+   "rect": {
+    "w": 1280,
+    "h": 1000
+   },
+   "css": {
+    "background-color": "rgba(0, 0, 0, 0.6)",
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "center",
+    "z-index": "10"
+   },
+   "text": "Сопоставить вручную · потребность 1104Выберите одного или нескольких сотрудников"
+  },
+  "modal_head": {
+   "sel": ".modal__head",
+   "found": true,
+   "rect": {
+    "w": 960,
+    "h": 97.5
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "flow-start",
+    "justify-content": "normal",
+    "gap": "12px",
+    "grid-template-columns": "none",
+    "flex-wrap": "nowrap",
+    "margin-top": "0px",
+    "padding": "16px 24px",
+    "border-bottom-color": "rgb(221, 227, 234)",
+    "border-bottom-width": "1px"
+   },
+   "text": "Сопоставить вручную · потребность 1104Выберите одного или нескольких сотрудников"
+  },
+  "modal_h2": {
+   "sel": ".modal__head h2",
+   "found": true,
+   "rect": {
+    "w": 876,
+    "h": 23.4
+   },
+   "css": {
+    "font-size": "18px",
+    "line-height": "23.4px",
+    "margin": "0px",
+    "font-weight": "700"
+   },
+   "text": "Сопоставить вручную · потребность 1104"
+  },
+  "modal_meta": {
+   "sel": ".modal__meta",
+   "found": true,
+   "rect": {
+    "w": 876,
+    "h": 35.1
+   },
+   "css": {
+    "margin-top": "6px",
+    "font-size": "13px",
+    "color": "rgb(30, 41, 59)"
+   },
+   "text": "Выберите одного или нескольких сотрудников. Выбор не зависит от статуса в Jira —"
+  },
+  "modal_x": {
+   "sel": ".modal__x",
+   "found": true,
+   "rect": {
+    "w": 32,
+    "h": 34
+   },
+   "css": {
+    "width": "32px",
+    "height": "34px",
+    "padding": "0px 14px",
+    "margin": "-4px -8px 0px 0px",
+    "background": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+    "border": "1px solid rgb(221, 227, 234)",
+    "color": "rgb(30, 41, 59)"
+   },
+   "text": ""
+  },
+  "modal_body": {
+   "sel": ".modal__body",
+   "found": true,
+   "rect": {
+    "w": 960,
+    "h": 811.5
+   },
+   "css": {
+    "padding": "16px 24px",
+    "overflow-y": "auto",
+    "overscroll-behavior": "contain"
+   },
+   "text": "Все 21Выход новичка 2Программа обучения 2Внутренний проект 2Свободен 4Коммерческ"
+  },
+  "pick_tools": {
+   "sel": ".pick-tools",
+   "found": true,
+   "rect": {
+    "w": 912,
+    "h": 162
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "normal",
+    "gap": "10px",
+    "grid-template-columns": "none",
+    "flex-wrap": "wrap",
+    "margin-top": "0px",
+    "margin": "0px 0px 12px"
+   },
+   "text": "Все 21Выход новичка 2Программа обучения 2Внутренний проект 2Свободен 4Коммерческ"
+  },
+  "pick_search": {
+   "sel": ".pick-search",
+   "found": true,
+   "rect": {
+    "w": 420,
+    "h": 34
+   },
+   "css": {
+    "min-width": "0px",
+    "flex-grow": "1",
+    "flex-basis": "260px",
+    "max-width": "420px",
+    "position": "relative"
+   },
+   "text": ""
+  },
+  "pick_input": {
+   "sel": ".pick-search input",
+   "found": true,
+   "rect": {
+    "w": 420,
+    "h": 34
+   },
+   "css": {
+    "height": "34px",
+    "font-size": "13px",
+    "padding": "0px 32px",
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "border-radius": "8px",
+    "color": "rgb(30, 41, 59)"
+   },
+   "text": ""
+  },
+  "chip_nav": {
+   "sel": ".pick-tools .filter",
+   "found": true,
+   "rect": {
+    "w": 912,
+    "h": 118
+   },
+   "css": {
+    "display": "flex",
+    "flex-wrap": "wrap",
+    "gap": "8px",
+    "margin": "0px"
+   },
+   "text": "Все 21Выход новичка 2Программа обучения 2Внутренний проект 2Свободен 4Коммерческ"
+  },
+  "chip_all": {
+   "sel": ".pick-tools .filter__item:first-child",
+   "found": true,
+   "rect": {
+    "w": 87.3,
+    "h": 34
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(30, 41, 59)",
+    "white-space": "normal",
+    "padding": "0px 14px",
+    "border-radius": "8px",
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "border": "1px solid rgb(221, 227, 234)"
+   },
+   "text": "Все 21"
+  },
+  "chip_on": {
+   "sel": ".pick-tools .filter__item[aria-pressed=\"true\"]",
+   "found": true,
+   "rect": {
+    "w": 87.3,
+    "h": 34
+   },
+   "css": {
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "color": "rgb(30, 41, 59)",
+    "padding": "0px 14px",
+    "border-radius": "8px"
+   },
+   "text": "Все 21"
+  },
+  "chip_cnt": {
+   "sel": ".pick-tools .filter__count",
+   "found": true,
+   "rect": {
+    "w": 15.1,
+    "h": 18.9
+   },
+   "css": {
+    "opacity": "0.6",
+    "margin-left": "6px",
+    "font-weight": "400"
+   },
+   "text": "21"
+  },
+  "pick_list": {
+   "sel": ".pick-list",
+   "found": true,
+   "rect": {
+    "w": 912,
+    "h": 3281.9
+   },
+   "css": {
+    "border-color": "rgb(221, 227, 234)",
+    "border-radius": "8px",
+    "background-color": "rgb(255, 255, 255)",
+    "overflow": "hidden"
+   },
+   "text": "Белова Екатерина ОлеговнаОжидает подключенияРО: не указанНет Основного CV — оцен"
+  },
+  "pick_row": {
+   "sel": ".pick-row",
+   "found": true,
+   "rect": {
+    "w": 910,
+    "h": 150.2
+   },
+   "css": {
+    "grid-template-columns": "auto minmax(210px, 1.3fr) 170px minmax(150px, 1fr) 120px",
+    "gap": "4px",
+    "align-items": "center",
+    "padding": "8px 12px",
+    "font-size": "14px",
+    "line-height": "18.9px",
+    "border-top-color": "rgb(30, 41, 59)",
+    "cursor": "default"
+   },
+   "text": "Белова Екатерина ОлеговнаОжидает подключенияРО: не указанНет Основного CV — оцен"
+  },
+  "pick_row_first": {
+   "sel": ".pick-row:first-child",
+   "found": true,
+   "rect": {
+    "w": 910,
+    "h": 150.2
+   },
+   "css": {
+    "border-top-width": "0px"
+   },
+   "text": "Белова Екатерина ОлеговнаОжидает подключенияРО: не указанНет Основного CV — оцен"
+  },
+  "pick_row_off": {
+   "sel": ".pick-row.off",
+   "found": true,
+   "rect": {
+    "w": 910,
+    "h": 150.2
+   },
+   "css": {
+    "cursor": "default"
+   },
+   "text": "Белова Екатерина ОлеговнаОжидает подключенияРО: не указанНет Основного CV — оцен"
+  },
+  "pick_row_off_name": {
+   "sel": ".pick-row.off .pick-name",
+   "found": true,
+   "rect": {
+    "w": 185.3,
+    "h": 19
+   },
+   "css": {
+    "opacity": "0.55",
+    "color": "rgb(30, 41, 59)",
+    "font-weight": "600"
+   },
+   "text": "Белова Екатерина Олеговна"
+  },
+  "pick_name": {
+   "sel": ".pick-name",
+   "found": true,
+   "rect": {
+    "w": 185.3,
+    "h": 19
+   },
+   "css": {
+    "font-weight": "600",
+    "font-size": "14px"
+   },
+   "text": "Белова Екатерина Олеговна"
+  },
+  "pick_role": {
+   "sel": ".pick-role",
+   "found": true,
+   "rect": {
+    "w": 111.9,
+    "h": 17.5
+   },
+   "css": {
+    "color": "rgb(90, 106, 127)",
+    "font-size": "13px",
+    "display": "block"
+   },
+   "text": "БА · СА"
+  },
+  "pick_status": {
+   "sel": ".pick-row .status",
+   "found": true,
+   "rect": {
+    "w": 169,
+    "h": 28.9
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(118, 74, 0)",
+    "white-space": "nowrap",
+    "padding": "5px 10px",
+    "border-radius": "999px",
+    "background-color": "rgb(253, 239, 207)"
+   },
+   "text": "Ожидает подключения"
+  },
+  "pick_ro": {
+   "sel": ".pick-ro",
+   "found": true,
+   "rect": {
+    "w": 80.6,
+    "h": 17.5
+   },
+   "css": {
+    "color": "rgb(90, 106, 127)",
+    "font-size": "13px"
+   },
+   "text": "РО: не указан"
+  },
+  "pick_cv": {
+   "sel": ".pick-cv",
+   "found": true,
+   "rect": {
+    "w": 110.5,
+    "h": 17
+   },
+   "css": {
+    "color": "rgb(90, 106, 127)",
+    "font-size": "13px"
+   },
+   "text": "Основное CV: есть"
+  },
+  "pick_nocv": {
+   "sel": ".pick-nocv",
+   "found": true,
+   "rect": {
+    "w": 232.4,
+    "h": 16
+   },
+   "css": {
+    "color": "rgb(143, 92, 16)",
+    "font-size": "12px"
+   },
+   "text": "Нет Основного CV — оценка невозможна"
+  },
+  "pick_note": {
+   "sel": ".pick-note",
+   "found": true,
+   "rect": {
+    "w": 912,
+    "h": 35.1
+   },
+   "css": {
+    "color": "rgb(90, 106, 127)",
+    "font-size": "13px",
+    "margin": "8px 0px 0px",
+    "line-height": "17.55px"
+   },
+   "text": "Оценка идёт по Основному CV и тексту потребности, как в обычном сопоставлении (F"
+  },
+  "modal_foot": {
+   "sel": ".modal__foot",
+   "found": true,
+   "rect": {
+    "w": 960,
+    "h": 59
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "space-between",
+    "gap": "8px",
+    "grid-template-columns": "none",
+    "flex-wrap": "nowrap",
+    "margin-top": "0px",
+    "padding": "12px 24px",
+    "border-top-color": "rgb(221, 227, 234)",
+    "background-color": "rgb(255, 255, 255)"
+   },
+   "text": "Выбрано: 0ОтменаСопоставить выбранных"
+  },
+  "pick_chosen": {
+   "sel": ".pick-chosen",
+   "found": true,
+   "rect": {
+    "w": 67.2,
+    "h": 17.5
+   },
+   "css": {
+    "color": "rgb(90, 106, 127)",
+    "font-size": "13px"
+   },
+   "text": "Выбрано: 0"
+  },
+  "pick_chosen_b": {
+   "sel": ".pick-chosen b",
+   "found": true,
+   "rect": {
+    "w": 7.2,
+    "h": 17
+   },
+   "css": {
+    "color": "rgb(30, 41, 59)",
+    "font-weight": "600"
+   },
+   "text": "0"
+  },
+  "pick_cancel": {
+   "sel": ".modal__foot button:not(.primary)",
+   "found": true,
+   "rect": {
+    "w": 75.2,
+    "h": 34
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(30, 41, 59)",
+    "white-space": "normal",
+    "height": "34px",
+    "padding": "0px 14px",
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "border-radius": "8px"
+   },
+   "text": "Отмена"
+  },
+  "pick_submit": {
+   "sel": ".modal__foot button.primary",
+   "found": true,
+   "rect": {
+    "w": 188,
+    "h": 34
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(30, 41, 59)",
+    "white-space": "normal",
+    "height": "34px",
+    "padding": "0px 14px",
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "opacity": "0.5"
+   },
+   "text": "Сопоставить выбранных"
+  }
+ }
+}

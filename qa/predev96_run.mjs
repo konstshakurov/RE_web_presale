@@ -293,7 +293,7 @@ async function runStand(theme) {
     if (hasNocv) {
       const cbDisabled = await nocvRow.locator("input[type=checkbox]").isDisabled();
       const nocvText = await nocvRow.locator(".pick-nocv").textContent();
-      checks.push(`[${t}] без Основного CV: чекбокс disabled: ${cbDisabled ? "PASS" : "FAIL"}; подпись «${(nocvText ?? "").trim()}»: ${(nocvText ?? "").includes("Нет Основного CV — оценка невозможна") ? "PASS" : "FAIL"}`);
+      checks.push(`[${t}] без Основного CV: чекбокс disabled: ${cbDisabled ? "PASS" : "FAIL"}; подпись «нет CV» (решение владельца 28.12.2026): ${(nocvText ?? "").trim() === "нет CV" ? "PASS" : "FAIL"}`);
     }
     // 0 выбранных → кнопка недоступна
     checks.push(`[${t}] 0 выбранных: «Сопоставить выбранных» disabled: ${(await page.locator(".modal__foot button.primary").isDisabled()) ? "PASS" : "FAIL"}`);

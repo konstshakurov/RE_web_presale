@@ -126,7 +126,7 @@
     "flex-direction": "column",
     "overflow": "hidden"
    },
-   "text": "Сопоставить вручную · потребность 1104Выберите одного или нескольких сотрудников"
+   "text": "Сопоставить вручную · потребность 1104Все 21Выход новичка 2Программа обучения 2В"
   },
   "modal_backdrop": {
    "sel": ".modal-backdrop",
@@ -142,14 +142,14 @@
     "justify-content": "center",
     "z-index": "10"
    },
-   "text": "Сопоставить вручную · потребность 1104Выберите одного или нескольких сотрудников"
+   "text": "Сопоставить вручную · потребность 1104Все 21Выход новичка 2Программа обучения 2В"
   },
   "modal_head": {
    "sel": ".modal__head",
    "found": true,
    "rect": {
     "w": 958,
-    "h": 92.5
+    "h": 61
    },
    "css": {
     "display": "flex",
@@ -163,7 +163,7 @@
     "border-bottom-color": "rgb(221, 227, 234)",
     "border-bottom-width": "1px"
    },
-   "text": "Сопоставить вручную · потребность 1104Выберите одного или нескольких сотрудников"
+   "text": "Сопоставить вручную · потребность 1104"
   },
   "modal_h2": {
    "sel": ".modal__head h2",
@@ -182,17 +182,7 @@
   },
   "modal_meta": {
    "sel": ".modal__meta",
-   "found": true,
-   "rect": {
-    "w": 874,
-    "h": 30.2
-   },
-   "css": {
-    "margin-top": "6px",
-    "font-size": "13px",
-    "color": "rgb(30, 41, 59)"
-   },
-   "text": "Выберите одного или нескольких сотрудников. Выбор не зависит от статуса в Jira —"
+   "found": false
   },
   "modal_x": {
    "sel": ".modal__x",
@@ -217,7 +207,7 @@
    "found": true,
    "rect": {
     "w": 958,
-    "h": 814.5
+    "h": 846
    },
    "css": {
     "padding": "16px 24px",
@@ -350,7 +340,7 @@
    "found": true,
    "rect": {
     "w": 910,
-    "h": 1139.6
+    "h": 1086.6
    },
    "css": {
     "border-color": "rgb(221, 227, 234)",
@@ -358,17 +348,17 @@
     "background-color": "rgb(255, 255, 255)",
     "overflow": "hidden"
    },
-   "text": "Белова Екатерина ОлеговнаОжидает подключенияРО: не указанНет Основного CV — оцен"
+   "text": "Белова Екатерина ОлеговнаОжидает подключениянет CVГромов Артём ВикторовичСкоро о"
   },
   "pick_row": {
    "sel": ".pick-row",
    "found": true,
    "rect": {
     "w": 908,
-    "h": 53.8
+    "h": 50
    },
    "css": {
-    "grid-template-columns": "13px 301.25px 170px 231.75px 120px",
+    "grid-template-columns": "13px 546.031px 168.969px 120px",
     "gap": "12px",
     "align-items": "center",
     "padding": "8px 12px",
@@ -377,31 +367,31 @@
     "border-top-color": "rgb(30, 41, 59)",
     "cursor": "default"
    },
-   "text": "Белова Екатерина ОлеговнаОжидает подключенияРО: не указанНет Основного CV — оцен"
+   "text": "Белова Екатерина ОлеговнаОжидает подключениянет CV"
   },
   "pick_row_first": {
    "sel": ".pick-row:first-child",
    "found": true,
    "rect": {
     "w": 908,
-    "h": 53.8
+    "h": 50
    },
    "css": {
     "border-top-width": "0px"
    },
-   "text": "Белова Екатерина ОлеговнаОжидает подключенияРО: не указанНет Основного CV — оцен"
+   "text": "Белова Екатерина ОлеговнаОжидает подключениянет CV"
   },
   "pick_row_off": {
    "sel": ".pick-row.off",
    "found": true,
    "rect": {
     "w": 908,
-    "h": 53.8
+    "h": 50
    },
    "css": {
     "cursor": "default"
    },
-   "text": "Белова Екатерина ОлеговнаОжидает подключенияРО: не указанНет Основного CV — оцен"
+   "text": "Белова Екатерина ОлеговнаОжидает подключениянет CV"
   },
   "pick_row_off_name": {
    "sel": ".pick-row.off .pick-name",
@@ -434,7 +424,7 @@
    "sel": ".pick-role",
    "found": true,
    "rect": {
-    "w": 301.3,
+    "w": 614.9,
     "h": 17.5
    },
    "css": {
@@ -465,57 +455,28 @@
   },
   "pick_ro": {
    "sel": ".pick-ro",
-   "found": true,
-   "rect": {
-    "w": 231.8,
-    "h": 17.5
-   },
-   "css": {
-    "color": "rgb(90, 106, 127)",
-    "font-size": "13px"
-   },
-   "text": "РО: не указан"
+   "found": false
   },
   "pick_cv": {
    "sel": ".pick-cv",
-   "found": true,
-   "rect": {
-    "w": 110.5,
-    "h": 17
-   },
-   "css": {
-    "color": "rgb(90, 106, 127)",
-    "font-size": "13px"
-   },
-   "text": "Основное CV: есть"
+   "found": false
   },
   "pick_nocv": {
    "sel": ".pick-nocv",
    "found": true,
    "rect": {
-    "w": 117,
-    "h": 34.9
+    "w": 36.3,
+    "h": 16
    },
    "css": {
     "color": "rgb(143, 92, 16)",
     "font-size": "12px"
    },
-   "text": "Нет Основного CV — оценка невозможна"
+   "text": "нет CV"
   },
   "pick_note": {
    "sel": ".pick-note",
-   "found": true,
-   "rect": {
-    "w": 910,
-    "h": 35.1
-   },
-   "css": {
-    "color": "rgb(90, 106, 127)",
-    "font-size": "13px",
-    "margin": "8px 0px 0px",
-    "line-height": "17.55px"
-   },
-   "text": "Оценка идёт по Основному CV и тексту потребности, как в обычном сопоставлении (F"
+   "found": false
   },
   "modal_foot": {
    "sel": ".modal__foot",
@@ -613,7 +574,7 @@
    "found": true,
    "rect": {
     "w": 960,
-    "h": 497.3
+    "h": 465.8
    },
    "css": {
     "width": "960px",
@@ -628,7 +589,7 @@
     "flex-direction": "column",
     "overflow": "hidden"
    },
-   "text": "Сопоставить вручную · потребность 1104Выберите одного или нескольких сотрудников"
+   "text": "Сопоставить вручную · потребность 1104Все 21Выход новичка 2Программа обучения 2В"
   },
   "modal_backdrop": {
    "sel": ".modal-backdrop",
@@ -644,14 +605,14 @@
     "justify-content": "center",
     "z-index": "10"
    },
-   "text": "Сопоставить вручную · потребность 1104Выберите одного или нескольких сотрудников"
+   "text": "Сопоставить вручную · потребность 1104Все 21Выход новичка 2Программа обучения 2В"
   },
   "modal_head": {
    "sel": ".modal__head",
    "found": true,
    "rect": {
     "w": 958,
-    "h": 92.5
+    "h": 61
    },
    "css": {
     "display": "flex",
@@ -665,7 +626,7 @@
     "border-bottom-color": "rgb(221, 227, 234)",
     "border-bottom-width": "1px"
    },
-   "text": "Сопоставить вручную · потребность 1104Выберите одного или нескольких сотрудников"
+   "text": "Сопоставить вручную · потребность 1104"
   },
   "modal_h2": {
    "sel": ".modal__head h2",
@@ -684,17 +645,7 @@
   },
   "modal_meta": {
    "sel": ".modal__meta",
-   "found": true,
-   "rect": {
-    "w": 874,
-    "h": 30.2
-   },
-   "css": {
-    "margin-top": "6px",
-    "font-size": "13px",
-    "color": "rgb(30, 41, 59)"
-   },
-   "text": "Выберите одного или нескольких сотрудников. Выбор не зависит от статуса в Jira —"
+   "found": false
   },
   "modal_x": {
    "sel": ".modal__x",
@@ -1191,7 +1142,7 @@
     "white-space": "normal",
     "margin": "0px"
    },
-   "text": "Выборочный прогон: расчёт запущен 28.12.2026, 13:16."
+   "text": "Выборочный прогон: расчёт запущен 28.12.2026, 14:02."
   },
   "ctl_dd": {
    "sel": ".candidates-block .dd-btn",
@@ -1544,7 +1495,7 @@
     "gap": "12px",
     "margin": "8px 0px 2px"
    },
-   "text": "Кандидаты на ANALYTICS-1104Общий 7Вручную 228.12.2026, 13:16, fake-qwen. Оценено"
+   "text": "Кандидаты на ANALYTICS-1104Общий 7Вручную 228.12.2026, 14:02, fake-qwen. Оценено"
   },
   "block_title": {
    "sel": ".candidates-block__head .hint-label strong",
@@ -1654,7 +1605,7 @@
     "white-space": "normal",
     "margin": "0px"
    },
-   "text": "28.12.2026, 13:16, fake-qwen. Оценено 2 из 2. Результат устарел!"
+   "text": "28.12.2026, 14:02, fake-qwen. Оценено 2 из 2. Результат устарел!"
   },
   "ctl_dd": {
    "sel": ".candidates-block .dd-btn",
@@ -1984,7 +1935,7 @@
     "gap": "12px",
     "margin": "8px 0px 2px"
    },
-   "text": "Кандидаты на ANALYTICS-1104Общий 7Вручную 228.12.2026, 13:14, fake-qwen. Оценено"
+   "text": "Кандидаты на ANALYTICS-1104Общий 7Вручную 228.12.2026, 14:00, fake-qwen. Оценено"
   },
   "block_title": {
    "sel": ".candidates-block__head .hint-label strong",
@@ -2095,7 +2046,7 @@
     "white-space": "normal",
     "margin": "0px"
    },
-   "text": "28.12.2026, 13:14, fake-qwen. Оценено 7 из 7. Результат устарел!"
+   "text": "28.12.2026, 14:00, fake-qwen. Оценено 7 из 7. Результат устарел!"
   },
   "ctl_dd": {
    "sel": ".candidates-block .dd-btn",
@@ -2635,7 +2586,7 @@
     "color": "rgb(90, 106, 127)",
     "font-size": "13px"
    },
-   "text": "Общий прогон не затронут: 7 канд. от 28.12.2026, 13:16 доступны на переключателе"
+   "text": "Общий прогон не затронут: 7 канд. от 28.12.2026, 14:02 доступны на переключателе"
   },
   "runstatus_acts": {
    "sel": ".runstatus .acts",
@@ -2916,7 +2867,7 @@
     "flex-direction": "column",
     "overflow": "hidden"
    },
-   "text": "Сопоставить вручную · потребность 1104Выберите одного или нескольких сотрудников"
+   "text": "Сопоставить вручную · потребность 1104Все 21Выход новичка 2Программа обучения 2В"
   },
   "modal_backdrop": {
    "sel": ".modal-backdrop",
@@ -2932,14 +2883,14 @@
     "justify-content": "center",
     "z-index": "10"
    },
-   "text": "Сопоставить вручную · потребность 1104Выберите одного или нескольких сотрудников"
+   "text": "Сопоставить вручную · потребность 1104Все 21Выход новичка 2Программа обучения 2В"
   },
   "modal_head": {
    "sel": ".modal__head",
    "found": true,
    "rect": {
     "w": 958,
-    "h": 92.5
+    "h": 61
    },
    "css": {
     "display": "flex",
@@ -2953,7 +2904,7 @@
     "border-bottom-color": "rgb(50, 63, 75)",
     "border-bottom-width": "1px"
    },
-   "text": "Сопоставить вручную · потребность 1104Выберите одного или нескольких сотрудников"
+   "text": "Сопоставить вручную · потребность 1104"
   },
   "modal_h2": {
    "sel": ".modal__head h2",
@@ -2972,17 +2923,7 @@
   },
   "modal_meta": {
    "sel": ".modal__meta",
-   "found": true,
-   "rect": {
-    "w": 874,
-    "h": 30.2
-   },
-   "css": {
-    "margin-top": "6px",
-    "font-size": "13px",
-    "color": "rgb(228, 231, 235)"
-   },
-   "text": "Выберите одного или нескольких сотрудников. Выбор не зависит от статуса в Jira —"
+   "found": false
   },
   "modal_x": {
    "sel": ".modal__x",
@@ -3007,7 +2948,7 @@
    "found": true,
    "rect": {
     "w": 958,
-    "h": 814.5
+    "h": 846
    },
    "css": {
     "padding": "16px 24px",
@@ -3140,7 +3081,7 @@
    "found": true,
    "rect": {
     "w": 910,
-    "h": 1139.6
+    "h": 1086.6
    },
    "css": {
     "border-color": "rgb(50, 63, 75)",
@@ -3148,17 +3089,17 @@
     "background-color": "rgb(27, 34, 43)",
     "overflow": "hidden"
    },
-   "text": "Белова Екатерина ОлеговнаОжидает подключенияРО: не указанНет Основного CV — оцен"
+   "text": "Белова Екатерина ОлеговнаОжидает подключениянет CVГромов Артём ВикторовичСкоро о"
   },
   "pick_row": {
    "sel": ".pick-row",
    "found": true,
    "rect": {
     "w": 908,
-    "h": 53.8
+    "h": 50
    },
    "css": {
-    "grid-template-columns": "13px 301.25px 170px 231.75px 120px",
+    "grid-template-columns": "13px 546.031px 168.969px 120px",
     "gap": "12px",
     "align-items": "center",
     "padding": "8px 12px",
@@ -3167,31 +3108,31 @@
     "border-top-color": "rgb(228, 231, 235)",
     "cursor": "default"
    },
-   "text": "Белова Екатерина ОлеговнаОжидает подключенияРО: не указанНет Основного CV — оцен"
+   "text": "Белова Екатерина ОлеговнаОжидает подключениянет CV"
   },
   "pick_row_first": {
    "sel": ".pick-row:first-child",
    "found": true,
    "rect": {
     "w": 908,
-    "h": 53.8
+    "h": 50
    },
    "css": {
     "border-top-width": "0px"
    },
-   "text": "Белова Екатерина ОлеговнаОжидает подключенияРО: не указанНет Основного CV — оцен"
+   "text": "Белова Екатерина ОлеговнаОжидает подключениянет CV"
   },
   "pick_row_off": {
    "sel": ".pick-row.off",
    "found": true,
    "rect": {
     "w": 908,
-    "h": 53.8
+    "h": 50
    },
    "css": {
     "cursor": "default"
    },
-   "text": "Белова Екатерина ОлеговнаОжидает подключенияРО: не указанНет Основного CV — оцен"
+   "text": "Белова Екатерина ОлеговнаОжидает подключениянет CV"
   },
   "pick_row_off_name": {
    "sel": ".pick-row.off .pick-name",
@@ -3224,7 +3165,7 @@
    "sel": ".pick-role",
    "found": true,
    "rect": {
-    "w": 301.3,
+    "w": 614.9,
     "h": 17.5
    },
    "css": {
@@ -3255,57 +3196,28 @@
   },
   "pick_ro": {
    "sel": ".pick-ro",
-   "found": true,
-   "rect": {
-    "w": 231.8,
-    "h": 17.5
-   },
-   "css": {
-    "color": "rgb(154, 165, 177)",
-    "font-size": "13px"
-   },
-   "text": "РО: не указан"
+   "found": false
   },
   "pick_cv": {
    "sel": ".pick-cv",
-   "found": true,
-   "rect": {
-    "w": 110.5,
-    "h": 17
-   },
-   "css": {
-    "color": "rgb(154, 165, 177)",
-    "font-size": "13px"
-   },
-   "text": "Основное CV: есть"
+   "found": false
   },
   "pick_nocv": {
    "sel": ".pick-nocv",
    "found": true,
    "rect": {
-    "w": 117,
-    "h": 34.9
+    "w": 36.3,
+    "h": 16
    },
    "css": {
     "color": "rgb(245, 176, 65)",
     "font-size": "12px"
    },
-   "text": "Нет Основного CV — оценка невозможна"
+   "text": "нет CV"
   },
   "pick_note": {
    "sel": ".pick-note",
-   "found": true,
-   "rect": {
-    "w": 910,
-    "h": 35.1
-   },
-   "css": {
-    "color": "rgb(154, 165, 177)",
-    "font-size": "13px",
-    "margin": "8px 0px 0px",
-    "line-height": "17.55px"
-   },
-   "text": "Оценка идёт по Основному CV и тексту потребности, как в обычном сопоставлении (F"
+   "found": false
   },
   "modal_foot": {
    "sel": ".modal__foot",
@@ -3403,7 +3315,7 @@
    "found": true,
    "rect": {
     "w": 960,
-    "h": 497.3
+    "h": 465.8
    },
    "css": {
     "width": "960px",
@@ -3418,7 +3330,7 @@
     "flex-direction": "column",
     "overflow": "hidden"
    },
-   "text": "Сопоставить вручную · потребность 1104Выберите одного или нескольких сотрудников"
+   "text": "Сопоставить вручную · потребность 1104Все 21Выход новичка 2Программа обучения 2В"
   },
   "modal_backdrop": {
    "sel": ".modal-backdrop",
@@ -3434,14 +3346,14 @@
     "justify-content": "center",
     "z-index": "10"
    },
-   "text": "Сопоставить вручную · потребность 1104Выберите одного или нескольких сотрудников"
+   "text": "Сопоставить вручную · потребность 1104Все 21Выход новичка 2Программа обучения 2В"
   },
   "modal_head": {
    "sel": ".modal__head",
    "found": true,
    "rect": {
     "w": 958,
-    "h": 92.5
+    "h": 61
    },
    "css": {
     "display": "flex",
@@ -3455,7 +3367,7 @@
     "border-bottom-color": "rgb(50, 63, 75)",
     "border-bottom-width": "1px"
    },
-   "text": "Сопоставить вручную · потребность 1104Выберите одного или нескольких сотрудников"
+   "text": "Сопоставить вручную · потребность 1104"
   },
   "modal_h2": {
    "sel": ".modal__head h2",
@@ -3474,17 +3386,7 @@
   },
   "modal_meta": {
    "sel": ".modal__meta",
-   "found": true,
-   "rect": {
-    "w": 874,
-    "h": 30.2
-   },
-   "css": {
-    "margin-top": "6px",
-    "font-size": "13px",
-    "color": "rgb(228, 231, 235)"
-   },
-   "text": "Выберите одного или нескольких сотрудников. Выбор не зависит от статуса в Jira —"
+   "found": false
   },
   "modal_x": {
    "sel": ".modal__x",
@@ -3981,7 +3883,7 @@
     "white-space": "normal",
     "margin": "0px"
    },
-   "text": "Выборочный прогон: расчёт запущен 28.12.2026, 13:16."
+   "text": "Выборочный прогон: расчёт запущен 28.12.2026, 14:02."
   },
   "ctl_dd": {
    "sel": ".candidates-block .dd-btn",
@@ -4334,7 +4236,7 @@
     "gap": "12px",
     "margin": "8px 0px 2px"
    },
-   "text": "Кандидаты на ANALYTICS-1104Общий 7Вручную 228.12.2026, 13:16, fake-qwen. Оценено"
+   "text": "Кандидаты на ANALYTICS-1104Общий 7Вручную 228.12.2026, 14:02, fake-qwen. Оценено"
   },
   "block_title": {
    "sel": ".candidates-block__head .hint-label strong",
@@ -4444,7 +4346,7 @@
     "white-space": "normal",
     "margin": "0px"
    },
-   "text": "28.12.2026, 13:16, fake-qwen. Оценено 2 из 2. Результат устарел!"
+   "text": "28.12.2026, 14:02, fake-qwen. Оценено 2 из 2. Результат устарел!"
   },
   "ctl_dd": {
    "sel": ".candidates-block .dd-btn",
@@ -4774,7 +4676,7 @@
     "gap": "12px",
     "margin": "8px 0px 2px"
    },
-   "text": "Кандидаты на ANALYTICS-1104Общий 7Вручную 228.12.2026, 13:16, fake-qwen. Оценено"
+   "text": "Кандидаты на ANALYTICS-1104Общий 7Вручную 228.12.2026, 14:02, fake-qwen. Оценено"
   },
   "block_title": {
    "sel": ".candidates-block__head .hint-label strong",
@@ -4885,7 +4787,7 @@
     "white-space": "normal",
     "margin": "0px"
    },
-   "text": "28.12.2026, 13:16, fake-qwen. Оценено 7 из 7. Результат устарел!"
+   "text": "28.12.2026, 14:02, fake-qwen. Оценено 7 из 7. Результат устарел!"
   },
   "ctl_dd": {
    "sel": ".candidates-block .dd-btn",
@@ -5425,7 +5327,7 @@
     "color": "rgb(154, 165, 177)",
     "font-size": "13px"
    },
-   "text": "Общий прогон не затронут: 7 канд. от 28.12.2026, 13:16 доступны на переключателе"
+   "text": "Общий прогон не затронут: 7 канд. от 28.12.2026, 14:02 доступны на переключателе"
   },
   "runstatus_acts": {
    "sel": ".runstatus .acts",

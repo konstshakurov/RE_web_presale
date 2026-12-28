@@ -582,7 +582,7 @@ a { color: var(--n-blue); text-underline-offset: 2px; }
 .pick-tools .filter--multi .filter__item:not([aria-pressed="true"]) { background: var(--chip-bg); border: 1px solid var(--chip-border); } /* цвета неотмеченных; активный сохраняет KON-134: --n-tint-strong + --n-blue (Pre.QA-18 замечание 3) */
 .pick-tools .filter--multi .filter__item:not([aria-pressed="true"]):hover { border-color: var(--n-blue); background: var(--chip-bg); }
 .pick-list { border: 1px solid var(--border); border-radius: 8px; background: var(--panel); overflow: hidden; }
-.modal .pick-row { display: grid; grid-template-columns: auto minmax(210px, 1.3fr) 170px minmax(150px, 1fr) 120px; gap: 12px; align-items: center; padding: 8px 12px; border-top: 1px solid var(--border); font-size: 14px; line-height: 1.35; cursor: pointer; }
+.modal .pick-row { display: grid; grid-template-columns: auto minmax(210px, 1.3fr) auto 120px; gap: 12px; align-items: center; padding: 8px 12px; border-top: 1px solid var(--border); font-size: 14px; line-height: 1.35; cursor: pointer; } /* 4 колонки: чекбокс, ФИО, статус (по содержимому - длинная пилюля не перекрывает соседей), CV; столбец «РО» убран решением владельца 28.12.2026 */
 .modal .pick-row:first-child { border-top: 0; }
 .modal .pick-row .status { padding: 5px 10px; } /* пилюля статуса в строке модалки - 5px 10px, как в эталоне Pre.UX-26 (Pre.QA-18 замечание 4) */
 .modal .pick-row:hover { background: var(--row-hover); }
@@ -590,19 +590,16 @@ a { color: var(--n-blue); text-underline-offset: 2px; }
 .modal .pick-row input[type="checkbox"] { margin: 0; }
 .pick-name { font-weight: 600; }
 .pick-role { display: block; color: var(--muted); font-size: 13px; }
-.pick-ro { color: var(--muted); font-size: 13px; }
-.pick-cv { color: var(--muted); font-size: 13px; }
 /* Строка без Основного CV: приглушена, чекбокс недоступен - недопустимость передаётся текстом (FR-027) */
 .modal .pick-row.off { cursor: default; }
 .modal .pick-row.off:hover { background: none; }
-.modal .pick-row.off .pick-name, .modal .pick-row.off .pick-role, .modal .pick-row.off .pick-ro,
-.modal .pick-row.off .pick-cv, .modal .pick-row.off .status { opacity: 0.55; }
+.modal .pick-row.off .pick-name, .modal .pick-row.off .pick-role,
+.modal .pick-row.off .status { opacity: 0.55; } /* строка без CV приглушена (FR-027); «нет CV» остаётся заметным - warn */
 .pick-nocv { color: var(--warn); font-size: 12px; }
 /* Пустой поиск (picker_empty) */
 .pick-empty { border: 1px dashed var(--border); border-radius: 8px; padding: 24px 20px; text-align: center; }
 .pick-empty p { margin: 4px 0; font-size: 14px; line-height: 1.35; }
 .pick-empty__acts { margin-top: 10px; }
-.pick-note { color: var(--muted); font-size: 13px; margin: 8px 0 0; line-height: 1.35; }
 .pick-chosen { color: var(--muted); font-size: 13px; }
 .pick-chosen b { color: var(--text); font-weight: 600; }
 /* Карточка кандидата в блоке потребности (KON-166 раунды 6–8): белая карточка на фоне блока,

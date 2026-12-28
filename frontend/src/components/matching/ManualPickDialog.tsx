@@ -19,11 +19,6 @@ interface Props {
   onSubmit: (keys: string[]) => void; // запуск выборочного прогона (ошибки запуска показывает блок «Кандидаты»)
 }
 
-// Канон текстов - design/[BF-14] Pre.UX-26, «Тексты интерфейса».
-const NOTE =
-  "Оценка идёт по Основному CV и тексту потребности, как в обычном сопоставлении (FR-005). " +
-  "Сотрудники без Основного CV выбрать нельзя; уволенные сотрудники в списке не отображаются (CR-030).";
-
 // Поиск (ФИО, роль или РО) вместе с чипами статусов (чипы между собой ИЛИ, пусто - «Все»).
 function visibleRows(rows: PickerEmployee[], q: string, statuses: string[]): PickerEmployee[] {
   const query = q.trim().toLowerCase();
@@ -90,7 +85,7 @@ export default function ManualPickDialog({ needKey, onClose, onSubmit }: Props) 
       title={`Сопоставить вручную · потребность ${shortKey(needKey)}`}
       wide
       onClose={onClose}
-      meta="Выберите одного или нескольких сотрудников. Выбор не зависит от статуса в Jira — можно проверить любого; уволенные сотрудники в списке не отображаются (CR-030)."
+      meta={undefined} /* тексты объяснений удалены решением владельца 28.12.2026 */
       footer={
         <>
           <span className="pick-chosen">
@@ -170,19 +165,17 @@ export default function ManualPickDialog({ needKey, onClose, onSubmit }: Props) 
                       <span>
                         <span className={statusClass(r.status)}>{r.status}</span>
                       </span>
-                      <span className="pick-ro">РО: {r.dept_head || "не указан"}</span>
+                      {/* столбец «РО» убран решением владельца 28.12.2026 (перекрывал статусы);
+                          статус-пилюля и признак CV делят строку без РО */}
                       <span>
-                        {r.has_main_cv ? (
-                          <span className="pick-cv">Основное CV: есть</span>
-                        ) : (
-                          <span className="pick-nocv">Нет Основного CV — оценка невозможна</span>
+                        {r.has_main_cv ? null : (
+                          <span className="pick-nocv">нет CV</span>
                         )}
                       </span>
                     </label>
                   );
                 })}
               </div>
-              <p className="pick-note">{NOTE}</p>
             </>
           )}
         </>

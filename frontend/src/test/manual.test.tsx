@@ -195,14 +195,19 @@ describe("BF-14 «Вручную»: кебаб и модалка выбора", 
 
     await userEvent.click(within(menu).getByRole("menuitem", { name: "Вручную" }));
     expect(await screen.findByRole("heading", { name: "Сопоставить вручную · потребность 1" })).toBeInTheDocument();
-    // строки сотрудников: ФИО, статус, РО, CV; «Внешн. бэнч» присутствует
+    // строки сотрудников: ФИО, статус, CV; «Внешн. бэнч» присутствует
     expect(await screen.findByText("Бэнч Бэнчов")).toBeInTheDocument();
     // уволенных нет ни в списке, ни среди чипов
     expect(screen.queryByText("Уволен")).toBeNull();
     const chips = screen.getByRole("navigation", { name: "Статусы сотрудников (можно выбрать несколько)" });
     expect(within(chips).queryByRole("button", { name: /Уволен/ })).toBeNull();
-    // без Основного CV: чекбокс недоступен, причина текстом
-    expect(screen.getByText("Нет Основного CV — оценка невозможна")).toBeInTheDocument();
+    // без Основного CV: чекбокс недоступен, причина текстом «нет CV» (решение владельца 28.12.2026)
+    expect(screen.getByText("нет CV")).toBeInTheDocument();
+    expect(screen.queryByText("Основное CV: есть")).toBeNull();
+    // тексты объяснений удалены решением владельца
+    expect(screen.queryByText(/Выберите одного или нескольких сотрудников/)).toBeNull();
+    expect(screen.queryByText(/Оценка идёт по Основному CV/)).toBeNull();
+    expect(screen.queryByText(/РО:/)).toBeNull();
     expect(screen.getByRole("checkbox", { name: "Без Цвэ Тэст" })).toBeDisabled();
     expect(screen.getByRole("checkbox", { name: "Тестов Тест" })).toBeEnabled();
   });

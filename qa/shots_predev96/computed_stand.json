@@ -110,8 +110,8 @@
    "sel": ".modal--wide",
    "found": true,
    "rect": {
-    "w": 962,
-    "h": 970
+    "w": 960,
+    "h": 968
    },
    "css": {
     "width": "960px",
@@ -148,8 +148,8 @@
    "sel": ".modal__head",
    "found": true,
    "rect": {
-    "w": 960,
-    "h": 97.5
+    "w": 958,
+    "h": 92.5
    },
    "css": {
     "display": "flex",
@@ -169,7 +169,7 @@
    "sel": ".modal__head h2",
    "found": true,
    "rect": {
-    "w": 876,
+    "w": 874,
     "h": 23.4
    },
    "css": {
@@ -184,8 +184,8 @@
    "sel": ".modal__meta",
    "found": true,
    "rect": {
-    "w": 876,
-    "h": 35.1
+    "w": 874,
+    "h": 30.2
    },
    "css": {
     "margin-top": "6px",
@@ -199,16 +199,16 @@
    "found": true,
    "rect": {
     "w": 32,
-    "h": 34
+    "h": 32
    },
    "css": {
     "width": "32px",
-    "height": "34px",
-    "padding": "0px 14px",
+    "height": "32px",
+    "padding": "0px",
     "margin": "-4px -8px 0px 0px",
-    "background": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
-    "border": "1px solid rgb(221, 227, 234)",
-    "color": "rgb(30, 41, 59)"
+    "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+    "border": "0px none rgb(90, 106, 127)",
+    "color": "rgb(90, 106, 127)"
    },
    "text": ""
   },
@@ -216,8 +216,8 @@
    "sel": ".modal__body",
    "found": true,
    "rect": {
-    "w": 960,
-    "h": 811.5
+    "w": 958,
+    "h": 814.5
    },
    "css": {
     "padding": "16px 24px",
@@ -230,7 +230,7 @@
    "sel": ".pick-tools",
    "found": true,
    "rect": {
-    "w": 912,
+    "w": 910,
     "h": 162
    },
    "css": {
@@ -253,7 +253,7 @@
     "h": 34
    },
    "css": {
-    "min-width": "0px",
+    "min-width": "260px",
     "flex-grow": "1",
     "flex-basis": "260px",
     "max-width": "420px",
@@ -270,8 +270,8 @@
    },
    "css": {
     "height": "34px",
-    "font-size": "13px",
-    "padding": "0px 32px",
+    "font-size": "14px",
+    "padding": "0px 10px 0px 32px",
     "background-color": "rgb(255, 255, 255)",
     "border-color": "rgb(221, 227, 234)",
     "border-radius": "8px",
@@ -283,7 +283,7 @@
    "sel": ".pick-tools .filter",
    "found": true,
    "rect": {
-    "w": 912,
+    "w": 910,
     "h": 118
    },
    "css": {
@@ -304,12 +304,12 @@
    "css": {
     "font-size": "14px",
     "font-weight": "450",
-    "line-height": "18.9px",
-    "color": "rgb(30, 41, 59)",
-    "white-space": "normal",
-    "padding": "0px 14px",
-    "border-radius": "8px",
-    "background-color": "rgb(255, 255, 255)",
+    "line-height": "16.24px",
+    "color": "rgb(26, 102, 217)",
+    "white-space": "nowrap",
+    "padding": "6px 14px",
+    "border-radius": "999px",
+    "background-color": "rgb(247, 249, 254)",
     "border-color": "rgb(221, 227, 234)",
     "border": "1px solid rgb(221, 227, 234)"
    },
@@ -323,11 +323,11 @@
     "h": 34
    },
    "css": {
-    "background-color": "rgb(255, 255, 255)",
+    "background-color": "rgb(247, 249, 254)",
     "border-color": "rgb(221, 227, 234)",
-    "color": "rgb(30, 41, 59)",
-    "padding": "0px 14px",
-    "border-radius": "8px"
+    "color": "rgb(26, 102, 217)",
+    "padding": "6px 14px",
+    "border-radius": "999px"
    },
    "text": "Все 21"
   },
@@ -336,7 +336,7 @@
    "found": true,
    "rect": {
     "w": 15.1,
-    "h": 18.9
+    "h": 16.2
    },
    "css": {
     "opacity": "0.6",
@@ -349,8 +349,8 @@
    "sel": ".pick-list",
    "found": true,
    "rect": {
-    "w": 912,
-    "h": 3281.9
+    "w": 910,
+    "h": 1139.6
    },
    "css": {
     "border-color": "rgb(221, 227, 234)",
@@ -364,12 +364,12 @@
    "sel": ".pick-row",
    "found": true,
    "rect": {
-    "w": 910,
-    "h": 150.2
+    "w": 908,
+    "h": 53.8
    },
    "css": {
-    "grid-template-columns": "auto minmax(210px, 1.3fr) 170px minmax(150px, 1fr) 120px",
-    "gap": "4px",
+    "grid-template-columns": "13px 301.25px 170px 231.75px 120px",
+    "gap": "12px",
     "align-items": "center",
     "padding": "8px 12px",
     "font-size": "14px",
@@ -383,8 +383,8 @@
    "sel": ".pick-row:first-child",
    "found": true,
    "rect": {
-    "w": 910,
-    "h": 150.2
+    "w": 908,
+    "h": 53.8
    },
    "css": {
     "border-top-width": "0px"
@@ -395,8 +395,8 @@
    "sel": ".pick-row.off",
    "found": true,
    "rect": {
-    "w": 910,
-    "h": 150.2
+    "w": 908,
+    "h": 53.8
    },
    "css": {
     "cursor": "default"
@@ -434,7 +434,7 @@
    "sel": ".pick-role",
    "found": true,
    "rect": {
-    "w": 111.9,
+    "w": 301.3,
     "h": 17.5
    },
    "css": {
@@ -449,7 +449,7 @@
    "found": true,
    "rect": {
     "w": 169,
-    "h": 28.9
+    "h": 24.9
    },
    "css": {
     "font-size": "14px",
@@ -457,7 +457,7 @@
     "line-height": "18.9px",
     "color": "rgb(118, 74, 0)",
     "white-space": "nowrap",
-    "padding": "5px 10px",
+    "padding": "3px 10px",
     "border-radius": "999px",
     "background-color": "rgb(253, 239, 207)"
    },
@@ -467,7 +467,7 @@
    "sel": ".pick-ro",
    "found": true,
    "rect": {
-    "w": 80.6,
+    "w": 231.8,
     "h": 17.5
    },
    "css": {
@@ -493,8 +493,8 @@
    "sel": ".pick-nocv",
    "found": true,
    "rect": {
-    "w": 232.4,
-    "h": 16
+    "w": 117,
+    "h": 34.9
    },
    "css": {
     "color": "rgb(143, 92, 16)",
@@ -506,7 +506,7 @@
    "sel": ".pick-note",
    "found": true,
    "rect": {
-    "w": 912,
+    "w": 910,
     "h": 35.1
    },
    "css": {
@@ -521,7 +521,7 @@
    "sel": ".modal__foot",
    "found": true,
    "rect": {
-    "w": 960,
+    "w": 958,
     "h": 59
    },
    "css": {
@@ -543,7 +543,7 @@
    "found": true,
    "rect": {
     "w": 67.2,
-    "h": 17.5
+    "h": 15.1
    },
    "css": {
     "color": "rgb(90, 106, 127)",
@@ -568,13 +568,13 @@
    "sel": ".modal__foot button:not(.primary)",
    "found": true,
    "rect": {
-    "w": 75.2,
+    "w": 78.7,
     "h": 34
    },
    "css": {
-    "font-size": "13px",
+    "font-size": "14px",
     "font-weight": "450",
-    "line-height": "17.55px",
+    "line-height": "16.24px",
     "color": "rgb(30, 41, 59)",
     "white-space": "normal",
     "height": "34px",
@@ -595,6 +595,465 @@
    "css": {
     "font-size": "14px",
     "font-weight": "450",
+    "line-height": "16.24px",
+    "color": "rgb(255, 255, 255)",
+    "white-space": "normal",
+    "height": "34px",
+    "padding": "0px 14px",
+    "background-color": "rgb(36, 112, 200)",
+    "border-color": "rgb(36, 112, 200)",
+    "opacity": "0.5"
+   },
+   "text": "Сопоставить выбранных"
+  }
+ },
+ "picker_empty_light": {
+  "modal": {
+   "sel": ".modal--wide",
+   "found": true,
+   "rect": {
+    "w": 960,
+    "h": 497.3
+   },
+   "css": {
+    "width": "960px",
+    "max-width": "none",
+    "max-height": "calc(100% - 32px)",
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "border-radius": "12px",
+    "box-shadow": "rgba(16, 24, 40, 0.16) 0px 10px 30px 0px",
+    "padding": "0px",
+    "display": "flex",
+    "flex-direction": "column",
+    "overflow": "hidden"
+   },
+   "text": "Сопоставить вручную · потребность 1104Выберите одного или нескольких сотрудников"
+  },
+  "modal_backdrop": {
+   "sel": ".modal-backdrop",
+   "found": true,
+   "rect": {
+    "w": 1280,
+    "h": 1000
+   },
+   "css": {
+    "background-color": "rgba(0, 0, 0, 0.6)",
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "center",
+    "z-index": "10"
+   },
+   "text": "Сопоставить вручную · потребность 1104Выберите одного или нескольких сотрудников"
+  },
+  "modal_head": {
+   "sel": ".modal__head",
+   "found": true,
+   "rect": {
+    "w": 958,
+    "h": 92.5
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "flow-start",
+    "justify-content": "normal",
+    "gap": "12px",
+    "grid-template-columns": "none",
+    "flex-wrap": "nowrap",
+    "margin-top": "0px",
+    "padding": "16px 24px",
+    "border-bottom-color": "rgb(221, 227, 234)",
+    "border-bottom-width": "1px"
+   },
+   "text": "Сопоставить вручную · потребность 1104Выберите одного или нескольких сотрудников"
+  },
+  "modal_h2": {
+   "sel": ".modal__head h2",
+   "found": true,
+   "rect": {
+    "w": 874,
+    "h": 23.4
+   },
+   "css": {
+    "font-size": "18px",
+    "line-height": "23.4px",
+    "margin": "0px",
+    "font-weight": "700"
+   },
+   "text": "Сопоставить вручную · потребность 1104"
+  },
+  "modal_meta": {
+   "sel": ".modal__meta",
+   "found": true,
+   "rect": {
+    "w": 874,
+    "h": 30.2
+   },
+   "css": {
+    "margin-top": "6px",
+    "font-size": "13px",
+    "color": "rgb(30, 41, 59)"
+   },
+   "text": "Выберите одного или нескольких сотрудников. Выбор не зависит от статуса в Jira —"
+  },
+  "modal_x": {
+   "sel": ".modal__x",
+   "found": true,
+   "rect": {
+    "w": 32,
+    "h": 32
+   },
+   "css": {
+    "width": "32px",
+    "height": "32px",
+    "padding": "0px",
+    "margin": "-4px -8px 0px 0px",
+    "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+    "border": "0px none rgb(90, 106, 127)",
+    "color": "rgb(90, 106, 127)"
+   },
+   "text": ""
+  },
+  "modal_body": {
+   "sel": ".modal__body",
+   "found": true,
+   "rect": {
+    "w": 958,
+    "h": 343.8
+   },
+   "css": {
+    "padding": "16px 24px",
+    "overflow-y": "auto",
+    "overscroll-behavior": "contain"
+   },
+   "text": "Все 21Выход новичка 2Программа обучения 2Внутренний проект 2Свободен 4Коммерческ"
+  },
+  "pick_tools": {
+   "sel": ".pick-tools",
+   "found": true,
+   "rect": {
+    "w": 910,
+    "h": 162
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "normal",
+    "gap": "10px",
+    "grid-template-columns": "none",
+    "flex-wrap": "wrap",
+    "margin-top": "0px",
+    "margin": "0px 0px 12px"
+   },
+   "text": "Все 21Выход новичка 2Программа обучения 2Внутренний проект 2Свободен 4Коммерческ"
+  },
+  "pick_search": {
+   "sel": ".pick-search",
+   "found": true,
+   "rect": {
+    "w": 420,
+    "h": 34
+   },
+   "css": {
+    "min-width": "260px",
+    "flex-grow": "1",
+    "flex-basis": "260px",
+    "max-width": "420px",
+    "position": "relative"
+   },
+   "text": ""
+  },
+  "pick_input": {
+   "sel": ".pick-search input",
+   "found": true,
+   "rect": {
+    "w": 420,
+    "h": 34
+   },
+   "css": {
+    "height": "34px",
+    "font-size": "14px",
+    "padding": "0px 10px 0px 32px",
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "border-radius": "8px",
+    "color": "rgb(30, 41, 59)"
+   },
+   "text": ""
+  },
+  "chip_nav": {
+   "sel": ".pick-tools .filter",
+   "found": true,
+   "rect": {
+    "w": 910,
+    "h": 118
+   },
+   "css": {
+    "display": "flex",
+    "flex-wrap": "wrap",
+    "gap": "8px",
+    "margin": "0px"
+   },
+   "text": "Все 21Выход новичка 2Программа обучения 2Внутренний проект 2Свободен 4Коммерческ"
+  },
+  "chip_all": {
+   "sel": ".pick-tools .filter__item:first-child",
+   "found": true,
+   "rect": {
+    "w": 87.3,
+    "h": 34
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "16.24px",
+    "color": "rgb(26, 102, 217)",
+    "white-space": "nowrap",
+    "padding": "6px 14px",
+    "border-radius": "999px",
+    "background-color": "rgb(247, 249, 254)",
+    "border-color": "rgb(221, 227, 234)",
+    "border": "1px solid rgb(221, 227, 234)"
+   },
+   "text": "Все 21"
+  },
+  "chip_on": {
+   "sel": ".pick-tools .filter__item[aria-pressed=\"true\"]",
+   "found": true,
+   "rect": {
+    "w": 87.3,
+    "h": 34
+   },
+   "css": {
+    "background-color": "rgb(247, 249, 254)",
+    "border-color": "rgb(221, 227, 234)",
+    "color": "rgb(26, 102, 217)",
+    "padding": "6px 14px",
+    "border-radius": "999px"
+   },
+   "text": "Все 21"
+  },
+  "chip_cnt": {
+   "sel": ".pick-tools .filter__count",
+   "found": true,
+   "rect": {
+    "w": 15.1,
+    "h": 16.2
+   },
+   "css": {
+    "opacity": "0.6",
+    "margin-left": "6px",
+    "font-weight": "400"
+   },
+   "text": "21"
+  },
+  "pick_list": {
+   "sel": ".pick-list",
+   "found": false
+  },
+  "pick_row": {
+   "sel": ".pick-row",
+   "found": false
+  },
+  "pick_row_first": {
+   "sel": ".pick-row:first-child",
+   "found": false
+  },
+  "pick_row_off": {
+   "sel": ".pick-row.off",
+   "found": false
+  },
+  "pick_row_off_name": {
+   "sel": ".pick-row.off .pick-name",
+   "found": false
+  },
+  "pick_name": {
+   "sel": ".pick-name",
+   "found": false
+  },
+  "pick_role": {
+   "sel": ".pick-role",
+   "found": false
+  },
+  "pick_status": {
+   "sel": ".pick-row .status",
+   "found": false
+  },
+  "pick_ro": {
+   "sel": ".pick-ro",
+   "found": false
+  },
+  "pick_cv": {
+   "sel": ".pick-cv",
+   "found": false
+  },
+  "pick_nocv": {
+   "sel": ".pick-nocv",
+   "found": false
+  },
+  "pick_note": {
+   "sel": ".pick-note",
+   "found": false
+  },
+  "modal_foot": {
+   "sel": ".modal__foot",
+   "found": true,
+   "rect": {
+    "w": 958,
+    "h": 59
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "space-between",
+    "gap": "8px",
+    "grid-template-columns": "none",
+    "flex-wrap": "nowrap",
+    "margin-top": "0px",
+    "padding": "12px 24px",
+    "border-top-color": "rgb(221, 227, 234)",
+    "background-color": "rgb(255, 255, 255)"
+   },
+   "text": "Выбрано: 0ОтменаСопоставить выбранных"
+  },
+  "pick_chosen": {
+   "sel": ".pick-chosen",
+   "found": true,
+   "rect": {
+    "w": 67.2,
+    "h": 15.1
+   },
+   "css": {
+    "color": "rgb(90, 106, 127)",
+    "font-size": "13px"
+   },
+   "text": "Выбрано: 0"
+  },
+  "pick_chosen_b": {
+   "sel": ".pick-chosen b",
+   "found": true,
+   "rect": {
+    "w": 7.2,
+    "h": 17
+   },
+   "css": {
+    "color": "rgb(30, 41, 59)",
+    "font-weight": "600"
+   },
+   "text": "0"
+  },
+  "pick_cancel": {
+   "sel": ".modal__foot button:not(.primary)",
+   "found": true,
+   "rect": {
+    "w": 78.7,
+    "h": 34
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "16.24px",
+    "color": "rgb(30, 41, 59)",
+    "white-space": "normal",
+    "height": "34px",
+    "padding": "0px 14px",
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "border-radius": "8px"
+   },
+   "text": "Отмена"
+  },
+  "pick_submit": {
+   "sel": ".modal__foot button.primary",
+   "found": true,
+   "rect": {
+    "w": 188,
+    "h": 34
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "16.24px",
+    "color": "rgb(255, 255, 255)",
+    "white-space": "normal",
+    "height": "34px",
+    "padding": "0px 14px",
+    "background-color": "rgb(36, 112, 200)",
+    "border-color": "rgb(36, 112, 200)",
+    "opacity": "0.5"
+   },
+   "text": "Сопоставить выбранных"
+  },
+  "pick_empty": {
+   "sel": ".pick-empty",
+   "found": true,
+   "rect": {
+    "w": 910,
+    "h": 137.8
+   },
+   "css": {
+    "background-color": "rgba(0, 0, 0, 0)",
+    "border-color": "rgb(221, 227, 234)",
+    "border-radius": "8px",
+    "border-top-width": "1px",
+    "padding": "24px 20px",
+    "height": "87.7812px",
+    "opacity": "1",
+    "box-shadow": "none",
+    "text-align": "center"
+   },
+   "text": "По запросу «ззз» никто не найденПроверьте написание или очистите поиск — полный "
+  },
+  "pick_empty_p": {
+   "sel": ".pick-empty p",
+   "found": true,
+   "rect": {
+    "w": 868,
+    "h": 18.9
+   },
+   "css": {
+    "margin": "4px 0px",
+    "font-size": "14px",
+    "line-height": "18.9px"
+   },
+   "text": "По запросу «ззз» никто не найден"
+  },
+  "pick_empty_strong": {
+   "sel": ".pick-empty strong",
+   "found": true,
+   "rect": {
+    "w": 235.1,
+    "h": 19
+   },
+   "css": {
+    "font-weight": "700",
+    "font-size": "14px"
+   },
+   "text": "По запросу «ззз» никто не найден"
+  },
+  "pick_empty_muted": {
+   "sel": ".pick-empty .muted",
+   "found": true,
+   "rect": {
+    "w": 868,
+    "h": 18.9
+   },
+   "css": {
+    "color": "rgb(90, 106, 127)",
+    "font-size": "14px"
+   },
+   "text": "Проверьте написание или очистите поиск — полный список вернёт кнопка «Сбросить п"
+  },
+  "pick_empty_btn": {
+   "sel": ".pick-empty button",
+   "found": true,
+   "rect": {
+    "w": 132.3,
+    "h": 34
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
     "line-height": "18.9px",
     "color": "rgb(30, 41, 59)",
     "white-space": "normal",
@@ -602,9 +1061,4522 @@
     "padding": "0px 14px",
     "background-color": "rgb(255, 255, 255)",
     "border-color": "rgb(221, 227, 234)",
+    "border-radius": "8px"
+   },
+   "text": "Сбросить поиск"
+  }
+ },
+ "progress_light": {
+  "block_head": {
+   "sel": ".candidates-block__head",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 34
+   },
+   "css": {
+    "display": "flex",
+    "flex-wrap": "wrap",
+    "align-items": "center",
+    "gap": "12px",
+    "margin": "8px 0px 2px"
+   },
+   "text": "Кандидаты на ANALYTICS-1104Общий 7Вручную 2Выборочный прогон: расчёт запущен 28."
+  },
+  "block_title": {
+   "sel": ".candidates-block__head .hint-label strong",
+   "found": true,
+   "rect": {
+    "w": 228.5,
+    "h": 17.4
+   },
+   "css": {
+    "font-size": "15px",
+    "font-weight": "700",
+    "line-height": "17.4px",
+    "color": "rgb(30, 41, 59)",
+    "white-space": "nowrap"
+   },
+   "text": "Кандидаты на ANALYTICS-1104"
+  },
+  "runseg": {
+   "sel": ".runseg",
+   "found": true,
+   "rect": {
+    "w": 175.3,
+    "h": 34
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "normal",
+    "gap": "normal",
+    "grid-template-columns": "none",
+    "flex-wrap": "nowrap",
+    "margin-top": "0px",
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "border-radius": "8px",
+    "border-top-width": "1px",
+    "padding": "0px",
+    "height": "32px",
+    "opacity": "1",
+    "box-shadow": "none"
+   },
+   "text": "Общий 7Вручную 2"
+  },
+  "runseg_on": {
+   "sel": ".runseg button.on",
+   "found": true,
+   "rect": {
+    "w": 93.2,
+    "h": 32
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "600",
+    "line-height": "17.55px",
+    "color": "rgb(26, 102, 217)",
+    "white-space": "nowrap",
+    "background-color": "rgb(216, 230, 251)",
+    "height": "32px",
+    "padding": "0px 12px"
+   },
+   "text": "Вручную 2"
+  },
+  "runseg_off": {
+   "sel": ".runseg button:not(.on)",
+   "found": true,
+   "rect": {
+    "w": 80.2,
+    "h": 32
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(90, 106, 127)",
+    "white-space": "nowrap",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "height": "32px",
+    "padding": "0px 12px"
+   },
+   "text": "Общий 7"
+  },
+  "runseg_cnt": {
+   "sel": ".runseg .runseg__cnt",
+   "found": true,
+   "rect": {
+    "w": 7,
+    "h": 17.5
+   },
+   "css": {
+    "font-weight": "400",
+    "opacity": "0.75"
+   },
+   "text": "7"
+  },
+  "stamp": {
+   "sel": ".candidates-block__calc",
+   "found": true,
+   "rect": {
+    "w": 331.3,
+    "h": 17.5
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(90, 106, 127)",
+    "white-space": "normal",
+    "margin": "0px"
+   },
+   "text": "Выборочный прогон: расчёт запущен 28.12.2026, 12:40."
+  },
+  "ctl_dd": {
+   "sel": ".candidates-block .dd-btn",
+   "found": true,
+   "rect": {
+    "w": 171,
+    "h": 34
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(30, 41, 59)",
+    "white-space": "nowrap",
+    "height": "34px",
+    "padding": "0px 14px",
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "border-radius": "8px"
+   },
+   "text": "Qwen (внутренняя)"
+  },
+  "ctl_icon": {
+   "sel": ".candidates-block .btn-icon",
+   "found": true,
+   "rect": {
+    "w": 71,
+    "h": 34
+   },
+   "css": {
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "border-radius": "8px",
+    "border-top-width": "1px",
+    "padding": "0px 14px",
+    "height": "34px",
+    "opacity": "0.5",
+    "box-shadow": "none",
+    "display": "flex",
+    "align-items": "center"
+   },
+   "text": ""
+  },
+  "runstatus": {
+   "sel": ".runstatus",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 18.8
+   },
+   "css": {
+    "font-size": "13px",
+    "line-height": "17.55px",
+    "margin": "8px 0px 0px"
+   },
+   "text": "Расчёт идёт (глубокая оценка по тексту CV) — пакетов: 0 из 1. Интерфейс доступен"
+  },
+  "runstatus_busy": {
+   "sel": ".runstatus [role=status], .runstatus p",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 18.8
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(30, 41, 59)",
+    "white-space": "normal",
+    "margin": "0px 0px 6px"
+   },
+   "text": "Расчёт идёт (глубокая оценка по тексту CV) — пакетов: 0 из 1. Интерфейс доступен"
+  },
+  "runstatus_err": {
+   "sel": ".runstatus .error",
+   "found": false
+  },
+  "runstatus_muted": {
+   "sel": ".runstatus .muted",
+   "found": false
+  },
+  "runstatus_acts": {
+   "sel": ".runstatus .acts",
+   "found": false
+  },
+  "runstatus_btn_primary": {
+   "sel": ".runstatus .acts button.primary",
+   "found": false
+  },
+  "runstatus_btn": {
+   "sel": ".runstatus .acts button:not(.primary)",
+   "found": false
+  },
+  "card": {
+   "sel": ".cand-card",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 89.3
+   },
+   "css": {
+    "display": "grid",
+    "align-items": "start",
+    "justify-content": "normal",
+    "gap": "14px",
+    "grid-template-columns": "180px 220px 651.062px 70.9375px",
+    "flex-wrap": "nowrap",
+    "margin-top": "8px",
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "border-radius": "8px",
+    "padding": "10px 14px",
+    "font-size": "13px",
+    "line-height": "17.55px"
+   },
+   "text": "Живой КандидатВнешн. бэнч41%bpmn, sqlв общем прогоне: 41%Совпадает по: общий про"
+  },
+  "cand_name": {
+   "sel": ".cand-name",
+   "found": true,
+   "rect": {
+    "w": 180,
+    "h": 17.5
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "600",
+    "line-height": "17.55px",
+    "color": "rgb(30, 41, 59)",
+    "white-space": "normal"
+   },
+   "text": "Живой Кандидат"
+  },
+  "cand_chip": {
+   "sel": ".cand-chip",
+   "found": true,
+   "rect": {
+    "w": 100.1,
+    "h": 28.9
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(79, 61, 143)",
+    "white-space": "nowrap",
+    "margin-top": "4px",
+    "display": "inline-block",
+    "padding": "5px 10px",
+    "border-radius": "999px",
+    "background-color": "rgb(236, 233, 251)"
+   },
+   "text": "Внешн. бэнч"
+  },
+  "pct": {
+   "sel": ".cand-card .pct",
+   "found": true,
+   "rect": {
+    "w": 41.8,
+    "h": 22.2
+   },
+   "css": {
+    "font-size": "12px",
+    "font-weight": "600",
+    "padding": "3px 10px",
+    "border-radius": "999px",
+    "background-color": "rgb(244, 199, 195)",
+    "color": "rgb(143, 29, 20)",
+    "display": "inline-flex",
+    "justify-content": "center"
+   },
+   "text": "41%"
+  },
+  "cand_skills": {
+   "sel": ".cand-skills",
+   "found": true,
+   "rect": {
+    "w": 220,
+    "h": 17.5
+   },
+   "css": {
+    "color": "rgb(90, 106, 127)",
+    "margin-top": "5px",
+    "font-size": "13px"
+   },
+   "text": "bpmn, sql"
+  },
+  "cand_prev": {
+   "sel": ".cand-prev",
+   "found": true,
+   "rect": {
+    "w": 220,
+    "h": 17.5
+   },
+   "css": {
+    "color": "rgb(90, 106, 127)",
+    "font-size": "13px",
+    "margin-top": "5px",
+    "line-height": "17.55px"
+   },
+   "text": "в общем прогоне: 41%"
+  },
+  "cand_prev_b": {
+   "sel": ".cand-prev b",
+   "found": true,
+   "rect": {
+    "w": 23.7,
+    "h": 17
+   },
+   "css": {
+    "color": "rgb(30, 41, 59)",
+    "font-weight": "600"
+   },
+   "text": "41%"
+  },
+  "rationale": {
+   "sel": ".rationale",
+   "found": true,
+   "rect": {
+    "w": 651.1,
+    "h": 17.5
+   },
+   "css": {
+    "font-size": "13px",
+    "line-height": "17.55px",
+    "white-space": "pre-wrap"
+   },
+   "text": "Совпадает по: общий профиль. Оценка фейковой LLM (QA)."
+  },
+  "gaps": {
+   "sel": ".gaps",
+   "found": true,
+   "rect": {
+    "w": 651.1,
+    "h": 17.5
+   },
+   "css": {
+    "margin": "6px 0px 0px",
+    "font-size": "13px",
+    "line-height": "17.55px"
+   },
+   "text": "Полное совпадение"
+  },
+  "gaps_title": {
+   "sel": ".gaps__title",
+   "found": false
+  },
+  "gaps_li": {
+   "sel": ".gaps li",
+   "found": false
+  },
+  "btn_assign": {
+   "sel": ".btn-assign",
+   "found": true,
+   "rect": {
+    "w": 86.4,
+    "h": 18.9
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(26, 102, 217)",
+    "white-space": "nowrap",
+    "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+    "border": "0px none rgb(26, 102, 217)",
+    "padding": "0px",
+    "gap": "6px",
+    "display": "flex",
+    "align-items": "center"
+   },
+   "text": "Назначить"
+  },
+  "btn_resume": {
+   "sel": ".cand-card .act",
+   "found": true,
+   "rect": {
+    "w": 70.9,
+    "h": 18.9
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(90, 106, 127)",
+    "white-space": "normal",
+    "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+    "border": "0px none rgb(90, 106, 127)",
+    "padding": "0px",
+    "gap": "6px",
+    "display": "flex",
+    "align-items": "center"
+   },
+   "text": "Резюме"
+  },
+  "pager": {
+   "sel": ".pager",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 34
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "normal",
+    "gap": "12px",
+    "grid-template-columns": "none",
+    "flex-wrap": "nowrap",
+    "margin-top": "12px",
+    "font-size": "13px",
+    "color": "rgb(90, 106, 127)"
+   },
+   "text": "Показано 2 из 2Показать ещё"
+  },
+  "pager_btn": {
+   "sel": ".pager button",
+   "found": true,
+   "rect": {
+    "w": 112.1,
+    "h": 34
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(30, 41, 59)",
+    "white-space": "normal",
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "border-radius": "8px",
+    "padding": "0px 14px"
+   },
+   "text": "Показать ещё"
+  }
+ },
+ "result_light": {
+  "block_head": {
+   "sel": ".candidates-block__head",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 34
+   },
+   "css": {
+    "display": "flex",
+    "flex-wrap": "wrap",
+    "align-items": "center",
+    "gap": "12px",
+    "margin": "8px 0px 2px"
+   },
+   "text": "Кандидаты на ANALYTICS-1104Общий 7Вручную 228.12.2026, 12:40, fake-qwen. Оценено"
+  },
+  "block_title": {
+   "sel": ".candidates-block__head .hint-label strong",
+   "found": true,
+   "rect": {
+    "w": 228.5,
+    "h": 17.4
+   },
+   "css": {
+    "font-size": "15px",
+    "font-weight": "700",
+    "line-height": "17.4px",
+    "color": "rgb(30, 41, 59)",
+    "white-space": "nowrap"
+   },
+   "text": "Кандидаты на ANALYTICS-1104"
+  },
+  "runseg": {
+   "sel": ".runseg",
+   "found": true,
+   "rect": {
+    "w": 175.3,
+    "h": 34
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "normal",
+    "gap": "normal",
+    "grid-template-columns": "none",
+    "flex-wrap": "nowrap",
+    "margin-top": "0px",
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "border-radius": "8px",
+    "border-top-width": "1px",
+    "padding": "0px",
+    "height": "32px",
+    "opacity": "1",
+    "box-shadow": "none"
+   },
+   "text": "Общий 7Вручную 2"
+  },
+  "runseg_on": {
+   "sel": ".runseg button.on",
+   "found": true,
+   "rect": {
+    "w": 93.2,
+    "h": 32
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "600",
+    "line-height": "17.55px",
+    "color": "rgb(26, 102, 217)",
+    "white-space": "nowrap",
+    "background-color": "rgb(216, 230, 251)",
+    "height": "32px",
+    "padding": "0px 12px"
+   },
+   "text": "Вручную 2"
+  },
+  "runseg_off": {
+   "sel": ".runseg button:not(.on)",
+   "found": true,
+   "rect": {
+    "w": 80.2,
+    "h": 32
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(90, 106, 127)",
+    "white-space": "nowrap",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "height": "32px",
+    "padding": "0px 12px"
+   },
+   "text": "Общий 7"
+  },
+  "runseg_cnt": {
+   "sel": ".runseg .runseg__cnt",
+   "found": true,
+   "rect": {
+    "w": 7,
+    "h": 17.5
+   },
+   "css": {
+    "font-weight": "400",
+    "opacity": "0.75"
+   },
+   "text": "7"
+  },
+  "stamp": {
+   "sel": ".candidates-block__calc",
+   "found": true,
+   "rect": {
+    "w": 379.9,
+    "h": 17.5
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(90, 106, 127)",
+    "white-space": "normal",
+    "margin": "0px"
+   },
+   "text": "28.12.2026, 12:40, fake-qwen. Оценено 2 из 2. Результат устарел!"
+  },
+  "ctl_dd": {
+   "sel": ".candidates-block .dd-btn",
+   "found": true,
+   "rect": {
+    "w": 171,
+    "h": 34
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(30, 41, 59)",
+    "white-space": "nowrap",
+    "height": "34px",
+    "padding": "0px 14px",
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "border-radius": "8px"
+   },
+   "text": "Qwen (внутренняя)"
+  },
+  "ctl_icon": {
+   "sel": ".candidates-block .btn-icon",
+   "found": true,
+   "rect": {
+    "w": 71,
+    "h": 34
+   },
+   "css": {
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "border-radius": "8px",
+    "border-top-width": "1px",
+    "padding": "0px 14px",
+    "height": "34px",
+    "opacity": "1",
+    "box-shadow": "none",
+    "display": "flex",
+    "align-items": "center"
+   },
+   "text": ""
+  },
+  "runstatus": {
+   "sel": ".runstatus",
+   "found": false
+  },
+  "runstatus_busy": {
+   "sel": ".runstatus [role=status], .runstatus p",
+   "found": false
+  },
+  "runstatus_err": {
+   "sel": ".runstatus .error",
+   "found": false
+  },
+  "runstatus_muted": {
+   "sel": ".runstatus .muted",
+   "found": false
+  },
+  "runstatus_acts": {
+   "sel": ".runstatus .acts",
+   "found": false
+  },
+  "runstatus_btn_primary": {
+   "sel": ".runstatus .acts button.primary",
+   "found": false
+  },
+  "runstatus_btn": {
+   "sel": ".runstatus .acts button:not(.primary)",
+   "found": false
+  },
+  "card": {
+   "sel": ".cand-card",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 89.3
+   },
+   "css": {
+    "display": "grid",
+    "align-items": "start",
+    "justify-content": "normal",
+    "gap": "14px",
+    "grid-template-columns": "180px 220px 651.062px 70.9375px",
+    "flex-wrap": "nowrap",
+    "margin-top": "8px",
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "border-radius": "8px",
+    "padding": "10px 14px",
+    "font-size": "13px",
+    "line-height": "17.55px"
+   },
+   "text": "Живой КандидатВнешн. бэнч41%bpmn, sqlв общем прогоне: 41%Совпадает по: общий про"
+  },
+  "cand_name": {
+   "sel": ".cand-name",
+   "found": true,
+   "rect": {
+    "w": 180,
+    "h": 17.5
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "600",
+    "line-height": "17.55px",
+    "color": "rgb(30, 41, 59)",
+    "white-space": "normal"
+   },
+   "text": "Живой Кандидат"
+  },
+  "cand_chip": {
+   "sel": ".cand-chip",
+   "found": true,
+   "rect": {
+    "w": 100.1,
+    "h": 28.9
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(79, 61, 143)",
+    "white-space": "nowrap",
+    "margin-top": "4px",
+    "display": "inline-block",
+    "padding": "5px 10px",
+    "border-radius": "999px",
+    "background-color": "rgb(236, 233, 251)"
+   },
+   "text": "Внешн. бэнч"
+  },
+  "pct": {
+   "sel": ".cand-card .pct",
+   "found": true,
+   "rect": {
+    "w": 41.8,
+    "h": 22.2
+   },
+   "css": {
+    "font-size": "12px",
+    "font-weight": "600",
+    "padding": "3px 10px",
+    "border-radius": "999px",
+    "background-color": "rgb(244, 199, 195)",
+    "color": "rgb(143, 29, 20)",
+    "display": "inline-flex",
+    "justify-content": "center"
+   },
+   "text": "41%"
+  },
+  "cand_skills": {
+   "sel": ".cand-skills",
+   "found": true,
+   "rect": {
+    "w": 220,
+    "h": 17.5
+   },
+   "css": {
+    "color": "rgb(90, 106, 127)",
+    "margin-top": "5px",
+    "font-size": "13px"
+   },
+   "text": "bpmn, sql"
+  },
+  "cand_prev": {
+   "sel": ".cand-prev",
+   "found": true,
+   "rect": {
+    "w": 220,
+    "h": 17.5
+   },
+   "css": {
+    "color": "rgb(90, 106, 127)",
+    "font-size": "13px",
+    "margin-top": "5px",
+    "line-height": "17.55px"
+   },
+   "text": "в общем прогоне: 41%"
+  },
+  "cand_prev_b": {
+   "sel": ".cand-prev b",
+   "found": true,
+   "rect": {
+    "w": 23.7,
+    "h": 17
+   },
+   "css": {
+    "color": "rgb(30, 41, 59)",
+    "font-weight": "600"
+   },
+   "text": "41%"
+  },
+  "rationale": {
+   "sel": ".rationale",
+   "found": true,
+   "rect": {
+    "w": 651.1,
+    "h": 17.5
+   },
+   "css": {
+    "font-size": "13px",
+    "line-height": "17.55px",
+    "white-space": "pre-wrap"
+   },
+   "text": "Совпадает по: общий профиль. Оценка фейковой LLM (QA)."
+  },
+  "gaps": {
+   "sel": ".gaps",
+   "found": true,
+   "rect": {
+    "w": 651.1,
+    "h": 17.5
+   },
+   "css": {
+    "margin": "6px 0px 0px",
+    "font-size": "13px",
+    "line-height": "17.55px"
+   },
+   "text": "Полное совпадение"
+  },
+  "gaps_title": {
+   "sel": ".gaps__title",
+   "found": false
+  },
+  "gaps_li": {
+   "sel": ".gaps li",
+   "found": false
+  },
+  "btn_assign": {
+   "sel": ".btn-assign",
+   "found": true,
+   "rect": {
+    "w": 86.4,
+    "h": 18.9
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(26, 102, 217)",
+    "white-space": "nowrap",
+    "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+    "border": "0px none rgb(26, 102, 217)",
+    "padding": "0px",
+    "gap": "6px",
+    "display": "flex",
+    "align-items": "center"
+   },
+   "text": "Назначить"
+  },
+  "btn_resume": {
+   "sel": ".cand-card .act",
+   "found": true,
+   "rect": {
+    "w": 70.9,
+    "h": 18.9
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(90, 106, 127)",
+    "white-space": "normal",
+    "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+    "border": "0px none rgb(90, 106, 127)",
+    "padding": "0px",
+    "gap": "6px",
+    "display": "flex",
+    "align-items": "center"
+   },
+   "text": "Резюме"
+  },
+  "pager": {
+   "sel": ".pager",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 34
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "normal",
+    "gap": "12px",
+    "grid-template-columns": "none",
+    "flex-wrap": "nowrap",
+    "margin-top": "12px",
+    "font-size": "13px",
+    "color": "rgb(90, 106, 127)"
+   },
+   "text": "Показано 2 из 2Показать ещё"
+  },
+  "pager_btn": {
+   "sel": ".pager button",
+   "found": true,
+   "rect": {
+    "w": 112.1,
+    "h": 34
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(30, 41, 59)",
+    "white-space": "normal",
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "border-radius": "8px",
+    "padding": "0px 14px"
+   },
+   "text": "Показать ещё"
+  }
+ },
+ "common_light": {
+  "block_head": {
+   "sel": ".candidates-block__head",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 34
+   },
+   "css": {
+    "display": "flex",
+    "flex-wrap": "wrap",
+    "align-items": "center",
+    "gap": "12px",
+    "margin": "8px 0px 2px"
+   },
+   "text": "Кандидаты на ANALYTICS-1104Общий 7Вручную 221.12.2026, 13:55, fake-qwen. Оценено"
+  },
+  "block_title": {
+   "sel": ".candidates-block__head .hint-label strong",
+   "found": true,
+   "rect": {
+    "w": 228.5,
+    "h": 17.4
+   },
+   "css": {
+    "font-size": "15px",
+    "font-weight": "700",
+    "line-height": "17.4px",
+    "color": "rgb(30, 41, 59)",
+    "white-space": "nowrap"
+   },
+   "text": "Кандидаты на ANALYTICS-1104"
+  },
+  "runseg": {
+   "sel": ".runseg",
+   "found": true,
+   "rect": {
+    "w": 174.5,
+    "h": 34
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "normal",
+    "gap": "normal",
+    "grid-template-columns": "none",
+    "flex-wrap": "nowrap",
+    "margin-top": "0px",
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "border-radius": "8px",
+    "border-top-width": "1px",
+    "padding": "0px",
+    "height": "32px",
+    "opacity": "1",
+    "box-shadow": "none"
+   },
+   "text": "Общий 7Вручную 2"
+  },
+  "runseg_on": {
+   "sel": ".runseg button.on",
+   "found": true,
+   "rect": {
+    "w": 81.4,
+    "h": 32
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "600",
+    "line-height": "17.55px",
+    "color": "rgb(26, 102, 217)",
+    "white-space": "nowrap",
+    "background-color": "rgb(216, 230, 251)",
+    "height": "32px",
+    "padding": "0px 12px",
+    "border": "0px none rgb(26, 102, 217)"
+   },
+   "text": "Общий 7"
+  },
+  "runseg_off": {
+   "sel": ".runseg button:not(.on)",
+   "found": true,
+   "rect": {
+    "w": 91.1,
+    "h": 32
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(90, 106, 127)",
+    "white-space": "nowrap",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "height": "32px",
+    "padding": "0px 12px"
+   },
+   "text": "Вручную 2"
+  },
+  "runseg_cnt": {
+   "sel": ".runseg .runseg__cnt",
+   "found": true,
+   "rect": {
+    "w": 7,
+    "h": 17.5
+   },
+   "css": {
+    "font-weight": "400",
+    "opacity": "0.85"
+   },
+   "text": "7"
+  },
+  "stamp": {
+   "sel": ".candidates-block__calc",
+   "found": true,
+   "rect": {
+    "w": 382.6,
+    "h": 17.5
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(90, 106, 127)",
+    "white-space": "normal",
+    "margin": "0px"
+   },
+   "text": "21.12.2026, 13:55, fake-qwen. Оценено 7 из 7. Результат устарел!"
+  },
+  "ctl_dd": {
+   "sel": ".candidates-block .dd-btn",
+   "found": true,
+   "rect": {
+    "w": 171,
+    "h": 34
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(30, 41, 59)",
+    "white-space": "nowrap",
+    "height": "34px",
+    "padding": "0px 14px",
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "border-radius": "8px"
+   },
+   "text": "Qwen (внутренняя)"
+  },
+  "ctl_icon": {
+   "sel": ".candidates-block .btn-icon",
+   "found": true,
+   "rect": {
+    "w": 71,
+    "h": 34
+   },
+   "css": {
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "border-radius": "8px",
+    "border-top-width": "1px",
+    "padding": "0px 14px",
+    "height": "34px",
+    "opacity": "1",
+    "box-shadow": "none",
+    "display": "flex",
+    "align-items": "center"
+   },
+   "text": ""
+  },
+  "runstatus": {
+   "sel": ".runstatus",
+   "found": false
+  },
+  "runstatus_busy": {
+   "sel": ".runstatus [role=status], .runstatus p",
+   "found": false
+  },
+  "runstatus_err": {
+   "sel": ".runstatus .error",
+   "found": false
+  },
+  "runstatus_muted": {
+   "sel": ".runstatus .muted",
+   "found": false
+  },
+  "runstatus_acts": {
+   "sel": ".runstatus .acts",
+   "found": false
+  },
+  "runstatus_btn_primary": {
+   "sel": ".runstatus .acts button.primary",
+   "found": false
+  },
+  "runstatus_btn": {
+   "sel": ".runstatus .acts button:not(.primary)",
+   "found": false
+  },
+  "card": {
+   "sel": ".cand-card",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 89.3
+   },
+   "css": {
+    "display": "grid",
+    "align-items": "start",
+    "justify-content": "normal",
+    "gap": "14px",
+    "grid-template-columns": "180px 220px 651.062px 70.9375px",
+    "flex-wrap": "nowrap",
+    "margin-top": "8px",
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "border-radius": "8px",
+    "padding": "10px 14px",
+    "font-size": "13px",
+    "line-height": "17.55px"
+   },
+   "text": "Живой КандидатВнешн. бэнч41%bpmn, sqlв общем прогоне: не оценивалсяСовпадает по:"
+  },
+  "cand_name": {
+   "sel": ".cand-name",
+   "found": true,
+   "rect": {
+    "w": 180,
+    "h": 17.5
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "600",
+    "line-height": "17.55px",
+    "color": "rgb(30, 41, 59)",
+    "white-space": "normal"
+   },
+   "text": "Живой Кандидат"
+  },
+  "cand_chip": {
+   "sel": ".cand-chip",
+   "found": true,
+   "rect": {
+    "w": 100.1,
+    "h": 28.9
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(79, 61, 143)",
+    "white-space": "nowrap",
+    "margin-top": "4px",
+    "display": "inline-block",
+    "padding": "5px 10px",
+    "border-radius": "999px",
+    "background-color": "rgb(236, 233, 251)"
+   },
+   "text": "Внешн. бэнч"
+  },
+  "pct": {
+   "sel": ".cand-card .pct",
+   "found": true,
+   "rect": {
+    "w": 41.8,
+    "h": 22.2
+   },
+   "css": {
+    "font-size": "12px",
+    "font-weight": "600",
+    "padding": "3px 10px",
+    "border-radius": "999px",
+    "background-color": "rgb(244, 199, 195)",
+    "color": "rgb(143, 29, 20)",
+    "display": "inline-flex",
+    "justify-content": "center"
+   },
+   "text": "41%"
+  },
+  "cand_skills": {
+   "sel": ".cand-skills",
+   "found": true,
+   "rect": {
+    "w": 220,
+    "h": 17.5
+   },
+   "css": {
+    "color": "rgb(90, 106, 127)",
+    "margin-top": "5px",
+    "font-size": "13px"
+   },
+   "text": "bpmn, sql"
+  },
+  "cand_prev": {
+   "sel": ".cand-prev",
+   "found": true,
+   "rect": {
+    "w": 220,
+    "h": 17.5
+   },
+   "css": {
+    "color": "rgb(90, 106, 127)",
+    "font-size": "13px",
+    "margin-top": "5px",
+    "line-height": "17.55px"
+   },
+   "text": "в общем прогоне: не оценивался"
+  },
+  "cand_prev_b": {
+   "sel": ".cand-prev b",
+   "found": true,
+   "rect": {
+    "w": 90.8,
+    "h": 17
+   },
+   "css": {
+    "color": "rgb(30, 41, 59)",
+    "font-weight": "600"
+   },
+   "text": "не оценивался"
+  },
+  "rationale": {
+   "sel": ".rationale",
+   "found": true,
+   "rect": {
+    "w": 651.1,
+    "h": 17.5
+   },
+   "css": {
+    "font-size": "13px",
+    "line-height": "17.55px",
+    "white-space": "pre-wrap"
+   },
+   "text": "Совпадает по: общий профиль. Оценка фейковой LLM (QA)."
+  },
+  "gaps": {
+   "sel": ".gaps",
+   "found": true,
+   "rect": {
+    "w": 651.1,
+    "h": 17.5
+   },
+   "css": {
+    "margin": "6px 0px 0px",
+    "font-size": "13px",
+    "line-height": "17.55px"
+   },
+   "text": "Полное совпадение"
+  },
+  "gaps_title": {
+   "sel": ".gaps__title",
+   "found": false
+  },
+  "gaps_li": {
+   "sel": ".gaps li",
+   "found": false
+  },
+  "btn_assign": {
+   "sel": ".btn-assign",
+   "found": true,
+   "rect": {
+    "w": 86.4,
+    "h": 18.9
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(26, 102, 217)",
+    "white-space": "nowrap",
+    "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+    "border": "0px none rgb(26, 102, 217)",
+    "padding": "0px",
+    "gap": "6px",
+    "display": "flex",
+    "align-items": "center"
+   },
+   "text": "Назначить"
+  },
+  "btn_resume": {
+   "sel": ".cand-card .act",
+   "found": true,
+   "rect": {
+    "w": 70.9,
+    "h": 18.9
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(90, 106, 127)",
+    "white-space": "normal",
+    "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+    "border": "0px none rgb(90, 106, 127)",
+    "padding": "0px",
+    "gap": "6px",
+    "display": "flex",
+    "align-items": "center"
+   },
+   "text": "Резюме"
+  },
+  "pager": {
+   "sel": ".pager",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 34
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "normal",
+    "gap": "12px",
+    "grid-template-columns": "none",
+    "flex-wrap": "nowrap",
+    "margin-top": "12px",
+    "font-size": "13px",
+    "color": "rgb(90, 106, 127)"
+   },
+   "text": "Показано 7 из 7Показать ещёОценить следующих (30, осталось 0)"
+  },
+  "pager_btn": {
+   "sel": ".pager button",
+   "found": true,
+   "rect": {
+    "w": 112.1,
+    "h": 34
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(30, 41, 59)",
+    "white-space": "normal",
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "border-radius": "8px",
+    "padding": "0px 14px"
+   },
+   "text": "Показать ещё"
+  }
+ },
+ "error_light": {
+  "block_head": {
+   "sel": ".candidates-block__head",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 34
+   },
+   "css": {
+    "display": "flex",
+    "flex-wrap": "wrap",
+    "align-items": "center",
+    "gap": "12px",
+    "margin": "8px 0px 2px"
+   },
+   "text": "Кандидаты на ANALYTICS-1104Общий 7Вручную 228.12.2026, 12:40, fake-qwen. Оценено"
+  },
+  "block_title": {
+   "sel": ".candidates-block__head .hint-label strong",
+   "found": true,
+   "rect": {
+    "w": 228.5,
+    "h": 17.4
+   },
+   "css": {
+    "font-size": "15px",
+    "font-weight": "700",
+    "line-height": "17.4px",
+    "color": "rgb(30, 41, 59)",
+    "white-space": "nowrap"
+   },
+   "text": "Кандидаты на ANALYTICS-1104"
+  },
+  "runseg": {
+   "sel": ".runseg",
+   "found": true,
+   "rect": {
+    "w": 175.3,
+    "h": 34
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "normal",
+    "gap": "normal",
+    "grid-template-columns": "none",
+    "flex-wrap": "nowrap",
+    "margin-top": "0px",
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "border-radius": "8px",
+    "border-top-width": "1px",
+    "padding": "0px",
+    "height": "32px",
+    "opacity": "1",
+    "box-shadow": "none"
+   },
+   "text": "Общий 7Вручную 2"
+  },
+  "runseg_on": {
+   "sel": ".runseg button.on",
+   "found": true,
+   "rect": {
+    "w": 93.2,
+    "h": 32
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "600",
+    "line-height": "17.55px",
+    "color": "rgb(26, 102, 217)",
+    "white-space": "nowrap",
+    "background-color": "rgb(216, 230, 251)",
+    "height": "32px",
+    "padding": "0px 12px"
+   },
+   "text": "Вручную 2"
+  },
+  "runseg_off": {
+   "sel": ".runseg button:not(.on)",
+   "found": true,
+   "rect": {
+    "w": 80.2,
+    "h": 32
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(90, 106, 127)",
+    "white-space": "nowrap",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "height": "32px",
+    "padding": "0px 12px"
+   },
+   "text": "Общий 7"
+  },
+  "runseg_cnt": {
+   "sel": ".runseg .runseg__cnt",
+   "found": true,
+   "rect": {
+    "w": 7,
+    "h": 17.5
+   },
+   "css": {
+    "font-weight": "400",
+    "opacity": "0.75"
+   },
+   "text": "7"
+  },
+  "stamp": {
+   "sel": ".candidates-block__calc",
+   "found": true,
+   "rect": {
+    "w": 379.9,
+    "h": 17.5
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(90, 106, 127)",
+    "white-space": "normal",
+    "margin": "0px"
+   },
+   "text": "28.12.2026, 12:40, fake-qwen. Оценено 2 из 2. Результат устарел!"
+  },
+  "ctl_dd": {
+   "sel": ".candidates-block .dd-btn",
+   "found": true,
+   "rect": {
+    "w": 173.5,
+    "h": 34
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(30, 41, 59)",
+    "white-space": "nowrap",
+    "height": "34px",
+    "padding": "0px 14px",
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "border-radius": "8px"
+   },
+   "text": "LLM по умолчанию"
+  },
+  "ctl_icon": {
+   "sel": ".candidates-block .btn-icon",
+   "found": true,
+   "rect": {
+    "w": 71,
+    "h": 34
+   },
+   "css": {
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "border-radius": "8px",
+    "border-top-width": "1px",
+    "padding": "0px 14px",
+    "height": "34px",
+    "opacity": "1",
+    "box-shadow": "none",
+    "display": "flex",
+    "align-items": "center"
+   },
+   "text": ""
+  },
+  "runstatus": {
+   "sel": ".runstatus",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 81.1
+   },
+   "css": {
+    "font-size": "13px",
+    "line-height": "17.55px",
+    "margin": "8px 0px 0px"
+   },
+   "text": "Не удалось запустить расчёт: Нет Основного CV с извлечённым текстом - оценка нев"
+  },
+  "runstatus_busy": {
+   "sel": ".runstatus [role=status], .runstatus p",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 17.5
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(30, 41, 59)",
+    "white-space": "normal",
+    "margin": "0px 0px 6px"
+   },
+   "text": "Не удалось запустить расчёт: Нет Основного CV с извлечённым текстом - оценка нев"
+  },
+  "runstatus_err": {
+   "sel": ".runstatus .error",
+   "found": true,
+   "rect": {
+    "w": 947.4,
+    "h": 17
+   },
+   "css": {
+    "color": "rgb(180, 35, 24)",
+    "font-size": "13px",
+    "font-weight": "450"
+   },
+   "text": "Не удалось запустить расчёт: Нет Основного CV с извлечённым текстом - оценка нев"
+  },
+  "runstatus_muted": {
+   "sel": ".runstatus .muted",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 17.5
+   },
+   "css": {
+    "color": "rgb(90, 106, 127)",
+    "font-size": "13px"
+   },
+   "text": "Общий прогон не затронут: 7 канд. от 28.12.2026, 12:40 доступны на переключателе"
+  },
+  "runstatus_acts": {
+   "sel": ".runstatus .acts",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 34
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "normal",
+    "justify-content": "normal",
+    "gap": "8px",
+    "grid-template-columns": "none",
+    "flex-wrap": "nowrap",
+    "margin-top": "4px"
+   },
+   "text": "ПовторитьВыбрать других сотрудников"
+  },
+  "runstatus_btn_primary": {
+   "sel": ".runstatus .acts button.primary",
+   "found": true,
+   "rect": {
+    "w": 98.7,
+    "h": 34
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(30, 41, 59)",
+    "white-space": "normal",
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "height": "34px",
+    "padding": "0px 14px",
+    "border-radius": "8px"
+   },
+   "text": "Повторить"
+  },
+  "runstatus_btn": {
+   "sel": ".runstatus .acts button:not(.primary)",
+   "found": true,
+   "rect": {
+    "w": 203,
+    "h": 34
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(30, 41, 59)",
+    "white-space": "normal",
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "height": "34px",
+    "padding": "0px 14px"
+   },
+   "text": "Выбрать других сотрудников"
+  },
+  "card": {
+   "sel": ".cand-card",
+   "found": false
+  },
+  "cand_name": {
+   "sel": ".cand-name",
+   "found": false
+  },
+  "cand_chip": {
+   "sel": ".cand-chip",
+   "found": false
+  },
+  "pct": {
+   "sel": ".cand-card .pct",
+   "found": false
+  },
+  "cand_skills": {
+   "sel": ".cand-skills",
+   "found": false
+  },
+  "cand_prev": {
+   "sel": ".cand-prev",
+   "found": false
+  },
+  "cand_prev_b": {
+   "sel": ".cand-prev b",
+   "found": false
+  },
+  "rationale": {
+   "sel": ".rationale",
+   "found": false
+  },
+  "gaps": {
+   "sel": ".gaps",
+   "found": false
+  },
+  "gaps_title": {
+   "sel": ".gaps__title",
+   "found": false
+  },
+  "gaps_li": {
+   "sel": ".gaps li",
+   "found": false
+  },
+  "btn_assign": {
+   "sel": ".btn-assign",
+   "found": false
+  },
+  "btn_resume": {
+   "sel": ".cand-card .act",
+   "found": false
+  },
+  "pager": {
+   "sel": ".pager",
+   "found": true,
+   "rect": {
+    "w": 1232,
+    "h": 31.5
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "normal",
+    "gap": "12px",
+    "grid-template-columns": "none",
+    "flex-wrap": "nowrap",
+    "margin-top": "12px",
+    "font-size": "13px",
+    "color": "rgb(90, 106, 127)"
+   },
+   "text": "1–9 из 9НазадВперёдНа странице100"
+  },
+  "pager_btn": {
+   "sel": ".pager button",
+   "found": true,
+   "rect": {
+    "w": 61.4,
+    "h": 31.5
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(30, 41, 59)",
+    "white-space": "normal",
+    "background-color": "rgb(255, 255, 255)",
+    "border-color": "rgb(221, 227, 234)",
+    "border-radius": "8px",
+    "padding": "6px 12px"
+   },
+   "text": "Назад"
+  }
+ },
+ "menu_dark": {
+  "kebab": {
+   "sel": ".kebab",
+   "found": true,
+   "rect": {
+    "w": 28,
+    "h": 28
+   },
+   "css": {
+    "background-color": "rgb(35, 44, 55)",
+    "border-color": "rgb(228, 231, 235)",
+    "border-radius": "6px",
+    "border-top-width": "0px",
+    "padding": "0px",
+    "height": "28px",
+    "opacity": "1",
+    "box-shadow": "none",
+    "display": "inline-flex",
+    "align-items": "center",
+    "justify-content": "center"
+   },
+   "text": ""
+  },
+  "menu": {
+   "sel": ".acts-menu",
+   "found": true,
+   "rect": {
+    "w": 172,
+    "h": 116.7
+   },
+   "css": {
+    "background-color": "rgb(27, 34, 43)",
+    "border-color": "rgb(50, 63, 75)",
+    "border-radius": "10px",
+    "border-top-width": "1px",
+    "padding": "5px",
+    "height": "104.672px",
+    "opacity": "1",
+    "box-shadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+    "min-width": "160px",
+    "position": "absolute",
+    "top": "32px",
+    "right": "0px"
+   },
+   "text": "ROSПравилаВручную"
+  },
+  "menu_item": {
+   "sel": ".acts-menu .menu__item",
+   "found": true,
+   "rect": {
+    "w": 160,
+    "h": 34.9
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(228, 231, 235)",
+    "white-space": "normal",
+    "display": "flex",
+    "align-items": "center",
+    "gap": "10px",
+    "padding": "8px 10px",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "border-radius": "6px",
+    "width": "160px"
+   },
+   "text": "ROS"
+  },
+  "menu_item_manual": {
+   "sel": ".acts-menu .menu__item:nth-child(3)",
+   "found": true,
+   "rect": {
+    "w": 160,
+    "h": 34.9
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(228, 231, 235)",
+    "white-space": "normal",
+    "display": "flex",
+    "align-items": "center",
+    "gap": "10px",
+    "padding": "8px 10px"
+   },
+   "text": "Вручную"
+  },
+  "menu_mi": {
+   "sel": ".acts-menu .mi",
+   "found": true,
+   "rect": {
+    "w": 15,
+    "h": 15
+   },
+   "css": {
+    "display": "flex",
+    "width": "15px",
+    "height": "15px",
+    "color": "rgb(154, 165, 177)",
+    "margin": "0px"
+   },
+   "text": ""
+  }
+ },
+ "picker_dark": {
+  "modal": {
+   "sel": ".modal--wide",
+   "found": true,
+   "rect": {
+    "w": 960,
+    "h": 968
+   },
+   "css": {
+    "width": "960px",
+    "max-width": "none",
+    "max-height": "calc(100% - 32px)",
+    "background-color": "rgb(27, 34, 43)",
+    "border-color": "rgb(50, 63, 75)",
+    "border-radius": "12px",
+    "box-shadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+    "padding": "0px",
+    "display": "flex",
+    "flex-direction": "column",
+    "overflow": "hidden"
+   },
+   "text": "Сопоставить вручную · потребность 1104Выберите одного или нескольких сотрудников"
+  },
+  "modal_backdrop": {
+   "sel": ".modal-backdrop",
+   "found": true,
+   "rect": {
+    "w": 1280,
+    "h": 1000
+   },
+   "css": {
+    "background-color": "rgba(0, 0, 0, 0.6)",
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "center",
+    "z-index": "10"
+   },
+   "text": "Сопоставить вручную · потребность 1104Выберите одного или нескольких сотрудников"
+  },
+  "modal_head": {
+   "sel": ".modal__head",
+   "found": true,
+   "rect": {
+    "w": 958,
+    "h": 92.5
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "flow-start",
+    "justify-content": "normal",
+    "gap": "12px",
+    "grid-template-columns": "none",
+    "flex-wrap": "nowrap",
+    "margin-top": "0px",
+    "padding": "16px 24px",
+    "border-bottom-color": "rgb(50, 63, 75)",
+    "border-bottom-width": "1px"
+   },
+   "text": "Сопоставить вручную · потребность 1104Выберите одного или нескольких сотрудников"
+  },
+  "modal_h2": {
+   "sel": ".modal__head h2",
+   "found": true,
+   "rect": {
+    "w": 874,
+    "h": 23.4
+   },
+   "css": {
+    "font-size": "18px",
+    "line-height": "23.4px",
+    "margin": "0px",
+    "font-weight": "700"
+   },
+   "text": "Сопоставить вручную · потребность 1104"
+  },
+  "modal_meta": {
+   "sel": ".modal__meta",
+   "found": true,
+   "rect": {
+    "w": 874,
+    "h": 30.2
+   },
+   "css": {
+    "margin-top": "6px",
+    "font-size": "13px",
+    "color": "rgb(228, 231, 235)"
+   },
+   "text": "Выберите одного или нескольких сотрудников. Выбор не зависит от статуса в Jira —"
+  },
+  "modal_x": {
+   "sel": ".modal__x",
+   "found": true,
+   "rect": {
+    "w": 32,
+    "h": 32
+   },
+   "css": {
+    "width": "32px",
+    "height": "32px",
+    "padding": "0px",
+    "margin": "-4px -8px 0px 0px",
+    "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+    "border": "0px none rgb(154, 165, 177)",
+    "color": "rgb(154, 165, 177)"
+   },
+   "text": ""
+  },
+  "modal_body": {
+   "sel": ".modal__body",
+   "found": true,
+   "rect": {
+    "w": 958,
+    "h": 814.5
+   },
+   "css": {
+    "padding": "16px 24px",
+    "overflow-y": "auto",
+    "overscroll-behavior": "contain"
+   },
+   "text": "Все 21Выход новичка 2Программа обучения 2Внутренний проект 2Свободен 4Коммерческ"
+  },
+  "pick_tools": {
+   "sel": ".pick-tools",
+   "found": true,
+   "rect": {
+    "w": 910,
+    "h": 162
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "normal",
+    "gap": "10px",
+    "grid-template-columns": "none",
+    "flex-wrap": "wrap",
+    "margin-top": "0px",
+    "margin": "0px 0px 12px"
+   },
+   "text": "Все 21Выход новичка 2Программа обучения 2Внутренний проект 2Свободен 4Коммерческ"
+  },
+  "pick_search": {
+   "sel": ".pick-search",
+   "found": true,
+   "rect": {
+    "w": 420,
+    "h": 34
+   },
+   "css": {
+    "min-width": "260px",
+    "flex-grow": "1",
+    "flex-basis": "260px",
+    "max-width": "420px",
+    "position": "relative"
+   },
+   "text": ""
+  },
+  "pick_input": {
+   "sel": ".pick-search input",
+   "found": true,
+   "rect": {
+    "w": 420,
+    "h": 34
+   },
+   "css": {
+    "height": "34px",
+    "font-size": "14px",
+    "padding": "0px 10px 0px 32px",
+    "background-color": "rgb(35, 44, 55)",
+    "border-color": "rgb(50, 63, 75)",
+    "border-radius": "8px",
+    "color": "rgb(228, 231, 235)"
+   },
+   "text": ""
+  },
+  "chip_nav": {
+   "sel": ".pick-tools .filter",
+   "found": true,
+   "rect": {
+    "w": 910,
+    "h": 118
+   },
+   "css": {
+    "display": "flex",
+    "flex-wrap": "wrap",
+    "gap": "8px",
+    "margin": "0px"
+   },
+   "text": "Все 21Выход новичка 2Программа обучения 2Внутренний проект 2Свободен 4Коммерческ"
+  },
+  "chip_all": {
+   "sel": ".pick-tools .filter__item:first-child",
+   "found": true,
+   "rect": {
+    "w": 87.3,
+    "h": 34
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "16.24px",
+    "color": "rgb(62, 142, 247)",
+    "white-space": "nowrap",
+    "padding": "6px 14px",
+    "border-radius": "999px",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "border-color": "rgb(50, 63, 75)",
+    "border": "1px solid rgb(50, 63, 75)"
+   },
+   "text": "Все 21"
+  },
+  "chip_on": {
+   "sel": ".pick-tools .filter__item[aria-pressed=\"true\"]",
+   "found": true,
+   "rect": {
+    "w": 87.3,
+    "h": 34
+   },
+   "css": {
+    "background-color": "rgba(0, 0, 0, 0)",
+    "border-color": "rgb(50, 63, 75)",
+    "color": "rgb(62, 142, 247)",
+    "padding": "6px 14px",
+    "border-radius": "999px"
+   },
+   "text": "Все 21"
+  },
+  "chip_cnt": {
+   "sel": ".pick-tools .filter__count",
+   "found": true,
+   "rect": {
+    "w": 15.1,
+    "h": 16.2
+   },
+   "css": {
+    "opacity": "0.6",
+    "margin-left": "6px",
+    "font-weight": "400"
+   },
+   "text": "21"
+  },
+  "pick_list": {
+   "sel": ".pick-list",
+   "found": true,
+   "rect": {
+    "w": 910,
+    "h": 1139.6
+   },
+   "css": {
+    "border-color": "rgb(50, 63, 75)",
+    "border-radius": "8px",
+    "background-color": "rgb(27, 34, 43)",
+    "overflow": "hidden"
+   },
+   "text": "Белова Екатерина ОлеговнаОжидает подключенияРО: не указанНет Основного CV — оцен"
+  },
+  "pick_row": {
+   "sel": ".pick-row",
+   "found": true,
+   "rect": {
+    "w": 908,
+    "h": 53.8
+   },
+   "css": {
+    "grid-template-columns": "13px 301.25px 170px 231.75px 120px",
+    "gap": "12px",
+    "align-items": "center",
+    "padding": "8px 12px",
+    "font-size": "14px",
+    "line-height": "18.9px",
+    "border-top-color": "rgb(228, 231, 235)",
+    "cursor": "default"
+   },
+   "text": "Белова Екатерина ОлеговнаОжидает подключенияРО: не указанНет Основного CV — оцен"
+  },
+  "pick_row_first": {
+   "sel": ".pick-row:first-child",
+   "found": true,
+   "rect": {
+    "w": 908,
+    "h": 53.8
+   },
+   "css": {
+    "border-top-width": "0px"
+   },
+   "text": "Белова Екатерина ОлеговнаОжидает подключенияРО: не указанНет Основного CV — оцен"
+  },
+  "pick_row_off": {
+   "sel": ".pick-row.off",
+   "found": true,
+   "rect": {
+    "w": 908,
+    "h": 53.8
+   },
+   "css": {
+    "cursor": "default"
+   },
+   "text": "Белова Екатерина ОлеговнаОжидает подключенияРО: не указанНет Основного CV — оцен"
+  },
+  "pick_row_off_name": {
+   "sel": ".pick-row.off .pick-name",
+   "found": true,
+   "rect": {
+    "w": 185.3,
+    "h": 19
+   },
+   "css": {
+    "opacity": "0.55",
+    "color": "rgb(228, 231, 235)",
+    "font-weight": "600"
+   },
+   "text": "Белова Екатерина Олеговна"
+  },
+  "pick_name": {
+   "sel": ".pick-name",
+   "found": true,
+   "rect": {
+    "w": 185.3,
+    "h": 19
+   },
+   "css": {
+    "font-weight": "600",
+    "font-size": "14px"
+   },
+   "text": "Белова Екатерина Олеговна"
+  },
+  "pick_role": {
+   "sel": ".pick-role",
+   "found": true,
+   "rect": {
+    "w": 301.3,
+    "h": 17.5
+   },
+   "css": {
+    "color": "rgb(154, 165, 177)",
+    "font-size": "13px",
+    "display": "block"
+   },
+   "text": "БА · СА"
+  },
+  "pick_status": {
+   "sel": ".pick-row .status",
+   "found": true,
+   "rect": {
+    "w": 169,
+    "h": 24.9
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(52, 195, 143)",
+    "white-space": "nowrap",
+    "padding": "3px 10px",
+    "border-radius": "999px",
+    "background-color": "rgb(35, 44, 55)"
+   },
+   "text": "Ожидает подключения"
+  },
+  "pick_ro": {
+   "sel": ".pick-ro",
+   "found": true,
+   "rect": {
+    "w": 231.8,
+    "h": 17.5
+   },
+   "css": {
+    "color": "rgb(154, 165, 177)",
+    "font-size": "13px"
+   },
+   "text": "РО: не указан"
+  },
+  "pick_cv": {
+   "sel": ".pick-cv",
+   "found": true,
+   "rect": {
+    "w": 110.5,
+    "h": 17
+   },
+   "css": {
+    "color": "rgb(154, 165, 177)",
+    "font-size": "13px"
+   },
+   "text": "Основное CV: есть"
+  },
+  "pick_nocv": {
+   "sel": ".pick-nocv",
+   "found": true,
+   "rect": {
+    "w": 117,
+    "h": 34.9
+   },
+   "css": {
+    "color": "rgb(245, 176, 65)",
+    "font-size": "12px"
+   },
+   "text": "Нет Основного CV — оценка невозможна"
+  },
+  "pick_note": {
+   "sel": ".pick-note",
+   "found": true,
+   "rect": {
+    "w": 910,
+    "h": 35.1
+   },
+   "css": {
+    "color": "rgb(154, 165, 177)",
+    "font-size": "13px",
+    "margin": "8px 0px 0px",
+    "line-height": "17.55px"
+   },
+   "text": "Оценка идёт по Основному CV и тексту потребности, как в обычном сопоставлении (F"
+  },
+  "modal_foot": {
+   "sel": ".modal__foot",
+   "found": true,
+   "rect": {
+    "w": 958,
+    "h": 59
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "space-between",
+    "gap": "8px",
+    "grid-template-columns": "none",
+    "flex-wrap": "nowrap",
+    "margin-top": "0px",
+    "padding": "12px 24px",
+    "border-top-color": "rgb(50, 63, 75)",
+    "background-color": "rgb(27, 34, 43)"
+   },
+   "text": "Выбрано: 0ОтменаСопоставить выбранных"
+  },
+  "pick_chosen": {
+   "sel": ".pick-chosen",
+   "found": true,
+   "rect": {
+    "w": 67.2,
+    "h": 15.1
+   },
+   "css": {
+    "color": "rgb(154, 165, 177)",
+    "font-size": "13px"
+   },
+   "text": "Выбрано: 0"
+  },
+  "pick_chosen_b": {
+   "sel": ".pick-chosen b",
+   "found": true,
+   "rect": {
+    "w": 7.2,
+    "h": 17
+   },
+   "css": {
+    "color": "rgb(228, 231, 235)",
+    "font-weight": "600"
+   },
+   "text": "0"
+  },
+  "pick_cancel": {
+   "sel": ".modal__foot button:not(.primary)",
+   "found": true,
+   "rect": {
+    "w": 78.7,
+    "h": 34
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "16.24px",
+    "color": "rgb(228, 231, 235)",
+    "white-space": "normal",
+    "height": "34px",
+    "padding": "0px 14px",
+    "background-color": "rgb(27, 34, 43)",
+    "border-color": "rgb(50, 63, 75)",
+    "border-radius": "8px"
+   },
+   "text": "Отмена"
+  },
+  "pick_submit": {
+   "sel": ".modal__foot button.primary",
+   "found": true,
+   "rect": {
+    "w": 188,
+    "h": 34
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "16.24px",
+    "color": "rgb(255, 255, 255)",
+    "white-space": "normal",
+    "height": "34px",
+    "padding": "0px 14px",
+    "background-color": "rgb(40, 112, 212)",
+    "border-color": "rgb(40, 112, 212)",
     "opacity": "0.5"
    },
    "text": "Сопоставить выбранных"
+  }
+ },
+ "picker_empty_dark": {
+  "modal": {
+   "sel": ".modal--wide",
+   "found": true,
+   "rect": {
+    "w": 960,
+    "h": 497.3
+   },
+   "css": {
+    "width": "960px",
+    "max-width": "none",
+    "max-height": "calc(100% - 32px)",
+    "background-color": "rgb(27, 34, 43)",
+    "border-color": "rgb(50, 63, 75)",
+    "border-radius": "12px",
+    "box-shadow": "rgba(0, 0, 0, 0.5) 0px 10px 30px 0px",
+    "padding": "0px",
+    "display": "flex",
+    "flex-direction": "column",
+    "overflow": "hidden"
+   },
+   "text": "Сопоставить вручную · потребность 1104Выберите одного или нескольких сотрудников"
+  },
+  "modal_backdrop": {
+   "sel": ".modal-backdrop",
+   "found": true,
+   "rect": {
+    "w": 1280,
+    "h": 1000
+   },
+   "css": {
+    "background-color": "rgba(0, 0, 0, 0.6)",
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "center",
+    "z-index": "10"
+   },
+   "text": "Сопоставить вручную · потребность 1104Выберите одного или нескольких сотрудников"
+  },
+  "modal_head": {
+   "sel": ".modal__head",
+   "found": true,
+   "rect": {
+    "w": 958,
+    "h": 92.5
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "flow-start",
+    "justify-content": "normal",
+    "gap": "12px",
+    "grid-template-columns": "none",
+    "flex-wrap": "nowrap",
+    "margin-top": "0px",
+    "padding": "16px 24px",
+    "border-bottom-color": "rgb(50, 63, 75)",
+    "border-bottom-width": "1px"
+   },
+   "text": "Сопоставить вручную · потребность 1104Выберите одного или нескольких сотрудников"
+  },
+  "modal_h2": {
+   "sel": ".modal__head h2",
+   "found": true,
+   "rect": {
+    "w": 874,
+    "h": 23.4
+   },
+   "css": {
+    "font-size": "18px",
+    "line-height": "23.4px",
+    "margin": "0px",
+    "font-weight": "700"
+   },
+   "text": "Сопоставить вручную · потребность 1104"
+  },
+  "modal_meta": {
+   "sel": ".modal__meta",
+   "found": true,
+   "rect": {
+    "w": 874,
+    "h": 30.2
+   },
+   "css": {
+    "margin-top": "6px",
+    "font-size": "13px",
+    "color": "rgb(228, 231, 235)"
+   },
+   "text": "Выберите одного или нескольких сотрудников. Выбор не зависит от статуса в Jira —"
+  },
+  "modal_x": {
+   "sel": ".modal__x",
+   "found": true,
+   "rect": {
+    "w": 32,
+    "h": 32
+   },
+   "css": {
+    "width": "32px",
+    "height": "32px",
+    "padding": "0px",
+    "margin": "-4px -8px 0px 0px",
+    "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+    "border": "0px none rgb(154, 165, 177)",
+    "color": "rgb(154, 165, 177)"
+   },
+   "text": ""
+  },
+  "modal_body": {
+   "sel": ".modal__body",
+   "found": true,
+   "rect": {
+    "w": 958,
+    "h": 343.8
+   },
+   "css": {
+    "padding": "16px 24px",
+    "overflow-y": "auto",
+    "overscroll-behavior": "contain"
+   },
+   "text": "Все 21Выход новичка 2Программа обучения 2Внутренний проект 2Свободен 4Коммерческ"
+  },
+  "pick_tools": {
+   "sel": ".pick-tools",
+   "found": true,
+   "rect": {
+    "w": 910,
+    "h": 162
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "normal",
+    "gap": "10px",
+    "grid-template-columns": "none",
+    "flex-wrap": "wrap",
+    "margin-top": "0px",
+    "margin": "0px 0px 12px"
+   },
+   "text": "Все 21Выход новичка 2Программа обучения 2Внутренний проект 2Свободен 4Коммерческ"
+  },
+  "pick_search": {
+   "sel": ".pick-search",
+   "found": true,
+   "rect": {
+    "w": 420,
+    "h": 34
+   },
+   "css": {
+    "min-width": "260px",
+    "flex-grow": "1",
+    "flex-basis": "260px",
+    "max-width": "420px",
+    "position": "relative"
+   },
+   "text": ""
+  },
+  "pick_input": {
+   "sel": ".pick-search input",
+   "found": true,
+   "rect": {
+    "w": 420,
+    "h": 34
+   },
+   "css": {
+    "height": "34px",
+    "font-size": "14px",
+    "padding": "0px 10px 0px 32px",
+    "background-color": "rgb(35, 44, 55)",
+    "border-color": "rgb(50, 63, 75)",
+    "border-radius": "8px",
+    "color": "rgb(228, 231, 235)"
+   },
+   "text": ""
+  },
+  "chip_nav": {
+   "sel": ".pick-tools .filter",
+   "found": true,
+   "rect": {
+    "w": 910,
+    "h": 118
+   },
+   "css": {
+    "display": "flex",
+    "flex-wrap": "wrap",
+    "gap": "8px",
+    "margin": "0px"
+   },
+   "text": "Все 21Выход новичка 2Программа обучения 2Внутренний проект 2Свободен 4Коммерческ"
+  },
+  "chip_all": {
+   "sel": ".pick-tools .filter__item:first-child",
+   "found": true,
+   "rect": {
+    "w": 87.3,
+    "h": 34
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "16.24px",
+    "color": "rgb(62, 142, 247)",
+    "white-space": "nowrap",
+    "padding": "6px 14px",
+    "border-radius": "999px",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "border-color": "rgb(50, 63, 75)",
+    "border": "1px solid rgb(50, 63, 75)"
+   },
+   "text": "Все 21"
+  },
+  "chip_on": {
+   "sel": ".pick-tools .filter__item[aria-pressed=\"true\"]",
+   "found": true,
+   "rect": {
+    "w": 87.3,
+    "h": 34
+   },
+   "css": {
+    "background-color": "rgba(0, 0, 0, 0)",
+    "border-color": "rgb(50, 63, 75)",
+    "color": "rgb(62, 142, 247)",
+    "padding": "6px 14px",
+    "border-radius": "999px"
+   },
+   "text": "Все 21"
+  },
+  "chip_cnt": {
+   "sel": ".pick-tools .filter__count",
+   "found": true,
+   "rect": {
+    "w": 15.1,
+    "h": 16.2
+   },
+   "css": {
+    "opacity": "0.6",
+    "margin-left": "6px",
+    "font-weight": "400"
+   },
+   "text": "21"
+  },
+  "pick_list": {
+   "sel": ".pick-list",
+   "found": false
+  },
+  "pick_row": {
+   "sel": ".pick-row",
+   "found": false
+  },
+  "pick_row_first": {
+   "sel": ".pick-row:first-child",
+   "found": false
+  },
+  "pick_row_off": {
+   "sel": ".pick-row.off",
+   "found": false
+  },
+  "pick_row_off_name": {
+   "sel": ".pick-row.off .pick-name",
+   "found": false
+  },
+  "pick_name": {
+   "sel": ".pick-name",
+   "found": false
+  },
+  "pick_role": {
+   "sel": ".pick-role",
+   "found": false
+  },
+  "pick_status": {
+   "sel": ".pick-row .status",
+   "found": false
+  },
+  "pick_ro": {
+   "sel": ".pick-ro",
+   "found": false
+  },
+  "pick_cv": {
+   "sel": ".pick-cv",
+   "found": false
+  },
+  "pick_nocv": {
+   "sel": ".pick-nocv",
+   "found": false
+  },
+  "pick_note": {
+   "sel": ".pick-note",
+   "found": false
+  },
+  "modal_foot": {
+   "sel": ".modal__foot",
+   "found": true,
+   "rect": {
+    "w": 958,
+    "h": 59
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "space-between",
+    "gap": "8px",
+    "grid-template-columns": "none",
+    "flex-wrap": "nowrap",
+    "margin-top": "0px",
+    "padding": "12px 24px",
+    "border-top-color": "rgb(50, 63, 75)",
+    "background-color": "rgb(27, 34, 43)"
+   },
+   "text": "Выбрано: 0ОтменаСопоставить выбранных"
+  },
+  "pick_chosen": {
+   "sel": ".pick-chosen",
+   "found": true,
+   "rect": {
+    "w": 67.2,
+    "h": 15.1
+   },
+   "css": {
+    "color": "rgb(154, 165, 177)",
+    "font-size": "13px"
+   },
+   "text": "Выбрано: 0"
+  },
+  "pick_chosen_b": {
+   "sel": ".pick-chosen b",
+   "found": true,
+   "rect": {
+    "w": 7.2,
+    "h": 17
+   },
+   "css": {
+    "color": "rgb(228, 231, 235)",
+    "font-weight": "600"
+   },
+   "text": "0"
+  },
+  "pick_cancel": {
+   "sel": ".modal__foot button:not(.primary)",
+   "found": true,
+   "rect": {
+    "w": 78.7,
+    "h": 34
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "16.24px",
+    "color": "rgb(228, 231, 235)",
+    "white-space": "normal",
+    "height": "34px",
+    "padding": "0px 14px",
+    "background-color": "rgb(27, 34, 43)",
+    "border-color": "rgb(50, 63, 75)",
+    "border-radius": "8px"
+   },
+   "text": "Отмена"
+  },
+  "pick_submit": {
+   "sel": ".modal__foot button.primary",
+   "found": true,
+   "rect": {
+    "w": 188,
+    "h": 34
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "16.24px",
+    "color": "rgb(255, 255, 255)",
+    "white-space": "normal",
+    "height": "34px",
+    "padding": "0px 14px",
+    "background-color": "rgb(40, 112, 212)",
+    "border-color": "rgb(40, 112, 212)",
+    "opacity": "0.5"
+   },
+   "text": "Сопоставить выбранных"
+  },
+  "pick_empty": {
+   "sel": ".pick-empty",
+   "found": true,
+   "rect": {
+    "w": 910,
+    "h": 137.8
+   },
+   "css": {
+    "background-color": "rgba(0, 0, 0, 0)",
+    "border-color": "rgb(50, 63, 75)",
+    "border-radius": "8px",
+    "border-top-width": "1px",
+    "padding": "24px 20px",
+    "height": "87.7812px",
+    "opacity": "1",
+    "box-shadow": "none",
+    "text-align": "center"
+   },
+   "text": "По запросу «ззз» никто не найденПроверьте написание или очистите поиск — полный "
+  },
+  "pick_empty_p": {
+   "sel": ".pick-empty p",
+   "found": true,
+   "rect": {
+    "w": 868,
+    "h": 18.9
+   },
+   "css": {
+    "margin": "4px 0px",
+    "font-size": "14px",
+    "line-height": "18.9px"
+   },
+   "text": "По запросу «ззз» никто не найден"
+  },
+  "pick_empty_strong": {
+   "sel": ".pick-empty strong",
+   "found": true,
+   "rect": {
+    "w": 235.1,
+    "h": 19
+   },
+   "css": {
+    "font-weight": "700",
+    "font-size": "14px"
+   },
+   "text": "По запросу «ззз» никто не найден"
+  },
+  "pick_empty_muted": {
+   "sel": ".pick-empty .muted",
+   "found": true,
+   "rect": {
+    "w": 868,
+    "h": 18.9
+   },
+   "css": {
+    "color": "rgb(154, 165, 177)",
+    "font-size": "14px"
+   },
+   "text": "Проверьте написание или очистите поиск — полный список вернёт кнопка «Сбросить п"
+  },
+  "pick_empty_btn": {
+   "sel": ".pick-empty button",
+   "found": true,
+   "rect": {
+    "w": 132.3,
+    "h": 34
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(228, 231, 235)",
+    "white-space": "normal",
+    "height": "34px",
+    "padding": "0px 14px",
+    "background-color": "rgb(27, 34, 43)",
+    "border-color": "rgb(50, 63, 75)",
+    "border-radius": "8px"
+   },
+   "text": "Сбросить поиск"
+  }
+ },
+ "progress_dark": {
+  "block_head": {
+   "sel": ".candidates-block__head",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 34
+   },
+   "css": {
+    "display": "flex",
+    "flex-wrap": "wrap",
+    "align-items": "center",
+    "gap": "12px",
+    "margin": "8px 0px 2px"
+   },
+   "text": "Кандидаты на ANALYTICS-1104Общий 7Вручную 2Выборочный прогон: расчёт запущен 28."
+  },
+  "block_title": {
+   "sel": ".candidates-block__head .hint-label strong",
+   "found": true,
+   "rect": {
+    "w": 228.5,
+    "h": 17.4
+   },
+   "css": {
+    "font-size": "15px",
+    "font-weight": "700",
+    "line-height": "17.4px",
+    "color": "rgb(228, 231, 235)",
+    "white-space": "nowrap"
+   },
+   "text": "Кандидаты на ANALYTICS-1104"
+  },
+  "runseg": {
+   "sel": ".runseg",
+   "found": true,
+   "rect": {
+    "w": 175.3,
+    "h": 34
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "normal",
+    "gap": "normal",
+    "grid-template-columns": "none",
+    "flex-wrap": "nowrap",
+    "margin-top": "0px",
+    "background-color": "rgb(35, 44, 55)",
+    "border-color": "rgb(50, 63, 75)",
+    "border-radius": "8px",
+    "border-top-width": "1px",
+    "padding": "0px",
+    "height": "32px",
+    "opacity": "1",
+    "box-shadow": "none"
+   },
+   "text": "Общий 7Вручную 2"
+  },
+  "runseg_on": {
+   "sel": ".runseg button.on",
+   "found": true,
+   "rect": {
+    "w": 93.2,
+    "h": 32
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "600",
+    "line-height": "17.55px",
+    "color": "rgb(62, 142, 247)",
+    "white-space": "nowrap",
+    "background-color": "rgb(35, 44, 55)",
+    "height": "32px",
+    "padding": "0px 12px"
+   },
+   "text": "Вручную 2"
+  },
+  "runseg_off": {
+   "sel": ".runseg button:not(.on)",
+   "found": true,
+   "rect": {
+    "w": 80.2,
+    "h": 32
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(154, 165, 177)",
+    "white-space": "nowrap",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "height": "32px",
+    "padding": "0px 12px"
+   },
+   "text": "Общий 7"
+  },
+  "runseg_cnt": {
+   "sel": ".runseg .runseg__cnt",
+   "found": true,
+   "rect": {
+    "w": 7,
+    "h": 17.5
+   },
+   "css": {
+    "font-weight": "400",
+    "opacity": "0.75"
+   },
+   "text": "7"
+  },
+  "stamp": {
+   "sel": ".candidates-block__calc",
+   "found": true,
+   "rect": {
+    "w": 331.3,
+    "h": 17.5
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(154, 165, 177)",
+    "white-space": "normal",
+    "margin": "0px"
+   },
+   "text": "Выборочный прогон: расчёт запущен 28.12.2026, 12:40."
+  },
+  "ctl_dd": {
+   "sel": ".candidates-block .dd-btn",
+   "found": true,
+   "rect": {
+    "w": 171,
+    "h": 34
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(228, 231, 235)",
+    "white-space": "nowrap",
+    "height": "34px",
+    "padding": "0px 14px",
+    "background-color": "rgb(27, 34, 43)",
+    "border-color": "rgb(50, 63, 75)",
+    "border-radius": "8px"
+   },
+   "text": "Qwen (внутренняя)"
+  },
+  "ctl_icon": {
+   "sel": ".candidates-block .btn-icon",
+   "found": true,
+   "rect": {
+    "w": 71,
+    "h": 34
+   },
+   "css": {
+    "background-color": "rgb(27, 34, 43)",
+    "border-color": "rgb(50, 63, 75)",
+    "border-radius": "8px",
+    "border-top-width": "1px",
+    "padding": "0px 14px",
+    "height": "34px",
+    "opacity": "0.5",
+    "box-shadow": "none",
+    "display": "flex",
+    "align-items": "center"
+   },
+   "text": ""
+  },
+  "runstatus": {
+   "sel": ".runstatus",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 18.8
+   },
+   "css": {
+    "font-size": "13px",
+    "line-height": "17.55px",
+    "margin": "8px 0px 0px"
+   },
+   "text": "Расчёт идёт (глубокая оценка по тексту CV) — пакетов: 0 из 1. Интерфейс доступен"
+  },
+  "runstatus_busy": {
+   "sel": ".runstatus [role=status], .runstatus p",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 18.8
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(228, 231, 235)",
+    "white-space": "normal",
+    "margin": "0px 0px 6px"
+   },
+   "text": "Расчёт идёт (глубокая оценка по тексту CV) — пакетов: 0 из 1. Интерфейс доступен"
+  },
+  "runstatus_err": {
+   "sel": ".runstatus .error",
+   "found": false
+  },
+  "runstatus_muted": {
+   "sel": ".runstatus .muted",
+   "found": false
+  },
+  "runstatus_acts": {
+   "sel": ".runstatus .acts",
+   "found": false
+  },
+  "runstatus_btn_primary": {
+   "sel": ".runstatus .acts button.primary",
+   "found": false
+  },
+  "runstatus_btn": {
+   "sel": ".runstatus .acts button:not(.primary)",
+   "found": false
+  },
+  "card": {
+   "sel": ".cand-card",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 89.3
+   },
+   "css": {
+    "display": "grid",
+    "align-items": "start",
+    "justify-content": "normal",
+    "gap": "14px",
+    "grid-template-columns": "180px 220px 651.062px 70.9375px",
+    "flex-wrap": "nowrap",
+    "margin-top": "8px",
+    "background-color": "rgb(27, 34, 43)",
+    "border-color": "rgb(50, 63, 75)",
+    "border-radius": "8px",
+    "padding": "10px 14px",
+    "font-size": "13px",
+    "line-height": "17.55px"
+   },
+   "text": "Живой КандидатВнешн. бэнч41%bpmn, sqlв общем прогоне: 41%Совпадает по: общий про"
+  },
+  "cand_name": {
+   "sel": ".cand-name",
+   "found": true,
+   "rect": {
+    "w": 180,
+    "h": 17.5
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "600",
+    "line-height": "17.55px",
+    "color": "rgb(228, 231, 235)",
+    "white-space": "normal"
+   },
+   "text": "Живой Кандидат"
+  },
+  "cand_chip": {
+   "sel": ".cand-chip",
+   "found": true,
+   "rect": {
+    "w": 100.1,
+    "h": 28.9
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(199, 189, 242)",
+    "white-space": "nowrap",
+    "margin-top": "4px",
+    "display": "inline-block",
+    "padding": "5px 10px",
+    "border-radius": "999px",
+    "background-color": "rgb(35, 44, 55)"
+   },
+   "text": "Внешн. бэнч"
+  },
+  "pct": {
+   "sel": ".cand-card .pct",
+   "found": true,
+   "rect": {
+    "w": 41.8,
+    "h": 22.2
+   },
+   "css": {
+    "font-size": "12px",
+    "font-weight": "600",
+    "padding": "3px 10px",
+    "border-radius": "999px",
+    "background-color": "rgb(244, 199, 195)",
+    "color": "rgb(143, 29, 20)",
+    "display": "inline-flex",
+    "justify-content": "center"
+   },
+   "text": "41%"
+  },
+  "cand_skills": {
+   "sel": ".cand-skills",
+   "found": true,
+   "rect": {
+    "w": 220,
+    "h": 17.5
+   },
+   "css": {
+    "color": "rgb(154, 165, 177)",
+    "margin-top": "5px",
+    "font-size": "13px"
+   },
+   "text": "bpmn, sql"
+  },
+  "cand_prev": {
+   "sel": ".cand-prev",
+   "found": true,
+   "rect": {
+    "w": 220,
+    "h": 17.5
+   },
+   "css": {
+    "color": "rgb(154, 165, 177)",
+    "font-size": "13px",
+    "margin-top": "5px",
+    "line-height": "17.55px"
+   },
+   "text": "в общем прогоне: 41%"
+  },
+  "cand_prev_b": {
+   "sel": ".cand-prev b",
+   "found": true,
+   "rect": {
+    "w": 23.7,
+    "h": 17
+   },
+   "css": {
+    "color": "rgb(228, 231, 235)",
+    "font-weight": "600"
+   },
+   "text": "41%"
+  },
+  "rationale": {
+   "sel": ".rationale",
+   "found": true,
+   "rect": {
+    "w": 651.1,
+    "h": 17.5
+   },
+   "css": {
+    "font-size": "13px",
+    "line-height": "17.55px",
+    "white-space": "pre-wrap"
+   },
+   "text": "Совпадает по: общий профиль. Оценка фейковой LLM (QA)."
+  },
+  "gaps": {
+   "sel": ".gaps",
+   "found": true,
+   "rect": {
+    "w": 651.1,
+    "h": 17.5
+   },
+   "css": {
+    "margin": "6px 0px 0px",
+    "font-size": "13px",
+    "line-height": "17.55px"
+   },
+   "text": "Полное совпадение"
+  },
+  "gaps_title": {
+   "sel": ".gaps__title",
+   "found": false
+  },
+  "gaps_li": {
+   "sel": ".gaps li",
+   "found": false
+  },
+  "btn_assign": {
+   "sel": ".btn-assign",
+   "found": true,
+   "rect": {
+    "w": 86.4,
+    "h": 18.9
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(62, 142, 247)",
+    "white-space": "nowrap",
+    "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+    "border": "0px none rgb(62, 142, 247)",
+    "padding": "0px",
+    "gap": "6px",
+    "display": "flex",
+    "align-items": "center"
+   },
+   "text": "Назначить"
+  },
+  "btn_resume": {
+   "sel": ".cand-card .act",
+   "found": true,
+   "rect": {
+    "w": 70.9,
+    "h": 18.9
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(154, 165, 177)",
+    "white-space": "normal",
+    "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+    "border": "0px none rgb(154, 165, 177)",
+    "padding": "0px",
+    "gap": "6px",
+    "display": "flex",
+    "align-items": "center"
+   },
+   "text": "Резюме"
+  },
+  "pager": {
+   "sel": ".pager",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 34
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "normal",
+    "gap": "12px",
+    "grid-template-columns": "none",
+    "flex-wrap": "nowrap",
+    "margin-top": "12px",
+    "font-size": "13px",
+    "color": "rgb(154, 165, 177)"
+   },
+   "text": "Показано 2 из 2Показать ещё"
+  },
+  "pager_btn": {
+   "sel": ".pager button",
+   "found": true,
+   "rect": {
+    "w": 112.1,
+    "h": 34
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(228, 231, 235)",
+    "white-space": "normal",
+    "background-color": "rgb(27, 34, 43)",
+    "border-color": "rgb(50, 63, 75)",
+    "border-radius": "8px",
+    "padding": "0px 14px"
+   },
+   "text": "Показать ещё"
+  }
+ },
+ "result_dark": {
+  "block_head": {
+   "sel": ".candidates-block__head",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 34
+   },
+   "css": {
+    "display": "flex",
+    "flex-wrap": "wrap",
+    "align-items": "center",
+    "gap": "12px",
+    "margin": "8px 0px 2px"
+   },
+   "text": "Кандидаты на ANALYTICS-1104Общий 7Вручную 228.12.2026, 12:40, fake-qwen. Оценено"
+  },
+  "block_title": {
+   "sel": ".candidates-block__head .hint-label strong",
+   "found": true,
+   "rect": {
+    "w": 228.5,
+    "h": 17.4
+   },
+   "css": {
+    "font-size": "15px",
+    "font-weight": "700",
+    "line-height": "17.4px",
+    "color": "rgb(228, 231, 235)",
+    "white-space": "nowrap"
+   },
+   "text": "Кандидаты на ANALYTICS-1104"
+  },
+  "runseg": {
+   "sel": ".runseg",
+   "found": true,
+   "rect": {
+    "w": 175.3,
+    "h": 34
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "normal",
+    "gap": "normal",
+    "grid-template-columns": "none",
+    "flex-wrap": "nowrap",
+    "margin-top": "0px",
+    "background-color": "rgb(35, 44, 55)",
+    "border-color": "rgb(50, 63, 75)",
+    "border-radius": "8px",
+    "border-top-width": "1px",
+    "padding": "0px",
+    "height": "32px",
+    "opacity": "1",
+    "box-shadow": "none"
+   },
+   "text": "Общий 7Вручную 2"
+  },
+  "runseg_on": {
+   "sel": ".runseg button.on",
+   "found": true,
+   "rect": {
+    "w": 93.2,
+    "h": 32
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "600",
+    "line-height": "17.55px",
+    "color": "rgb(62, 142, 247)",
+    "white-space": "nowrap",
+    "background-color": "rgb(35, 44, 55)",
+    "height": "32px",
+    "padding": "0px 12px"
+   },
+   "text": "Вручную 2"
+  },
+  "runseg_off": {
+   "sel": ".runseg button:not(.on)",
+   "found": true,
+   "rect": {
+    "w": 80.2,
+    "h": 32
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(154, 165, 177)",
+    "white-space": "nowrap",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "height": "32px",
+    "padding": "0px 12px"
+   },
+   "text": "Общий 7"
+  },
+  "runseg_cnt": {
+   "sel": ".runseg .runseg__cnt",
+   "found": true,
+   "rect": {
+    "w": 7,
+    "h": 17.5
+   },
+   "css": {
+    "font-weight": "400",
+    "opacity": "0.75"
+   },
+   "text": "7"
+  },
+  "stamp": {
+   "sel": ".candidates-block__calc",
+   "found": true,
+   "rect": {
+    "w": 379.9,
+    "h": 17.5
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(154, 165, 177)",
+    "white-space": "normal",
+    "margin": "0px"
+   },
+   "text": "28.12.2026, 12:40, fake-qwen. Оценено 2 из 2. Результат устарел!"
+  },
+  "ctl_dd": {
+   "sel": ".candidates-block .dd-btn",
+   "found": true,
+   "rect": {
+    "w": 171,
+    "h": 34
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(228, 231, 235)",
+    "white-space": "nowrap",
+    "height": "34px",
+    "padding": "0px 14px",
+    "background-color": "rgb(27, 34, 43)",
+    "border-color": "rgb(50, 63, 75)",
+    "border-radius": "8px"
+   },
+   "text": "Qwen (внутренняя)"
+  },
+  "ctl_icon": {
+   "sel": ".candidates-block .btn-icon",
+   "found": true,
+   "rect": {
+    "w": 71,
+    "h": 34
+   },
+   "css": {
+    "background-color": "rgb(27, 34, 43)",
+    "border-color": "rgb(50, 63, 75)",
+    "border-radius": "8px",
+    "border-top-width": "1px",
+    "padding": "0px 14px",
+    "height": "34px",
+    "opacity": "1",
+    "box-shadow": "none",
+    "display": "flex",
+    "align-items": "center"
+   },
+   "text": ""
+  },
+  "runstatus": {
+   "sel": ".runstatus",
+   "found": false
+  },
+  "runstatus_busy": {
+   "sel": ".runstatus [role=status], .runstatus p",
+   "found": false
+  },
+  "runstatus_err": {
+   "sel": ".runstatus .error",
+   "found": false
+  },
+  "runstatus_muted": {
+   "sel": ".runstatus .muted",
+   "found": false
+  },
+  "runstatus_acts": {
+   "sel": ".runstatus .acts",
+   "found": false
+  },
+  "runstatus_btn_primary": {
+   "sel": ".runstatus .acts button.primary",
+   "found": false
+  },
+  "runstatus_btn": {
+   "sel": ".runstatus .acts button:not(.primary)",
+   "found": false
+  },
+  "card": {
+   "sel": ".cand-card",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 89.3
+   },
+   "css": {
+    "display": "grid",
+    "align-items": "start",
+    "justify-content": "normal",
+    "gap": "14px",
+    "grid-template-columns": "180px 220px 651.062px 70.9375px",
+    "flex-wrap": "nowrap",
+    "margin-top": "8px",
+    "background-color": "rgb(27, 34, 43)",
+    "border-color": "rgb(50, 63, 75)",
+    "border-radius": "8px",
+    "padding": "10px 14px",
+    "font-size": "13px",
+    "line-height": "17.55px"
+   },
+   "text": "Живой КандидатВнешн. бэнч41%bpmn, sqlв общем прогоне: 41%Совпадает по: общий про"
+  },
+  "cand_name": {
+   "sel": ".cand-name",
+   "found": true,
+   "rect": {
+    "w": 180,
+    "h": 17.5
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "600",
+    "line-height": "17.55px",
+    "color": "rgb(228, 231, 235)",
+    "white-space": "normal"
+   },
+   "text": "Живой Кандидат"
+  },
+  "cand_chip": {
+   "sel": ".cand-chip",
+   "found": true,
+   "rect": {
+    "w": 100.1,
+    "h": 28.9
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(199, 189, 242)",
+    "white-space": "nowrap",
+    "margin-top": "4px",
+    "display": "inline-block",
+    "padding": "5px 10px",
+    "border-radius": "999px",
+    "background-color": "rgb(35, 44, 55)"
+   },
+   "text": "Внешн. бэнч"
+  },
+  "pct": {
+   "sel": ".cand-card .pct",
+   "found": true,
+   "rect": {
+    "w": 41.8,
+    "h": 22.2
+   },
+   "css": {
+    "font-size": "12px",
+    "font-weight": "600",
+    "padding": "3px 10px",
+    "border-radius": "999px",
+    "background-color": "rgb(244, 199, 195)",
+    "color": "rgb(143, 29, 20)",
+    "display": "inline-flex",
+    "justify-content": "center"
+   },
+   "text": "41%"
+  },
+  "cand_skills": {
+   "sel": ".cand-skills",
+   "found": true,
+   "rect": {
+    "w": 220,
+    "h": 17.5
+   },
+   "css": {
+    "color": "rgb(154, 165, 177)",
+    "margin-top": "5px",
+    "font-size": "13px"
+   },
+   "text": "bpmn, sql"
+  },
+  "cand_prev": {
+   "sel": ".cand-prev",
+   "found": true,
+   "rect": {
+    "w": 220,
+    "h": 17.5
+   },
+   "css": {
+    "color": "rgb(154, 165, 177)",
+    "font-size": "13px",
+    "margin-top": "5px",
+    "line-height": "17.55px"
+   },
+   "text": "в общем прогоне: 41%"
+  },
+  "cand_prev_b": {
+   "sel": ".cand-prev b",
+   "found": true,
+   "rect": {
+    "w": 23.7,
+    "h": 17
+   },
+   "css": {
+    "color": "rgb(228, 231, 235)",
+    "font-weight": "600"
+   },
+   "text": "41%"
+  },
+  "rationale": {
+   "sel": ".rationale",
+   "found": true,
+   "rect": {
+    "w": 651.1,
+    "h": 17.5
+   },
+   "css": {
+    "font-size": "13px",
+    "line-height": "17.55px",
+    "white-space": "pre-wrap"
+   },
+   "text": "Совпадает по: общий профиль. Оценка фейковой LLM (QA)."
+  },
+  "gaps": {
+   "sel": ".gaps",
+   "found": true,
+   "rect": {
+    "w": 651.1,
+    "h": 17.5
+   },
+   "css": {
+    "margin": "6px 0px 0px",
+    "font-size": "13px",
+    "line-height": "17.55px"
+   },
+   "text": "Полное совпадение"
+  },
+  "gaps_title": {
+   "sel": ".gaps__title",
+   "found": false
+  },
+  "gaps_li": {
+   "sel": ".gaps li",
+   "found": false
+  },
+  "btn_assign": {
+   "sel": ".btn-assign",
+   "found": true,
+   "rect": {
+    "w": 86.4,
+    "h": 18.9
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(62, 142, 247)",
+    "white-space": "nowrap",
+    "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+    "border": "0px none rgb(62, 142, 247)",
+    "padding": "0px",
+    "gap": "6px",
+    "display": "flex",
+    "align-items": "center"
+   },
+   "text": "Назначить"
+  },
+  "btn_resume": {
+   "sel": ".cand-card .act",
+   "found": true,
+   "rect": {
+    "w": 70.9,
+    "h": 18.9
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(154, 165, 177)",
+    "white-space": "normal",
+    "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+    "border": "0px none rgb(154, 165, 177)",
+    "padding": "0px",
+    "gap": "6px",
+    "display": "flex",
+    "align-items": "center"
+   },
+   "text": "Резюме"
+  },
+  "pager": {
+   "sel": ".pager",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 34
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "normal",
+    "gap": "12px",
+    "grid-template-columns": "none",
+    "flex-wrap": "nowrap",
+    "margin-top": "12px",
+    "font-size": "13px",
+    "color": "rgb(154, 165, 177)"
+   },
+   "text": "Показано 2 из 2Показать ещё"
+  },
+  "pager_btn": {
+   "sel": ".pager button",
+   "found": true,
+   "rect": {
+    "w": 112.1,
+    "h": 34
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(228, 231, 235)",
+    "white-space": "normal",
+    "background-color": "rgb(27, 34, 43)",
+    "border-color": "rgb(50, 63, 75)",
+    "border-radius": "8px",
+    "padding": "0px 14px"
+   },
+   "text": "Показать ещё"
+  }
+ },
+ "common_dark": {
+  "block_head": {
+   "sel": ".candidates-block__head",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 34
+   },
+   "css": {
+    "display": "flex",
+    "flex-wrap": "wrap",
+    "align-items": "center",
+    "gap": "12px",
+    "margin": "8px 0px 2px"
+   },
+   "text": "Кандидаты на ANALYTICS-1104Общий 7Вручную 228.12.2026, 12:40, fake-qwen. Оценено"
+  },
+  "block_title": {
+   "sel": ".candidates-block__head .hint-label strong",
+   "found": true,
+   "rect": {
+    "w": 228.5,
+    "h": 17.4
+   },
+   "css": {
+    "font-size": "15px",
+    "font-weight": "700",
+    "line-height": "17.4px",
+    "color": "rgb(228, 231, 235)",
+    "white-space": "nowrap"
+   },
+   "text": "Кандидаты на ANALYTICS-1104"
+  },
+  "runseg": {
+   "sel": ".runseg",
+   "found": true,
+   "rect": {
+    "w": 174.5,
+    "h": 34
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "normal",
+    "gap": "normal",
+    "grid-template-columns": "none",
+    "flex-wrap": "nowrap",
+    "margin-top": "0px",
+    "background-color": "rgb(35, 44, 55)",
+    "border-color": "rgb(50, 63, 75)",
+    "border-radius": "8px",
+    "border-top-width": "1px",
+    "padding": "0px",
+    "height": "32px",
+    "opacity": "1",
+    "box-shadow": "none"
+   },
+   "text": "Общий 7Вручную 2"
+  },
+  "runseg_on": {
+   "sel": ".runseg button.on",
+   "found": true,
+   "rect": {
+    "w": 81.4,
+    "h": 32
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "600",
+    "line-height": "17.55px",
+    "color": "rgb(62, 142, 247)",
+    "white-space": "nowrap",
+    "background-color": "rgb(35, 44, 55)",
+    "height": "32px",
+    "padding": "0px 12px",
+    "border": "0px none rgb(62, 142, 247)"
+   },
+   "text": "Общий 7"
+  },
+  "runseg_off": {
+   "sel": ".runseg button:not(.on)",
+   "found": true,
+   "rect": {
+    "w": 91.1,
+    "h": 32
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(154, 165, 177)",
+    "white-space": "nowrap",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "height": "32px",
+    "padding": "0px 12px"
+   },
+   "text": "Вручную 2"
+  },
+  "runseg_cnt": {
+   "sel": ".runseg .runseg__cnt",
+   "found": true,
+   "rect": {
+    "w": 7,
+    "h": 17.5
+   },
+   "css": {
+    "font-weight": "400",
+    "opacity": "0.85"
+   },
+   "text": "7"
+  },
+  "stamp": {
+   "sel": ".candidates-block__calc",
+   "found": true,
+   "rect": {
+    "w": 382.6,
+    "h": 17.5
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(154, 165, 177)",
+    "white-space": "normal",
+    "margin": "0px"
+   },
+   "text": "28.12.2026, 12:40, fake-qwen. Оценено 7 из 7. Результат устарел!"
+  },
+  "ctl_dd": {
+   "sel": ".candidates-block .dd-btn",
+   "found": true,
+   "rect": {
+    "w": 171,
+    "h": 34
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(228, 231, 235)",
+    "white-space": "nowrap",
+    "height": "34px",
+    "padding": "0px 14px",
+    "background-color": "rgb(27, 34, 43)",
+    "border-color": "rgb(50, 63, 75)",
+    "border-radius": "8px"
+   },
+   "text": "Qwen (внутренняя)"
+  },
+  "ctl_icon": {
+   "sel": ".candidates-block .btn-icon",
+   "found": true,
+   "rect": {
+    "w": 71,
+    "h": 34
+   },
+   "css": {
+    "background-color": "rgb(27, 34, 43)",
+    "border-color": "rgb(50, 63, 75)",
+    "border-radius": "8px",
+    "border-top-width": "1px",
+    "padding": "0px 14px",
+    "height": "34px",
+    "opacity": "1",
+    "box-shadow": "none",
+    "display": "flex",
+    "align-items": "center"
+   },
+   "text": ""
+  },
+  "runstatus": {
+   "sel": ".runstatus",
+   "found": false
+  },
+  "runstatus_busy": {
+   "sel": ".runstatus [role=status], .runstatus p",
+   "found": false
+  },
+  "runstatus_err": {
+   "sel": ".runstatus .error",
+   "found": false
+  },
+  "runstatus_muted": {
+   "sel": ".runstatus .muted",
+   "found": false
+  },
+  "runstatus_acts": {
+   "sel": ".runstatus .acts",
+   "found": false
+  },
+  "runstatus_btn_primary": {
+   "sel": ".runstatus .acts button.primary",
+   "found": false
+  },
+  "runstatus_btn": {
+   "sel": ".runstatus .acts button:not(.primary)",
+   "found": false
+  },
+  "card": {
+   "sel": ".cand-card",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 89.3
+   },
+   "css": {
+    "display": "grid",
+    "align-items": "start",
+    "justify-content": "normal",
+    "gap": "14px",
+    "grid-template-columns": "180px 220px 651.062px 70.9375px",
+    "flex-wrap": "nowrap",
+    "margin-top": "8px",
+    "background-color": "rgb(27, 34, 43)",
+    "border-color": "rgb(50, 63, 75)",
+    "border-radius": "8px",
+    "padding": "10px 14px",
+    "font-size": "13px",
+    "line-height": "17.55px"
+   },
+   "text": "Живой КандидатВнешн. бэнч41%bpmn, sqlв общем прогоне: не оценивалсяСовпадает по:"
+  },
+  "cand_name": {
+   "sel": ".cand-name",
+   "found": true,
+   "rect": {
+    "w": 180,
+    "h": 17.5
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "600",
+    "line-height": "17.55px",
+    "color": "rgb(228, 231, 235)",
+    "white-space": "normal"
+   },
+   "text": "Живой Кандидат"
+  },
+  "cand_chip": {
+   "sel": ".cand-chip",
+   "found": true,
+   "rect": {
+    "w": 100.1,
+    "h": 28.9
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(199, 189, 242)",
+    "white-space": "nowrap",
+    "margin-top": "4px",
+    "display": "inline-block",
+    "padding": "5px 10px",
+    "border-radius": "999px",
+    "background-color": "rgb(35, 44, 55)"
+   },
+   "text": "Внешн. бэнч"
+  },
+  "pct": {
+   "sel": ".cand-card .pct",
+   "found": true,
+   "rect": {
+    "w": 41.8,
+    "h": 22.2
+   },
+   "css": {
+    "font-size": "12px",
+    "font-weight": "600",
+    "padding": "3px 10px",
+    "border-radius": "999px",
+    "background-color": "rgb(244, 199, 195)",
+    "color": "rgb(143, 29, 20)",
+    "display": "inline-flex",
+    "justify-content": "center"
+   },
+   "text": "41%"
+  },
+  "cand_skills": {
+   "sel": ".cand-skills",
+   "found": true,
+   "rect": {
+    "w": 220,
+    "h": 17.5
+   },
+   "css": {
+    "color": "rgb(154, 165, 177)",
+    "margin-top": "5px",
+    "font-size": "13px"
+   },
+   "text": "bpmn, sql"
+  },
+  "cand_prev": {
+   "sel": ".cand-prev",
+   "found": true,
+   "rect": {
+    "w": 220,
+    "h": 17.5
+   },
+   "css": {
+    "color": "rgb(154, 165, 177)",
+    "font-size": "13px",
+    "margin-top": "5px",
+    "line-height": "17.55px"
+   },
+   "text": "в общем прогоне: не оценивался"
+  },
+  "cand_prev_b": {
+   "sel": ".cand-prev b",
+   "found": true,
+   "rect": {
+    "w": 90.8,
+    "h": 17
+   },
+   "css": {
+    "color": "rgb(228, 231, 235)",
+    "font-weight": "600"
+   },
+   "text": "не оценивался"
+  },
+  "rationale": {
+   "sel": ".rationale",
+   "found": true,
+   "rect": {
+    "w": 651.1,
+    "h": 17.5
+   },
+   "css": {
+    "font-size": "13px",
+    "line-height": "17.55px",
+    "white-space": "pre-wrap"
+   },
+   "text": "Совпадает по: общий профиль. Оценка фейковой LLM (QA)."
+  },
+  "gaps": {
+   "sel": ".gaps",
+   "found": true,
+   "rect": {
+    "w": 651.1,
+    "h": 17.5
+   },
+   "css": {
+    "margin": "6px 0px 0px",
+    "font-size": "13px",
+    "line-height": "17.55px"
+   },
+   "text": "Полное совпадение"
+  },
+  "gaps_title": {
+   "sel": ".gaps__title",
+   "found": false
+  },
+  "gaps_li": {
+   "sel": ".gaps li",
+   "found": false
+  },
+  "btn_assign": {
+   "sel": ".btn-assign",
+   "found": true,
+   "rect": {
+    "w": 86.4,
+    "h": 18.9
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(62, 142, 247)",
+    "white-space": "nowrap",
+    "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+    "border": "0px none rgb(62, 142, 247)",
+    "padding": "0px",
+    "gap": "6px",
+    "display": "flex",
+    "align-items": "center"
+   },
+   "text": "Назначить"
+  },
+  "btn_resume": {
+   "sel": ".cand-card .act",
+   "found": true,
+   "rect": {
+    "w": 70.9,
+    "h": 18.9
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(154, 165, 177)",
+    "white-space": "normal",
+    "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+    "border": "0px none rgb(154, 165, 177)",
+    "padding": "0px",
+    "gap": "6px",
+    "display": "flex",
+    "align-items": "center"
+   },
+   "text": "Резюме"
+  },
+  "pager": {
+   "sel": ".pager",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 34
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "normal",
+    "gap": "12px",
+    "grid-template-columns": "none",
+    "flex-wrap": "nowrap",
+    "margin-top": "12px",
+    "font-size": "13px",
+    "color": "rgb(154, 165, 177)"
+   },
+   "text": "Показано 7 из 7Показать ещёОценить следующих (30, осталось 0)"
+  },
+  "pager_btn": {
+   "sel": ".pager button",
+   "found": true,
+   "rect": {
+    "w": 112.1,
+    "h": 34
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(228, 231, 235)",
+    "white-space": "normal",
+    "background-color": "rgb(27, 34, 43)",
+    "border-color": "rgb(50, 63, 75)",
+    "border-radius": "8px",
+    "padding": "0px 14px"
+   },
+   "text": "Показать ещё"
+  }
+ },
+ "error_dark": {
+  "block_head": {
+   "sel": ".candidates-block__head",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 34
+   },
+   "css": {
+    "display": "flex",
+    "flex-wrap": "wrap",
+    "align-items": "center",
+    "gap": "12px",
+    "margin": "8px 0px 2px"
+   },
+   "text": "Кандидаты на ANALYTICS-1104Общий 7Вручную 228.12.2026, 12:40, fake-qwen. Оценено"
+  },
+  "block_title": {
+   "sel": ".candidates-block__head .hint-label strong",
+   "found": true,
+   "rect": {
+    "w": 228.5,
+    "h": 17.4
+   },
+   "css": {
+    "font-size": "15px",
+    "font-weight": "700",
+    "line-height": "17.4px",
+    "color": "rgb(228, 231, 235)",
+    "white-space": "nowrap"
+   },
+   "text": "Кандидаты на ANALYTICS-1104"
+  },
+  "runseg": {
+   "sel": ".runseg",
+   "found": true,
+   "rect": {
+    "w": 175.3,
+    "h": 34
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "normal",
+    "gap": "normal",
+    "grid-template-columns": "none",
+    "flex-wrap": "nowrap",
+    "margin-top": "0px",
+    "background-color": "rgb(35, 44, 55)",
+    "border-color": "rgb(50, 63, 75)",
+    "border-radius": "8px",
+    "border-top-width": "1px",
+    "padding": "0px",
+    "height": "32px",
+    "opacity": "1",
+    "box-shadow": "none"
+   },
+   "text": "Общий 7Вручную 2"
+  },
+  "runseg_on": {
+   "sel": ".runseg button.on",
+   "found": true,
+   "rect": {
+    "w": 93.2,
+    "h": 32
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "600",
+    "line-height": "17.55px",
+    "color": "rgb(62, 142, 247)",
+    "white-space": "nowrap",
+    "background-color": "rgb(35, 44, 55)",
+    "height": "32px",
+    "padding": "0px 12px"
+   },
+   "text": "Вручную 2"
+  },
+  "runseg_off": {
+   "sel": ".runseg button:not(.on)",
+   "found": true,
+   "rect": {
+    "w": 80.2,
+    "h": 32
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(154, 165, 177)",
+    "white-space": "nowrap",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "height": "32px",
+    "padding": "0px 12px"
+   },
+   "text": "Общий 7"
+  },
+  "runseg_cnt": {
+   "sel": ".runseg .runseg__cnt",
+   "found": true,
+   "rect": {
+    "w": 7,
+    "h": 17.5
+   },
+   "css": {
+    "font-weight": "400",
+    "opacity": "0.75"
+   },
+   "text": "7"
+  },
+  "stamp": {
+   "sel": ".candidates-block__calc",
+   "found": true,
+   "rect": {
+    "w": 379.9,
+    "h": 17.5
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(154, 165, 177)",
+    "white-space": "normal",
+    "margin": "0px"
+   },
+   "text": "28.12.2026, 12:40, fake-qwen. Оценено 2 из 2. Результат устарел!"
+  },
+  "ctl_dd": {
+   "sel": ".candidates-block .dd-btn",
+   "found": true,
+   "rect": {
+    "w": 173.5,
+    "h": 34
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(228, 231, 235)",
+    "white-space": "nowrap",
+    "height": "34px",
+    "padding": "0px 14px",
+    "background-color": "rgb(27, 34, 43)",
+    "border-color": "rgb(50, 63, 75)",
+    "border-radius": "8px"
+   },
+   "text": "LLM по умолчанию"
+  },
+  "ctl_icon": {
+   "sel": ".candidates-block .btn-icon",
+   "found": true,
+   "rect": {
+    "w": 71,
+    "h": 34
+   },
+   "css": {
+    "background-color": "rgb(27, 34, 43)",
+    "border-color": "rgb(50, 63, 75)",
+    "border-radius": "8px",
+    "border-top-width": "1px",
+    "padding": "0px 14px",
+    "height": "34px",
+    "opacity": "1",
+    "box-shadow": "none",
+    "display": "flex",
+    "align-items": "center"
+   },
+   "text": ""
+  },
+  "runstatus": {
+   "sel": ".runstatus",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 81.1
+   },
+   "css": {
+    "font-size": "13px",
+    "line-height": "17.55px",
+    "margin": "8px 0px 0px"
+   },
+   "text": "Не удалось запустить расчёт: Нет Основного CV с извлечённым текстом - оценка нев"
+  },
+  "runstatus_busy": {
+   "sel": ".runstatus [role=status], .runstatus p",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 17.5
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(228, 231, 235)",
+    "white-space": "normal",
+    "margin": "0px 0px 6px"
+   },
+   "text": "Не удалось запустить расчёт: Нет Основного CV с извлечённым текстом - оценка нев"
+  },
+  "runstatus_err": {
+   "sel": ".runstatus .error",
+   "found": true,
+   "rect": {
+    "w": 947.4,
+    "h": 17
+   },
+   "css": {
+    "color": "rgb(255, 138, 128)",
+    "font-size": "13px",
+    "font-weight": "450"
+   },
+   "text": "Не удалось запустить расчёт: Нет Основного CV с извлечённым текстом - оценка нев"
+  },
+  "runstatus_muted": {
+   "sel": ".runstatus .muted",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 17.5
+   },
+   "css": {
+    "color": "rgb(154, 165, 177)",
+    "font-size": "13px"
+   },
+   "text": "Общий прогон не затронут: 7 канд. от 28.12.2026, 12:40 доступны на переключателе"
+  },
+  "runstatus_acts": {
+   "sel": ".runstatus .acts",
+   "found": true,
+   "rect": {
+    "w": 1194,
+    "h": 34
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "normal",
+    "justify-content": "normal",
+    "gap": "8px",
+    "grid-template-columns": "none",
+    "flex-wrap": "nowrap",
+    "margin-top": "4px"
+   },
+   "text": "ПовторитьВыбрать других сотрудников"
+  },
+  "runstatus_btn_primary": {
+   "sel": ".runstatus .acts button.primary",
+   "found": true,
+   "rect": {
+    "w": 98.7,
+    "h": 34
+   },
+   "css": {
+    "font-size": "14px",
+    "font-weight": "450",
+    "line-height": "18.9px",
+    "color": "rgb(228, 231, 235)",
+    "white-space": "normal",
+    "background-color": "rgb(27, 34, 43)",
+    "border-color": "rgb(50, 63, 75)",
+    "height": "34px",
+    "padding": "0px 14px",
+    "border-radius": "8px"
+   },
+   "text": "Повторить"
+  },
+  "runstatus_btn": {
+   "sel": ".runstatus .acts button:not(.primary)",
+   "found": true,
+   "rect": {
+    "w": 203,
+    "h": 34
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(228, 231, 235)",
+    "white-space": "normal",
+    "background-color": "rgb(27, 34, 43)",
+    "border-color": "rgb(50, 63, 75)",
+    "height": "34px",
+    "padding": "0px 14px"
+   },
+   "text": "Выбрать других сотрудников"
+  },
+  "card": {
+   "sel": ".cand-card",
+   "found": false
+  },
+  "cand_name": {
+   "sel": ".cand-name",
+   "found": false
+  },
+  "cand_chip": {
+   "sel": ".cand-chip",
+   "found": false
+  },
+  "pct": {
+   "sel": ".cand-card .pct",
+   "found": false
+  },
+  "cand_skills": {
+   "sel": ".cand-skills",
+   "found": false
+  },
+  "cand_prev": {
+   "sel": ".cand-prev",
+   "found": false
+  },
+  "cand_prev_b": {
+   "sel": ".cand-prev b",
+   "found": false
+  },
+  "rationale": {
+   "sel": ".rationale",
+   "found": false
+  },
+  "gaps": {
+   "sel": ".gaps",
+   "found": false
+  },
+  "gaps_title": {
+   "sel": ".gaps__title",
+   "found": false
+  },
+  "gaps_li": {
+   "sel": ".gaps li",
+   "found": false
+  },
+  "btn_assign": {
+   "sel": ".btn-assign",
+   "found": false
+  },
+  "btn_resume": {
+   "sel": ".cand-card .act",
+   "found": false
+  },
+  "pager": {
+   "sel": ".pager",
+   "found": true,
+   "rect": {
+    "w": 1232,
+    "h": 31.5
+   },
+   "css": {
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "normal",
+    "gap": "12px",
+    "grid-template-columns": "none",
+    "flex-wrap": "nowrap",
+    "margin-top": "12px",
+    "font-size": "13px",
+    "color": "rgb(154, 165, 177)"
+   },
+   "text": "1–9 из 9НазадВперёдНа странице100"
+  },
+  "pager_btn": {
+   "sel": ".pager button",
+   "found": true,
+   "rect": {
+    "w": 61.4,
+    "h": 31.5
+   },
+   "css": {
+    "font-size": "13px",
+    "font-weight": "450",
+    "line-height": "17.55px",
+    "color": "rgb(228, 231, 235)",
+    "white-space": "normal",
+    "background-color": "rgb(27, 34, 43)",
+    "border-color": "rgb(50, 63, 75)",
+    "border-radius": "8px",
+    "padding": "6px 12px"
+   },
+   "text": "Назад"
   }
  }
 }

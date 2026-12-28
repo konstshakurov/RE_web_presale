@@ -1,6 +1,6 @@
 ## Машинный автодифф «эталон variant_a.html (Pre.UX-26) ↔ реализация QA-стенд :18080»
 
-- Реализация: ветка pre-dev-96; сборка стенда: бандл `index-DcBLkVtE.js` / `index-CN1iC6Gv.css` — HEAD 1ac2717 + незакоммиченный styles.css (фиксы автодиффа от 21.12); web+api контейнеры пересобраны 28.12.2026.
+- Реализация: ветка pre-dev-96, HEAD 07ca6eb (замечания Pre.QA-18 закрыты); сборка стенда: бандл на HEAD + фиксы, web+api контейнеры пересобраны 28.12.2026.
 - Сверка: computed-стили по спеке каждого состояния, темы light/dark, ширина 1280. Допуск чисел <0.51px.
 - Прямоугольники data-зависимых элементов не сравниваются (тексты стенда иные): полностью - card, pick_row, pick_row_first, pick_row_off, pick_row_off_name, pick_name, pick_role, pick_status, pick_ro, pick_empty, pick_tools, chip_nav, modal_h2, modal_meta, gaps_li, menu, kebab; только высота - modal, modal_head, modal_body, pick_list, runstatus, runstatus_busy, runstatus_err, runstatus_muted, pager, gaps, stamp, block_head, cand_prev, cand_skills.
 
@@ -18,18 +18,10 @@
   - `ширина,px`: эталон = `148`, стенд = `160`
 
 ### picker (eth_picker_light_1280.png | stand_picker_light_1280.png)
-- **chip_all** (eth: `.pick-chips .filter__item:first-child` · stand: `.pick-tools .filter__item:first-child`)
-  - `background-color`: эталон = `rgb(216, 230, 251)`, стенд = `rgb(247, 249, 254)`
-  - `border-color`: эталон = `rgb(26, 102, 217)`, стенд = `rgb(221, 227, 234)`
-  - `border`: эталон = `1px solid rgb(26, 102, 217)`, стенд = `1px solid rgb(221, 227, 234)`
-- **chip_on** (eth: `.pick-tools .filter__item[aria-pressed="true"]` · stand: `.pick-tools .filter__item[aria-pressed="true"]`)
-  - `background-color`: эталон = `rgb(216, 230, 251)`, стенд = `rgb(247, 249, 254)`
-  - `border-color`: эталон = `rgb(26, 102, 217)`, стенд = `rgb(221, 227, 234)`
 - **pick_row** (eth: `.pick-row` · stand: `.pick-row`)
   - `cursor`: эталон = `pointer`, стенд = `default`
 - **pick_status** (eth: `.pick-row .status` · stand: `.pick-row .status`)
   - `color`: эталон = `rgb(18, 99, 63)`, стенд = `rgb(118, 74, 0)`
-  - `padding`: эталон = `5px 10px`, стенд = `3px 10px`
   - `background-color`: эталон = `rgb(220, 244, 231)`, стенд = `rgb(253, 239, 207)`
 - **pick_cv** (eth: `.pick-cv` · stand: `.pick-cv`)
   - `ширина,px`: эталон = `120`, стенд = `110.5`
@@ -39,13 +31,6 @@
   - `opacity`: эталон = `1`, стенд = `0.5`
 
 ### picker_empty (eth_picker_empty_light_1280.png | stand_picker_empty_light_1280.png)
-- **chip_all** (eth: `.pick-chips .filter__item:first-child` · stand: `.pick-tools .filter__item:first-child`)
-  - `background-color`: эталон = `rgb(216, 230, 251)`, стенд = `rgb(247, 249, 254)`
-  - `border-color`: эталон = `rgb(26, 102, 217)`, стенд = `rgb(221, 227, 234)`
-  - `border`: эталон = `1px solid rgb(26, 102, 217)`, стенд = `1px solid rgb(221, 227, 234)`
-- **chip_on** (eth: `.pick-tools .filter__item[aria-pressed="true"]` · stand: `.pick-tools .filter__item[aria-pressed="true"]`)
-  - `background-color`: эталон = `rgb(216, 230, 251)`, стенд = `rgb(247, 249, 254)`
-  - `border-color`: эталон = `rgb(26, 102, 217)`, стенд = `rgb(221, 227, 234)`
 - **pick_list** — не найден/невидим на стенде (eth sel: .pick-list)
 - **pick_row** — не найден/невидим на стенде (eth sel: .pick-row)
 - **pick_row_first** — не найден/невидим на стенде (eth sel: .pick-row:first-child)
@@ -168,13 +153,7 @@
   - `color`: эталон = `rgb(30, 41, 59)`, стенд = `rgb(180, 35, 24)`
   - `ширина,px`: эталон = `586.7`, стенд = `947.4`
 - **runstatus_btn_primary** (eth: `.runstatus .acts button.primary` · stand: `.runstatus .acts button.primary`)
-  - `color`: эталон = `rgb(255, 255, 255)`, стенд = `rgb(30, 41, 59)`
-  - `background-color`: эталон = `rgb(36, 112, 200)`, стенд = `rgb(255, 255, 255)`
-  - `border-color`: эталон = `rgb(36, 112, 200)`, стенд = `rgb(221, 227, 234)`
-- **runstatus_btn** (eth: `.runstatus .acts button:not(.primary)` · stand: `.runstatus .acts button:not(.primary)`)
-  - `font-size`: эталон = `14px`, стенд = `13px`
-  - `line-height`: эталон = `18.9px`, стенд = `17.55px`
-  - `ширина,px`: эталон = `216.3`, стенд = `203`
+  - `ширина,px`: эталон = `98.7`, стенд = `100.7`
 
 
 ## Тема dark
@@ -191,17 +170,8 @@
   - `ширина,px`: эталон = `148`, стенд = `160`
 
 ### picker (eth_picker_dark_1280.png | stand_picker_dark_1280.png)
-- **chip_all** (eth: `.pick-chips .filter__item:first-child` · stand: `.pick-tools .filter__item:first-child`)
-  - `background-color`: эталон = `rgb(35, 44, 55)`, стенд = `rgba(0, 0, 0, 0)`
-  - `border-color`: эталон = `rgb(62, 142, 247)`, стенд = `rgb(50, 63, 75)`
-  - `border`: эталон = `1px solid rgb(62, 142, 247)`, стенд = `1px solid rgb(50, 63, 75)`
-- **chip_on** (eth: `.pick-tools .filter__item[aria-pressed="true"]` · stand: `.pick-tools .filter__item[aria-pressed="true"]`)
-  - `background-color`: эталон = `rgb(35, 44, 55)`, стенд = `rgba(0, 0, 0, 0)`
-  - `border-color`: эталон = `rgb(62, 142, 247)`, стенд = `rgb(50, 63, 75)`
 - **pick_row** (eth: `.pick-row` · stand: `.pick-row`)
   - `cursor`: эталон = `pointer`, стенд = `default`
-- **pick_status** (eth: `.pick-row .status` · stand: `.pick-row .status`)
-  - `padding`: эталон = `5px 10px`, стенд = `3px 10px`
 - **pick_cv** (eth: `.pick-cv` · stand: `.pick-cv`)
   - `ширина,px`: эталон = `120`, стенд = `110.5`
 - **pick_nocv** (eth: `.pick-nocv` · stand: `.pick-nocv`)
@@ -210,13 +180,6 @@
   - `opacity`: эталон = `1`, стенд = `0.5`
 
 ### picker_empty (eth_picker_empty_dark_1280.png | stand_picker_empty_dark_1280.png)
-- **chip_all** (eth: `.pick-chips .filter__item:first-child` · stand: `.pick-tools .filter__item:first-child`)
-  - `background-color`: эталон = `rgb(35, 44, 55)`, стенд = `rgba(0, 0, 0, 0)`
-  - `border-color`: эталон = `rgb(62, 142, 247)`, стенд = `rgb(50, 63, 75)`
-  - `border`: эталон = `1px solid rgb(62, 142, 247)`, стенд = `1px solid rgb(50, 63, 75)`
-- **chip_on** (eth: `.pick-tools .filter__item[aria-pressed="true"]` · stand: `.pick-tools .filter__item[aria-pressed="true"]`)
-  - `background-color`: эталон = `rgb(35, 44, 55)`, стенд = `rgba(0, 0, 0, 0)`
-  - `border-color`: эталон = `rgb(62, 142, 247)`, стенд = `rgb(50, 63, 75)`
 - **pick_list** — не найден/невидим на стенде (eth sel: .pick-list)
 - **pick_row** — не найден/невидим на стенде (eth sel: .pick-row)
 - **pick_row_first** — не найден/невидим на стенде (eth sel: .pick-row:first-child)
@@ -337,13 +300,7 @@
   - `color`: эталон = `rgb(228, 231, 235)`, стенд = `rgb(255, 138, 128)`
   - `ширина,px`: эталон = `586.7`, стенд = `947.4`
 - **runstatus_btn_primary** (eth: `.runstatus .acts button.primary` · stand: `.runstatus .acts button.primary`)
-  - `color`: эталон = `rgb(255, 255, 255)`, стенд = `rgb(228, 231, 235)`
-  - `background-color`: эталон = `rgb(40, 112, 212)`, стенд = `rgb(27, 34, 43)`
-  - `border-color`: эталон = `rgb(40, 112, 212)`, стенд = `rgb(50, 63, 75)`
-- **runstatus_btn** (eth: `.runstatus .acts button:not(.primary)` · stand: `.runstatus .acts button:not(.primary)`)
-  - `font-size`: эталон = `14px`, стенд = `13px`
-  - `line-height`: эталон = `18.9px`, стенд = `17.55px`
-  - `ширина,px`: эталон = `216.3`, стенд = `203`
+  - `ширина,px`: эталон = `98.7`, стенд = `100.7`
 
 
 ## Поведенческие проверки стенда (checks.md, критерии приёмки decision.md)
@@ -358,11 +315,11 @@
 - [light] выбрано: 2 — «Выбрано: N» = 2: PASS
 - [light] после запуска активна вкладка «Вручную»: PASS
 - [light] прогон завершён (status done): PASS (need ANALYTICS-1104)
-- [light] штамп: «28.12.2026, 12:40, fake-qwen. Оценено 2 из 2. Результат устарел!» — без «Запустил»: PASS
+- [light] штамп: «28.12.2026, 13:16, fake-qwen. Оценено 2 из 2. Результат устарел!» — без «Запустил»: PASS
 - [light] строки сравнения: в общем прогоне: 41% / в общем прогоне: 38%
 - [light] карточек 2, «Назначить» 1 (< карточек — у недопустимых скрыта): PASS; «Резюме» 2: PASS
 - [light] ошибка запуска: «Не удалось запустить расчёт: Нет Основного CV с извлечённым текстом - оценка невозможна (FR-027): ANALYTICS-5006. Выбранные сотрудники не оц» — есть «Выбранные сотрудники не оценены»: PASS
-- [light] пометка общего: Общий прогон не затронут: 7 канд. от 28.12.2026, 12:40 доступны на переключателе «Общий».
+- [light] пометка общего: Общий прогон не затронут: 7 канд. от 28.12.2026, 13:16 доступны на переключателе «Общий».
 - [light] при ошибке карточки скрыты: PASS
 - [light] кнопки ошибки: Повторить | Выбрать других сотрудников
 - [light] Esc закрывает модалку: PASS
@@ -377,11 +334,11 @@
 - [dark] выбрано: 2 — «Выбрано: N» = 2: PASS
 - [dark] после запуска активна вкладка «Вручную»: PASS
 - [dark] прогон завершён (status done): PASS (need ANALYTICS-1104)
-- [dark] штамп: «28.12.2026, 12:40, fake-qwen. Оценено 2 из 2. Результат устарел!» — без «Запустил»: PASS
+- [dark] штамп: «28.12.2026, 13:16, fake-qwen. Оценено 2 из 2. Результат устарел!» — без «Запустил»: PASS
 - [dark] строки сравнения: в общем прогоне: 41% / в общем прогоне: 38%
 - [dark] карточек 2, «Назначить» 1 (< карточек — у недопустимых скрыта): PASS; «Резюме» 2: PASS
 - [dark] ошибка запуска: «Не удалось запустить расчёт: Нет Основного CV с извлечённым текстом - оценка невозможна (FR-027): ANALYTICS-5006. Выбранные сотрудники не оц» — есть «Выбранные сотрудники не оценены»: PASS
-- [dark] пометка общего: Общий прогон не затронут: 7 канд. от 28.12.2026, 12:40 доступны на переключателе «Общий».
+- [dark] пометка общего: Общий прогон не затронут: 7 канд. от 28.12.2026, 13:16 доступны на переключателе «Общий».
 - [dark] при ошибке карточки скрыты: PASS
 - [dark] кнопки ошибки: Повторить | Выбрать других сотрудников
 - [dark] Esc закрывает модалку: PASS

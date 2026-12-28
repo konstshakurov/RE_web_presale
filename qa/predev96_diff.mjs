@@ -42,7 +42,7 @@ const states = ["menu", "picker", "picker_empty", "progress", "result", "common"
 
 lines.push("## Машинный автодифф «эталон variant_a.html (Pre.UX-26) ↔ реализация QA-стенд :18080»");
 lines.push("");
-lines.push("- Реализация: ветка pre-dev-96; сборка стенда: бандл `index-DcBLkVtE.js` / `index-CN1iC6Gv.css` — HEAD 1ac2717 + незакоммиченный styles.css (фиксы автодиффа от 21.12); web+api контейнеры пересобраны 28.12.2026.");
+lines.push("- Реализация: ветка pre-dev-96, HEAD 07ca6eb (замечания Pre.QA-18 закрыты); сборка стенда: бандл на HEAD + фиксы, web+api контейнеры пересобраны 28.12.2026.");
 lines.push("- Сверка: computed-стили по спеке каждого состояния, темы light/dark, ширина 1280. Допуск чисел <0.51px.");
 lines.push("- Прямоугольники data-зависимых элементов не сравниваются (тексты стенда иные): полностью - " + [...SKIP_RECT].join(", ") + "; только высота - " + [...SKIP_RECT_H].join(", ") + ".");
 lines.push("");

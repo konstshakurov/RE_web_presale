@@ -309,9 +309,9 @@
     "white-space": "nowrap",
     "padding": "6px 14px",
     "border-radius": "999px",
-    "background-color": "rgb(247, 249, 254)",
-    "border-color": "rgb(221, 227, 234)",
-    "border": "1px solid rgb(221, 227, 234)"
+    "background-color": "rgb(216, 230, 251)",
+    "border-color": "rgb(26, 102, 217)",
+    "border": "1px solid rgb(26, 102, 217)"
    },
    "text": "Все 21"
   },
@@ -323,8 +323,8 @@
     "h": 34
    },
    "css": {
-    "background-color": "rgb(247, 249, 254)",
-    "border-color": "rgb(221, 227, 234)",
+    "background-color": "rgb(216, 230, 251)",
+    "border-color": "rgb(26, 102, 217)",
     "color": "rgb(26, 102, 217)",
     "padding": "6px 14px",
     "border-radius": "999px"
@@ -449,7 +449,7 @@
    "found": true,
    "rect": {
     "w": 169,
-    "h": 24.9
+    "h": 28.9
    },
    "css": {
     "font-size": "14px",
@@ -457,7 +457,7 @@
     "line-height": "18.9px",
     "color": "rgb(118, 74, 0)",
     "white-space": "nowrap",
-    "padding": "3px 10px",
+    "padding": "5px 10px",
     "border-radius": "999px",
     "background-color": "rgb(253, 239, 207)"
    },
@@ -811,9 +811,9 @@
     "white-space": "nowrap",
     "padding": "6px 14px",
     "border-radius": "999px",
-    "background-color": "rgb(247, 249, 254)",
-    "border-color": "rgb(221, 227, 234)",
-    "border": "1px solid rgb(221, 227, 234)"
+    "background-color": "rgb(216, 230, 251)",
+    "border-color": "rgb(26, 102, 217)",
+    "border": "1px solid rgb(26, 102, 217)"
    },
    "text": "Все 21"
   },
@@ -825,8 +825,8 @@
     "h": 34
    },
    "css": {
-    "background-color": "rgb(247, 249, 254)",
-    "border-color": "rgb(221, 227, 234)",
+    "background-color": "rgb(216, 230, 251)",
+    "border-color": "rgb(26, 102, 217)",
     "color": "rgb(26, 102, 217)",
     "padding": "6px 14px",
     "border-radius": "999px"
@@ -1191,7 +1191,7 @@
     "white-space": "normal",
     "margin": "0px"
    },
-   "text": "Выборочный прогон: расчёт запущен 28.12.2026, 12:40."
+   "text": "Выборочный прогон: расчёт запущен 28.12.2026, 13:16."
   },
   "ctl_dd": {
    "sel": ".candidates-block .dd-btn",
@@ -1544,7 +1544,7 @@
     "gap": "12px",
     "margin": "8px 0px 2px"
    },
-   "text": "Кандидаты на ANALYTICS-1104Общий 7Вручную 228.12.2026, 12:40, fake-qwen. Оценено"
+   "text": "Кандидаты на ANALYTICS-1104Общий 7Вручную 228.12.2026, 13:16, fake-qwen. Оценено"
   },
   "block_title": {
    "sel": ".candidates-block__head .hint-label strong",
@@ -1654,7 +1654,7 @@
     "white-space": "normal",
     "margin": "0px"
    },
-   "text": "28.12.2026, 12:40, fake-qwen. Оценено 2 из 2. Результат устарел!"
+   "text": "28.12.2026, 13:16, fake-qwen. Оценено 2 из 2. Результат устарел!"
   },
   "ctl_dd": {
    "sel": ".candidates-block .dd-btn",
@@ -1984,7 +1984,7 @@
     "gap": "12px",
     "margin": "8px 0px 2px"
    },
-   "text": "Кандидаты на ANALYTICS-1104Общий 7Вручную 221.12.2026, 13:55, fake-qwen. Оценено"
+   "text": "Кандидаты на ANALYTICS-1104Общий 7Вручную 228.12.2026, 13:14, fake-qwen. Оценено"
   },
   "block_title": {
    "sel": ".candidates-block__head .hint-label strong",
@@ -2095,7 +2095,7 @@
     "white-space": "normal",
     "margin": "0px"
    },
-   "text": "21.12.2026, 13:55, fake-qwen. Оценено 7 из 7. Результат устарел!"
+   "text": "28.12.2026, 13:14, fake-qwen. Оценено 7 из 7. Результат устарел!"
   },
   "ctl_dd": {
    "sel": ".candidates-block .dd-btn",
@@ -2425,7 +2425,7 @@
     "gap": "12px",
     "margin": "8px 0px 2px"
    },
-   "text": "Кандидаты на ANALYTICS-1104Общий 7Вручную 228.12.2026, 12:40, fake-qwen. Оценено"
+   "text": "Кандидаты на ANALYTICS-1104Общий 7Вручную 2Выборочный прогон: запуск завершился "
   },
   "block_title": {
    "sel": ".candidates-block__head .hint-label strong",
@@ -2524,7 +2524,7 @@
    "sel": ".candidates-block__calc",
    "found": true,
    "rect": {
-    "w": 379.9,
+    "w": 305.9,
     "h": 17.5
    },
    "css": {
@@ -2535,7 +2535,7 @@
     "white-space": "normal",
     "margin": "0px"
    },
-   "text": "28.12.2026, 12:40, fake-qwen. Оценено 2 из 2. Результат устарел!"
+   "text": "Выборочный прогон: запуск завершился ошибкой."
   },
   "ctl_dd": {
    "sel": ".candidates-block .dd-btn",
@@ -2635,7 +2635,7 @@
     "color": "rgb(90, 106, 127)",
     "font-size": "13px"
    },
-   "text": "Общий прогон не затронут: 7 канд. от 28.12.2026, 12:40 доступны на переключателе"
+   "text": "Общий прогон не затронут: 7 канд. от 28.12.2026, 13:16 доступны на переключателе"
   },
   "runstatus_acts": {
    "sel": ".runstatus .acts",
@@ -2659,17 +2659,17 @@
    "sel": ".runstatus .acts button.primary",
    "found": true,
    "rect": {
-    "w": 98.7,
+    "w": 100.7,
     "h": 34
    },
    "css": {
     "font-size": "14px",
     "font-weight": "450",
     "line-height": "18.9px",
-    "color": "rgb(30, 41, 59)",
+    "color": "rgb(255, 255, 255)",
     "white-space": "normal",
-    "background-color": "rgb(255, 255, 255)",
-    "border-color": "rgb(221, 227, 234)",
+    "background-color": "rgb(36, 112, 200)",
+    "border-color": "rgb(36, 112, 200)",
     "height": "34px",
     "padding": "0px 14px",
     "border-radius": "8px"
@@ -2680,13 +2680,13 @@
    "sel": ".runstatus .acts button:not(.primary)",
    "found": true,
    "rect": {
-    "w": 203,
+    "w": 216.3,
     "h": 34
    },
    "css": {
-    "font-size": "13px",
+    "font-size": "14px",
     "font-weight": "450",
-    "line-height": "17.55px",
+    "line-height": "18.9px",
     "color": "rgb(30, 41, 59)",
     "white-space": "normal",
     "background-color": "rgb(255, 255, 255)",
@@ -3099,9 +3099,9 @@
     "white-space": "nowrap",
     "padding": "6px 14px",
     "border-radius": "999px",
-    "background-color": "rgba(0, 0, 0, 0)",
-    "border-color": "rgb(50, 63, 75)",
-    "border": "1px solid rgb(50, 63, 75)"
+    "background-color": "rgb(35, 44, 55)",
+    "border-color": "rgb(62, 142, 247)",
+    "border": "1px solid rgb(62, 142, 247)"
    },
    "text": "Все 21"
   },
@@ -3113,8 +3113,8 @@
     "h": 34
    },
    "css": {
-    "background-color": "rgba(0, 0, 0, 0)",
-    "border-color": "rgb(50, 63, 75)",
+    "background-color": "rgb(35, 44, 55)",
+    "border-color": "rgb(62, 142, 247)",
     "color": "rgb(62, 142, 247)",
     "padding": "6px 14px",
     "border-radius": "999px"
@@ -3239,7 +3239,7 @@
    "found": true,
    "rect": {
     "w": 169,
-    "h": 24.9
+    "h": 28.9
    },
    "css": {
     "font-size": "14px",
@@ -3247,7 +3247,7 @@
     "line-height": "18.9px",
     "color": "rgb(52, 195, 143)",
     "white-space": "nowrap",
-    "padding": "3px 10px",
+    "padding": "5px 10px",
     "border-radius": "999px",
     "background-color": "rgb(35, 44, 55)"
    },
@@ -3601,9 +3601,9 @@
     "white-space": "nowrap",
     "padding": "6px 14px",
     "border-radius": "999px",
-    "background-color": "rgba(0, 0, 0, 0)",
-    "border-color": "rgb(50, 63, 75)",
-    "border": "1px solid rgb(50, 63, 75)"
+    "background-color": "rgb(35, 44, 55)",
+    "border-color": "rgb(62, 142, 247)",
+    "border": "1px solid rgb(62, 142, 247)"
    },
    "text": "Все 21"
   },
@@ -3615,8 +3615,8 @@
     "h": 34
    },
    "css": {
-    "background-color": "rgba(0, 0, 0, 0)",
-    "border-color": "rgb(50, 63, 75)",
+    "background-color": "rgb(35, 44, 55)",
+    "border-color": "rgb(62, 142, 247)",
     "color": "rgb(62, 142, 247)",
     "padding": "6px 14px",
     "border-radius": "999px"
@@ -3981,7 +3981,7 @@
     "white-space": "normal",
     "margin": "0px"
    },
-   "text": "Выборочный прогон: расчёт запущен 28.12.2026, 12:40."
+   "text": "Выборочный прогон: расчёт запущен 28.12.2026, 13:16."
   },
   "ctl_dd": {
    "sel": ".candidates-block .dd-btn",
@@ -4334,7 +4334,7 @@
     "gap": "12px",
     "margin": "8px 0px 2px"
    },
-   "text": "Кандидаты на ANALYTICS-1104Общий 7Вручную 228.12.2026, 12:40, fake-qwen. Оценено"
+   "text": "Кандидаты на ANALYTICS-1104Общий 7Вручную 228.12.2026, 13:16, fake-qwen. Оценено"
   },
   "block_title": {
    "sel": ".candidates-block__head .hint-label strong",
@@ -4444,7 +4444,7 @@
     "white-space": "normal",
     "margin": "0px"
    },
-   "text": "28.12.2026, 12:40, fake-qwen. Оценено 2 из 2. Результат устарел!"
+   "text": "28.12.2026, 13:16, fake-qwen. Оценено 2 из 2. Результат устарел!"
   },
   "ctl_dd": {
    "sel": ".candidates-block .dd-btn",
@@ -4774,7 +4774,7 @@
     "gap": "12px",
     "margin": "8px 0px 2px"
    },
-   "text": "Кандидаты на ANALYTICS-1104Общий 7Вручную 228.12.2026, 12:40, fake-qwen. Оценено"
+   "text": "Кандидаты на ANALYTICS-1104Общий 7Вручную 228.12.2026, 13:16, fake-qwen. Оценено"
   },
   "block_title": {
    "sel": ".candidates-block__head .hint-label strong",
@@ -4885,7 +4885,7 @@
     "white-space": "normal",
     "margin": "0px"
    },
-   "text": "28.12.2026, 12:40, fake-qwen. Оценено 7 из 7. Результат устарел!"
+   "text": "28.12.2026, 13:16, fake-qwen. Оценено 7 из 7. Результат устарел!"
   },
   "ctl_dd": {
    "sel": ".candidates-block .dd-btn",
@@ -5215,7 +5215,7 @@
     "gap": "12px",
     "margin": "8px 0px 2px"
    },
-   "text": "Кандидаты на ANALYTICS-1104Общий 7Вручную 228.12.2026, 12:40, fake-qwen. Оценено"
+   "text": "Кандидаты на ANALYTICS-1104Общий 7Вручную 2Выборочный прогон: запуск завершился "
   },
   "block_title": {
    "sel": ".candidates-block__head .hint-label strong",
@@ -5314,7 +5314,7 @@
    "sel": ".candidates-block__calc",
    "found": true,
    "rect": {
-    "w": 379.9,
+    "w": 305.9,
     "h": 17.5
    },
    "css": {
@@ -5325,7 +5325,7 @@
     "white-space": "normal",
     "margin": "0px"
    },
-   "text": "28.12.2026, 12:40, fake-qwen. Оценено 2 из 2. Результат устарел!"
+   "text": "Выборочный прогон: запуск завершился ошибкой."
   },
   "ctl_dd": {
    "sel": ".candidates-block .dd-btn",
@@ -5425,7 +5425,7 @@
     "color": "rgb(154, 165, 177)",
     "font-size": "13px"
    },
-   "text": "Общий прогон не затронут: 7 канд. от 28.12.2026, 12:40 доступны на переключателе"
+   "text": "Общий прогон не затронут: 7 канд. от 28.12.2026, 13:16 доступны на переключателе"
   },
   "runstatus_acts": {
    "sel": ".runstatus .acts",
@@ -5449,17 +5449,17 @@
    "sel": ".runstatus .acts button.primary",
    "found": true,
    "rect": {
-    "w": 98.7,
+    "w": 100.7,
     "h": 34
    },
    "css": {
     "font-size": "14px",
     "font-weight": "450",
     "line-height": "18.9px",
-    "color": "rgb(228, 231, 235)",
+    "color": "rgb(255, 255, 255)",
     "white-space": "normal",
-    "background-color": "rgb(27, 34, 43)",
-    "border-color": "rgb(50, 63, 75)",
+    "background-color": "rgb(40, 112, 212)",
+    "border-color": "rgb(40, 112, 212)",
     "height": "34px",
     "padding": "0px 14px",
     "border-radius": "8px"
@@ -5470,13 +5470,13 @@
    "sel": ".runstatus .acts button:not(.primary)",
    "found": true,
    "rect": {
-    "w": 203,
+    "w": 216.3,
     "h": 34
    },
    "css": {
-    "font-size": "13px",
+    "font-size": "14px",
     "font-weight": "450",
-    "line-height": "17.55px",
+    "line-height": "18.9px",
     "color": "rgb(228, 231, 235)",
     "white-space": "normal",
     "background-color": "rgb(27, 34, 43)",

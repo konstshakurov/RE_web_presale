@@ -257,7 +257,7 @@ export default function NeedCandidates({ needKey, autoStart, pickSignal, onTotal
         {data.stale && !isRunning(data.status) && <span className="calc-stale"> Результат устарел!</span>}
       </span>
     ) : null;
-  const stamp = tab === "common" ? commonStamp : stampManual(manual);
+  const stamp = tab === "common" ? commonStamp : stampManual(manual, manualError);
 
   return (
     <div className="candidates-block">
@@ -490,8 +490,12 @@ export default function NeedCandidates({ needKey, autoStart, pickSignal, onTotal
   );
 }
 
-// Штамп вкладки «Вручную»; нет состояния - штампа нет
-function stampManual(manual: MatchState | null) {
+// Штамп вкладки «Вручную»; нет состояния - штампа нет. При ошибке запуска штамп начинается
+// пояснением «Выборочный прогон: …» (Pre.UX-26 ревизия 2, п. 5); серверный сброс не создавал
+// прогона - честной метки времени нет, идём без неё.
+function stampManual(manual: MatchState | null, manualError = "") {
+  if (manualError)
+    return <span className="candidates-block__calc">Выборочный прогон: запуск завершился ошибкой.</span>;
   if (!manual) return null;
   const text = manualStamp(manual);
   if (text === null) return null;

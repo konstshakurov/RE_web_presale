@@ -455,7 +455,7 @@ a { color: var(--n-blue); text-underline-offset: 2px; }
 .archive-link:disabled { opacity: 0.5; cursor: default; }
 .needs.resumes button.act { font-size: 14px; white-space: nowrap; padding: 0; } /* R-26: «Изменить» заметки — padding 0, высота ~19px (эталон .act) */
 .note { white-space: pre-wrap; color: var(--text); } /* эталон .note KON-167: цвет текста */
-.modal--wide { width: min(960px, 92%); max-width: none; min-width: 0; max-height: calc(100% - 32px); padding: 0; display: flex; flex-direction: column; overflow: hidden; }
+.modal--wide { width: min(960px, 92%); max-width: none; min-width: 0; max-height: calc(100% - 32px); padding: 0; display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box; } /* border-box: эталон * {box-sizing} - иначе 962px вместо 960 */
 .modal--profile { width: min(720px, 92%); }
 .modal--note { width: min(560px, 100%); box-sizing: border-box; }
 .modal--note .modal__meta { color: var(--muted); }
@@ -463,7 +463,7 @@ a { color: var(--n-blue); text-underline-offset: 2px; }
 .modal__title { flex: 1; min-width: 0; }
 .modal__head h2 { margin: 0; font-size: 18px; line-height: 1.3; overflow-wrap: anywhere; }
 .modal__meta { margin-top: 6px; font-size: 13px; }
-.modal .modal__x { flex: none; width: 32px; height: 32px; padding: 0; margin: -4px -8px 0 0; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 0; color: var(--muted); }
+.modal button.modal__x { flex: none; width: 32px; height: 32px; padding: 0; margin: -4px -8px 0 0; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 0; color: var(--muted); } /* button.modal__x (0,2,1) - перебивает .modal button:not(.dd-btn): эталон × 32px */
 .modal .modal__x:hover { color: var(--text); background: var(--panel-2); }
 .modal .modal__x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .modal__body { flex: 1 1 auto; min-height: 0; min-width: 0; overflow-x: hidden; overflow-y: auto; overflow-wrap: anywhere; white-space: normal; padding: 16px 24px; overscroll-behavior: contain; }
@@ -520,8 +520,10 @@ a { color: var(--n-blue); text-underline-offset: 2px; }
    без собственной панели - лежит на фоне строки (светлая: голубой --row-sel), карточки кандидатов - белые */
 /* Блок «Кандидаты на N» (Pre.Dev-69): второстепенные тексты 13px; карточки кандидатов — 14px/1.35 */
 .candidates-block { padding: 2px 6px 16px; font-size: 13px; line-height: 1.35; }
-.candidates-block button:not(.act):not(.btn-assign):not(.hint-btn), .semantic button:not(.hint-btn):not(.dd-btn), .runstatus button:not(.link):not(.hint-btn), .candidates button:not(.pct):not(.act):not(.btn-assign):not(.hint-btn) { height: 34px; box-sizing: border-box; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 14px; cursor: pointer; }
-.candidates-block button.primary, .semantic button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+/* :not(.runseg button) - переключатель «Общий / Вручную» (Pre.UX-26): свои 32px без заливки,
+   эталон .runseg button; иначе правило-монстр делал его кнопкой 34px с панельным фоном */
+.candidates-block button:not(.act):not(.btn-assign):not(.hint-btn):not(.runseg button):not(.primary), .semantic button:not(.hint-btn):not(.dd-btn), .runstatus button:not(.link):not(.hint-btn):not(.primary), .candidates button:not(.pct):not(.act):not(.btn-assign):not(.hint-btn) { height: 34px; box-sizing: border-box; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0 14px; cursor: pointer; } /* :not(.primary) - «Повторить»/«Сопоставить» в блоке остаются primary (эталон Pre.UX-26, Pre.QA-18 замечание 2); KON-166 эталон primary-кнопок в блоке не содержит */
+.candidates-block button.primary, .semantic button.primary { background: var(--primary); border-color: var(--primary); color: #fff; height: 34px; box-sizing: border-box; border-radius: 8px; padding: 0 14px; cursor: pointer; } /* форма как у прочих кнопок блока (правило-монстр больше не матчит primary, Pre.QA-18 замечание 2) */
 .candidates-block button:disabled, .semantic button:disabled, .candidates button:disabled { opacity: 0.5; cursor: default; }
 .candidates-block__head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 8px 0 2px; }
 .candidates-block__head .hint-label { font-size: 15px; line-height: 1.16; } /* эталон .cands-head h3: 15px/1.16 */
@@ -565,26 +567,36 @@ a { color: var(--n-blue); text-underline-offset: 2px; }
 
 /* Кнопки блока статуса расчёта в ряд («Повторить» / «Выбрать других сотрудников») */
 .runstatus .acts { display: flex; gap: 8px; margin: 4px 0 0; }
+.runstatus .acts button { font-size: 14px; } /* эталон Pre.UX-26: кнопки ошибки 14px (Pre.QA-18 замечание 4) */
+.runstatus .acts button.primary { background: var(--primary); border-color: var(--primary); color: #fff; } /* «Повторить» - primary, как в эталоне; перебивает правило-монстр .runstatus button:not(...) (0,3,1), идёт позже */
 
-/* Модалка выбора сотрудников: поиск - язык .nsearch, чипы - .filter--multi (KON-134) */
+/* Модалка выбора сотрудников: поиск - язык .nsearch, чипы - .filter--multi (KON-134).
+   Специфичность (.modal .pick-row и .pick-tools .filter--multi .filter__item) - перебить
+   правила модалки: .modal label (0,1,1) стековал строки, .modal button:not(.dd-btn) (0,2,1)
+   делал чипы прямоугольными кнопками 34px (Pre.UX-26/Pre.Dev-96). */
 .pick-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 12px; }
-.pick-search { min-width: 260px; flex: 1 1 260px; max-width: 420px; }
+.pick-tools .pick-search { min-width: 260px; flex: 1 1 260px; max-width: 420px; } /* (0,3,0): .nsearch { min-width: 0 } позже в файле */
+.pick-tools .pick-search input { font-size: 14px; padding: 0 10px 0 32px; } /* (0,3,0): эталон .pick-search input, перебивает поздний .nsearch input */
 .pick-tools .filter { margin: 0; } /* чипы внутри .pick-tools - без отступа списка фильтров */
+.pick-tools .filter--multi .filter__item { display: inline-flex; align-items: center; white-space: nowrap; border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 450; cursor: pointer; color: var(--chip-fg); } /* форма/шрифт всем чипам - перебивает правила модалки (.modal button:not(.dd-btn)) */
+.pick-tools .filter--multi .filter__item:not([aria-pressed="true"]) { background: var(--chip-bg); border: 1px solid var(--chip-border); } /* цвета неотмеченных; активный сохраняет KON-134: --n-tint-strong + --n-blue (Pre.QA-18 замечание 3) */
+.pick-tools .filter--multi .filter__item:not([aria-pressed="true"]):hover { border-color: var(--n-blue); background: var(--chip-bg); }
 .pick-list { border: 1px solid var(--border); border-radius: 8px; background: var(--panel); overflow: hidden; }
-.pick-row { display: grid; grid-template-columns: auto minmax(210px, 1.3fr) 170px minmax(150px, 1fr) 120px; gap: 12px; align-items: center; padding: 8px 12px; border-top: 1px solid var(--border); font-size: 14px; line-height: 1.35; cursor: pointer; }
-.pick-row:first-child { border-top: 0; }
-.pick-row:hover { background: var(--row-hover); }
-[data-theme="light"] .pick-row:hover { background: var(--n-tint); }
-.pick-row input[type="checkbox"] { margin: 0; }
+.modal .pick-row { display: grid; grid-template-columns: auto minmax(210px, 1.3fr) 170px minmax(150px, 1fr) 120px; gap: 12px; align-items: center; padding: 8px 12px; border-top: 1px solid var(--border); font-size: 14px; line-height: 1.35; cursor: pointer; }
+.modal .pick-row:first-child { border-top: 0; }
+.modal .pick-row .status { padding: 5px 10px; } /* пилюля статуса в строке модалки - 5px 10px, как в эталоне Pre.UX-26 (Pre.QA-18 замечание 4) */
+.modal .pick-row:hover { background: var(--row-hover); }
+[data-theme="light"] .modal .pick-row:hover { background: var(--n-tint); }
+.modal .pick-row input[type="checkbox"] { margin: 0; }
 .pick-name { font-weight: 600; }
 .pick-role { display: block; color: var(--muted); font-size: 13px; }
 .pick-ro { color: var(--muted); font-size: 13px; }
 .pick-cv { color: var(--muted); font-size: 13px; }
 /* Строка без Основного CV: приглушена, чекбокс недоступен - недопустимость передаётся текстом (FR-027) */
-.pick-row.off { cursor: default; }
-.pick-row.off:hover { background: none; }
-.pick-row.off .pick-name, .pick-row.off .pick-role, .pick-row.off .pick-ro,
-.pick-row.off .pick-cv, .pick-row.off .status { opacity: 0.55; }
+.modal .pick-row.off { cursor: default; }
+.modal .pick-row.off:hover { background: none; }
+.modal .pick-row.off .pick-name, .modal .pick-row.off .pick-role, .modal .pick-row.off .pick-ro,
+.modal .pick-row.off .pick-cv, .modal .pick-row.off .status { opacity: 0.55; }
 .pick-nocv { color: var(--warn); font-size: 12px; }
 /* Пустой поиск (picker_empty) */
 .pick-empty { border: 1px dashed var(--border); border-radius: 8px; padding: 24px 20px; text-align: center; }
@@ -612,6 +624,11 @@ a { color: var(--n-blue); text-underline-offset: 2px; }
 .note-icon { color: var(--warn); }
 .spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.9s linear infinite; vertical-align: middle; }
 @keyframes spin { to { transform: rotate(360deg); } }
+/* Блок статуса расчёта (язык RunStatusBar, эталон Pre.UX-26): отступ сверху и абзацев */
+.runstatus { margin: 8px 0 0; font-size: 13px; line-height: 1.35; }
+.runstatus p { margin: 0 0 6px; }
+/* Пейджер внутри блока: эталон .pager (Pre.UX-26/KON-166) - цвет приглушённый */
+.candidates-block .pager { color: var(--muted); }
 .runstatus__errors { margin: 4px 0; padding-left: 20px; }
 .link--inline { display: inline; }
 .semantic { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--contour); padding: 12px 16px; margin-bottom: 16px; }
@@ -756,10 +773,10 @@ button.hint-btn::after { content: ""; position: absolute; inset: -3px; }
 .btn-secondary:disabled { color: var(--muted); cursor: default; }
 .btn-secondary:disabled:hover { border-color: var(--qbtn-border); }
 :is(.modal, .groups, .jira-banner, .toolbar, .pager, .datefilter, .candidates-block, .semantic, .llm-settings, .runstatus, .resumes, .resume-filters__actions, .search, .cv-search, .files, .card__actions, .sa__row, .ga, .sec__f, .group-card)
-  button:not(.primary):not(.link):not(.act):not(.pm__x):not(.modal__x):not(.note-dlg__danger):not(.note-dlg__clear):not(.hint-btn):not(.pct):not(.primary-small):not(.ros-small):not(.tabs__item):not(.filter__item):not(.sort):not(.btn-secondary):not(.chip button):not(.reset-btn):not(.group-card__danger):not(.kebab):not(.menu__item):not(.btn-icon):not(.btn-assign):not(.files-add):not(.archive-link):not(.btn-addcv):not(.dd-btn),
+  button:not(.primary):not(.link):not(.act):not(.pm__x):not(.modal__x):not(.note-dlg__danger):not(.note-dlg__clear):not(.hint-btn):not(.pct):not(.primary-small):not(.ros-small):not(.tabs__item):not(.filter__item):not(.sort):not(.btn-secondary):not(.chip button):not(.reset-btn):not(.group-card__danger):not(.kebab):not(.menu__item):not(.btn-icon):not(.btn-assign):not(.files-add):not(.archive-link):not(.btn-addcv):not(.dd-btn):not(.runseg button),
 .button:not(.primary) { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; }
 :is(.modal, .groups, .jira-banner, .toolbar, .pager, .datefilter, .candidates-block, .semantic, .llm-settings, .runstatus, .resumes, .resume-filters__actions, .search, .cv-search, .files, .card__actions, .sa__row, .ga, .sec__f, .group-card)
-  button:not(.primary):not(.link):not(.act):not(.pm__x):not(.modal__x):not(.note-dlg__danger):not(.note-dlg__clear):not(.hint-btn):not(.pct):not(.primary-small):not(.ros-small):not(.tabs__item):not(.filter__item):not(.sort):not(.btn-secondary):not(.chip button):not(.reset-btn):not(.group-card__danger):not(.kebab):not(.menu__item):not(.btn-icon):not(.btn-assign):not(.files-add):not(.archive-link):not(.btn-addcv):not(.dd-btn):hover:not(:disabled),
+  button:not(.primary):not(.link):not(.act):not(.pm__x):not(.modal__x):not(.note-dlg__danger):not(.note-dlg__clear):not(.hint-btn):not(.pct):not(.primary-small):not(.ros-small):not(.tabs__item):not(.filter__item):not(.sort):not(.btn-secondary):not(.chip button):not(.reset-btn):not(.group-card__danger):not(.kebab):not(.menu__item):not(.btn-icon):not(.btn-assign):not(.files-add):not(.archive-link):not(.btn-addcv):not(.dd-btn):not(.runseg button):hover:not(:disabled),
 .button:not(.primary):hover:not(:disabled) { border-color: var(--n-blue); color: var(--n-blue); }
 :is(.modal, .groups, .toolbar, .pager, .datefilter, .candidates-block, .semantic, .llm-settings, .runstatus, .resumes, .resume-filters__actions, .search, .cv-search, .files, .card__actions, .sa__row, .ga, .sec__f, .group-card) button:disabled { opacity: 0.5; }
 

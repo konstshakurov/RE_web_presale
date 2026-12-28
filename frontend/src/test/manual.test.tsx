@@ -326,6 +326,8 @@ describe("BF-14 «Вручную»: вкладка «Вручную» в бло�
     expect(screen.getByText(/Общий прогон не затронут: 1 канд. от 09\.10\.2026/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Повторить" })).toBeEnabled();
     expect(screen.getByRole("button", { name: "Выбрать других сотрудников" })).toBeEnabled();
+    // штамп при ошибке начинается пояснением «Выборочный прогон: …» (Pre.UX-26 ревизия 2, п. 5)
+    expect(screen.getByText(/Выборочный прогон: запуск завершился ошибкой/)).toBeInTheDocument();
     // карточки выборочного при ошибке не показываются
     expect(screen.queryByText("Пётров Пётр")).toBeNull();
     // общий прогон доступен на вкладке «Общий»

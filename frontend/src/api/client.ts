@@ -2,6 +2,8 @@ import type {
   NoteOut,
   AdminUser,
   AssignBody,
+  BackupSection,
+  BackupStatusOut,
   BenchEmployeeOut,
   CvLimits,
   CvText,
@@ -16,6 +18,8 @@ import type {
   EmployeesPage,
   EpicOut,
   EmployeeProfileData,
+  ExportJobOut,
+  ExportProgressOut,
   FileKind,
   FileOut,
   GroupOut,
@@ -293,6 +297,45 @@ export const api = {
   fileText: (id: number) => request<CvText>("GET", `/cv/files/${id}/text`),
   mainCv: (key: string) => request<CvText>("GET", `/cv/employees/${encodeURIComponent(key)}/main-cv`),
   downloadUrl: (id: number) => `${API_BASE}/cv/files/${id}/download`,
+  // BF-15 «Бэкап» (FR-051/FR-052/FR-055; ADR-013): экспорт job-ом, статус из backup_status.json.
+  backupStatus: () => request<BackupStatusOut>("GET", "/cv/backup/status"),
+  startExport: (sections: BackupSection[]) =>
+    request<ExportJobOut>("POST", "/cv/backup/export", { sections }),
+  exportProgress: (jobId: string) =>
+    request<ExportProgressOut>(
+      "GET",
+      `/cv/backup/export/${encodeURIComponent(jobId)}/progress`,
+    ),
+  // Готовый ZIP: raw fetch -> blob -> штатное сохранение браузера; ошибка - как у request()
+  async downloadExport(jobId: string) {
+    const res = await fetch(
+      `${API_BASE}/cv/backup/export/${encodeURIComponent(jobId)}/download`,
+      { credentials: "same-origin" },
+    );
+    if (!res.ok) {
+      let data: unknown = null;
+      try {
+        data = await res.json();
+      } catch {
+        /* тело не JSON */
+      }
+      throw new ApiError(res.status, errorText(res.status, data));
+    }
+    const blob = await res.blob();
+    const name =
+      decodeURIComponent(
+        (/filename\*=utf-8''([^;]+)/i.exec(res.headers.get("content-disposition") ?? "")?.[1] ??
+          "").trim(),
+      ) || "архив_сотрудников.zip";
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  },
   // Сопоставление (FR-005, FR-036): POST ставит расчёт и сразу возвращает состояние, GET - опрос состояния
   matchState: (key: string, limit = 10, offset = 0) =>
     request<MatchState>("GET", `/needs/${encodeURIComponent(key)}/match?limit=${limit}&offset=${offset}`),

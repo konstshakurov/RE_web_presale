@@ -61,13 +61,65 @@
       "created_at": "2026-10-02",
       "resolved_at": null,
       "resolution_note": ""
+    },
+    "AS-005": {
+      "assumption_id": "AS-005",
+      "description": "Данные таблицы лога бэкапов (FR-055) берутся из журнала инфраструктурных бэкапов (systemd re-backup/re-offsite, отчёты KON-49); способ передачи в приложение (файл статуса, таблица app_db, чтение каталога reports) не определён — решает Arch с DevOps.",
+      "req_ids": [
+        "FR-055"
+      ],
+      "risk_level": "medium",
+      "status": "open",
+      "assigned_to": "Arch (Pre.Arch-3)",
+      "created_at": "2026-12-29",
+      "resolved_at": null,
+      "resolution_note": ""
+    },
+    "AS-006": {
+      "assumption_id": "AS-006",
+      "description": "ФИО сотрудника в именах папок/файлов ZIP (FR-053) требуют экранирования недопустимых для Windows символов; конкретное правило экранирования определяет Arch/Dev.",
+      "req_ids": [
+        "FR-053"
+      ],
+      "risk_level": "low",
+      "status": "open",
+      "assigned_to": "Arch (Pre.Arch-3)",
+      "created_at": "2026-12-29",
+      "resolved_at": null,
+      "resolution_note": ""
+    },
+    "AS-007": {
+      "assumption_id": "AS-007",
+      "description": "Отнесение сотрудника к разделу архива (Сотрудники / Уволенные / Внешний бэнч) определяется по текущему статусу и признаку is_external_bench в cv.employee; правило для пограничных статусов уточняет Arch.",
+      "req_ids": [
+        "FR-053"
+      ],
+      "risk_level": "low",
+      "status": "open",
+      "assigned_to": "Arch (Pre.Arch-3)",
+      "created_at": "2026-12-29",
+      "resolved_at": null,
+      "resolution_note": ""
+    },
+    "AS-008": {
+      "assumption_id": "AS-008",
+      "description": "Заметки.txt выгружается в кодировке UTF-8 (в требовании задан plain text без кодировки; Windows-кодировка не требовалась владельцем).",
+      "req_ids": [
+        "FR-054"
+      ],
+      "risk_level": "low",
+      "status": "open",
+      "assigned_to": "Arch (Pre.Arch-3)",
+      "created_at": "2026-12-29",
+      "resolved_at": null,
+      "resolution_note": ""
     }
   },
   "stats": {
-    "open": 3,
+    "open": 7,
     "confirmed": 0,
     "refuted": 1
   },
   "created": "2026-10-02",
-  "updated": "2026-10-02"
+  "updated": "2026-12-29"
 }

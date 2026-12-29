@@ -1,0 +1,27 @@
+[
+  {
+    "name": "«нет данных»: заглушка с объяснением показана",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "name": "«нет данных»: таблицы нет",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "name": "«нет данных»: кнопка экспорта работает",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "name": "403 не-админу на GET /cv/backup/status (require_admin)",
+    "ok": true,
+    "note": "403"
+  },
+  {
+    "name": "403 не-админу на POST /cv/backup/export",
+    "ok": true,
+    "note": "403"
+  }
+]

@@ -2,7 +2,7 @@
   "project": "re_web_presale",
   "formality_level": "Standard",
   "created": "2026-10-02",
-  "updated": "2026-12-18",
+  "updated": "2026-12-29",
   "requirements": [
     {
       "id": "FR-001",
@@ -32404,6 +32404,180 @@
         "modification_notes": "",
         "decision_date": "2026-12-18"
       }
+    },
+    {
+      "id": "FR-051",
+      "type": "functional",
+      "title": "Вкладка «Бэкап» в разделе «Настройки», доступная только администраторам",
+      "version": "1.0",
+      "status": "approved",
+      "priority": "High",
+      "owner": "Владелец продукта (Руководитель направления Аналитики)",
+      "stability": "Unknown",
+      "source_artifact": "output\\data\\re_web_presale\\specs\\fr_051_вкладка_«бэкап»_в_разделе_«нас.md",
+      "added": "2026-12-29",
+      "last_reviewed": "2026-12-29",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин (Владелец продукта)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "baselined",
+          "baseline_version": "v2.23",
+          "decided_by": "Константин (Владелец продукта)"
+        }
+      ]
+    },
+    {
+      "id": "FR-052",
+      "type": "functional",
+      "title": "Ручной экспорт архива: модалка с выбором разделов и сохранение ZIP на локальный диск",
+      "version": "1.0",
+      "status": "approved",
+      "priority": "High",
+      "owner": "Владелец продукта (Руководитель направления Аналитики)",
+      "stability": "Unknown",
+      "source_artifact": "output\\data\\re_web_presale\\specs\\fr_052_ручной_экспорт_архива_модалка.md",
+      "added": "2026-12-29",
+      "last_reviewed": "2026-12-29",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин (Владелец продукта)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "baselined",
+          "baseline_version": "v2.23",
+          "decided_by": "Константин (Владелец продукта)"
+        }
+      ]
+    },
+    {
+      "id": "FR-053",
+      "type": "functional",
+      "title": "Состав и структура выгружаемого архива по разделам сотрудников",
+      "version": "1.0",
+      "status": "approved",
+      "priority": "High",
+      "owner": "Владелец продукта (Руководитель направления Аналитики)",
+      "stability": "Unknown",
+      "source_artifact": "output\\data\\re_web_presale\\specs\\fr_053_состав_и_структура_выгружаемог.md",
+      "added": "2026-12-29",
+      "last_reviewed": "2026-12-29",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин (Владелец продукта)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "baselined",
+          "baseline_version": "v2.23",
+          "decided_by": "Константин (Владелец продукта)"
+        }
+      ]
+    },
+    {
+      "id": "FR-054",
+      "type": "functional",
+      "title": "Заметки выгружаются в «Заметки.txt» по каждому сотруднику отдельно",
+      "version": "1.0",
+      "status": "approved",
+      "priority": "Medium",
+      "owner": "Владелец продукта (Руководитель направления Аналитики)",
+      "stability": "Unknown",
+      "source_artifact": "output\\data\\re_web_presale\\specs\\fr_054_заметки_выгружаются_в_«заметки.md",
+      "added": "2026-12-29",
+      "last_reviewed": "2026-12-29",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин (Владелец продукта)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "baselined",
+          "baseline_version": "v2.23",
+          "decided_by": "Константин (Владелец продукта)"
+        }
+      ]
+    },
+    {
+      "id": "FR-055",
+      "type": "functional",
+      "title": "Таблица лога бэкапов в OwnCloud на вкладке «Бэкап»",
+      "version": "1.0",
+      "status": "approved",
+      "priority": "Medium",
+      "owner": "Владелец продукта (Руководитель направления Аналитики)",
+      "stability": "Unknown",
+      "source_artifact": "output\\data\\re_web_presale\\specs\\fr_055_таблица_лога_бэкапов_в_ownclou.md",
+      "added": "2026-12-29",
+      "last_reviewed": "2026-12-29",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин (Владелец продукта)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "baselined",
+          "baseline_version": "v2.23",
+          "decided_by": "Константин (Владелец продукта)"
+        }
+      ]
+    },
+    {
+      "id": "UC-008",
+      "type": "use_case",
+      "title": "Ручной экспорт архива сотрудников (BF-15)",
+      "version": "1.0",
+      "status": "approved",
+      "priority": "High",
+      "owner": "",
+      "stability": "Unknown",
+      "source_artifact": "output\\data\\re_web_presale\\specs\\uc_008_ручной_экспорт_архива_сотрудни.md",
+      "added": "2026-12-29",
+      "last_reviewed": "2026-12-29",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "action": "approval_decision",
+          "from": "pending_approval",
+          "to": "approved",
+          "stakeholder": "Константин (Владелец продукта)",
+          "raci": "accountable"
+        },
+        {
+          "date": "2026-12-29",
+          "action": "baselined",
+          "baseline_version": "v2.23",
+          "decided_by": "Константин (Владелец продукта)"
+        }
+      ]
     }
   ],
   "links": [
@@ -34961,6 +35135,76 @@
       "relation": "modifies",
       "rationale": "CR CR-030 modifies FR-049",
       "added_date": "2026-12-18"
+    },
+    {
+      "from": "FR-051",
+      "to": "FR-031",
+      "relation": "derives",
+      "rationale": "Новая вкладка «Бэкап» размещается в утверждённой структуре разделов приложения (FR-031); доступ — по роли admin",
+      "added": "2026-12-29"
+    },
+    {
+      "from": "FR-051",
+      "to": "FR-021",
+      "relation": "derives",
+      "rationale": "Разграничение прав: функция только для админов, механизм как в управлении допущенными (BF-06)",
+      "added": "2026-12-29"
+    },
+    {
+      "from": "FR-052",
+      "to": "FR-051",
+      "relation": "derives",
+      "rationale": "Кнопка «Экспорт архива» живёт на вкладке «Бэкап» (FR-051)",
+      "added": "2026-12-29"
+    },
+    {
+      "from": "FR-052",
+      "to": "UC-008",
+      "relation": "derives",
+      "rationale": "Основной сценарий экспорта оформлен UC-008",
+      "added": "2026-12-29"
+    },
+    {
+      "from": "FR-053",
+      "to": "FR-052",
+      "relation": "derives",
+      "rationale": "Состав/структура ZIP — содержание действия «Выгрузить» (FR-052)",
+      "added": "2026-12-29"
+    },
+    {
+      "from": "FR-053",
+      "to": "FR-004",
+      "relation": "derives",
+      "rationale": "Файлы CV и материалы сотрудников хранятся по FR-004 (cv_db) — источник содержимого архива",
+      "added": "2026-12-29"
+    },
+    {
+      "from": "FR-053",
+      "to": "FR-039",
+      "relation": "derives",
+      "rationale": "Архивные CV прежних версий (FR-039) попадают в подпапку «Архив»",
+      "added": "2026-12-29"
+    },
+    {
+      "from": "FR-054",
+      "to": "FR-033",
+      "relation": "derives",
+      "rationale": "Текст заметки берётся из поля заметки сотрудника (FR-033); история не ведётся (NFR-005)",
+      "added": "2026-12-29"
+    },
+    {
+      "from": "FR-054",
+      "to": "FR-053",
+      "relation": "derives",
+      "rationale": "Заметки.txt — элемент структуры архива (FR-053)",
+      "added": "2026-12-29"
+    },
+    {
+      "from": "FR-055",
+      "to": "FR-051",
+      "relation": "derives",
+      "rationale": "Таблица лога — элемент вкладки «Бэкап» (FR-051)",
+      "added": "2026-12-29"
     }
   ],
   "history": [
@@ -42686,6 +42930,214 @@
       "reason": "CR-030 (решение владельца 18.12.2026, Approve без условий): статус «Уволен» исключён из выборочного прогона — не отображается в списке выбора модалки; Основное CV обязательно. Тело спецификации обновлено в 7.1.",
       "note": "Minor: уточнение правила отбора (исключение одного статуса), суть требования сохранена.",
       "date": "2026-12-18"
+    },
+    {
+      "action": "requirement_added",
+      "req_id": "FR-051",
+      "source": "7.1_spec",
+      "date": "2026-12-29"
+    },
+    {
+      "action": "requirement_added",
+      "req_id": "FR-052",
+      "source": "7.1_spec",
+      "date": "2026-12-29"
+    },
+    {
+      "action": "requirement_added",
+      "req_id": "FR-053",
+      "source": "7.1_spec",
+      "date": "2026-12-29"
+    },
+    {
+      "action": "requirement_added",
+      "req_id": "FR-054",
+      "source": "7.1_spec",
+      "date": "2026-12-29"
+    },
+    {
+      "action": "requirement_added",
+      "req_id": "FR-055",
+      "source": "7.1_spec",
+      "date": "2026-12-29"
+    },
+    {
+      "action": "requirement_added",
+      "req_id": "UC-008",
+      "source": "7.1_spec",
+      "date": "2026-12-29"
+    },
+    {
+      "action": "link_added",
+      "from": "FR-051",
+      "to": "FR-031",
+      "relation": "derives",
+      "date": "2026-12-29"
+    },
+    {
+      "action": "link_added",
+      "from": "FR-051",
+      "to": "FR-021",
+      "relation": "derives",
+      "date": "2026-12-29"
+    },
+    {
+      "action": "link_added",
+      "from": "FR-052",
+      "to": "FR-051",
+      "relation": "derives",
+      "date": "2026-12-29"
+    },
+    {
+      "action": "link_added",
+      "from": "FR-052",
+      "to": "UC-008",
+      "relation": "derives",
+      "date": "2026-12-29"
+    },
+    {
+      "action": "link_added",
+      "from": "FR-053",
+      "to": "FR-052",
+      "relation": "derives",
+      "date": "2026-12-29"
+    },
+    {
+      "action": "link_added",
+      "from": "FR-053",
+      "to": "FR-004",
+      "relation": "derives",
+      "date": "2026-12-29"
+    },
+    {
+      "action": "link_added",
+      "from": "FR-053",
+      "to": "FR-039",
+      "relation": "derives",
+      "date": "2026-12-29"
+    },
+    {
+      "action": "link_added",
+      "from": "FR-054",
+      "to": "FR-033",
+      "relation": "derives",
+      "date": "2026-12-29"
+    },
+    {
+      "action": "link_added",
+      "from": "FR-054",
+      "to": "FR-053",
+      "relation": "derives",
+      "date": "2026-12-29"
+    },
+    {
+      "action": "link_added",
+      "from": "FR-055",
+      "to": "FR-051",
+      "relation": "derives",
+      "date": "2026-12-29"
+    },
+    {
+      "action": "req_verified",
+      "req_id": "FR-051",
+      "old_status": "draft",
+      "new_status": "verified",
+      "source": "7.2_verify",
+      "date": "2026-12-29"
+    },
+    {
+      "action": "req_verified",
+      "req_id": "FR-052",
+      "old_status": "draft",
+      "new_status": "verified",
+      "source": "7.2_verify",
+      "date": "2026-12-29"
+    },
+    {
+      "action": "req_verified",
+      "req_id": "FR-053",
+      "old_status": "draft",
+      "new_status": "verified",
+      "source": "7.2_verify",
+      "date": "2026-12-29"
+    },
+    {
+      "action": "req_verified",
+      "req_id": "FR-054",
+      "old_status": "draft",
+      "new_status": "verified",
+      "source": "7.2_verify",
+      "date": "2026-12-29"
+    },
+    {
+      "action": "req_verified",
+      "req_id": "FR-055",
+      "old_status": "draft",
+      "new_status": "verified",
+      "source": "7.2_verify",
+      "date": "2026-12-29"
+    },
+    {
+      "action": "req_verified",
+      "req_id": "UC-008",
+      "old_status": "draft",
+      "new_status": "verified",
+      "source": "7.2_verify",
+      "date": "2026-12-29"
+    },
+    {
+      "action": "req_validated",
+      "req_id": "FR-051",
+      "old_status": "verified",
+      "new_status": "validated",
+      "force": true,
+      "source": "7.3_validate",
+      "date": "2026-12-29"
+    },
+    {
+      "action": "req_validated",
+      "req_id": "FR-052",
+      "old_status": "verified",
+      "new_status": "validated",
+      "force": true,
+      "source": "7.3_validate",
+      "date": "2026-12-29"
+    },
+    {
+      "action": "req_validated",
+      "req_id": "FR-053",
+      "old_status": "verified",
+      "new_status": "validated",
+      "force": true,
+      "source": "7.3_validate",
+      "date": "2026-12-29"
+    },
+    {
+      "action": "req_validated",
+      "req_id": "FR-054",
+      "old_status": "verified",
+      "new_status": "validated",
+      "force": true,
+      "source": "7.3_validate",
+      "date": "2026-12-29"
+    },
+    {
+      "action": "req_validated",
+      "req_id": "FR-055",
+      "old_status": "verified",
+      "new_status": "validated",
+      "force": true,
+      "source": "7.3_validate",
+      "date": "2026-12-29"
+    },
+    {
+      "action": "req_validated",
+      "req_id": "UC-008",
+      "old_status": "verified",
+      "new_status": "validated",
+      "force": true,
+      "source": "7.3_validate",
+      "date": "2026-12-29"
     }
   ]
 }

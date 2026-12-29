@@ -145,6 +145,72 @@
         "title": "AssignIn",
         "type": "object"
       },
+      "BackupStatusOut": {
+        "description": "Таблица лога бэкапов (FR-055): 2 строки. None - «нет данных» (UI показывает заглушку).",
+        "properties": {
+          "daily": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BackupStatusRow"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "monthly": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BackupStatusRow"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "daily",
+          "monthly"
+        ],
+        "title": "BackupStatusOut",
+        "type": "object"
+      },
+      "BackupStatusRow": {
+        "properties": {
+          "date": {
+            "description": "Дата прогона (ДД.ММ.ГГГГ)",
+            "title": "Date",
+            "type": "string"
+          },
+          "size_bytes": {
+            "description": "Суммарный размер дампов прогона",
+            "title": "Size Bytes",
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "time": {
+            "description": "Время дампа (ЧЧ:ММ)",
+            "title": "Time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date",
+          "time",
+          "size_bytes",
+          "status"
+        ],
+        "title": "BackupStatusRow",
+        "type": "object"
+      },
       "BenchEmployeeOut": {
         "properties": {
           "assignable": {
@@ -832,6 +898,84 @@
           "needs_total"
         ],
         "title": "EpicOut",
+        "type": "object"
+      },
+      "ExportJobOut": {
+        "properties": {
+          "job_id": {
+            "title": "Job Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "title": "ExportJobOut",
+        "type": "object"
+      },
+      "ExportProgressOut": {
+        "properties": {
+          "done": {
+            "title": "Done",
+            "type": "boolean"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Причина ошибки сборки; файл не создан",
+            "title": "Error"
+          },
+          "job_id": {
+            "title": "Job Id",
+            "type": "string"
+          },
+          "processed": {
+            "description": "Обработано сотрудников (честный % = processed/total)",
+            "title": "Processed",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "job_id",
+          "done",
+          "processed",
+          "total"
+        ],
+        "title": "ExportProgressOut",
+        "type": "object"
+      },
+      "ExportRequest": {
+        "properties": {
+          "sections": {
+            "description": "Разделы архива (FR-052): employees=Сотрудники, dismissed=Уволенные, bench=Внешний бэнч",
+            "items": {
+              "enum": [
+                "employees",
+                "dismissed",
+                "bench"
+              ],
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Sections",
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "sections"
+        ],
+        "title": "ExportRequest",
         "type": "object"
       },
       "FieldOut": {
@@ -6577,6 +6721,214 @@
         "summary": "Me",
         "tags": [
           "auth"
+        ]
+      }
+    },
+    "/cv/backup/export": {
+      "post": {
+        "description": "Создать задание экспорта (FR-052): сборка идёт в фоне, прогресс - GET progress.",
+        "operationId": "start_export_cv_backup_export_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExportJobOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется вход"
+          },
+          "403": {
+            "description": "Только администраторы (FR-051)"
+          },
+          "409": {
+            "description": "Идёт другой экспорт архива. Дождитесь его завершения."
+          },
+          "422": {
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "SessionCookie": []
+          },
+          {
+            "CsrfToken": []
+          }
+        ],
+        "summary": "Start Export",
+        "tags": [
+          "cv"
+        ]
+      }
+    },
+    "/cv/backup/export/{job_id}/download": {
+      "get": {
+        "description": "Готовый ZIP (имя с UTF-8); каталог с файлом удаляется фоновой задачей после отдачи.",
+        "operationId": "download_export_cv_backup_export__job_id__download_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется вход"
+          },
+          "403": {
+            "description": "Только администраторы (FR-051)"
+          },
+          "404": {
+            "description": "Экспорт не найден или устарел"
+          },
+          "409": {
+            "description": "Экспорт ещё не завершён"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "SessionCookie": []
+          },
+          {
+            "CsrfToken": []
+          }
+        ],
+        "summary": "Download Export",
+        "tags": [
+          "cv"
+        ]
+      }
+    },
+    "/cv/backup/export/{job_id}/progress": {
+      "get": {
+        "operationId": "export_progress_cv_backup_export__job_id__progress_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExportProgressOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется вход"
+          },
+          "403": {
+            "description": "Только администраторы (FR-051)"
+          },
+          "404": {
+            "description": "Экспорт не найден или устарел"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "SessionCookie": []
+          },
+          {
+            "CsrfToken": []
+          }
+        ],
+        "summary": "Export Progress",
+        "tags": [
+          "cv"
+        ]
+      }
+    },
+    "/cv/backup/status": {
+      "get": {
+        "description": "Данные таблицы лога (FR-055) из backup_status.json; файла нет/битый - «нет данных».",
+        "operationId": "backup_status_cv_backup_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BackupStatusOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется вход"
+          },
+          "403": {
+            "description": "Только администраторы (FR-051)"
+          }
+        },
+        "security": [
+          {
+            "SessionCookie": []
+          },
+          {
+            "CsrfToken": []
+          }
+        ],
+        "summary": "Backup Status",
+        "tags": [
+          "cv"
         ]
       }
     },

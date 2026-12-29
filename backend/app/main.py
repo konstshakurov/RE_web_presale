@@ -17,6 +17,8 @@ from .bootstrap import seed_admins
 from .client_rules.factory import build_client_rules
 from .client_rules.router import router as client_rules_router
 from .config import load_settings
+from .cv.backup_export import ExportManager
+from .cv.backup_router import router as backup_router
 from .cv.employees import router as cv_employees_router
 from .cv.limits import CvLimits
 from .cv.repo import CvRepo
@@ -87,6 +89,10 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     # файлы CV: только пул cv_rw; лимит файла читается из app_db (app_setting)
     app.state.cv = CvRepo(cv_pool) if cv_pool is not None else None
     app.state.cv_limits = CvLimits(pool, settings.cv_max_file_mb)
+    # экспорт архива сотрудников (BF-15, ADR-013): job в памяти api, файлы из cv_db
+    app.state.backup_export = (
+        ExportManager(app.state.cv) if app.state.cv is not None else None)
+    app.state.backup_status_file = settings.backup_status_file
     # шлюз LLM (KON-37): обезличивание и постановка задач; вызовы LLM выполняет worker
     llm = build_llm(settings, pool, cv_pool, with_ner=True)
     app.state.llm_repo = llm.repo
@@ -127,6 +133,7 @@ app.include_router(rate_benchmark_router)
 app.include_router(client_rules_router)
 app.include_router(cv_router)
 app.include_router(cv_employees_router)
+app.include_router(backup_router)
 app.include_router(cvtpl_router)
 app.include_router(llm_router)
 app.include_router(matching_router)

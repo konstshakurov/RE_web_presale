@@ -1,0 +1,361 @@
+<!doctype html>
+<!--
+  [BF-15] Pre.UX-28 · Вариант B: вкладка «Бэкап» из двух отдельных панелей-карточек.
+  Идея: экспорт и лог бэкапов — два самостоятельных блока (как «Провайдеры LLM» и
+  «Сопоставление кандидатов» во вкладке LLM KON-168): панель «Экспорт архива»
+  (заголовок + пояснение + кнопка) и панель «Бэкапы в OwnCloud» (заголовок + пояснение
+  + таблица лога). Состав модалки, состояния лога и прогресс — как в варианте A
+  (общие с вариантом A, отличаются только размещение блоков на вкладке).
+  База стиля: design/KON-168/variant_a.html (раунд 5, approved 01.12.2026). Новых токенов нет.
+  Состояния (?st=): normal · modal · zero · progress · error · nodata · logerr.
+  Данные вымышленные и обезличенные. Ширина/тема: ?w=1280|1024&theme=light|dark.
+-->
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[BF-15] Pre.UX-28 · Вариант B — Настройки → Бэкап (две панели)</title>
+<style>
+  /* ===== Токены: тёмная = «как сейчас» (KON-168) ===== */
+  :root {
+    --bg:#12171d; --panel:#1b222b; --panel-2:#232c37; --text:#e4e7eb; --muted:#9aa5b1;
+    --border:#323f4b; --accent:#3e8ef7; --primary:#2870d4; --primary-hover:#235fc0; --nav:#0f1b33;
+    --err:#ff8a80; --warn:#f5b041;
+    --contour:none; --head-bg:var(--panel-2); --field-bg:var(--panel-2);
+  }
+  [data-theme="light"] {
+    --bg:#f7f8fa; --panel:#ffffff; --panel-2:#eef1f5; --text:#1e293b; --muted:#5a6a7f;
+    --border:#dde3ea; --accent:#2368b8; --primary:#2470c8; --primary-hover:#1e5fad; --nav:#202b36;
+    --err:#b42318; --warn:#8f5c10;
+    --contour:0 1px 3px rgba(16,24,40,.08); --head-bg:var(--panel-2); --field-bg:#ffffff;
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font:14px/1.16 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; font-weight:450; }
+  button { font:inherit; cursor:pointer; }
+  .muted { color:var(--muted); }
+
+  .proto { display:flex; gap:18px; align-items:center; padding:6px 14px; background:#10161c; color:#c9d3dd; font-size:12px; border-bottom:1px solid #2a3540; flex-wrap:wrap; }
+  .proto b { color:#fff; font-weight:600; }
+  .proto .dim { opacity:.65; }
+  .proto select { font-size:12px; background:#1b222b; color:#e4e7eb; border:1px solid #323f4b; border-radius:4px; padding:2px 6px; }
+  .proto label { display:flex; gap:6px; align-items:center; }
+
+  .page { width:1280px; margin:0 auto; }
+  .topbar { display:flex; align-items:stretch; height:64px; padding:0 24px; background:var(--nav); gap:28px; }
+  .brand { display:flex; align-items:center; gap:8px; }
+  .topnav { display:flex; align-items:stretch; gap:4px; }
+  .topnav a { display:flex; align-items:center; padding:0 16px; text-decoration:none; color:#fff; font-size:14px; font-weight:450; }
+  .topnav a.active { background:var(--bg); color:var(--text); border-radius:8px 8px 0 0; font-weight:500; margin-top:8px; }
+  .topbar .spacer { flex:1; }
+  .topuser { display:flex; align-items:center; gap:10px; color:#fff; font-size:14px; font-weight:450; }
+  .badge-admin { background:#3d94ff; color:#fff; font-size:11.5px; font-weight:600; border-radius:999px; padding:3px 10px; }
+
+  main { padding:0 24px 32px; }
+  .page-head { padding:18px 0 10px; }
+  .page-head h1 { margin:0; font-size:30px; font-weight:700; }
+
+  .tabs { display:flex; flex-wrap:wrap; gap:4px; border-bottom:1px solid var(--border); margin:0 0 16px; }
+  .tab { background:none; border:0; padding:9px 12px; font-size:14px; color:var(--muted); border-radius:8px 8px 0 0; }
+  .tab:hover { color:var(--text); }
+  .tab.on { color:var(--text); font-weight:500; box-shadow:inset 0 -2px 0 var(--accent); border-radius:8px 8px 0 0; }
+  .tab:focus-visible, .btn:focus-visible, .btn-sec:focus-visible, .check input:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+
+  .panel { background:var(--panel); border:1px solid var(--border); border-radius:12px; box-shadow:var(--contour); padding:16px; margin-bottom:10px; }
+  .panel-head { display:flex; align-items:center; gap:10px; }
+  .panel-head h3 { margin:0; font-size:15px; }
+  .spacer { flex:1; }
+  .note { font-size:13px; color:var(--muted); line-height:1.35; }
+  .tablewrap { border:1px solid var(--border); border-radius:12px; overflow:hidden; margin-top:10px; }
+  .tablewrap table { width:100%; border-collapse:collapse; }
+  .tablewrap th { text-align:left; font-size:13px; color:var(--muted); font-weight:500; padding:10px 12px; border-bottom:1px solid var(--border); }
+  .tablewrap tbody td { padding:10px 12px; border-top:1px solid var(--border); vertical-align:top; font-size:14px; line-height:1.35; }
+  .tablewrap tbody tr:first-child td { border-top:0; }
+
+  .btn { background:var(--primary); color:#fff; border:1px solid var(--primary); border-radius:8px; height:34px; padding:0 14px; font-size:14px; font-weight:450; }
+  .btn:hover { background:var(--primary-hover); }
+  .btn:disabled { opacity:.55; cursor:default; }
+  .btn-sec { background:var(--panel); color:var(--text); border:1px solid var(--border); border-radius:8px; height:34px; padding:0 14px; font-size:14px; }
+  .btn-sec:hover { border-color:var(--accent); color:var(--accent); }
+  .btn-sec:disabled { opacity:.55; cursor:default; }
+  .btn-sec:disabled:hover { border-color:var(--border); color:var(--text); }
+
+  .status { display:inline-flex; align-items:center; border-radius:999px; padding:3px 10px; font-size:12px; font-weight:450; }
+  .status--ok { background:rgba(34,150,94,.14); color:#1f9d61; }
+  [data-theme="light"] .status--ok { background:#e2f5ea; color:#187a4b; }
+  .status--err { background:rgba(255,138,128,.14); color:var(--err); }
+  [data-theme="light"] .status--err { background:#fde8e6; color:#b42318; }
+
+  .check { display:flex; gap:10px; align-items:flex-start; font-size:14px; line-height:1.35; cursor:pointer; }
+  .check input { accent-color:var(--primary); width:16px; height:16px; margin:1px 0 0; flex:none; }
+
+  .backdrop { position:fixed; inset:0; z-index:100; background:rgba(0,0,0,.6); display:flex; align-items:center; justify-content:center; padding:24px; }
+  .backdrop[hidden] { display:none; }
+  .modal { background:var(--panel); border:1px solid var(--border); border-radius:12px; box-shadow:0 10px 30px rgba(16,24,40,.16); width:440px; max-width:100%; padding:20px 24px; max-height:90vh; overflow:auto; }
+  [data-theme="dark"] .modal { box-shadow:0 10px 30px rgba(0,0,0,.5); }
+  .modal h2 { margin:0 0 14px; font-size:16px; line-height:1.3; }
+  .modal p.m-text { margin:0; font-size:14px; line-height:1.35; }
+  .m-actions { display:flex; gap:8px; justify-content:flex-end; margin-top:16px; }
+  .err-line { margin:12px 0 0; font-size:13px; color:var(--err); line-height:1.35; }
+  .m-list { list-style:none; margin:14px 0 0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  .m-list li { padding:2px 0; }
+
+  .progress { margin-top:14px; }
+  .progress .p-track { height:6px; border-radius:999px; background:var(--panel-2); border:1px solid var(--border); overflow:hidden; }
+  .progress .p-fill { height:100%; width:0; background:var(--primary); transition:width .2s linear; }
+  .progress .p-meta { display:flex; justify-content:space-between; margin-top:8px; font-size:13px; color:var(--muted); line-height:1.35; }
+</style>
+</head>
+<body>
+<div class="proto">
+  <b>[BF-15] Pre.UX-28 · Вариант B</b>
+  <span class="dim">вкладка «Бэкап» — две отдельные панели</span>
+  <span style="flex:1"></span>
+  <label>Тема <select id="themeSel"><option value="light">светлая (А2)</option><option value="dark">тёмная</option></select></label>
+  <label>Ширина <select id="wSel"><option value="1280">1280</option><option value="1024">1024</option></select></label>
+  <label>Состояние <select id="stSel">
+    <option value="normal">Вкладка (обычное)</option>
+    <option value="modal">Модалка экспорта</option>
+    <option value="zero">Модалка: ничего не выбрано</option>
+    <option value="progress">Сборка (индикатор)</option>
+    <option value="error">Ошибка сборки</option>
+    <option value="nodata">Лог: нет данных</option>
+    <option value="logerr">Лог: ежедневный — ошибка</option>
+  </select></label>
+  <span class="dim">данные вымышленные</span>
+</div>
+
+<div class="page" id="page">
+  <header class="topbar">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#3d94ff"/><text x="17" y="23" text-anchor="middle" font-family="system-ui" font-size="15" font-weight="700" fill="#fff">R</text></svg>
+      <span style="color:#fff; font-weight:500;">regoose</span>
+    </div>
+    <nav class="topnav">
+      <a href="#">Потребности</a>
+      <a href="#">Сотрудники</a>
+      <a href="#">Резюме</a>
+      <a class="active" href="#">Настройки</a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="topuser">
+      Анна Смирнова
+      <span class="badge-admin">Админ</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head"><h1>Настройки</h1></div>
+
+    <div class="tabs" role="tablist" aria-label="Настройки">
+      <button class="tab" role="tab" aria-selected="false" data-tab="access" id="tabbtn-access">Доступ</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="groups" id="tabbtn-groups">Группы статусов</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="llm" id="tabbtn-llm">LLM</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="jql" id="tabbtn-jql">JQL</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="vat" id="tabbtn-vat">НДС</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="files" id="tabbtn-files">Лимит файла</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="ros" id="tabbtn-ros">ROS</button>
+      <button class="tab on" role="tab" aria-selected="true" data-tab="backup" id="tabbtn-backup">Бэкап</button>
+    </div>
+
+    <section role="tabpanel" aria-labelledby="tabbtn-access" data-panel="access" hidden>
+      <div class="stub"><p>Раздел «Доступ» — эталон KON-168, не меняется (FR-051, критерий 4).</p></div>
+    </section>
+    <section role="tabpanel" aria-labelledby="tabbtn-groups" data-panel="groups" hidden>
+      <div class="stub"><p>Раздел «Группы статусов» — эталон KON-168, не меняется.</p></div>
+    </section>
+    <section role="tabpanel" aria-labelledby="tabbtn-llm" data-panel="llm" hidden>
+      <div class="stub"><p>Раздел «LLM» — эталон KON-168, не меняется.</p></div>
+    </section>
+    <section role="tabpanel" aria-labelledby="tabbtn-jql" data-panel="jql" hidden>
+      <div class="stub"><p>Раздел в разработке.</p></div>
+    </section>
+    <section role="tabpanel" aria-labelledby="tabbtn-vat" data-panel="vat" hidden>
+      <div class="stub"><p>Раздел в разработке.</p></div>
+    </section>
+    <section role="tabpanel" aria-labelledby="tabbtn-files" data-panel="files" hidden>
+      <div class="stub"><p>Раздел в разработке.</p></div>
+    </section>
+    <section role="tabpanel" aria-labelledby="tabbtn-ros" data-panel="ros" hidden>
+      <div class="stub"><p>Раздел «ROS» — эталон KON-168, не меняется.</p></div>
+    </section>
+
+    <!-- ===== Вкладка «Бэкап» — Вариант B: две панели ===== -->
+    <section role="tabpanel" aria-labelledby="tabbtn-backup" data-panel="backup">
+
+      <!-- Панель 1: экспорт архива (FR-051/FR-052) -->
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Экспорт архива</h3>
+          <span class="spacer"></span>
+          <button class="btn" id="btn-export" data-open="#dlg-export">Экспорт архива</button>
+        </div>
+        <p class="note" style="margin:10px 0 0;">
+          Единый ZIP-архив по выбранным разделам: файлы CV (основные и дополнительные), доп. материалы
+          и заметки («Заметки.txt») по каждому сотруднику; архивные CV — в подпапке «Архив».
+          Место сохранения выбирается в диалоге браузера.
+        </p>
+      </div>
+
+      <!-- Панель 2: лог бэкапов в OwnCloud (FR-055) -->
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Бэкапы в OwnCloud</h3>
+        </div>
+        <div class="tablewrap" id="log-wrap">
+          <table>
+            <thead>
+              <tr><th>Расписание</th><th>Дата</th><th>Время</th><th>Размер, MB</th><th>Статус</th></tr>
+            </thead>
+            <tbody id="log-body">
+              <tr>
+                <td>Ежедневно</td>
+                <td>29.12.2026</td>
+                <td>02:30</td>
+                <td>15,6</td>
+                <td><span class="status status--ok" data-st="ok">Ок</span><span class="status status--err" data-st="err" hidden>Ошибка</span></td>
+              </tr>
+              <tr>
+                <td>Ежемесячно</td>
+                <td>01.12.2026</td>
+                <td>02:30</td>
+                <td>15,4</td>
+                <td><span class="status status--ok" data-st="ok">Ок</span><span class="status status--err" data-st="err" hidden>Ошибка</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="stub" id="log-nodata" hidden style="margin-top:10px;">
+          <p>Данные лога бэкапов недоступны. Проверьте состояние серверной службы бэкапов (re-backup) и повторите позже.</p>
+        </div>
+        <p class="note" style="margin:10px 0 0;">
+          Ежедневный бэкап — дамп базы 02:30, выгрузка в OwnCloud 03:30. Ежемесячный — 1-го числа месяца.
+          Запуск и удаление бэкапов из интерфейса не выполняются.
+        </p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Модалка экспорта — та же, что в варианте A (состав FR-052) -->
+<div class="backdrop" id="dlg-export" role="dialog" aria-modal="true" aria-labelledby="dlg-export-t" hidden>
+  <div class="modal">
+    <h2 id="dlg-export-t">Экспорт архива</h2>
+    <p class="m-text">В единый ZIP-архив войдут материалы выбранных разделов: файлы CV (основные и дополнительные), доп. материалы и заметки («Заметки.txt») по каждому сотруднику; архивные CV — в подпапке «Архив».</p>
+    <ul class="m-list" id="m-list">
+      <li><label class="check"><input type="checkbox" class="x-sec" checked> Сотрудники</label></li>
+      <li><label class="check"><input type="checkbox" class="x-sec" checked> Уволенные</label></li>
+      <li><label class="check"><input type="checkbox" class="x-sec" checked> Внешний бэнч</label></li>
+    </ul>
+    <div class="progress" id="m-progress" hidden>
+      <div class="p-track"><div class="p-fill" id="p-fill"></div></div>
+      <div class="p-meta"><span id="p-label">Сборка архива…</span><span id="p-pct">0%</span></div>
+    </div>
+    <p class="err-line" id="m-error" hidden></p>
+    <div class="m-actions">
+      <button class="btn" id="m-go">Выгрузить</button>
+      <button class="btn-sec" id="m-cancel" data-close>Отмена</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  var usp = new URLSearchParams(location.search);
+  var w = usp.get("w") || "1280";
+  var th = usp.get("theme") || "light";
+  var st = usp.get("st") || "normal";
+  document.documentElement.dataset.theme = th;
+  document.getElementById("page").style.width = w + "px";
+  document.getElementById("wSel").value = w;
+  document.getElementById("themeSel").value = th;
+  document.getElementById("stSel").value = st;
+  document.getElementById("wSel").onchange = function () { usp.set("w", this.value); location.search = usp.toString(); };
+  document.getElementById("themeSel").onchange = function () { usp.set("theme", this.value); location.search = usp.toString(); };
+  document.getElementById("stSel").onchange = function () { usp.set("st", this.value); location.search = usp.toString(); };
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  function selectTab(btn) {
+    tabs.forEach(function (t) {
+      var on = t === btn;
+      t.classList.toggle("on", on);
+      t.setAttribute("aria-selected", String(on));
+      document.querySelector('[data-panel="' + t.dataset.tab + '"]').hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { selectTab(t); });
+    t.addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      var n = tabs[(i + d + tabs.length) % tabs.length];
+      n.focus(); selectTab(n);
+    });
+  });
+
+  var body = document.getElementById("log-body");
+  if (st === "nodata") {
+    document.getElementById("log-wrap").hidden = true;
+    document.getElementById("log-nodata").hidden = false;
+  } else if (st === "logerr") {
+    body.rows[0].querySelector('[data-st="ok"]').hidden = true;
+    body.rows[0].querySelector('[data-st="err"]').hidden = false;
+  }
+
+  var dlg = document.getElementById("dlg-export");
+  var lastTrigger = null;
+  function openDlg() { lastTrigger = document.activeElement; dlg.hidden = false; var f = dlg.querySelector("input, button"); if (f) f.focus(); }
+  function closeDlg() { if (inProgress()) return; dlg.hidden = true; if (lastTrigger) lastTrigger.focus(); }
+  document.querySelectorAll("[data-open]").forEach(function (b) { b.addEventListener("click", openDlg); });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) closeDlg(); });
+  document.getElementById("m-cancel").addEventListener("click", closeDlg);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDlg(); });
+
+  var go = document.getElementById("m-go");
+  var boxes = Array.prototype.slice.call(dlg.querySelectorAll(".x-sec"));
+  function refreshGo() {
+    var any = boxes.some(function (c) { return c.checked; });
+    go.disabled = !any || inProgress();
+    boxes.forEach(function (c) { c.disabled = inProgress(); });
+  }
+  boxes.forEach(function (c) { c.addEventListener("change", refreshGo); });
+
+  var fill = document.getElementById("p-fill"), pct = document.getElementById("p-pct"),
+      pbar = document.getElementById("m-progress"), err = document.getElementById("m-error"),
+      cancel = document.getElementById("m-cancel"), timer = null, busy = false;
+  function inProgress() { return busy; }
+  function startDemo() {
+    busy = true; err.hidden = true; pbar.hidden = false;
+    go.textContent = "Сборка…"; refreshGo(); cancel.disabled = true;
+    var p = 0;
+    timer = setInterval(function () {
+      p = Math.min(100, p + 5);
+      fill.style.width = p + "%"; pct.textContent = p + "%";
+      if (p >= 100) {
+        clearInterval(timer); timer = null; busy = false;
+        go.textContent = "Выгрузить"; cancel.disabled = false; pbar.hidden = true;
+        fill.style.width = "0"; pct.textContent = "0%";
+        dlg.hidden = true; if (lastTrigger) lastTrigger.focus();
+      }
+    }, 120);
+  }
+  go.addEventListener("click", startDemo);
+  refreshGo();
+
+  if (st === "modal" || st === "zero" || st === "progress" || st === "error") {
+    if (st === "zero") boxes.forEach(function (c) { c.checked = false; });
+    if (st === "progress") {
+      fill.style.width = "45%"; pct.textContent = "45%";
+      pbar.hidden = false; busy = true; go.textContent = "Сборка…";
+      cancel.disabled = true; boxes.forEach(function (c) { c.disabled = true; });
+      go.disabled = true;
+    }
+    if (st === "error") {
+      err.textContent = "Не удалось собрать архив: данные сотрудника недоступны. Попробуйте ещё раз — файл не создан.";
+      err.hidden = false;
+    }
+    openDlg();
+  }
+</script>
+</body>
+</html>

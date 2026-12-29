@@ -8313,6 +8313,69 @@
       "verification_snapshot": {
         "NFR-008": true
       }
+    },
+    "APKG-BF15": {
+      "package_id": "APKG-BF15",
+      "package_title": "BF-15 «Выгрузка архива сотрудников»: новые требования FR-051..FR-055, UC-008",
+      "approach": "predictive",
+      "approach_source": "указан в этом вызове",
+      "audience": "all",
+      "sprint_number": "",
+      "req_ids": [
+        "FR-051",
+        "FR-052",
+        "FR-053",
+        "FR-054",
+        "FR-055",
+        "UC-008"
+      ],
+      "created_date": "2026-12-29",
+      "stakeholder_decisions": {
+        "Константин (Владелец продукта)": {
+          "stakeholder_name": "Константин (Владелец продукта)",
+          "raci": "accountable",
+          "overall_decision": "approved",
+          "req_decisions": [
+            {
+              "req_id": "FR-051",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-052",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-053",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-054",
+              "decision": "approved"
+            },
+            {
+              "req_id": "FR-055",
+              "decision": "approved"
+            },
+            {
+              "req_id": "UC-008",
+              "decision": "approved"
+            }
+          ],
+          "rejection_reason": "",
+          "comment": "Решение владельца 29.12.2026, чат, без условий («ОК» на предъявление пакета APKG-BF15). Утверждены новые требования BF-15 «Выгрузка архива сотрудников»: FR-051..FR-055 + UC-008.",
+          "recorded_date": "2026-12-29"
+        }
+      },
+      "baseline_version": "v2.23",
+      "status": "baselined",
+      "verification_snapshot": {
+        "FR-051": true,
+        "FR-052": true,
+        "FR-053": true,
+        "FR-054": true,
+        "FR-055": true,
+        "UC-008": true
+      }
     }
   },
   "baselines": [
@@ -9621,7 +9684,33 @@
           "recorded_date": "2026-12-18"
         }
       }
+    },
+    {
+      "baseline_version": "v2.23",
+      "package_id": "APKG-BF15",
+      "package_title": "BF-15 «Выгрузка архива сотрудников»: новые требования FR-051..FR-055, UC-008",
+      "approach": "predictive",
+      "created_date": "2026-12-29",
+      "decided_by": "Константин (Владелец продукта)",
+      "approved_req_ids": [
+        "FR-051",
+        "FR-052",
+        "FR-053",
+        "FR-054",
+        "FR-055",
+        "UC-008"
+      ],
+      "open_conditions": [],
+      "force_created": false,
+      "forced_gates": [],
+      "stakeholder_summary": {
+        "Константин (Владелец продукта)": {
+          "raci": "accountable",
+          "overall_decision": "approved",
+          "recorded_date": "2026-12-29"
+        }
+      }
     }
   ],
-  "updated": "2026-12-18"
+  "updated": "2026-12-29"
 }

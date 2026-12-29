@@ -277,6 +277,21 @@ def test_status_file_variants(tmp_path):
     assert body["monthly"]["status"] == "error"
 
 
+def test_empty_employee_folder_kept_in_zip():
+    """Сотрудник без файлов и заметок не теряется: папка в ZIP есть (FR-053; Pre.QA-19)."""
+    repo = FakeExportRepo()
+    repo.add_emp("bench-empty", "QA Кандидат Без CV", None, "bench")
+    repo.add_emp("EMPT-NF", "Сотрудник Без Файлов", "есть заметка", "employees")
+    client, headers, _ = make_app(repo)
+    r = client.post("/cv/backup/export", json={"sections": ["employees", "bench"]}, headers=headers)
+    _wait_done(client, r.json()["job_id"])
+    dl = client.get(f"/cv/backup/export/{r.json()['job_id']}/download")
+    names = zipfile.ZipFile(io.BytesIO(dl.content)).namelist()
+    assert "Внешний бэнч/QA Кандидат Без CV/" in names
+    assert "Сотрудники/Сотрудник Без Файлов/" in names
+    assert "Сотрудники/Сотрудник Без Файлов/Заметки.txt" in names
+
+
 def test_sanitize_and_unique_name():
     assert sanitize('Ив<анов>: "/И\\И|?*.docx') == "Ив_анов__ __И_И___.docx"
     assert sanitize("  .точки... ") == ".точки"  # ведущая точка допустима, хвостовая - нет

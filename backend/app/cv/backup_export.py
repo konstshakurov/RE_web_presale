@@ -162,10 +162,12 @@ class ExportManager:
                     self._active = None
 
     def _add_employee(self, zf: zipfile.ZipFile, emp, used_dirs: dict[str, set[str]]) -> None:
-        """«<Раздел>/<ФИО>»: файлы CV и материалы, подпапка «Архив», Заметки.txt (FR-053/FR-054)."""
+        """«<Раздел>/<ФИО>»: файлы CV и материалы, подпапка «Архив», Заметки.txt (FR-053/FR-054).
+        Папка сотрудника создаётся ЯВНО (dir-entry): сотрудник без файлов/заметок не теряется."""
         section_dir = SECTION_DIRS[emp.section]
         folder = unique_name(sanitize(emp.full_name), used_dirs[section_dir])
         prefix = f"{section_dir}/{folder}/"
+        zf.writestr(prefix, b"")
         used: dict[str, set[str]] = {"": set(), f"{ARCHIVE_DIR}/": set()}
         for f in self._repo.list_files(emp.jira_key, include_archived=True):
             _, content = self._repo.get_content(f.id)

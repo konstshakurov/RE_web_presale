@@ -711,6 +711,10 @@ a { color: var(--n-blue); text-underline-offset: 2px; }
    только существующие (KON-166/168); композиция по эталону design/[BF-15] Pre.UX-28 ===== */
 .modal__text { margin: 0; font-size: 14px; line-height: 1.35; }
 .export-sections { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+/* Чекбоксы экспорта по эталону KON-168 (.check): 16px, акцент --primary; перебивают
+   поздний .modal input { height: 34px } — scoped вкладки «Бэкап», LlmTab не затрагивается */
+.export-sections .check { display: flex; flex-direction: row; align-items: center; gap: 8px; padding: 2px 0; font-size: 14px; line-height: 1.35; }
+.export-sections .check input { width: 16px; height: 16px; margin: 1px 0 0; flex: none; accent-color: var(--primary); }
 .export-progress { margin-top: 14px; }
 .export-progress__track { height: 6px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--border); overflow: hidden; }
 .export-progress__fill { height: 100%; width: 0; background: var(--primary); transition: width 0.2s linear; }

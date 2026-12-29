@@ -38,7 +38,7 @@ MODE="${OFFSITE_ENCRYPT:-none}"
 RCLONE="${RCLONE_BIN:-rclone}"
 read -ra RFLAGS <<<"${OFFSITE_RCLONE_FLAGS:-}"
 
-fail() { alert "offsite: $1"; exit 1; }
+fail() { alert "offsite: $1"; write_backup_status daily "$(date +%d.%m.%Y)" "$(date +%H:%M)" "-" error; exit 1; }
 
 umask 077
 command -v "$RCLONE" >/dev/null 2>&1 || fail "rclone не установлен"
@@ -137,5 +137,7 @@ fi
   || log warn offsite_rotate_skipped "monthly: каталога нет или ошибка"
 
 date +%s >"$BACKUP_DIR/offsite_last_success"
+# ночная цепочка (дамп + выгрузка) успешна: daily - ok (дата/время/размер дампа сохраняются)
+write_backup_status daily "$(date +%d.%m.%Y)" "$(date +%H:%M)" "-" ok
 log info done "ok (режим шифрования: $MODE)"
 exit 0

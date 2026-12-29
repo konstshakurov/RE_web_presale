@@ -1,0 +1,326 @@
+[
+  {
+    "changed_pct": 6.011,
+    "bbox": [
+      24,
+      0,
+      1120,
+      192
+    ],
+    "size_delta": [
+      0,
+      -4
+    ],
+    "aligned": [
+      0,
+      0
+    ],
+    "state": "normal",
+    "theme": "dark",
+    "width": 1280,
+    "etalon": "etalon_normal_dark_1280.png",
+    "stand": "stand_normal_dark_1280.png",
+    "known_note": "страница целиком: эталон содержит пояснение и «нет данных»-фрейм прототипа; стенд — живые данные"
+  },
+  {
+    "changed_pct": 1.546,
+    "bbox": [
+      0,
+      8,
+      440,
+      232
+    ],
+    "size_delta": [
+      0,
+      0
+    ],
+    "aligned": [
+      0,
+      0
+    ],
+    "state": "modal",
+    "theme": "dark",
+    "width": 1280,
+    "etalon": "etalon_modal_dark_1280.png",
+    "stand": "stand_modal_dark_1280.png",
+    "known_note": ""
+  },
+  {
+    "changed_pct": 2.171,
+    "bbox": [
+      0,
+      8,
+      440,
+      285
+    ],
+    "size_delta": [
+      0,
+      0
+    ],
+    "aligned": [
+      0,
+      0
+    ],
+    "state": "zero",
+    "theme": "dark",
+    "width": 1280,
+    "etalon": "etalon_zero_dark_1280.png",
+    "stand": "stand_zero_dark_1280.png",
+    "known_note": ""
+  },
+  {
+    "state": "nodata",
+    "theme": "dark",
+    "width": 1280,
+    "missing": true
+  },
+  {
+    "state": "logerr",
+    "theme": "dark",
+    "width": 1280,
+    "missing": true
+  },
+  {
+    "changed_pct": 6.417,
+    "bbox": [
+      24,
+      0,
+      999,
+      207
+    ],
+    "size_delta": [
+      0,
+      -4
+    ],
+    "aligned": [
+      0,
+      0
+    ],
+    "state": "normal",
+    "theme": "dark",
+    "width": 1024,
+    "etalon": "etalon_normal_dark_1024.png",
+    "stand": "stand_normal_dark_1024.png",
+    "known_note": "страница целиком: эталон содержит пояснение и «нет данных»-фрейм прототипа; стенд — живые данные"
+  },
+  {
+    "changed_pct": 1.555,
+    "bbox": [
+      0,
+      1,
+      440,
+      232
+    ],
+    "size_delta": [
+      0,
+      0
+    ],
+    "aligned": [
+      0,
+      0
+    ],
+    "state": "modal",
+    "theme": "dark",
+    "width": 1024,
+    "etalon": "etalon_modal_dark_1024.png",
+    "stand": "stand_modal_dark_1024.png",
+    "known_note": ""
+  },
+  {
+    "changed_pct": 2.18,
+    "bbox": [
+      0,
+      1,
+      440,
+      305
+    ],
+    "size_delta": [
+      0,
+      0
+    ],
+    "aligned": [
+      0,
+      0
+    ],
+    "state": "zero",
+    "theme": "dark",
+    "width": 1024,
+    "etalon": "etalon_zero_dark_1024.png",
+    "stand": "stand_zero_dark_1024.png",
+    "known_note": ""
+  },
+  {
+    "state": "nodata",
+    "theme": "dark",
+    "width": 1024,
+    "missing": true
+  },
+  {
+    "state": "logerr",
+    "theme": "dark",
+    "width": 1024,
+    "missing": true
+  },
+  {
+    "changed_pct": 5.697,
+    "bbox": [
+      24,
+      0,
+      1120,
+      192
+    ],
+    "size_delta": [
+      0,
+      -4
+    ],
+    "aligned": [
+      0,
+      0
+    ],
+    "state": "normal",
+    "theme": "light",
+    "width": 1280,
+    "etalon": "etalon_normal_light_1280.png",
+    "stand": "stand_normal_light_1280.png",
+    "known_note": "страница целиком: эталон содержит пояснение и «нет данных»-фрейм прототипа; стенд — живые данные"
+  },
+  {
+    "changed_pct": 1.551,
+    "bbox": [
+      0,
+      8,
+      440,
+      232
+    ],
+    "size_delta": [
+      0,
+      0
+    ],
+    "aligned": [
+      0,
+      0
+    ],
+    "state": "modal",
+    "theme": "light",
+    "width": 1280,
+    "etalon": "etalon_modal_light_1280.png",
+    "stand": "stand_modal_light_1280.png",
+    "known_note": ""
+  },
+  {
+    "changed_pct": 1.557,
+    "bbox": [
+      0,
+      8,
+      440,
+      285
+    ],
+    "size_delta": [
+      0,
+      0
+    ],
+    "aligned": [
+      0,
+      0
+    ],
+    "state": "zero",
+    "theme": "light",
+    "width": 1280,
+    "etalon": "etalon_zero_light_1280.png",
+    "stand": "stand_zero_light_1280.png",
+    "known_note": ""
+  },
+  {
+    "state": "nodata",
+    "theme": "light",
+    "width": 1280,
+    "missing": true
+  },
+  {
+    "state": "logerr",
+    "theme": "light",
+    "width": 1280,
+    "missing": true
+  },
+  {
+    "changed_pct": 6.163,
+    "bbox": [
+      24,
+      0,
+      999,
+      207
+    ],
+    "size_delta": [
+      0,
+      -4
+    ],
+    "aligned": [
+      0,
+      0
+    ],
+    "state": "normal",
+    "theme": "light",
+    "width": 1024,
+    "etalon": "etalon_normal_light_1024.png",
+    "stand": "stand_normal_light_1024.png",
+    "known_note": "страница целиком: эталон содержит пояснение и «нет данных»-фрейм прототипа; стенд — живые данные"
+  },
+  {
+    "changed_pct": 1.559,
+    "bbox": [
+      0,
+      1,
+      440,
+      232
+    ],
+    "size_delta": [
+      0,
+      0
+    ],
+    "aligned": [
+      0,
+      0
+    ],
+    "state": "modal",
+    "theme": "light",
+    "width": 1024,
+    "etalon": "etalon_modal_light_1024.png",
+    "stand": "stand_modal_light_1024.png",
+    "known_note": ""
+  },
+  {
+    "changed_pct": 1.566,
+    "bbox": [
+      0,
+      1,
+      440,
+      285
+    ],
+    "size_delta": [
+      0,
+      0
+    ],
+    "aligned": [
+      0,
+      0
+    ],
+    "state": "zero",
+    "theme": "light",
+    "width": 1024,
+    "etalon": "etalon_zero_light_1024.png",
+    "stand": "stand_zero_light_1024.png",
+    "known_note": ""
+  },
+  {
+    "state": "nodata",
+    "theme": "light",
+    "width": 1024,
+    "missing": true
+  },
+  {
+    "state": "logerr",
+    "theme": "light",
+    "width": 1024,
+    "missing": true
+  }
+]

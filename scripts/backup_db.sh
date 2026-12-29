@@ -21,6 +21,9 @@ exec 9>"$BACKUP_DIR/.lock"
 flock -n 9 || { log error locked "другой бэкап уже идёт"; exit 2; }
 
 stamp="$(date +%Y%m%d_%H%M%S)"; month="$(date +%Y%m)"
+# поля статуса для вкладки «Бэкап» (BF-15, FR-055): дата/время дампа, суммарный размер
+day="$(date +%d.%m.%Y)"; tm="$(date +%H:%M)"
+total=0; monthly_total=0; monthly_made=0
 fail=0
 for db in $BACKUP_DBS; do
   part="$BACKUP_DIR/.tmp/${db}_${stamp}.dump.part"
@@ -33,14 +36,21 @@ for db in $BACKUP_DBS; do
     alert "дамп $db повреждён или пуст"; rm -f "$part"; fail=1; continue
   fi
   mv "$part" "$final"
+  total=$((total + $(stat -c %s "$final")))
   (cd "$BACKUP_DIR/daily" && sha256sum "$(basename "$final")" >"$(basename "$final").sha256")
   if ! ls "$BACKUP_DIR/monthly/${db}_${month}"*.dump >/dev/null 2>&1; then
     cp "$final" "$BACKUP_DIR/monthly/${db}_${month}.dump"
+    monthly_total=$((monthly_total + $(stat -c %s "$BACKUP_DIR/monthly/${db}_${month}.dump")))
+    monthly_made=1
     (cd "$BACKUP_DIR/monthly" && sha256sum "${db}_${month}.dump" >"${db}_${month}.dump.sha256")
     log info monthly_created "${db}_${month}.dump"
   fi
   log info dump_ok "$db $(stat -c %s "$final") байт"
 done
+
+# статус для вкладки «Бэкап»: итог прогона (дамп), monthly - при создании месячных копий
+write_backup_status daily "$day" "$tm" "$total" "$( [ "$fail" -eq 0 ] && echo ok || echo error )"
+[ "$monthly_made" -eq 1 ] && write_backup_status monthly "$day" "$tm" "$monthly_total" ok
 
 # ротация
 find "$BACKUP_DIR/daily"   -type f -mtime +"$BACKUP_DAILY_DAYS"   -name '*.dump*' -delete

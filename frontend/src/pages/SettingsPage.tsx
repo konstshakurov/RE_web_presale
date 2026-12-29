@@ -2,12 +2,14 @@ import { useState } from "react";
 import type { KeyboardEvent } from "react";
 
 import AccessTab from "../components/settings/AccessTab";
+import BackupTab from "../components/settings/BackupTab";
 import LlmTab from "../components/settings/LlmTab";
 import RosTab from "../components/settings/RosTab";
 import StatusGroupsTab from "../components/settings/StatusGroupsTab";
 
 // Вкладки «Настроек» (FR-031). Реализованы «Доступ» (Dev-21), «Группы статусов» (Dev-22),
-// «LLM» (Dev-10) и «ROS» (Dev-53, FR-041); остальные - заглушки до своих задач.
+// «LLM» (Dev-10), «ROS» (Dev-53, FR-041) и «Бэкап» (Pre.Dev-98, BF-15); остальные - заглушки
+// до своих задач. «Бэкап» - последняя вкладка (decision.md [BF-15] Pre.UX-28).
 const TABS = [
   { key: "access", title: "Доступ" },
   { key: "groups", title: "Группы статусов" },
@@ -16,6 +18,7 @@ const TABS = [
   { key: "vat", title: "НДС", stub: true },
   { key: "files", title: "Лимит файла", stub: true },
   { key: "ros", title: "ROS" },
+  { key: "backup", title: "Бэкап" },
 ] as const;
 
 // Экран «Настройки» в едином стиле (KON-168): вкладки - tablist со стрелками ←/→,
@@ -61,6 +64,7 @@ export default function SettingsPage() {
         {tab === "groups" && <StatusGroupsTab />}
         {tab === "llm" && <LlmTab />}
         {tab === "ros" && <RosTab />}
+        {tab === "backup" && <BackupTab />}
         {TABS.some((t) => t.key === tab && "stub" in t) && (
           <section className="stub">
             <p>Раздел в разработке.</p>

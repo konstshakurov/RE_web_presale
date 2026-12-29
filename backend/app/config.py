@@ -90,6 +90,8 @@ class Settings:
     llm_api_key: Secret = Secret("")  # ключ внутренней Qwen; только env (NFR-006)
     llm_model: str = ""  # имя модели внутренней Qwen для chat/completions
     llm_task_ttl_days: int = 7  # допущение: срок хранения завершённых задач LLM
+    # путь к backup_status.json (BF-15, FR-055, ADR-013); на стенде может отсутствовать
+    backup_status_file: str = "/opt/re_web_presale/app/backup_status.json"
 
     def enc_key_bytes(self) -> bytes:
         return _decode_key(self.enc_key.reveal())
@@ -177,6 +179,7 @@ def load_settings(env: Mapping[str, str] | None = None) -> Settings:
         llm_api_key=Secret(get("LLM_API_KEY")),
         llm_model=get("LLM_MODEL").strip() or DEFAULT_LLM_MODEL,
         llm_task_ttl_days=_int_range(get, "LLM_TASK_TTL_DAYS", 7, 1, 365),
+        backup_status_file=get("BACKUP_STATUS_FILE", "/opt/re_web_presale/app/backup_status.json"),
     )
     settings.enc_key_bytes()  # проверка формата ключа при запуске
     return settings

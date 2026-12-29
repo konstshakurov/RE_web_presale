@@ -22,6 +22,9 @@ NOT_BENCH = "not_bench"
 #: Статус кандидата внешнего бэнча (ADR-012): константа отображения на общей таблице
 BENCH_STATUS = "Внешн. бэнч"
 
+#: Статус увольнения в workflow (FR-002); раздел «Уволенные» архива BF-15 (ADR-013)
+DISMISSED_STATUS = "Уволен"
+
 _META = (
     "f.id, f.employee_key, f.kind, f.client_epic_key, f.file_name, f.mime_type, f.size_bytes, "
     "f.is_archived, f.archived_at, f.extraction_status, f.uploaded_by, f.uploaded_at"
@@ -66,6 +69,16 @@ class RoleRow:
     id: int
     name: str
     is_active: bool
+
+
+@dataclass(frozen=True)
+class ExportEmployee:
+    """Сотрудник для выгрузки архива (BF-15, FR-053): ключ, ФИО, заметка (FR-054), раздел."""
+
+    jira_key: str
+    full_name: str
+    note: str | None
+    section: str  # employees | dismissed | bench - корневая папка архива (ADR-013)
 
 
 _VIEW = (
@@ -118,6 +131,33 @@ class CvRepo:
         with self._pool.connection() as conn:
             rows = conn.execute("SELECT full_name FROM cv.employee").fetchall()
         return [r[0] for r in rows]
+
+    def export_employees(self, sections: frozenset[str]) -> list[ExportEmployee]:
+        """Сотрудники выбранных разделов для экспорта архива (BF-15, FR-053; ADR-013).
+
+        Правило разделов: «Сотрудники» - не bench и не «Уволен»; «Уволенные» - статус
+        «Уволен»; «Внешний бэнч» - ``is_external_bench`` (ADR-012). Порядок - по ФИО.
+        """
+        conds, params = [], []
+        if "employees" in sections:
+            conds.append("(NOT e.is_external_bench AND e.status IS DISTINCT FROM %s)")
+            params.append(DISMISSED_STATUS)
+        if "dismissed" in sections:
+            conds.append("(e.status = %s AND NOT e.is_external_bench)")
+            params.append(DISMISSED_STATUS)
+        if "bench" in sections:
+            conds.append("e.is_external_bench")
+        with self._pool.connection() as conn:
+            # порядок плейсхолдеров: сначала CASE (статус увольнения), затем условия WHERE
+            rows = conn.execute(
+                "SELECT e.jira_key, e.full_name, e.note, "
+                "CASE WHEN e.is_external_bench THEN 'bench' "
+                "WHEN e.status = %s THEN 'dismissed' ELSE 'employees' END "
+                f"FROM cv.employee e WHERE {' OR '.join(conds)} "
+                "ORDER BY e.full_name, e.jira_key",
+                [DISMISSED_STATUS] + params,
+            ).fetchall()
+        return [ExportEmployee(*r) for r in rows]
 
     # --- кандидаты внешнего бэнча и роли (BF-13: FR-042..FR-046, ADR-012) ---
 

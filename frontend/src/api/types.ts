@@ -719,6 +719,37 @@ export interface FileBrief {
   extraction_message?: string | null;
 }
 
+// Разделы архива экспорта (BF-15, FR-052; ADR-013).
+export type BackupSection = "employees" | "dismissed" | "bench";
+
+// Ответ POST /cv/backup/export (ExportJobOut): job в памяти api (ADR-013).
+export interface ExportJobOut {
+  job_id: string;
+}
+
+// Ответ GET /cv/backup/export/{job_id}/progress: процент = processed/total.
+export interface ExportProgressOut {
+  job_id: string;
+  done: boolean;
+  processed: number;
+  total: number;
+  error: string | null;
+}
+
+// Строка лога бэкапов (FR-055): из backup_status.json (Pre.DevOps-3).
+export interface BackupStatusRow {
+  date: string;
+  time: string;
+  size_bytes: number;
+  status: "ok" | "error";
+}
+
+// Ответ GET /cv/backup/status: null - «нет данных» (FR-055 AC 4).
+export interface BackupStatusOut {
+  daily: BackupStatusRow | null;
+  monthly: BackupStatusRow | null;
+}
+
 // Ответ POST /cv/employees/bench и PUT /cv/employees/{key} (BenchEmployeeOut).
 export interface BenchEmployeeOut {
   employee_key: string;

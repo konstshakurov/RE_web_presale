@@ -106,10 +106,10 @@ describe("Настройки: допущенные", () => {
     expect(first).toHaveAttribute("aria-selected", "false");
 
     await userEvent.type(groups, "{ArrowLeft}{ArrowLeft}");
-    // Доступ → ROS: по кругу влево
-    const ros = screen.getByRole("tab", { name: "ROS" });
-    expect(ros).toHaveAttribute("aria-selected", "true");
-    expect(ros).toHaveFocus();
+    // Доступ → Бэкап: по кругу влево («Бэкап» - последняя вкладка, BF-15)
+    const backup = screen.getByRole("tab", { name: "Бэкап" });
+    expect(backup).toHaveAttribute("aria-selected", "true");
+    expect(backup).toHaveFocus();
   });
 
   it("добавление: логин и роль, список обновляется без перезагрузки", async () => {

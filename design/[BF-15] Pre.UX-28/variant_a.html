@@ -32,7 +32,7 @@
   }
   * { box-sizing:border-box; }
   html,body { margin:0; padding:0; }
-  body { background:var(--bg); color:var(--text); font:14px/1.16 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; font-weight:450; }
+  body { background:var(--bg); color:var(--text); font:14px/1.16 system-ui,sans-serif; font-weight:450; }
   button { font:inherit; cursor:pointer; }
   .muted { color:var(--muted); }
 
@@ -44,6 +44,7 @@
   .proto label { display:flex; gap:6px; align-items:center; }
 
   /* ===== Каркас страницы (KON-168: шапка 64px) ===== */
+  [hidden] { display: none !important; }
   .page { width:1280px; margin:0 auto; }
   .topbar { display:flex; align-items:stretch; height:64px; padding:0 24px; background:var(--nav); gap:28px; }
   .brand { display:flex; align-items:center; gap:8px; }
@@ -73,7 +74,7 @@
   .note { font-size:13px; color:var(--muted); line-height:1.35; }
   .tablewrap { background:var(--panel); border:1px solid var(--border); border-radius:12px; box-shadow:var(--contour); overflow:hidden; }
   .tablewrap table { width:100%; border-collapse:collapse; }
-  .tablewrap th { text-align:left; font-size:13px; color:var(--muted); font-weight:500; padding:10px 12px; border-bottom:1px solid var(--border); }
+  .tablewrap th { text-align:left; font-size:13px; color:var(--muted); font-weight:500; padding:10px 12px; background:var(--panel-2); border-bottom:1px solid var(--border); }
   .tablewrap tbody td { padding:10px 12px; border-top:1px solid var(--border); vertical-align:top; font-size:14px; line-height:1.35; }
   .tablewrap tbody tr:first-child td { border-top:0; }
   .td-sec { color:var(--text); }
@@ -89,10 +90,12 @@
 
   /* ===== Статус-пилюли (KON-168, круглые 999px, пастель) ===== */
   .status { display:inline-flex; align-items:center; border-radius:999px; padding:3px 10px; font-size:12px; font-weight:450; }
-  .status--ok { background:rgba(34,150,94,.14); color:#1f9d61; }
-  [data-theme="light"] .status--ok { background:#e2f5ea; color:#187a4b; }
-  .status--err { background:rgba(255,138,128,.14); color:var(--err); }
-  [data-theme="light"] .status--err { background:#fde8e6; color:#b42318; }
+  /* Ревизия 2 (Pre.QA-19): пилюли по проектным токенам — тёмная: fg var(--ok) на panel-2,
+     светлая: пастель из styles.css (--chip-ok/--chip-err); см. decision.md, ревизии */
+  .status--ok { background:var(--panel-2); color:var(--ok); }
+  .status--err { background:var(--panel-2); color:var(--ok); }
+  [data-theme="light"] .status--ok { background:#dcf4e7; color:#12633f; }
+  [data-theme="light"] .status--err { background:#fce3e8; color:#9d1f38; }
 
   /* ===== Чекбоксы (KON-168 .check: акцент --primary) ===== */
   .check { display:flex; gap:10px; align-items:flex-start; font-size:14px; line-height:1.35; cursor:pointer; }
@@ -352,7 +355,7 @@
 
   // Предустановленные состояния прототипа
   if (st === "modal" || st === "zero" || st === "progress" || st === "error") {
-    if (st === "zero") boxes.forEach(function (c) { c.checked = false; });
+    if (st === "zero") boxes.forEach(function (c) { c.checked = false; }); refreshGo(); // ревизия 2 (Pre.QA-19): disabled-состояние кнопки честное
     if (st === "progress") {
       fill.style.width = "45%"; pct.textContent = "45%";
       pbar.hidden = false; busy = true; go.textContent = "Сборка…";
